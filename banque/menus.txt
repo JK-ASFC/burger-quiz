@@ -32,7 +32,7 @@ Menu Anneaux|Quelle est la race de Frodon ? > Un hobbit|Qui répète « Mon pré
 Menu Frissons|Comment s'appelle le clown de « Ça » ? > Pennywise (Grippe-Sou)|Quel motel tient Norman Bates ? > Le Bates Motel|Quel tueur a des griffes et un pull rayé ? > Freddy Krueger
 Menu Archéologue|De quoi Indiana Jones a-t-il peur ? > Des serpents|Quelle arche cherche-t-il ? > L'arche d'alliance|Quel acteur le joue ? > Harrison Ford
 Menu Super-héros|Quel est le vrai nom de Superman sur Terre ? > Clark Kent|De quoi le bouclier de Captain America est-il fait ? > De vibranium|Dans quelle ville vit Batman ? > Gotham City
-Menu Nuls au cinéma|Quel festival sert de décor à « La Cité de la peur » ? > Le Festival de Cannes|Quelles armes le tueur utilise-t-il ? > Une faucille et un marteau|Quelle danse Serge et Odile dansent-ils ? > La carioca
+Menu Nuls au cinéma|Quel festival sert de décor à « La Cité de la peur » ? > Le Festival de Cannes|Quelles armes le tueur utilise-t-il ? > Une faucille et un marteau|Quelle danse Serge et le commissaire Bialès dansent-ils ? > La carioca
 Menu Gaulois au cinéma|Qui joue Obélix dans « Mission Cléopâtre » ? > Gérard Depardieu|Qui joue Cléopâtre ? > Monica Bellucci|Qui a réalisé le film ? > Alain Chabat
 Menu Splendid|Quel film se passe au Club Med en Côte d'Ivoire ? > Les Bronzés|Quel film se passe un soir de Noël à SOS Détresse Amitié ? > Le Père Noël est une ordure|Qui joue Jean-Claude Dusse ? > Michel Blanc
 Menu Futur|En quelle année Marty arrive-t-il dans le premier « Retour vers le futur » ? > 1955|À quelle vitesse doit rouler la DeLorean ? > 88 miles à l'heure|Comment surnomme-t-on Emmett Brown ? > Doc
