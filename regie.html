@@ -37,6 +37,12 @@
   #extra button.on { outline: 3px solid #fff; }
   #extra ol { margin: 0; padding-left: 26px; font-size: 17px; line-height: 1.4; }
   #extra li span { color: #8fe5ae; display: block; }
+  .cand { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; }
+  .cand.out { opacity: .45; }
+  .cand i { width: 52px; height: 52px; border-radius: 50%; background: #333 center / cover; }
+  .cand small { display: block; color: #aaa; font-weight: 400; }
+  #extra .cand button { padding: 8px 10px; }
+  .cand .tag { border-radius: 8px; padding: 1px 8px; font-size: 13px; }
   #actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   #next { color: #999; font-size: 15px; margin: 10px 2px; }
   #buzz-name { font-size: 26px; font-weight: 800; border-radius: 10px; padding: 10px; text-align: center; margin-bottom: 10px; }
@@ -75,6 +81,7 @@ const $ = id => document.getElementById(id);
 if (location.hash.length > 1) localStorage.bq_regie = location.hash.slice(1);
 const secret = localStorage.bq_regie || '';
 let link = null, v = null, amount = 1, amountFor = '', shownAt = '';
+const photos = new Map();
 
 const send = (c, more = {}) => { navigator.vibrate?.(15); if (!link?.send('cmd', { c, ...more })) status('Connexion perdue, commande non envoyée.'); };
 const status = t => { $('status').textContent = t; $('status').hidden = !t; };
@@ -110,6 +117,20 @@ function render() {
 
   const extra = [];
   if (v.choices) v.choices.forEach((c, i) => extra.push(cmd(`${c.l}. ${c.t}${c.ok ? '  ✓' : ''}`, 'a' + (i + 1), (c.ok ? 'good' : '') + (v.selected === c.l ? ' on' : ''))));
+  if (v.mode === 'cands') {
+    if (!v.cands.length) extra.push('Personne pour le moment. Les candidats scannent le QR code affiché à l\'écran.');
+    v.cands.forEach(c => {
+      const row = document.createElement('div'), pic = document.createElement('i'), txt = document.createElement('div'), tag = document.createElement('span'), job = document.createElement('small');
+      row.className = 'cand' + (c.out ? ' out' : '');
+      if (photos.has(c.id)) pic.style.backgroundImage = `url(${photos.get(c.id)})`;
+      tag.className = 'tag ' + c.team; tag.textContent = c.team === 'mayo' ? 'Mayo' : 'Ketchup';
+      job.textContent = c.job || 'Sans métier'; txt.append(c.name + ' ', tag, job);
+      const side = document.createElement('div'); side.style.cssText = 'display:flex;gap:6px';
+      if (!c.out) side.append(cmd(v.stage === c.id ? 'À l\'écran' : 'Présenter', 'candShow', v.stage === c.id ? 'good' : '', { id: c.id }));
+      const x = cmd(c.out ? 'Remettre' : '✕', 'candOut', '', { id: c.id }); if (!c.out) x.setAttribute('aria-label', 'Ne pas présenter ' + c.name);
+      side.append(x); row.append(pic, txt, side); extra.push(row);
+    });
+  }
   if (v.mode === 'hub') v.menus.forEach(m => extra.push(cmd(`${m.n}. ${m.name}${m.done ? '  (joué)' : ''}`, 'a' + m.n)));
   if (v.mode === 'recap') {
     const ol = document.createElement('ol');
@@ -129,7 +150,9 @@ function render() {
   else if (v.mode === 'win') A.push(cmd('Générique de fin', 'winCredits', 'good'), cmd('Autre équipe', 'winOther'), cmd('Fermer', 'winClose'));
   else if (v.mode === 'lists') A.push(cmd('Annuler', 'bdmListNo'));
   else {
-    if (can('reveal')) A.push(cmd(v.revealed ? 'Réponse affichée' : 'Montrer à l\'écran', 'reveal', v.revealed ? '' : 'good'));
+    if (can('reveal')) A.push(cmd(v.type === 'C' ? 'Candidat suivant' : v.revealed ? 'Réponse affichée' : 'Montrer à l\'écran', 'reveal', v.revealed ? '' : 'good'));
+    if (v.mode === 'cands') A.push(...(v.cands.some(c => !c.out) ? [cmd('Tous ensemble', 'candShow', '', { id: 'all' })] : []), cmd('Afficher le QR code', 'candShow', '', { id: 'wait' }), cmd('Utiliser les fiches préparées', 'candCards'));
+    else if (v.type === 'C' && !v.mode) A.push(cmd('Utiliser les téléphones', 'candPhones'));
     if (can('hide')) A.push(cmd('Cacher la réponse', 'hide'));
     if (can('menuExit')) A.push(cmd('Retour aux menus', 'menuExit'));
     if (can('replay')) A.push(cmd('Relancer la vidéo', 'replay'));
@@ -150,7 +173,7 @@ $('b-next').onclick = () => send('next');
 function hello() { link?.send(v ? 'hello' : 'refresh'); }
 if (!BQ_LIVE.enabled || !/^[0-9a-f]{32}$/.test(secret)) status('Scannez le QR code du meneur sur l\'écran de jeu (touche T).');
 else {
-  link = BQ_LIVE.join(BQ_LIVE.host(secret), { view: x => { v = x; status(''); render(); } },
+  link = BQ_LIVE.join(BQ_LIVE.host(secret), { view: x => { v = x; status(''); render(); }, photo: p => { if (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.photo)) { photos.set(p.id, p.photo); render(); } } },
     ok => { if (ok) { status(v ? '' : 'En attente de l\'écran de jeu. S\'il est ouvert, scannez à nouveau son QR code.'); link?.send('refresh'); } else status('Connexion en cours…'); });
   setInterval(hello, 8000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { link.send('refresh'); BQ_LIVE.stayAwake(); } });

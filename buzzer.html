@@ -9,9 +9,13 @@
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; background: #111; color: #eee; font-family: system-ui, sans-serif; overscroll-behavior: none; }
-  body { display: flex; flex-direction: column; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  #photo-line { display: flex; align-items: center; gap: 14px; }
+  #photo-btn { width: 84px; height: 84px; flex: none; border-radius: 50%; border: 3px dashed #777; background: #1e1e1e center / cover; font-size: 32px; padding: 0; color: #fff; }
+  #photo-btn.has { border: 3px solid #EDD400; }
+  #photo-del { background: none; border: 0; color: #ccc; text-decoration: underline; padding: 8px 0; font-size: 15px; }
+  body { overflow-y: auto; display: flex; flex-direction: column; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
   [hidden] { display: none !important; }
-  h1 { font-size: 28px; margin: 8px 0 20px; color: #EDD400; text-align: center; }
+  h1 { font-size: 26px; margin: 0 0 6px; color: #EDD400; text-align: center; }
   form { width: 100%; max-width: 420px; margin: auto; display: flex; flex-direction: column; gap: 14px; }
   label { font-size: 15px; color: #bbb; }
   input[type=text] { width: 100%; margin-top: 6px; padding: 14px; font-size: 20px; border-radius: 10px; border: 1px solid #555; background: #1e1e1e; color: #fff; user-select: text; -webkit-user-select: text; }
@@ -36,8 +40,12 @@
 <form id="join" hidden>
   <h1>Votre buzzer</h1>
   <label id="code-line">Code affiché à l'écran<input type="text" id="code" maxlength="5" autocomplete="off" autocapitalize="characters"></label>
+  <div id="photo-line"><button type="button" id="photo-btn" aria-label="Prendre ou choisir une photo">📷</button>
+    <div><label for="photo">Votre photo, pour la présentation à l'écran (facultatif)</label><br><button type="button" id="photo-del" hidden>Retirer la photo</button></div>
+    <input type="file" id="photo" accept="image/*" hidden></div>
   <label>Votre prénom<input type="text" id="name" maxlength="20" autocomplete="given-name"></label>
-  <label>Choisissez votre équipe</label>
+  <label>Votre métier, vrai ou inventé (facultatif)<input type="text" id="job" maxlength="40" autocomplete="off"></label>
+  <label>Choisissez votre équipe pour entrer</label>
   <div class="teams"><button type="button" class="mayo" data-team="mayo">MAYO</button><button type="button" class="ketchup" data-team="ketchup">KETCHUP</button></div>
   <p id="err" role="alert" style="color:#ff8a8a;margin:0"></p>
 </form>
@@ -58,12 +66,32 @@ me.id ||= BQ_LIVE.newSecret();
 const fromUrl = () => location.hash.slice(1).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5);
 if (fromUrl() && fromUrl() !== me.code) { me.code = fromUrl(); me.team = ''; }
 const save = () => { localStorage.bq_buzzer = JSON.stringify(me); };
+function showPhoto() {
+  const b = $('photo-btn');
+  b.className = me.photo ? 'has' : ''; b.textContent = me.photo ? '' : '📷';
+  b.style.backgroundImage = me.photo ? `url(${me.photo})` : '';
+  $('photo-del').hidden = !me.photo;
+}
+// Recadre en carré et réduit : la photo doit tenir dans un message
+async function readPhoto(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image(); img.src = url; await img.decode();
+    const side = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement('canvas');
+    c.width = c.height = 400;
+    c.getContext('2d').drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, 400, 400);
+    let q = 0.8, out = c.toDataURL('image/jpeg', q);
+    while (out.length > 90000 && q > 0.3) out = c.toDataURL('image/jpeg', q -= 0.1);
+    return out;
+  } finally { URL.revokeObjectURL(url); }
+}
 const who = () => ({ id: me.id, name: me.name, team: me.team });
+const profile = () => ({ ...who(), job: me.job || '', photoKey: me.photo ? me.photoKey : '' });
 
 function showJoin() {
   link?.leave(); link = null; st = null;
   $('join').hidden = false; $('play').hidden = true;
-  $('code').value = me.code || ''; $('name').value = me.name || '';
+  $('code').value = me.code || ''; $('name').value = me.name || ''; $('job').value = me.job || ''; showPhoto();
   $('code-line').hidden = !!fromUrl();
 }
 function connect() {
@@ -76,7 +104,10 @@ function connect() {
       if (won) navigator.vibrate?.([80, 40, 160]);
       render();
     },
-  }, ok => { online = ok; if (ok) link?.send('hello', { ...who(), fresh: true }); render(); });
+    // L'écran de jeu demande la photo quand il ne l'a pas encore
+    need: p => { if (p.id === me.id && me.photo) link.send('photo', { id: me.id, key: me.photoKey, photo: me.photo }); },
+    who: () => setTimeout(() => link?.send('hello', profile()), Math.random() * 800),
+  }, ok => { online = ok; if (ok) link?.send('hello', { ...profile(), fresh: true }); render(); });
   BQ_LIVE.stayAwake();
   render();
 }
@@ -98,8 +129,16 @@ document.querySelectorAll('[data-team]').forEach(b => b.onclick = () => {
   if (!/^[A-Z]{5}$/.test(code)) { $('err').textContent = 'Le code compte 5 lettres.'; return; }
   if (!name) { $('err').textContent = 'Écrivez votre prénom.'; $('name').focus(); return; }
   $('err').textContent = '';
-  Object.assign(me, { code, name, team: b.dataset.team }); save(); connect();
+  Object.assign(me, { code, name, job: $('job').value.trim(), team: b.dataset.team }); save(); connect();
 });
+$('photo-btn').onclick = () => $('photo').click();
+$('photo').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  try { me.photo = await readPhoto(f); me.photoKey = Date.now().toString(36); $('err').textContent = ''; showPhoto(); }
+  catch (_) { $('err').textContent = 'Cette photo ne peut pas être lue. Essayez-en une autre.'; }
+};
+$('photo-del').onclick = () => { me.photo = me.photoKey = ''; showPhoto(); };
 $('join').onsubmit = e => e.preventDefault();
 $('change').onclick = () => { link?.send('bye', { id: me.id }); showJoin(); };
 // pointerdown : on n'attend pas que le doigt se relève
@@ -110,8 +149,8 @@ $('buzz').addEventListener('pointerdown', () => {
 });
 $('buzz').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') link?.send('buzz', who()); });
 document.addEventListener('contextmenu', e => e.preventDefault());
-setInterval(() => link?.send('hello', who()), 10000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { link?.send('hello', { ...who(), fresh: true }); BQ_LIVE.stayAwake(); } });
+setInterval(() => link?.send('hello', profile()), 10000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { link?.send('hello', { ...profile(), fresh: true }); BQ_LIVE.stayAwake(); } });
 if (!BQ_LIVE.enabled) { $('join').hidden = false; $('err').textContent = 'Les buzzers ne sont pas disponibles ici.'; }
 else if (me.code && me.name && me.team) connect(); else showJoin();
 </script>

@@ -188,7 +188,7 @@ async function createParty() {
     const first = comp.draft.findIndex(x => x.type === d.type) === i;
     if (jingles && first && d.type === 'A') out.push({ type: 'V', mediaName: 'addition.mp4' });
     if (jingles && first && d.type === 'B') out.push({ type: 'V', mediaName: 'burger-mort.mp4' });
-    out.push(d.type === 'B' ? { type: 'B', question: comp.bdm[0]?.data.question || '' } : { type: d.type, ...BQ_BANK.toSlideData(d.type, d.qs) });
+    out.push(d.type === 'B' ? { type: 'B', question: comp.bdm[0]?.data.question || '' } : { type: d.type, ...BQ_BANK.toSlideData(d.type, d.qs), ...(d.type === 'C' && { candSource: $('cmp-cand').value }) });
   });
   for (const [i, s] of out.entries()) await BQ_DB.putSlide({ ...s, id: BQ_DB.uuid(), listId: id, order: i });
   if (has('B')) {
@@ -347,7 +347,7 @@ async function dropQuestion(id) {
 function renderFillBar(s) {
   const bar = $('fill-bar');
   if (!BANK_TYPES.includes(s.type)) { bar.innerHTML = ''; bar.style.display = 'none'; return; }
-  bar.style.display = '';
+  bar.style.display = s.type === 'C' && s.candSource === 'telephones' ? 'none' : '';
   const parts = s.type === 'L' ? [1, 2, 3].map(n => [n, 'Menu ' + n]) : s.type === 'C' ? [[1, 'Candidat 1'], [2, 'Candidat 2']] : [[1, 'Choisir un exemple']];
   bar.innerHTML = `<span>Remplir depuis la banque</span>` + parts.map(([n, l]) => `<button class="btn btn-gray" onclick="fillFromBank(${n})">${l}</button>`).join('') +
     `<button class="btn btn-yellow" onclick="fillRandom()">Au hasard</button>`;

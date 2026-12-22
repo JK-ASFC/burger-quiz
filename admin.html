@@ -370,6 +370,8 @@ main{display:flex;flex:1;overflow:hidden}
         <p class="bqp-note" style="margin-top:8px">Si un thème manque d'exemples pour une épreuve, elle est complétée avec d'autres.</p>
         <span class="bqp-label">Épreuves</span>
         <div id="cmp-counts"></div>
+        <label class="bqp-label" for="cmp-cand">Présentation des candidats</label>
+        <select id="cmp-cand" style="width:100%"><option value="">Fiches préparées (banque)</option><option value="telephones">Téléphones des candidats</option></select>
         <label class="bqp-label" for="cmp-bdm">Burger de la mort</label>
         <select id="cmp-bdm" style="width:100%"></select>
         <label class="bqp-note" style="display:flex;gap:8px;align-items:center;margin-top:16px;cursor:pointer">
@@ -740,7 +742,8 @@ function getPreview(s) {
     case 'L': return [s.item1, s.item2, s.item3].filter(Boolean).join(' / ') || '(liste)';
     case 'A': return s.title     || '(addition)';
     case 'B': return s.question  || '(burger mort)';
-    case 'C': return [s.cand1Name, s.cand2Name].filter(Boolean).join(' & ') || '(candidats)';
+    case 'C': if (s.candSource === 'telephones') return 'Candidats connectés par téléphone';
+              return [s.cand1Name, s.cand2Name].filter(Boolean).join(' & ') || '(candidats)';
     case 'G': return s.title     || '(cadeau)';
     case 'T': return s.gameName  || s.gameType || '(toss)';
     default:  return '';
@@ -935,7 +938,21 @@ function renderCandidatsFieldsSync(s) {
     </div>`;
   }
   document.getElementById('fields').innerHTML =
-    `<div class="cand-form-grid">${col(1)}${col(2)}</div>`;
+    `<div class="form-group"><label for="f-candSource">Qui présente-t-on ?</label>
+      <select id="f-candSource" style="background:#1e1e1e;border:1px solid #333;border-radius:6px;color:#eee;padding:9px 12px;font-size:14px;width:100%" onchange="toggleCandSource()">
+        <option value="">Les fiches préparées ci-dessous</option>
+        <option value="telephones" ${s.candSource === 'telephones' ? 'selected' : ''}>Les candidats connectés avec leur téléphone</option>
+      </select>
+      <div class="form-hint" id="cand-phone-hint" style="color:#aaa;font-size:13px">À l'écran, un QR code invite chaque candidat à donner sa photo, son prénom, son métier et son équipe. Vous choisissez qui présenter depuis la régie, ou avec Espace. Rien n'est enregistré en ligne.</div></div>
+     <div class="cand-form-grid" id="cand-cards">${col(1)}${col(2)}</div>`;
+  toggleCandSource();
+}
+
+function toggleCandSource() {
+  const phone = document.getElementById('f-candSource').value === 'telephones';
+  document.getElementById('cand-cards').style.display = phone ? 'none' : '';
+  document.getElementById('cand-phone-hint').style.display = phone ? '' : 'none';
+  document.getElementById('fill-bar').style.display = phone ? 'none' : '';
 }
 
 async function loadCandidatsPreviewsAsync(s) {
@@ -983,7 +1000,8 @@ function removeCandPhoto(n) {
 }
 
 async function saveCandidatsSlide(s) {
-  ['cand1Name','cand1Age','cand1Job','cand1Team',
+  ['candSource',
+   'cand1Name','cand1Age','cand1Job','cand1Team',
    'cand2Name','cand2Age','cand2Job','cand2Team'].forEach(id => {
     const el = document.getElementById('f-' + id);
     if (el) s[id] = el.value.trim();

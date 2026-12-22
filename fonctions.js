@@ -819,6 +819,8 @@ function stopVictoryMusic() {
 async function showCandidatsSlide(s) {
   document.getElementById('screen').classList.add('candidats-mode');
   candPhase = 1;
+  // Candidats inscrits par téléphone : voir telephones.js
+  if (s.candSource === 'telephones') { window.BQ_PHONE?.open(); return; }
   await renderCandidatPhase(s, 1);
 }
 
@@ -1224,6 +1226,8 @@ document.body.addEventListener('keyup', e => {
       const cs = slides[state.idx];
       if (cs?.type === 'T') {
         tossReveal(cs);
+      } else if (cs?.type === 'C' && cs.candSource === 'telephones') {
+        window.BQ_PHONE?.next();
       } else if (cs?.type === 'C' && candPhase < 2) {
         candPhase = 2;
         renderCandidatPhase(cs, 2);

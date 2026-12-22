@@ -60,6 +60,7 @@ function item(num, kind, q, answers, media) {
       }));
       out.append(d);
     }
+    else if (s.type === 'C' && s.candSource === 'telephones') out.append(item(n, k, 'Candidats connectés par téléphone', []));
     else if (s.type === 'C') out.append(item(n, k, [1, 2].map(c => s[`cand${c}Name`] && `${s[`cand${c}Name`]}${s[`cand${c}Job`] ? ', ' + s[`cand${c}Job`] : ''}`).filter(Boolean).join(' / '), []));
     else if (s.type === 'T') { const d = item(n, k, s.gameName || 'Jeu', []); d.lastChild.append(el('div', 'sub', s.instructions || '')); out.append(d); }
     else if (s.type === 'G') out.append(item(n, k, s.title || 'Cadeau', [], img));

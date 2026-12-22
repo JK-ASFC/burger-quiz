@@ -17,6 +17,9 @@
 
   let session = null, players = new Map(), hostSeen = 0, link = null, hostLink = null, online = false;
   let round = { open: false, winner: null, blocked: [] }, roundKey = null;
+  // Présentation : fiches envoyées par les téléphones, gardées le temps de la page. stage = 'wait', 'all' ou l'id présenté
+  const cands = new Map();
+  let stage = 'wait';
   let askBdm = null, lastView = '', lastState = '';
 
   const hostHere = () => Date.now() - hostSeen < HOST_TIMEOUT;
@@ -29,12 +32,13 @@
       session = { code: BQ_LIVE.newCode(), secret: BQ_LIVE.newSecret() };
       localStorage.bq_session = JSON.stringify(session);
     }
+    if (renew) { cands.clear(); stage = 'wait'; }
     players = new Map(); hostSeen = 0; lastView = lastState = '';
-    link = BQ_LIVE.join(BQ_LIVE.players(session.code), { hello: onHello, buzz: onBuzz, bye: p => { players.delete(p.id); } },
-      ok => { online = ok; lastState = ''; renderPanel(); });
+    link = BQ_LIVE.join(BQ_LIVE.players(session.code), { hello: onHello, buzz: onBuzz, photo: onPhoto, bye: p => { players.delete(p.id); cands.delete(p.id); renderPanel(); } },
+      ok => { online = ok; lastState = ''; if (ok) link.send('who'); renderPanel(); });
     hostLink = BQ_LIVE.join(BQ_LIVE.host(session.secret), {
-      hello: () => { const first = !hostHere(); hostSeen = Date.now(); if (first) { lastView = ''; renderPanel(); } },
-      refresh: () => { hostSeen = Date.now(); lastView = ''; },
+      hello: () => { const first = !hostHere(); hostSeen = Date.now(); if (first) { lastView = ''; renderPanel(); sendPhotos(); } },
+      refresh: () => { hostSeen = Date.now(); lastView = ''; sendPhotos(); },
       cmd: c => { hostSeen = Date.now(); command(c); tick(); },
     }, () => { lastView = ''; });
   }
@@ -45,9 +49,81 @@
     if (!old && players.size >= 60) return;
     const name = String(p.name || 'Sans nom').slice(0, 20);
     players.set(p.id, { id: String(p.id), name, team: p.team, seen: Date.now() });
+    if ('job' in p) {
+      const c = cands.get(p.id) || { photo: '', key: '', out: false };
+      Object.assign(c, { id: String(p.id), name, team: p.team, job: String(p.job || '').slice(0, 40) });
+      if (!p.photoKey) c.photo = c.key = '';
+      else if (p.photoKey !== c.key) link.send('need', { id: c.id });
+      cands.set(c.id, c);
+    }
     if (!old || p.fresh) lastState = '';
     if (!old || old.name !== name || old.team !== p.team) renderPanel();
   }
+
+  /* ── Présentation des candidats ── */
+  const PHOTO = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
+  function onPhoto(p) {
+    const c = cands.get(p.id);
+    if (!c || typeof p.photo !== 'string' || p.photo.length > 120000 || !PHOTO.test(p.photo)) return;
+    c.photo = p.photo; c.key = String(p.key || '').slice(0, 40);
+    if (hostHere()) hostLink.send('photo', { id: c.id, photo: c.photo });
+  }
+  // Envoi espacé : Supabase limite le nombre de messages par seconde
+  function sendPhotos() {
+    [...cands.values()].filter(c => c.photo).forEach((c, i) => setTimeout(() => hostLink.send('photo', { id: c.id, photo: c.photo }), 200 * (i + 1)));
+  }
+  const phoneSlide = () => { const s = slides[state.idx]; return s?.type === 'C' && s.candSource === 'telephones' ? s : null; };
+  const cast = () => [...cands.values()].filter(c => !c.out);
+  function show(to) {
+    if (!phoneSlide()) return;
+    stage = to === 'all' || to === 'wait' || cast().some(c => c.id === to) ? to : 'wait';
+    renderStage();
+  }
+  function nextCandidate() {
+    const l = cast(), i = l.findIndex(c => c.id === stage);
+    if (!l.length || stage === 'all') return;
+    if (stage === 'wait' || i < 0) show(l[0].id);
+    else if (i < l.length - 1) show(l[i + 1].id);
+    else if (l.length > 1) show('all');
+  }
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  function card(c) {
+    const box = el('div', 'cand-card'), photo = el('div', 'cand-photo-wrap ' + c.team);
+    if (c.photo) { const i = new Image(); i.src = c.photo; i.alt = ''; photo.append(i); }
+    else photo.append(el('div', 'cand-letter', [...c.name][0]?.toUpperCase() || '?'));
+    // La police du jeu n'a pas de lettres accentuées
+    box.append(photo, el('div', 'cand-name' + (/[^ -~]/.test(c.name) ? ' plain' : ''), c.name));
+    if (c.job) box.append(el('div', 'cand-job', c.job));
+    box.append(el('div', 'cand-team ' + c.team, TEAMS[c.team]));
+    return box;
+  }
+  function renderStage() {
+    if (!phoneSlide()) return;
+    if (BQ_LIVE.enabled && !link) start();
+    const l = cast(), disp = $('custom-display');
+    if (stage !== 'all' && stage !== 'wait' && !l.some(c => c.id === stage)) stage = 'wait';
+    if (stage === 'all' && !l.length) stage = 'wait';
+    const sig = JSON.stringify([stage, online, session?.code, l.map(c => [c.id, c.name, c.job, c.team, c.key])]);
+    if (disp.firstChild && renderStage.sig === sig) return;
+    renderStage.sig = sig;
+    if (stage === 'wait') {
+      const w = el('div', 'cand-wait'), names = el('div', 'cand-names');
+      l.forEach(c => names.append(el('span', c.team, c.name)));
+      w.append(el('div', 'cand-wait-title', 'Les candidats arrivent'));
+      if (session) {
+        const url = pageUrl('buzzer.html');
+        w.append(qr(url + '#' + session.code), el('div', 'cand-wait-text', `Scannez, ou ouvrez ${url.replace(/^https?:\/\//, '')} avec le code ${session.code}`));
+      }
+      w.append(names, el('div', 'cand-wait-text', !online ? 'Une connexion internet est nécessaire.' : l.length ? 'ESPACE : présenter les candidats' : 'Photo, prénom, métier : à vous de jouer !'));
+      disp.replaceChildren(w);
+    } else {
+      const g = el('div', 'candidats-grid' + (stage === 'all' ? (l.length > 3 ? ' many' : '') : ' single'));
+      l.filter(c => stage === 'all' || c.id === stage).forEach(c => g.append(card(c)));
+      disp.replaceChildren(g);
+    }
+    disp.style.display = 'block';
+  }
+  window.BQ_PHONE = { open: () => { stage = 'wait'; renderStage(); }, next: nextCandidate };
 
   /* ── Buzzers : l'écran de jeu tranche, le premier message reçu gagne ── */
   function onBuzz(p) {
@@ -85,11 +161,9 @@
     score(team, n);
     const d = state[team] - before;
     if (!d) return;
-    const el = document.createElement('div');
-    el.className = 'tel-points ' + team;
-    el.textContent = `${d > 0 ? '+' : '−'}${Math.abs(d)} ${TEAMS[team]}`;
-    document.body.append(el);
-    setTimeout(() => el.remove(), 1900);
+    const pop = el('div', 'tel-points ' + team, `${d > 0 ? '+' : '−'}${Math.abs(d)} ${TEAMS[team]}`);
+    document.body.append(pop);
+    setTimeout(() => pop.remove(), 1900);
   }
 
   /* ── Commandes du meneur : les mêmes touches qu'au clavier ── */
@@ -109,6 +183,15 @@
     const w = round.winner;
     switch (c) {
       case 'points': return give(team, n);
+      case 'candShow': return show(id);
+      case 'candOut':  { const x = cands.get(id); if (x) x.out = !x.out; return; }
+      case 'candPhones': case 'candCards': {
+        const s = slides[state.idx];
+        if (s?.type !== 'C') return;
+        s.candSource = c === 'candPhones' ? 'telephones' : '';
+        showSlide();
+        return;
+      }
       case 'open':   return setRound({ open: true });
       case 'close':  return setRound({});
       case 'right':  if (w) { give(w.team, n); setRound({}); } return;
@@ -139,7 +222,8 @@
                   B: 'Burger de la mort', C: 'Candidats', G: 'Cadeau', T: 'Toss' };
   function headline(s) {
     if (!s) return '';
-    const t = { L: [s.item1, s.item2, s.item3].filter(Boolean).join(' / '), C: [s.cand1Name, s.cand2Name].filter(Boolean).join(' et '),
+    const t = { L: [s.item1, s.item2, s.item3].filter(Boolean).join(' / '),
+                C: s.candSource === 'telephones' ? 'par téléphone' : [s.cand1Name, s.cand2Name].filter(Boolean).join(' et '),
                 A: [s.title, s.answer].filter(Boolean).join(' : '), M: [s.question, s.answer].filter(Boolean).join(' : '),
                 G: s.title, T: s.gameName, V: s.mediaName }[s.type] ?? s.question ?? '';
     return `${NAMES[s.type] || ''}${t ? ' : ' + t : ''}`;
@@ -179,7 +263,13 @@
       case 'M': return { ...v, question: [s.question, s.answer].filter(Boolean).join('\n'), answer: s.hostNote };
       case 'I': return { ...v, question: s.question || s.title, answer: s.hostNote };
       case 'A': return { ...v, question: [s.title, s.answer].filter(Boolean).join('\n'), answer: s.hostNote };
-      case 'C': return { ...v, question: [1, 2].filter(n => s[`cand${n}Name`]).map(n =>
+      case 'C': if (phoneSlide()) {
+        const now = cands.get(stage);
+        return { ...v, mode: 'cands', stage, cands: [...cands.values()].map(({ id, name, team, job, out }) => ({ id, name, team, job, out })),
+                 question: now ? [now.name, now.job, TEAMS[now.team]].filter(Boolean).join(', ') : stage === 'all' ? 'Tous les candidats sont à l\'écran.' : 'Salle d\'attente : le QR code est à l\'écran.',
+                 can: ['prev', 'next', ...(cast().length && stage !== 'all' ? ['reveal'] : [])] };
+      }
+      return { ...v, question: [1, 2].filter(n => s[`cand${n}Name`]).map(n =>
         [s[`cand${n}Name`], s[`cand${n}Age`] && s[`cand${n}Age`] + ' ans', s[`cand${n}Job`], TEAMS[s[`cand${n}Team`]]].filter(Boolean).join(', ')).join('\n'),
         can: ['prev', 'next', ...(s.cand2Name && candPhase < 2 ? ['reveal'] : [])] };
       case 'T': return { ...v, question: [s.gameName, s.instructions].filter(Boolean).join('\n'), can: ['prev', 'next', ...(s.mediaName ? ['reveal'] : [])] };
@@ -196,6 +286,7 @@
     if (k !== roundKey) { roundKey = k; setRound({ open: autoOpen(s) }); }
     for (const p of players.values()) if (Date.now() - p.seen > PLAYER_TIMEOUT) { players.delete(p.id); renderPanel(); }
     renderWinner();
+    renderStage();
     if (!link) return;
     const st = JSON.stringify({ open: round.open, winner: round.winner, blocked: round.blocked, mayo: state.mayo, ketchup: state.ketchup });
     if (st !== lastState && link.send('state', JSON.parse(st))) lastState = st;
@@ -209,9 +300,9 @@
 
   /* ── Affichage à l'écran ── */
   function renderWinner() {
-    const el = $('tel-winner'), w = round.winner;
-    el.className = w ? 'on ' + w.team : '';
-    if (w) { el.querySelector('b').textContent = w.name; el.querySelector('span').textContent = TEAMS[w.team]; }
+    const box = $('tel-winner'), w = round.winner;
+    box.className = w ? 'on ' + w.team : '';
+    if (w) { box.querySelector('b').textContent = w.name; box.querySelector('span').textContent = TEAMS[w.team]; }
   }
 
   function qr(text) {
@@ -221,12 +312,13 @@
     img.src = q.createDataURL(8, 16);
     return img;
   }
+  const pageUrl = page => new URL(page, location.href.split(/[?#]/)[0]).href;
   let hostQr = false;
   function renderPanel() {
     const here = hostHere();
     $('tel-btn').textContent = here || players.size ? `📱 ${players.size} buzzer${players.size > 1 ? 's' : ''}${here ? ' + meneur' : ''}` : '📱 Téléphones (T)';
     if (!$('tel-panel').classList.contains('on') || !session) return;
-    const url = page => new URL(page, location.href.split(/[?#]/)[0]).href;
+    const url = pageUrl;
     $('tel-status').textContent = online ? '' : 'Connexion en cours. Une connexion internet est nécessaire.';
     const play = url('buzzer.html') + '#' + session.code;
     $('tel-qr-play').replaceChildren(qr(play));
@@ -236,9 +328,7 @@
     $('tel-host-ok').style.display = here ? '' : 'none';
     $('tel-host-show').style.display = here || hostQr ? 'none' : '';
     $('tel-qr-host').replaceChildren(...(hostQr ? [qr(url('regie.html') + '#' + session.secret)] : []));
-    $('tel-players').replaceChildren(...[...players.values()].map(p => {
-      const e = document.createElement('span'); e.className = p.team; e.textContent = p.name; return e;
-    }));
+    $('tel-players').replaceChildren(...[...players.values()].map(p => el('span', p.team, p.name)));
   }
   function toggle(on = !$('tel-panel').classList.contains('on')) {
     if (on && !BQ_LIVE.enabled) { alert('Les téléphones ont besoin de la base en ligne (config.js).'); return; }

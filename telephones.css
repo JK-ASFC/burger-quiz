@@ -23,3 +23,22 @@
 @keyframes tel-pop { from { transform: translateX(-50%) scale(.2); } }
 @keyframes tel-rise { 0% { transform: scale(.2); opacity: 0; } 15% { transform: scale(1.1); opacity: 1; } 70% { transform: none; opacity: 1; } 100% { transform: translateY(-120px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { #tel-winner { animation: none; } }
+
+/* Présentation des candidats inscrits par téléphone */
+.cand-photo-wrap.ketchup { border-color: #CC0000; }
+.cand-name.plain { font-family: 'AV'; }
+.cand-letter { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font: 110px 'AV'; color: #999; }
+.candidats-grid.many { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); overflow: auto; }
+.candidats-grid.many .cand-card { padding: 14px; gap: 8px; }
+.candidats-grid.many .cand-photo-wrap { width: 130px; height: 130px; }
+.candidats-grid.many .cand-letter { font-size: 64px; }
+.candidats-grid.many .cand-name { font-size: 34px; }
+.candidats-grid.many .cand-job { font-size: 22px; }
+.cand-card { overflow-wrap: anywhere; }
+.cand-wait { height: 100%; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #fff; text-align: center; font-family: 'AV'; }
+.cand-wait-title { font-size: 48px; color: #EDD400; }
+.cand-wait img { width: min(320px, 42vh); border-radius: 12px; image-rendering: pixelated; }
+.cand-wait-text { font-size: 22px; color: #ccc; }
+.cand-names { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.cand-names span { padding: 6px 18px; border-radius: 24px; font-size: 24px; }
+.cand-names .mayo { background: #EDD400; color: #111; } .cand-names .ketchup { background: #CC0000; }
