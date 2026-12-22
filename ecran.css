@@ -49,7 +49,7 @@
 #screen.pub-mode #scores { display: none; }
 #screen.pub-mode #board { margin: 0; border-radius: 0; background: linear-gradient(135deg, #ffe45c, #ff7a3d); }
 .pub-carte { position: relative; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 70px 90px; text-align: center; color: #111; font-family: 'AV', sans-serif; }
-.pub-tag { position: absolute; top: 28px; left: 28px; background: #111; color: #fff; border-radius: 8px; padding: 6px 16px; font-size: 20px; }
+.pub-tag { position: absolute; top: 28px; right: 28px; background: #111; color: #fff; border-radius: 8px; padding: 6px 16px; font-size: 20px; }
 .pub-marque { font-size: 92px; line-height: 1.05; }
 .pub-slogan { font-size: 46px; line-height: 1.25; max-width: 1300px; }
 .pub-emoji { font-size: 170px; line-height: 1.1; }
