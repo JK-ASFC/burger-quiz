@@ -8,18 +8,20 @@ const MIN = 200;
 const errors = [];
 
 const UNIVERS = {
-  'Animaux et nature': ['Animaux', 'Animaux et nature', 'La ménagerie'],
-  'Cinéma': ['Cinéma', 'Emojis : film ou série', 'Spécial cinéma', 'Super-héros'],
-  'Musique': ['Musique', 'Danse et musique', 'Musique à fond', 'Arts et spectacles'],
-  'Cuisine': ['Cuisine', 'Spécial cuisine', 'Burger et cuisine', 'Cadeaux de gourmand', 'Métiers de bouche'],
-  'Histoire': ['Histoire', 'Histoire en vrac'],
-  'Géographie': ['Géographie', 'Capitales', 'Tour du monde', 'Drapeaux : à quel pays est-ce ?', 'Silhouettes : quel est ce pays ?', 'Transports et voyages', 'Sorties et transports'],
-  'Sport': ['Sport', 'Sport en sueur', 'Sport et plein air', 'Adresse'],
-  'Télé et pop culture': ['Télé et pop culture', 'Culture', 'Années 80 et 90'],
-  'Sciences': ['Sciences', 'Sciences et nature', 'Sciences éclair', 'Corps humain', 'Espace et sciences', 'Inventions et objets', 'Calcul', 'Séries logiques', 'Sciences et techniques', 'Que des chiffres'],
-  'Langue et contes': ['Langue', 'Langue et littérature', 'Langue et absurde', 'Langue au chat', 'Expressions', 'Littérature et contes', 'Emojis : expression française', 'Contes et légendes', 'Mots en « eau »', 'Paroles et bluff'],
+  'Animaux et nature': ['Animaux', 'Animaux et nature', 'Animaux au téléphone', 'Petit zoo de nuit'],
+  'Cinéma': ['Cinéma', 'Emojis : film ou série', 'Films racontés par quelqu\'un qui n\'a rien suivi', 'Cinéma du dimanche soir'],
+  'Musique': ['Musique', 'Danse et musique', 'Arts et spectacles', 'Chansons lues par un huissier', 'Musique et casseroles'],
+  'Cuisine': ['Cuisine', 'Recettes dictées de travers', 'Dans la cuisine de mamie', 'Cadeaux de gourmand', 'Métiers de bouche'],
+  'Histoire': ['Histoire', 'L\'histoire de France en sursis', 'Histoire très ancienne'],
+  'Géographie': ['Géographie', 'Avis une étoile', 'Géographie en chaussettes', 'Vacances à la mer', 'Drapeaux : à quel pays est-ce ?', 'Silhouettes : quel est ce pays ?', 'Transports et voyages', 'Sorties et transports'],
+  'Sport': ['Sport', 'Sport en pantoufles', 'Sport et plein air', 'Adresse'],
+  'Télé et pop culture': ['Télé et pop culture', 'Culture', 'Fausses pubs', 'Personnages en réunion parents-profs', 'Télé, zapette et plateau-repas'],
+  'Sciences': ['Sciences', 'Sciences et nature', 'Corps médical, corps du délit', 'Objets et inventions', 'Le Burger des chiffres', 'Sciences et techniques'],
+  'Langue et contes': ['Langue', 'Langue et littérature', 'Langue et absurde', 'Langue au chat', 'Expressions', 'Littérature et contes', 'Emojis : expression française', 'Contes et légendes', 'Paroles et bluff', 'Langue et expressions', 'Expressions traduites par un robot', 'Proverbes en panne', 'Contes en version courte', 'Contes du matin', 'Petites annonces louches', 'Mots interdits'],
 };
-const universOf = theme => Object.keys(UNIVERS).find(u => UNIVERS[u].includes(theme)) || 'Humour et divers';
+// Un titre de section peut imposer son univers : « ## Thème @ Univers ».
+const forced = {};
+const universOf = theme => forced[theme] || Object.keys(UNIVERS).find(u => UNIVERS[u].includes(theme)) || 'Humour et divers';
 
 function hash(s) {
   let h = 2166136261;
@@ -33,15 +35,22 @@ function read(file, fields, make, key = c => c[0]) {
   const out = [];
   fs.readFileSync(path.join(root, 'banque', file), 'utf8').split('\n').forEach((raw, i) => {
     const line = raw.trim();
-    if (line.startsWith('## ')) { theme = line.slice(3).trim(); return; }
+    if (line.startsWith('## ')) {
+      const [name, u] = line.slice(3).split(' @ ').map(x => x.trim());
+      theme = name;
+      if (u) { if (u !== 'Humour et divers' && !UNIVERS[u]) errors.push(`${file}:${i + 1} : univers inconnu « ${u} »`); forced[name] = u; }
+      return;
+    }
     if (!line || line.startsWith('#')) return;
     const c = line.split('|').map(x => x.trim());
     if (c.length !== fields || c.some(x => !x)) { errors.push(`${file}:${i + 1} : ${fields} champs attendus`); return; }
-    out.push({ theme, key: key(c), data: make(c, out.length, theme, `${file}:${i + 1}`) });
+    out.push({ theme, key: key(c, theme), data: make(c, out.length, theme, `${file}:${i + 1}`) });
   });
   return out;
 }
 
+// « Un adolescent » devient « un adolescent » en milieu de phrase, mais « Le Caire » garde sa majuscule.
+const mid = s => (s === 'Le Caire' ? s : s.replace(/^(Un|Une|Le|La|Mon|Ma) /, x => x.toLowerCase()));
 const num = i => String(i + 1).padStart(3, '0');
 const imageData = (kind, question) => (c, i) => ({ title: 'IMAGE', question, mediaName: `banque/${kind}-${num(i)}.svg`, hostNote: c[1] });
 
@@ -55,17 +64,20 @@ const banks = {
     return d;
   }),
   S: read('sel-ou-poivre.txt', 3, (c, i, t, where) => {
-    if (!'SP'.includes(c[1])) errors.push(`${where} : S ou P attendu`);
-    return { question: c[0], answer: `${c[1] === 'S' ? 'SEL (vrai)' : 'POIVRE (faux)'} : ${c[2]}` };
-  }),
+    const [a, b] = t.split(' / ');
+    if (!b || !['1', '2', 'D'].includes(c[1])) errors.push(`${where} : série « Choix 1 / Choix 2 » et réponse 1, 2 ou D attendues`);
+    const good = { 1: a, 2: b, D: 'Les deux' }[c[1]] || '';
+    return { question: `${a}, ${mid(b)} ou les deux : ${c[0]} ?`, answer: `${good.toUpperCase()}. ${c[2]}` };
+  }, (c, t) => t + c[0]),
   I: [
     ...read('images-emojis.txt', 2, (c, i, t) => imageData('emoji', t.includes('film') ? 'Quel film ou quelle série se cache ici ?' : 'Quelle expression se cache ici ?')(c, i), c => 'emoji' + c[1]),
     ...read('images-pays.txt', 2, imageData('drapeau', 'À quel pays appartient ce drapeau ?'), c => 'drapeau' + c[1]),
     ...read('images-silhouettes.txt', 2, imageData('silhouette', 'Quel est ce pays ?'), c => 'silhouette' + c[1]),
   ],
   M: read('menus-simples.txt', 3, c => ({ question: c[0], answer: c[1], hostNote: c[2] }), c => c[0] + c[1]),
-  L: read('menus.txt', 4, (c, i, t, where) => ({
+  L: read('menus.txt', 6, (c, i, t, where) => ({
     name: c[0].replace(/^Menu /, ''),
+    ...(t === 'Menus à rallonge' && { rallonge: true }),
     questions: c.slice(1).map(x => {
       const p = x.split(' > ');
       if (p.length !== 2) errors.push(`${where} : « question > réponse » attendu`);

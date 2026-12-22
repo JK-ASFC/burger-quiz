@@ -381,7 +381,7 @@ function renderMenuQuestion() {
   const disp = document.getElementById('custom-display');
   disp.innerHTML = `<div class="menu-q-content">
     <div class="menu-q-header">
-      <span class="menu-q-title">${s['item' + n] || 'Menu'}</span>
+      <span class="menu-q-title${(s['item' + n] || '').length > 40 ? ' long' : ''}">${s['item' + n] || 'Menu'}</span>
       <span class="menu-q-progress">${menuQIdx + 1} / ${qs.length}</span>
     </div>
     <div class="menu-q-text">${q.q || ''}</div>
@@ -968,6 +968,7 @@ async function showSlide() {
   document.getElementById('title').innerHTML       = '';
   document.getElementById('question').innerHTML    = '';
   document.getElementById('reponse').innerHTML     = '';
+  document.getElementById('reponse').classList.remove('sp-revealed');
 
   if (!slides.length) {
     document.getElementById('title').innerHTML    = 'BURGER QUIZ';

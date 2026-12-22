@@ -441,8 +441,8 @@ const FIELDS = {
       options:['','A','B','C','D'], labels:['— choisir —','A','B','C','D'] },
   ],
   S: [
-    { id:'question', label:'Question', textarea:true },
-    { id:'answer',   label:'Proposition affichée (SEL = vrai, POIVRE = faux)' },
+    { id:'question', label:'Question : « Choix 1, Choix 2 ou les deux : … ? »', textarea:true, hint:'Exemple : Un cerf, Le Caire ou les deux : se trouve en Égypte ? Gardez les deux mêmes choix pour une série de 8 à 10 questions.' },
+    { id:'answer',   label:'Bonne réponse (choix 1, choix 2 ou les deux), révélée avec Espace' },
   ],
   I: [
     { id:'title',    label:'Titre' },
@@ -456,8 +456,8 @@ const FIELDS = {
   ],
   L: [], // rendered by renderMenuListFields
   A: [
-    { id:'title',  label:'Titre de l\'addition' },
-    { id:'answer', label:'Total / Proposition (affiché tout de suite)' },
+    { id:'title',  label:'Nom de l\'addition' },
+    { id:'answer', label:'Consigne (affichée tout de suite)', hint:'L\'animateur fait n\'importe quoi, les équipes buzzent, et c\'est lui qui donne les miams.' },
     { id:'hostNote', label:'Réponse pour l\'animateur (fiche imprimable, jamais affichée en jeu)' },
   ],
   B: [{ id:'question', label:'Question', textarea:true }],
@@ -642,7 +642,7 @@ function renderMenuListFields(s) {
       <div class="section-title">Menu ${n}</div>
       <div class="form-group">
         <label>Nom du menu</label>
-        <input type="text" id="f-item${n}" value="${escAttr(s['item'+n]||'')}" placeholder="Ex: Le Classique">
+        <input type="text" id="f-item${n}" value="${escAttr(s['item'+n]||'')}" placeholder="${n < 3 ? 'Un thème, ex : Poule position' : 'Un titre à rallonge que personne ne comprend'}">
       </div>
       <div class="section-title" style="font-size:12px;color:#888;margin:10px 0 8px">Questions</div>
       <div id="mq-rows-${n}">${(s['item'+n+'Questions']||[]).map((q,i) => menuQRowHtml(n,i,q)).join('')}</div>

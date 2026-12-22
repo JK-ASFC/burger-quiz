@@ -1,211 +1,222 @@
-# Format : titre affiché | question affichée | réponse (fiche animateur uniquement)
-## Calcul
-Addition de comptoir|3 cafés à 1,50 € et 2 croissants à 1,20 €. Ça fait combien ?|6,90 €
-Addition de pattes|2 chiens, 3 poules et 1 araignée. Combien de pattes ?|22
-Addition de roues|1 voiture, 2 vélos et 1 tricycle. Combien de roues, sans la roue de secours ?|11
-Addition de cinéma|Les 7 mercenaires + les 12 salopards. Combien de gars ?|19
-Addition de contes|Les 7 nains + les 3 petits cochons + les 40 voleurs. Combien ?|50
-Addition de cartes|Combien de cartes dans deux jeux de 52, sans les jokers ?|104
-Addition de dés|Quelle est la somme de toutes les faces d'un dé classique ?|21
-Addition de temps|Combien de minutes dans trois heures et quart ?|195 minutes
-Addition de semaines|Combien de jours dans quatre semaines et demie, si la demie compte 3 jours ?|31 jours
-Addition de foot|Deux équipes complètes et l'arbitre central sur le terrain. Combien de personnes ?|23
-Addition de rugby|Deux équipes de rugby à XV sur la pelouse. Combien de joueurs ?|30
-Addition de burgers|4 burgers avec 2 steaks chacun, et 1 burger végétarien. Combien de steaks ?|8
-Addition de bougies|Marie a 34 ans et son fils 9 ans. Combien de bougies en tout ?|43
-Addition de doigts|Cinq personnes lèvent leurs deux mains. Combien de doigts ?|50
-Addition de mousquetaires|Les trois mousquetaires + d'Artagnan + leurs quatre chevaux. Combien de têtes ?|8
-Addition de pizzas|3 pizzas coupées en 8, il manque 5 parts. Combien de parts reste-t-il ?|19
-Addition d'octets|Combien de bits dans 3 octets ?|24
-Addition de Romains|XIV + VI, en chiffres arabes ?|20
-Addition d'œufs|Deux douzaines d'œufs, moins une omelette de six. Combien d'œufs ?|18
-Addition de cordes|Une guitare classique et un violon. Combien de cordes ?|10
-## Séries logiques
-La suite, s'il vous plaît|2, 4, 8, 16… Quel est le nombre suivant ?|32
-La suite de carrés|1, 4, 9, 16… Quel est le nombre suivant ?|25
-La suite célèbre|1, 1, 2, 3, 5, 8… Quel est le nombre suivant ?|13 (suite de Fibonacci)
-La suite des jours|L, M, M, J, V… Quelle est la lettre suivante ?|S, comme samedi
-La suite des mois|J, F, M, A, M… Quelle est la lettre suivante ?|J, comme juin
-La suite des chiffres|U, D, T, Q, C… Quelle est la lettre suivante ?|S, comme six
-La suite à l'envers|100, 93, 86, 79… Quel est le nombre suivant ?|72
-La suite des couleurs|Violet, indigo, bleu, vert, jaune, orange… Quelle est la dernière ?|Rouge
-La suite des notes|Do, ré, mi, fa… Quelle est la suivante ?|Sol
-La suite des planètes|Mercure, Vénus, Terre… Quelle est la suivante ?|Mars
-La suite des présidents|De Gaulle, Pompidou, Giscard d'Estaing… Qui vient ensuite ?|François Mitterrand
-La suite des Louis|Louis XIV, Louis XV… Qui régna ensuite ?|Louis XVI
-La suite triple|3, 9, 27… Quel est le nombre suivant ?|81
-La suite des premiers|2, 3, 5, 7… Quel est le nombre premier suivant ?|11
-La suite du goûter|Entrée, plat, fromage… Que vient-il ensuite dans un repas français classique ?|Le dessert
-La suite des saisons|Printemps, été, automne… Et après ?|L'hiver
-La suite des lettres|A, E, I, O… Quelle est la suivante ?|U
-La suite grecque|Alpha, bêta, gamma… Quelle est la suivante ?|Delta
-La suite des médailles|Bronze, argent… Et après ?|Or
-La suite moitié|80, 40, 20… Quel est le nombre suivant ?|10
-## Capitales
-Capitale express|Quelle est la capitale de l'Espagne ?|Madrid
-Capitale scandinave|Quelle est la capitale de la Norvège ?|Oslo
-Capitale du froid|Quelle est la capitale de la Finlande ?|Helsinki
-Capitale du sirtaki|Quelle est la capitale de la Grèce ?|Athènes
-Capitale du fado|Quelle est la capitale du Portugal ?|Lisbonne
-Capitale du goulasch|Quelle est la capitale de la Hongrie ?|Budapest
-Capitale du kiwi|Quelle est la capitale de la Nouvelle-Zélande ?|Wellington
-Capitale du tango|Quelle est la capitale de l'Argentine ?|Buenos Aires
-Capitale du manga|Quelle est la capitale du Japon ?|Tokyo
-Capitale du tajine|Quelle est la capitale du Maroc ?|Rabat
-Capitale du trèfle|Quelle est la capitale de l'Irlande ?|Dublin
-Capitale du curry|Quelle est la capitale de l'Inde ?|New Delhi
-Capitale du cigare|Quelle est la capitale de Cuba ?|La Havane
-Capitale du volcan|Quelle est la capitale de l'Islande ?|Reykjavik
-Capitale du thiéboudiène|Quelle est la capitale du Sénégal ?|Dakar
-Capitale du kebab|Quelle est la capitale de l'Allemagne ?|Berlin
-Capitale de la valse|Quelle est la capitale de l'Autriche ?|Vienne
-Capitale de la bière|Quelle est la capitale de la République tchèque ?|Prague
-Capitale du lama|Quelle est la capitale du Pérou ?|Lima
-Capitale du kimchi|Quelle est la capitale de la Corée du Sud ?|Séoul
-## Cinéma
-Qui est-ce ?|Quel acteur joue James Bond dans « Casino Royale » en 2006 ?|Daniel Craig
-Réplique culte|« Je vais lui faire une offre qu'il ne pourra pas refuser. » Quel film ?|Le Parrain
-Réplique spatiale|« Que la Force soit avec toi. » Quelle saga ?|Star Wars
-Réplique enneigée|« Quand te reverrai-je, pays merveilleux ? » Quel film ?|Les Bronzés font du ski
-Réplique étoilée|« E.T. téléphone… » Complétez.|Maison
-Titre à trou|« Le Seigneur des… » Complétez.|Anneaux
-Titre animal|« Le Silence des… » Complétez.|Agneaux
-Titre chiffré|« … hommes et un couffin ». Combien ?|Trois
-Titre météo|« Chantons sous la… » Complétez.|Pluie
-Titre sucré|« Charlie et la… » Complétez.|Chocolaterie
-Réalisateur express|Qui a réalisé « E.T. » et « Jurassic Park » ?|Steven Spielberg
-Dessin animé|Comment s'appelle le lion héros du « Roi Lion » ?|Simba
-Film glacé|Quel bonhomme de neige rêve d'été dans « La Reine des neiges » ?|Olaf
-Duo comique|Quel acteur donnait la réplique à Bourvil dans « La Grande Vadrouille » ?|Louis de Funès
-Super-héros|Quel super-héros est aussi Peter Parker ?|Spider-Man
-Film de sorciers|Quel est le nom de famille de Hermione ?|Granger
-Bateau|Quel paquebot heurte un iceberg dans le film de James Cameron ?|Le Titanic
-Film de boxe|Quel boxeur monte en courant les marches du musée de Philadelphie ?|Rocky
-Ogre vert|Comment s'appelle l'ogre vert de DreamWorks ?|Shrek
-Poisson perdu|Quel poisson-clown est recherché par son père Marin ?|Nemo
-## Musique
-Complétez les paroles|« Allumer le… » de Johnny Hallyday. Quoi ?|Feu
-Chanson de marin|Dans la comptine, que n'avait jamais fait le petit navire ?|Navigué
-Instrument à trouver|Quel instrument compte des touches blanches et noires et une queue, parfois ?|Le piano
-Groupe à trouver|Quel groupe rassemble John, Paul, George et Ringo ?|Les Beatles
-Voix à trouver|Quelle chanteuse québécoise interprète « My Heart Will Go On » ?|Céline Dion
-Années 80|Qui chante « Marcia Baïla » ?|Les Rita Mitsouko
-Pays de la chanson|De quel pays vient le groupe U2 ?|L'Irlande
-Paris bohème|Qui chantait « La Bohème » ?|Charles Aznavour
-Comptine|Au clair de la lune, que demande-t-on à Pierrot de prêter ?|Sa plume
-Surnom|Quel chanteur était surnommé « Cloclo » ?|Claude François
-Roi de la pop|Qui faisait le moonwalk sur « Billie Jean » ?|Michael Jackson
-Reine de la pop|Quelle chanteuse a sorti « Like a Virgin » ?|Madonna
-Opéra|Qui a composé « Carmen » ?|Georges Bizet
-Saisons|Qui a composé « Les Quatre Saisons » ?|Antonio Vivaldi
-Danse|De quelle ville vient surtout le tango, avec Montevideo ?|Buenos Aires
-Concours|Quel concours de chanson européen a lieu chaque année en mai ?|L'Eurovision
-Rock anglais|De quel groupe Mick Jagger est-il le chanteur ?|Les Rolling Stones
-Hymne|Quel est le nom de l'hymne national français ?|La Marseillaise
-Compositeur|Qui a écrit la Marseillaise, à Strasbourg ?|Rouget de Lisle
-Fête de la Musique|Quel jour a lieu la Fête de la Musique ?|Le 21 juin
-## Expressions
-Expression animale|Que donne-t-on au chat quand on ne trouve pas la réponse ?|Sa langue
-Expression pluvieuse|Quand la météo est affreuse, il fait un temps de…|Chien
-Expression de cuisine|Que met-on dans les épinards quand on gagne un peu plus ?|Du beurre
-Expression de jardin|On ne raconte pas de… quoi, en forme de légume ?|Salades
-Expression de basse-cour|Quand les poules auront des…|Dents
-Expression de ferme|Il ne faut pas mettre la charrue avant les…|Bœufs
-Expression de bain|Il ne faut pas jeter le bébé avec…|L'eau du bain
-Expression de tête|Avoir le melon, c'est avoir la grosse…|Tête
-Expression nocturne|La nuit, tous les chats sont…|Gris
-Expression de moine|L'habit ne fait pas le…|Moine
-Expression de fer|Il faut battre le fer tant qu'il est…|Chaud
-Expression d'ours|Il ne faut pas vendre la peau de l'ours avant de…|L'avoir tué
-Expression d'hirondelle|Une hirondelle ne fait pas le…|Printemps
-Expression de carrosse|Être la cinquième roue du…|Carrosse
-Expression de coq|Passer du coq à…|L'âne
-Expression de lune|Être distrait, c'est être dans la…|Lune
-Expression de Pâques|Remettre à Pâques ou à la…|Trinité
-Expression de cheveux|Couper les cheveux en…|Quatre
-Expression de fromage|Discuter à la fin du repas, c'est parler entre la poire et le…|Fromage
-Expression de saint|Déshabiller Pierre pour habiller…|Paul
-## Vie quotidienne
-À la caisse|Combien font 25 % de réduction sur 80 € ?|20 €, donc on paie 60 €
-Au garage|Combien de litres faut-il pour 200 km, à 6 litres aux 100 ?|12 litres
-Au supermarché|3 paquets achetés, le 4e offert. Pour 12 paquets emportés, combien en paie-t-on ?|9
-À la gare|Le train de 14 h 47 a 25 minutes de retard. À quelle heure part-il ?|15 h 12
-Au four|Il est 18 h 50, le gratin cuit 45 minutes. À quelle heure est-il prêt ?|19 h 35
-Au réveil|Couché à 23 h 30, levé à 7 h. Combien d'heures de sommeil ?|7 h 30
-À la poste|Quel est le numéro du département du Rhône ?|69
-Au téléphone|Quel numéro appelle-t-on pour les pompiers en France ?|Le 18 ou le 112
-En voiture|Quelle couleur de feu oblige à s'arrêter ?|Le rouge
-À la maison|Combien de degrés dans un angle droit ?|90
-À l'école|Combien font 7 fois 8 ?|56
-Au calendrier|Combien de jours en février lors d'une année bissextile ?|29
-Au bricolage|Combien de centimètres dans 2 mètres et demi ?|250
-En cuisine|Combien de grammes dans trois quarts de kilo ?|750
-Au bar|Combien de verres de 25 cl dans une bouteille d'un litre et demi ?|6
-En réunion|Combien de poignées de main si quatre personnes se saluent toutes une fois ?|6
-En famille|Le fils de la sœur de ma mère, c'est mon…|Cousin
-Encore en famille|La mère de mon père, c'est ma…|Grand-mère
-Au jardin|À la Sainte-Catherine, tout bois prend…|Racine
-Au lit|Combien d'heures dort-on en deux nuits de 7 h 30 ?|15 heures
-## Sciences éclair
-Symbole chimique|Quel élément se cache derrière la lettre O ?|L'oxygène
-Formule|Quelle est la formule chimique de l'eau ?|H₂O
-Os|Dans quelle partie du corps se trouve le tibia ?|La jambe
-Os encore|Dans quelle partie du corps se trouve l'humérus ?|Le bras
-Dents|Combien de dents possède un adulte, dents de sagesse comprises ?|32
-Température|À combien de degrés Celsius l'eau gèle-t-elle ?|0
-Animal à bosses|Combien de bosses a un dromadaire ?|Une
-Bébé animal|Comment appelle-t-on le petit de la grenouille ?|Le têtard
-Bébé animal, suite|Comment appelle-t-on le petit de la chèvre ?|Le chevreau
-Habitat|Où vit l'abeille domestique ?|Dans une ruche
-Astre|Quel est le satellite naturel de la Terre ?|La Lune
-Étoile|En combien de temps environ la lumière du Soleil nous arrive-t-elle ?|8 minutes
-Mesure|Avec quel instrument mesure-t-on la température ?|Un thermomètre
-Séismes|Quelle échelle est associée au nom de Charles Richter ?|Celle de la magnitude des séismes
-Insecte|Combien de pattes a un insecte ?|6
-Arbre|Quel arbre donne des glands ?|Le chêne
-Arbre encore|Quel arbre donne des dattes ?|Le palmier dattier
-Roche|Quel état prend la lave en refroidissant ?|Solide : elle devient de la roche
-Vitesse|Qu'est-ce qui va le plus vite, le son ou la lumière ?|La lumière
-Savante|Qui a reçu deux prix Nobel, en physique et en chimie ?|Marie Curie
-## Télé et pop culture
-Robots|Dans quelle franchise une Chevrolet jaune se change-t-elle en robot nommé Bumblebee ?|Transformers
-Jeu vidéo|De quelle couleur est la casquette de Luigi ?|Verte
-Jeu vidéo bleu|Quel hérisson bleu court très vite ?|Sonic
-Bande dessinée|Comment s'appelle le chien de Tintin ?|Milou
-Bande dessinée gauloise|Comment s'appelle le chien d'Obélix ?|Idéfix
-Bande dessinée de l'Ouest|Qui tire plus vite que son ombre ?|Lucky Luke
-Bande dessinée de bureau|Quel gaffeur travaille au journal de Spirou ?|Gaston Lagaffe
-Schtroumpfs|Quel sorcier poursuit les Schtroumpfs ?|Gargamel
-Série médicale|Quel docteur boiteux Hugh Laurie incarne-t-il ?|Dr House
-Série de zombies|Quelle série suit Rick Grimes parmi les morts-vivants ?|The Walking Dead
-Série espagnole|Quelle série met des braqueurs en rouge avec un masque de Dalí ?|La Casa de papel
-Famille jaune|Comment s'appelle la mère de Bart Simpson ?|Marge
-Jouet|Quelles briques danoises font mal quand on marche dessus ?|Les Lego
-Jeu de société|Dans quel jeu achète-t-on la rue de la Paix ?|Le Monopoly
-Jeu d'enquête|Dans quel jeu accuse-t-on le colonel Moutarde ?|Le Cluedo
-Jeu de lettres|Dans quel jeu cherche-t-on à poser un mot compte triple ?|Le Scrabble
-Super-héroïne|Quelle héroïne utilise un lasso de vérité ?|Wonder Woman
-Burger Quiz|Quelles sont les deux équipes de Burger Quiz ?|Mayo et Ketchup
-Burger Quiz encore|Combien de miams faut-il pour accéder au Burger de la mort ?|25
-Burger Quiz toujours|Combien de questions compte le Burger de la mort ?|10
-## Littérature et contes
-Conte pressé|Quel objet Cendrillon perd-elle en quittant le bal ?|Sa pantoufle de verre
-Conte gourmand|De quoi est faite la maison de la sorcière dans « Hansel et Gretel » ?|De pain d'épices et de sucreries
-Conte poilu|Qui se déguise en grand-mère dans « Le Petit Chaperon rouge » ?|Le loup
-Conte chaussé|Quel animal porte des bottes chez Charles Perrault ?|Le chat
-Conte menteur|Qu'est-ce qui s'allonge quand Pinocchio ment ?|Son nez
-Fable de saison|Dans la fable, qui a chanté tout l'été ?|La cigale
-Fable de course|Dans la fable, qui bat le lièvre à la course ?|La tortue
-Fable fromagère|Dans la fable, qui lâche son fromage ?|Le corbeau
-Roman voyageur|En combien de jours Phileas Fogg fait-il le tour du monde ?|80
-Roman animalier|Dans « Le Petit Prince », quel animal demande à être apprivoisé ?|Le renard
-Roman de cape et d'épée|Quel est le nom du quatrième mousquetaire, avec Athos, Porthos et Aramis ?|D'Artagnan
-Roman de baleine|Comment s'appelle la baleine blanche du capitaine Achab ?|Moby Dick
-Roman londonien|Quel docteur se transforme en Mister Hyde ?|Le docteur Jekyll
-Roman de cambrioleur|Quel gentleman cambrioleur Maurice Leblanc a-t-il créé ?|Arsène Lupin
-Théâtre|Qui se cache sous le balcon de Roxane, avec un long nez ?|Cyrano de Bergerac
-Théâtre anglais|Quel couple de Vérone Shakespeare a-t-il rendu célèbre ?|Roméo et Juliette
-Théâtre avare|Comment s'appelle l'avare de Molière ?|Harpagon
-Mythologie|Quel héros a accompli douze travaux ?|Hercule
-Mythologie encore|Quelle créature à tête de taureau vit dans un labyrinthe ?|Le Minotaure
-Pays imaginaire|Quel garçon refuse de grandir au Pays imaginaire ?|Peter Pan
+# L'addition : l'animateur fait n'importe quoi, les équipes buzzent, et c'est lui qui distribue les miams.
+# Format : titre affiché | consigne affichée | fiche animateur (réponse, puis ce que l'animateur fait des miams)
+## Films racontés par quelqu'un qui n'a rien suivi
+C'est l'histoire d'un bateau|Une dame riche refuse de se pousser sur une porte.|Titanic. 3 miams, 4 si l'équipe fait la figure de proue
+C'est l'histoire d'un poisson|Un papa cherche son fils avec une amie qui oublie tout.|Le Monde de Nemo. 3 miams, puis oubliez que vous les avez donnés
+C'est l'histoire d'un bijou|Neuf copains marchent trois films pour rendre une bague.|Le Seigneur des anneaux. 3 miams, pour les gouverner tous
+C'est l'histoire d'un parc|Un grand-père ouvre un zoo, les clients sont mangés.|Jurassic Park. 3 miams, 4 avec le cri du raptor
+C'est l'histoire d'un rat|Un rongeur tire les cheveux d'un cuisinier et tout le monde se régale.|Ratatouille. 3 miams, sauf si vous êtes de l'hygiène
+C'est l'histoire d'une famille|Ils partent en vacances et oublient le petit.|Maman, j'ai raté l'avion ! 3 miams, 4 si on crie les mains sur les joues
+C'est l'histoire d'une maison|Un vieux monsieur déménage sans enlever la maison.|Là-haut. 3 miams, à retenir par une ficelle
+C'est l'histoire d'un dîner|Un monsieur invite un comptable passionné d'allumettes et le regrette.|Le Dîner de cons. 3 miams et un contrôle fiscal
+C'est l'histoire d'un facteur|Un monsieur est muté au nord, il pleure deux fois.|Bienvenue chez les Ch'tis. 3 miams, 4 avec l'accent
+C'est l'histoire d'un palais|Un architecte a trois mois et un druide.|Astérix et Obélix : Mission Cléopâtre. 3 miams, 5 pour la tirade d'Otis en entier
+## Expressions traduites par un robot
+Traduction automatique|Des ficelles épaisses chutent du ciel en grande quantité.|Il pleut des cordes. 3 miams, sous un parapluie
+Traduction automatique|Posséder un élément capillaire dans la paume.|Avoir un poil dans la main. 3 miams, si l'équipe a le courage de venir les chercher
+Traduction automatique|Déposer un mammifère à longues oreilles sans prévenir.|Poser un lapin. 3 miams, livrés plus tard, ou pas
+Traduction automatique|Chuter à l'intérieur de plusieurs fruits du pommier.|Tomber dans les pommes. 3 miams, 4 si quelqu'un tombe
+Traduction automatique|Détenir le blattoptère.|Avoir le cafard. 3 miams et un câlin
+Traduction automatique|Ne pas être sorti de l'établissement hôtelier.|On n'est pas sorti de l'auberge. 3 miams, petit déjeuner compris
+Traduction automatique|Introduire ses membres inférieurs dans le récipient.|Mettre les pieds dans le plat. 3 miams, sans les pieds
+Traduction automatique|Commercialiser la fourrure avant l'homicide du plantigrade.|Vendre la peau de l'ours avant de l'avoir tué. 3 miams, annoncés trop tôt
+Traduction automatique|Rechercher midi, et le trouver deux heures plus tard.|Chercher midi à quatorze heures. 3 miams, disponibles à 14 heures
+Traduction automatique|Octroyer sa langue au félin domestique.|Donner sa langue au chat. 3 miams, 0 si l'équipe la donne
+## Avis une étoile
+Avis une étoile|« Beaucoup de marches. En fer. On voit Paris, mais on l'avait déjà vu en bas. »|La tour Eiffel. 3 miams, 1 seul si l'accueil était froid
+Avis une étoile|« Pas droite. J'ai appelé le propriétaire, il est au courant depuis 800 ans. »|La tour de Pise. 3 miams, à poser de travers
+Avis une étoile|« Tableau minuscule, dame pas aimable, cent personnes devant. »|La Joconde. 3 miams, 4 pour le sourire
+Avis une étoile|« Très long mur. Aucun crochet pour accrocher un cadre. »|La Grande Muraille de Chine. 3 miams
+Avis une étoile|« Gros triangle, pas de fenêtres, le locataire ne parle pas. »|Une pyramide d'Égypte. 3 miams, 4 en marchant de profil
+Avis une étoile|« Château trop grand. Mille mètres pour aller aux toilettes, et il n'y en avait pas. »|Versailles. 3 miams, l'État c'est vous
+Avis une étoile|« Stade sans toit. Le spectacle a mangé un spectateur. »|Le Colisée. 3 miams, pouce levé ou baissé selon l'humeur
+Avis une étoile|« Dame verte avec une glace à la main. Refuse de partager. »|La statue de la Liberté. 3 miams, liberté de les refuser
+Avis une étoile|« Des cailloux debout. Personne ne sait pourquoi, même à l'accueil. »|Stonehenge (Carnac accepté si l'équipe est bretonne). 3 miams
+Avis une étoile|« Belle salle blanche pour un mariage, mais c'était un tombeau. Déçu pour le brunch. »|Le Taj Mahal. 3 miams
+## Petites annonces louches
+Petite annonce|« Vends pantoufle de verre, une seule, taille 35, cause minuit. »|Cendrillon. 3 miams, avant minuit
+Petite annonce|« Cherche plombier pour princesse. Champignons fournis. »|Mario. 3 miams, 4 avec « Mamma mia »
+Petite annonce|« Homme vert, colérique, cherche tailleur patient. »|Hulk. 3 miams, donnez-les vite
+Petite annonce|« Perdu bijou rond, grande valeur sentimentale. Récompense : poisson cru. Pas de hobbits. »|Gollum. 3 miams, mon précieux
+Petite annonce|« Loup cherche grand-mère habitant seule, près forêt. Sérieux. »|Le grand méchant loup. 3 miams, 4 avec les grandes dents
+Petite annonce|« Comte cherche appartement sans soleil. Allergique à l'ail. »|Dracula. 3 miams, la nuit
+Petite annonce|« Éponge recherche emploi stable en restauration rapide, sous l'eau. »|Bob l'éponge. 3 miams, avec cornichon
+Petite annonce|« Détective à moustache cherche coupable. Merci de vous réunir au salon. »|Hercule Poirot. 3 miams, au moins suspect
+Petite annonce|« Vends trône en épées, très inconfortable, nombreux propriétaires. »|Game of Thrones. 3 miams, puis trahissez l'équipe
+Petite annonce|« Monsieur en rouge cherche stagiaire, contrat d'une nuit, vertige interdit. »|Le père Noël. 3 miams, si l'équipe a été sage
+## Chansons lues par un huissier
+Lecture par huissier|« Le requérant demande qu'on allume le feu, et ce de manière répétée. »|Allumer le feu, Johnny Hallyday. 3 miams, 4 en chantant
+Lecture par huissier|« Il est constaté que des serviettes sont en rotation. »|Tourner les serviettes, Patrick Sébastien. 3 miams, à la première serviette en l'air
+Lecture par huissier|« La partie déclare être libérée, puis délivrée, et ne plus jamais mentir. »|Libérée, délivrée. 3 miams, si vous ne l'avez pas en tête pendant trois jours
+Lecture par huissier|« Le plaignant prie l'autre partie de ne point le quitter, quatre fois. »|Ne me quitte pas, Jacques Brel. 3 miams, avec une larme
+Lecture par huissier|« Des sardines ont été serrées dans leur boîte, entre l'huile et les aromates. »|Les Sardines, Patrick Sébastien. 3 miams, bien serrés
+Lecture par huissier|« Il est fait état de lacs, situés au Connemara. »|Les Lacs du Connemara, Michel Sardou. 3 miams, les tontons restent assis
+Lecture par huissier|« Monsieur affirme qu'Alexandrie est à l'origine d'Alexandra. »|Alexandrie Alexandra, Claude François. 3 miams, 5 avec la chorégraphie
+Lecture par huissier|« La requérante ne regrette rien, ni le bien, ni le mal. »|Non, je ne regrette rien, Édith Piaf. 3 miams, sans regret
+Lecture par huissier|« Le témoin s'interroge : papa, où t'es ? »|Papaoutai, Stromae. 3 miams, au premier papa trouvé
+Lecture par huissier|« Le prévenu voyage, voyage, plus loin que la nuit et le jour. »|Voyage, voyage, Desireless. 3 miams, coiffure offerte
+## L'animateur fait le bruit
+Bruitage de qualité|L'animateur imite une machine à café en fin de vie.|Faites durer. 3 miams, 2 si le café est froid
+Bruitage de qualité|L'animateur imite une porte de château hanté.|Une porte qui grince. 3 miams à celui qui entre
+Bruitage de qualité|L'animateur imite un modem des années 90.|Un modem 56k. 3 miams, mais ne téléphonez pas
+Bruitage de qualité|L'animateur imite une mouette qui a trouvé une frite.|Une mouette. 3 miams, ou la frite, au choix
+Bruitage de qualité|L'animateur imite un ballon qu'on dégonfle.|Un ballon. 3 miams, 4 si vous finissez par terre
+Bruitage de qualité|L'animateur imite un vélo mal graissé qui monte une côte.|Un vélo. 3 miams, en haut de la côte
+Bruitage de qualité|L'animateur imite une imprimante avec un bourrage papier.|Une imprimante. 3 miams, puis tapez dessus
+Bruitage de qualité|L'animateur imite Dark Vador qui monte un escalier.|Dark Vador. 3 miams, je suis ton animateur
+Bruitage de qualité|L'animateur imite un moustique qui passe près du micro.|Un moustique. 3 miams, claquez dans vos mains
+Bruitage de qualité|L'animateur imite un train qui annonce son retard.|Un train. 3 miams, avec quarante minutes de retard
+## L'animateur mime très mal
+Mime sans diplôme|L'animateur mime un monsieur qui met une housse de couette.|Mettre une housse de couette. 3 miams, venez l'aider
+Mime sans diplôme|L'animateur mime quelqu'un qui marche sur un Lego.|Marcher sur un Lego. 3 miams, sans un cri
+Mime sans diplôme|L'animateur mime une girafe dans un ascenseur.|Une girafe dans un ascenseur. 3 miams, « une girafe » suffit
+Mime sans diplôme|L'animateur mime un homard qui cherche ses clés.|Un homard. 3 miams, 5 avec les clés
+Mime sans diplôme|L'animateur mime un monsieur qui rentre le ventre à la plage.|Rentrer le ventre. 3 miams, vous pouvez respirer
+Mime sans diplôme|L'animateur mime un flamant rose sur un quai de métro.|Un flamant rose. 3 miams, sur une jambe
+Mime sans diplôme|L'animateur mime quelqu'un qui mange un piment en restant poli.|Manger un piment. 3 miams et un verre de lait
+Mime sans diplôme|L'animateur mime un créneau raté, avec public.|Se garer, faire un créneau. 3 miams, après six manœuvres
+Mime sans diplôme|L'animateur mime un astronaute qui a envie d'aller aux toilettes.|Un astronaute. 3 miams, en apesanteur
+Mime sans diplôme|L'animateur mime une raclette. Pas quelqu'un qui en mange : la raclette.|Une raclette. 3 miams, coulants
+## Objets qui se plaignent
+Bureau des plaintes|« On me tape dessus tous les matins, et je suis pourtant à l'heure. »|Le réveil. 3 miams, encore cinq minutes
+Bureau des plaintes|« On me presse, on me roule par le bout, et on m'oublie sans bouchon. »|Le tube de dentifrice. 3 miams, 4 en souriant
+Bureau des plaintes|« Ils s'assoient sur moi, ils perdent des pièces, et c'est moi qu'on fouille. »|Le canapé. 3 miams, retrouvés sous un coussin
+Bureau des plaintes|« Ils m'ouvrent, ils regardent, ils referment. Rien n'a changé depuis dix minutes. »|Le frigo. 3 miams, rayon du bas
+Bureau des plaintes|« Je suis toujours seule. Ma sœur est entrée dans la machine et n'est pas ressortie. »|La chaussette. 3 miams, moins un
+Bureau des plaintes|« On ne m'ouvre que quand il pleut, et on m'oublie dans le bus. »|Le parapluie. 3 miams, à réclamer aux objets trouvés
+Bureau des plaintes|« On me monte dessus, je dis la vérité, et on m'insulte. »|La balance. 3 miams, sans les habits
+Bureau des plaintes|« J'ai cinquante boutons, on n'en utilise que quatre, et je dors entre deux coussins. »|La télécommande. 3 miams, changez d'équipe
+Bureau des plaintes|« On me fait tourner dans la salade, puis on me laisse au fond du placard. »|L'essoreuse à salade. 3 miams, bien secs
+Bureau des plaintes|« Ils me collent partout et ils écrivent « rappeler Martine ». Qui l'a rappelée ? »|Le Post-it. 3 miams, 4 à qui rappelle Martine
+## Proverbes en panne
+Proverbe en panne|« Pierre qui roule… » Terminez, mais mieux que l'original.|L'original : « n'amasse pas mousse ». 2 miams à la vraie fin, 4 à la plus drôle
+Proverbe en panne|« Qui vole un œuf… » Terminez, mais mieux que l'original.|L'original : « vole un bœuf ». 2 miams à la vraie fin, 4 à la plus drôle
+Proverbe en panne|« Tant va la cruche à l'eau… » Terminez, mais mieux que l'original.|L'original : « qu'à la fin elle se casse ». 2 miams, 4 si vous avez ri
+Proverbe en panne|« Quand le chat n'est pas là… » Terminez, mais mieux que l'original.|L'original : « les souris dansent ». 2 miams, 4 en dansant
+Proverbe en panne|« L'avenir appartient à ceux qui… » Terminez, mais mieux que l'original.|L'original : « se lèvent tôt ». 2 miams, 4 au plus fatigué
+Proverbe en panne|« Il ne faut pas mettre la charrue… » Terminez, mais mieux que l'original.|L'original : « avant les bœufs ». 2 miams, 4 à la plus agricole
+Proverbe en panne|« L'argent ne fait pas… » Terminez, mais mieux que l'original.|L'original : « le bonheur ». 2 miams, 4 à la plus riche
+Proverbe en panne|« Après la pluie… » Terminez, mais mieux que l'original.|L'original : « le beau temps ». 2 miams, 4 à un Breton
+Proverbe en panne|« Un tiens vaut mieux que… » Terminez, mais mieux que l'original.|L'original : « deux tu l'auras ». 2 miams tout de suite, ou 4 que l'équipe n'aura pas
+Proverbe en panne|« On ne fait pas d'omelette… » Terminez, mais mieux que l'original.|L'original : « sans casser des œufs ». 2 miams, 4 à la plus baveuse
+## Contes en version courte
+Conte pressé|Enfant, galette, forêt, loup, lit, dents.|Le Petit Chaperon rouge. 3 miams, la galette est en option
+Conte pressé|Paille, bois, briques, souffle, échec.|Les Trois Petits Cochons. 3 miams, 4 en soufflant
+Conte pressé|Ménage, citrouille, bal, minuit, pied.|Cendrillon. 3 miams, un seul pied suffit
+Conte pressé|Pomme, sept colocataires, cercueil en verre, bisou.|Blanche-Neige. 3 miams, sans croquer
+Conte pressé|Fuseau, sieste de cent ans, bisou.|La Belle au bois dormant. 3 miams, chuchotés
+Conte pressé|Haricots, corde verte, géant, hache.|Jack et le haricot magique. 3 miams, à l'étage
+Conte pressé|Forêt, maison en pain d'épice, dame louche, four.|Hansel et Gretel. 3 miams, au four à 180
+Conte pressé|Bois, nez, mensonge, baleine.|Pinocchio. 3 miams, je vous jure que c'est 5
+Conte pressé|Cheveux, tour, « monte », coup de ciseaux.|Raiponce. 3 miams, 4 à la plus longue chevelure
+Conte pressé|Ours absents, soupe, chaise, lit, fuite.|Boucle d'or. 3 miams, ni trop chauds ni trop froids
+## Animaux au téléphone
+Allô, la ménagerie ?|« Je rappelle plus tard, là j'ai le cou coincé dans un arbre. »|La girafe. 3 miams, en hauteur
+Allô, la ménagerie ?|« Parlez plus fort, j'ai la tête en bas. »|La chauve-souris (le paresseux se discute). 3 miams, retournés
+Allô, la ménagerie ?|« J'arrive. J'ai ma maison sur le dos, comptez trois jours. »|L'escargot, ou la tortue. 3 miams, dans trois jours
+Allô, la ménagerie ?|« Je répète tout ce que vous dites. Tout ce que vous dites. »|Le perroquet. 3 miams, 3 miams
+Allô, la ménagerie ?|« Pas ce soir, je pique tout le monde dès que je suis en boule. »|Le hérisson. 3 miams, avec des gants
+Allô, la ménagerie ?|« Je change de couleur quand vous changez de sujet. »|Le caméléon. 3 miams, à retrouver sur le décor
+Allô, la ménagerie ?|« J'ai une poche, mais pas de réseau dedans. »|Le kangourou. 3 miams, en sautant
+Allô, la ménagerie ?|« Je dors vingt heures par jour, laissez un message dans l'eucalyptus. »|Le koala. 3 miams, sans le réveiller
+Allô, la ménagerie ?|« Je bâtis un barrage, j'ai les dents prises. »|Le castor. 3 miams, avec permis de construire
+Allô, la ménagerie ?|« Je vous passe les sept autres bras. »|La pieuvre, ou le poulpe. 3 miams, un par cœur
+## Le prix à peu près
+Le juste à peu près|Combien de cornichons dans ma tête, là, tout de suite ?|Écrivez un nombre avant. 3 miams au plus proche, 5 au nombre exact
+Le juste à peu près|Combien de temps l'animateur peut-il tenir sur un pied ? Vous pariez, il essaie.|3 miams au pari le plus proche. S'il tombe tout de suite, 1 miam pour tout le monde
+Le juste à peu près|Combien de personnes dans la salle portent des chaussettes dépareillées ?|On vérifie. 3 miams au plus proche, 1 miam par paire coupable
+Le juste à peu près|Combien de pas entre l'animateur et la porte ?|Il les compte tout haut. 3 miams au plus proche, il triche avec des petits pas
+Le juste à peu près|Combien de fois l'animateur a-t-il dit « miam » ce soir ?|Personne ne sait. 3 miams à l'équipe la plus sûre d'elle
+Le juste à peu près|Quel âge a la chaise de l'animateur ?|Il l'invente. 3 miams au plus poli avec la chaise
+Le juste à peu près|Combien de secondes dure un « j'arrive dans cinq minutes » ?|Au moins 1 200. 3 miams au plus réaliste
+Le juste à peu près|Combien de touches a un piano, sans compter le tabouret ?|88. 3 miams au plus proche, 5 au nombre exact
+Le juste à peu près|Combien pèse, en tout, l'équipe d'en face ? Restez courtois.|Ne donnez jamais la réponse. 3 miams à la plus galante
+Le juste à peu près|Quelle heure est-il, sans regarder ?|3 miams au plus proche. Moins un miam à qui a regardé
+## L'animateur décide, un point c'est tout
+Pas juste, mais drôle|Faites un compliment à l'équipe d'en face. Le plus sincère gagne.|3 miams au plus sincère, 5 si quelqu'un rougit
+Pas juste, mais drôle|Trouvez la meilleure excuse pour arriver en retard au travail.|3 miams à la meilleure, 4 s'il y a un animal dedans
+Pas juste, mais drôle|Convainquez l'animateur que vous méritez trois miams.|3 miams à la plus belle plaidoirie. Laissez-vous corrompre par un biscuit
+Pas juste, mais drôle|Inventez un nom de burger que personne ne commanderait.|3 miams au pire, 4 s'il donne quand même faim
+Pas juste, mais drôle|Présentez votre voisin comme s'il gagnait un prix Nobel.|3 miams, 5 si le voisin fait un discours
+Pas juste, mais drôle|Racontez la fin d'un film que vous n'avez pas vu.|3 miams, sauf si c'est la vraie fin
+Pas juste, mais drôle|Restez sérieux pendant que l'animateur mange une chips très lentement.|3 miams au dernier qui ne rit pas. Mâchez près du micro
+Pas juste, mais drôle|Dites « saucisse » avec le plus de tristesse possible.|3 miams à la plus déchirante
+Pas juste, mais drôle|Vendez un caillou à l'animateur.|3 miams au meilleur vendeur. Gardez le caillou
+Pas juste, mais drôle|Pierre, papier, ciseaux contre l'animateur, qui a le droit d'inventer une arme.|3 miams si vous gagnez. Vous jouez « le puits en feu », donc bon courage
+## Mots interdits
+Sans dire le mot|Faites deviner « fourchette » sans dire manger, couteau ni table.|3 miams si l'équipe trouve en 20 secondes. L'animateur dérange
+Sans dire le mot|Faites deviner « belle-mère » sans dire famille, mari, femme ni mariage.|3 miams, 5 si elle est dans la salle
+Sans dire le mot|Faites deviner « pingouin » sans dire glace, oiseau ni froid.|3 miams, 4 sans le mimer
+Sans dire le mot|Faites deviner « parking » sans dire voiture, place ni garer.|3 miams, premier arrivé, premier garé
+Sans dire le mot|Faites deviner « raclette » sans dire fromage, hiver ni pomme de terre.|3 miams, fondus
+Sans dire le mot|Faites deviner « astronaute » sans dire Lune, espace ni fusée.|3 miams, au compte à rebours
+Sans dire le mot|Faites deviner « réunion » sans dire travail, bureau ni ennui.|3 miams, dont le compte rendu suivra
+Sans dire le mot|Faites deviner « moustache » sans dire poil, nez ni barbe.|3 miams, 4 à une vraie moustache
+Sans dire le mot|Faites deviner « karaoké » sans dire chanter, micro ni Japon.|3 miams, 4 en chantant quand même
+Sans dire le mot|Faites deviner « dimanche » sans dire jour, semaine ni messe.|3 miams, fermés le lundi
+## Vrais métiers mal expliqués
+Fiche de poste|Il vous demande d'ouvrir grand et vous pose des questions pendant.|Le dentiste. 3 miams, « aaah » accepté
+Fiche de poste|Elle vous dit de tourner la tête et de ne plus sourire, pour 40 euros.|Le photographe. 3 miams, sans les yeux rouges
+Fiche de poste|Il court tout le match et personne n'est content de lui.|L'arbitre. 3 miams, après vérification vidéo
+Fiche de poste|Elle dit « on se détend » juste avant d'arracher.|L'esthéticienne. 3 miams, d'un coup sec
+Fiche de poste|Il se lève à trois heures pour qu'on se plaigne que c'est trop cuit.|Le boulanger. 3 miams, pas trop cuits
+Fiche de poste|Il vous parle toute la course de politique et n'a pas de monnaie.|Le chauffeur de taxi. 3 miams, gardez la monnaie
+Fiche de poste|Il crie sur des cônes orange et vous envoie dans un champ.|Le placeur de parking de festival. 3 miams, au fond à droite
+Fiche de poste|Elle vous demande où vous partez en vacances avec des ciseaux à la main.|La coiffeuse. 3 miams, juste les pointes
+Fiche de poste|Il agite un petit bâton et soixante personnes font semblant de le regarder.|Le chef d'orchestre. 3 miams, en mesure
+Fiche de poste|Il entre dans la cage alors que le lion n'a rien demandé.|Le dompteur. 3 miams, sans les doigts
+## L'histoire de France en sursis
+Histoire approximative|Un roi met son pantalon à l'envers, un saint s'en mêle.|Dagobert et saint Éloi. 3 miams, remis à l'endroit
+Histoire approximative|Une demoiselle entend des voix et va parler aux Anglais.|Jeanne d'Arc. 3 miams, vous les entendez ?
+Histoire approximative|Un monsieur casse un vase et le regrette un an plus tard.|Le vase de Soissons. 3 miams, recollés
+Histoire approximative|Un petit général part en Russie sans regarder la météo.|Napoléon. 3 miams, avec une écharpe
+Histoire approximative|Un roi veut une poule au pot pour tous, le dimanche.|Henri IV. 3 miams, bouillon compris
+Histoire approximative|Des gens fâchés visitent une prison un 14 juillet.|La prise de la Bastille. 3 miams, avec feu d'artifice
+Histoire approximative|Un Gaulois à moustache jette ses armes aux pieds d'un Romain. Aïe, ses pieds.|Vercingétorix. 3 miams, un par orteil
+Histoire approximative|Un surintendant fait une trop belle fête, le roi est jaloux.|Nicolas Fouquet. 3 miams, puis prison
+Histoire approximative|Un empereur va voir les écoliers, qui lui en veulent encore.|Charlemagne. 3 miams, avec un mot dans le carnet
+Histoire approximative|Deux frères filment un train, la salle se sauve, paraît-il.|Les frères Lumière. 3 miams, au premier rang
+## Le dessert du chef
+Dernière tournée|Citez trois choses qu'on ne dit jamais à un contrôleur des impôts.|3 miams, 5 si vous notez les réponses « pour le dossier »
+Dernière tournée|Citez trois mauvais cadeaux de Saint-Valentin.|3 miams, 4 si quelqu'un dans la salle se reconnaît
+Dernière tournée|Citez trois prénoms qu'on ne peut pas crier de façon menaçante.|3 miams. Testez-les en criant
+Dernière tournée|Citez trois choses plus lentes que le service.|3 miams, servis très lentement
+Dernière tournée|Citez trois raisons de garder un carton vide.|3 miams, dans un carton
+Dernière tournée|Citez trois phrases qu'on dit à un bébé et à son patron.|3 miams, 5 avec la voix de bébé
+Dernière tournée|Citez trois objets que vous n'avez jamais rendus à leur propriétaire.|3 miams, rendus à l'animateur
+Dernière tournée|Citez trois slogans pour vendre du vent.|3 miams, 4 si l'animateur éternue
+Dernière tournée|Citez trois ingrédients interdits dans un burger.|3 miams. Si l'animateur dit « j'aime bien, moi », c'est perdu
+Dernière tournée|Chantez la carte des desserts comme un opéra.|3 miams, 5 si un verre se brise
+## Fausses pubs
+Page de publicité|Vendez du sable au milieu du Sahara. Vous avez vingt secondes.|3 miams au meilleur argument, satisfait ou ensablé
+Page de publicité|Vendez une chaussette seule comme un produit de luxe.|3 miams, 4 avec la voix grave
+Page de publicité|Vendez un lundi matin.|3 miams, livraison le mardi
+Page de publicité|Vendez un réveil à quelqu'un qui est en vacances.|3 miams, 0 si ça sonne
+Page de publicité|Vendez une soupe froide en plein hiver.|3 miams, dites « gaspacho » pour 1 de plus
+Page de publicité|Vendez un parapluie troué.|3 miams, c'est « un parapluie ventilé »
+Page de publicité|Vendez un silence de dix secondes.|3 miams. Restez silencieux pour vérifier la qualité
+Page de publicité|Vendez une place à côté d'un bébé dans l'avion.|3 miams, douze heures de garantie
+Page de publicité|Vendez un burger sans pain, sans steak et sans sauce.|3 miams, c'est « une feuille de salade »
+Page de publicité|Vendez l'animateur à l'équipe d'en face.|3 miams. Négociez votre propre prix
+## Personnages en réunion parents-profs
+Rendez-vous parents-profs|« Votre fils fait voler les plumes et il a une baguette en classe. »|Harry Potter. 3 miams pour Gryffondor
+Rendez-vous parents-profs|« Il a encore jeté le facteur, le poissonnier et deux Romains. »|Obélix. 3 miams, sans potion
+Rendez-vous parents-profs|« Elle a gelé la cour de récréation. Elle dit qu'elle s'en fiche. »|Elsa, la Reine des neiges. 3 miams, bien frais
+Rendez-vous parents-profs|« Il grimpe aux murs et il tisse. Il doit aussi rendre son collant. »|Spider-Man. 3 miams, au plafond
+Rendez-vous parents-profs|« Il ment, et on voit bien que ça le travaille au niveau du nez. »|Pinocchio. 3 miams, l'animateur jure que c'est juste
+Rendez-vous parents-profs|« Il a tiré sur la craie avant son ombre. »|Lucky Luke. 3 miams, au plus rapide
+Rendez-vous parents-profs|« Il fait ses exposés depuis le toit, avec une cape, et refuse de dire qui il est. »|Batman (Zorro se plaide). 3 miams, dans la nuit
+Rendez-vous parents-profs|« Il ne dit que son prénom, et il a électrocuté la photocopieuse. »|Pikachu. 3 miams, 4 avec la voix
+Rendez-vous parents-profs|« Elle suit des lapins, boit n'importe quoi et change de taille. »|Alice. 3 miams, un petit et deux grands
+Rendez-vous parents-profs|« Il a pris le goûter de tout le monde et l'a rendu aux pauvres. »|Robin des Bois. 3 miams, pris à l'autre équipe
+## Recettes dictées de travers
+Recette dictée par tonton|Du pain, du fromage, du jambon, on écrase, c'est chaud, aïe.|Le croque-monsieur. 3 miams, 4 avec un œuf, madame
+Recette dictée par tonton|Des patates, du fromage qui pue, des lardons, une sieste.|La tartiflette. 3 miams, puis la sieste
+Recette dictée par tonton|Un pot, du fromage, un bout de pain, tu perds le pain, tu payes.|La fondue savoyarde. 3 miams, un gage si on lâche
+Recette dictée par tonton|Des haricots, du canard, sept heures de four, on ouvre la fenêtre.|Le cassoulet. 3 miams, au grand air
+Recette dictée par tonton|Des œufs, on les casse, on voulait autre chose, on dit que c'est fait exprès.|Les œufs brouillés, ou l'omelette ratée. 3 miams
+Recette dictée par tonton|Du riz, du poisson, il est cru. Non, c'est normal.|Les sushis. 3 miams, avec deux bouts de bois
+Recette dictée par tonton|De la semoule, sept légumes, et on se ressert trois fois.|Le couscous. 3 miams, resservis
+Recette dictée par tonton|De la farine, du lait, des œufs. La première est ratée, comme toujours.|Les crêpes. 3 miams, lancés en l'air
+Recette dictée par tonton|Un œuf, de l'huile, on tourne. Si ça tourne, on pleure.|La mayonnaise. 3 miams, sauf aux Ketchup
+Recette dictée par tonton|De l'eau, un sachet, trois minutes. J'ai mon diplôme.|Le thé, ou les nouilles instantanées. 3 miams étoilés

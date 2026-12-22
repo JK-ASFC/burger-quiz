@@ -1,221 +1,222 @@
-# Une section = une liste prête de 10 questions. Format : question | réponse (fiche animateur)
-## Le grand classique
-Quel est le prénom du créateur de Burger Quiz ?|Alain (Chabat)
-Combien de pattes a un mille-pattes : mille, ou moins ?|Moins, dans presque toutes les espèces
-Quelle est la capitale de la Belgique ?|Bruxelles
-Quel fruit est jaune et courbé ?|La banane
-Qui a peint la Joconde ?|Léonard de Vinci
-Combien font 9 fois 9 ?|81
-Quel animal fait « cocorico » ?|Le coq
-Quel jour suit le mardi ?|Le mercredi
-De quelle couleur est la mayonnaise ?|Jaune pâle
-Quel est le contraire de « froid » ?|Chaud
-## Tout en jaune
-Quel personnage carré vit sous la mer ?|Bob l'éponge
-Quel maillot porte le leader du Tour de France ?|Le maillot jaune
-Quel agrume est très acide ?|Le citron
-Quel condiment vient de Dijon ?|La moutarde
-Quel insecte jaune et noir fait du miel ?|L'abeille
-Quel métal vaut une médaille de premier ?|L'or
-Quelle famille vit à Springfield ?|Les Simpson
-Quel oiseau agace Grosminet ?|Titi
-Quelle fleur suit le soleil ?|Le tournesol
-Quel Pokémon lance des éclairs ?|Pikachu
-## Que des chiffres
-Combien de nains autour de Blanche-Neige ?|7
-Combien de jours dans une semaine ?|7
-Combien de péchés capitaux ?|7
-Combien de merveilles du monde antique ?|7
-Combien de mercenaires dans le film ?|7
-Combien de notes de musique, sans les altérations ?|7
-Combien de couleurs dans l'arc-en-ciel ?|7
-Combien de boules de cristal dans « Dragon Ball » ?|7
-Combien de vies pour un chat français ?|7
-Combien font 4 plus 4 ?|8
-## Spécial cinéma
-Quel bateau coule chez James Cameron ?|Le Titanic
-Quel archéologue porte un chapeau ?|Indiana Jones
-Quel poisson est perdu chez Pixar ?|Nemo
-Quel acteur joue Forrest Gump ?|Tom Hanks
-Quel ogre est vert ?|Shrek
-Quel boxeur habite Philadelphie ?|Rocky
-Quel sorcier a une cicatrice en éclair ?|Harry Potter
-Quel gorille aime les gratte-ciel ?|King Kong
-Quel agent boit des vodka-martinis ?|James Bond
-Quel robot doré accompagne R2-D2 ?|C-3PO
-## Spécial cuisine
+# Une section = une liste prête de 10 questions, simples ou loufoques. Le candidat écoute tout, puis répond à tout dans l'ordre.
+# Format : question | réponse (fiche animateur)
+## Le tout premier Burger
+Vous êtes bien assis ?|Oui, ou non, mais il faut le redire à sa place
+Quelle est la couleur du ketchup ?|Rouge
+Combien font deux plus deux ?|4
+Qui a volé l'orange du marchand ?|« C'est pas moi ! », comme dans la chanson de Bécaud
+Quel est votre deuxième prénom ?|Le sien, ou « je n'en ai pas »
+Quel animal fait « meuh » ?|La vache
+Aimez-vous les épinards ?|Sa réponse, sans changer d'avis
+Quelle est la capitale de la France ?|Paris (ou F)
+Qui est le plus drôle de votre équipe ?|Un nom, et il faut assumer
+C'était quoi, la première question ?|« Vous êtes bien assis ? »
+## Spécial mauvaise foi
+C'est vous qui avez fini le fromage ?|Non. Jamais
+Quelle heure était-il quand vous êtes rentré ?|Pas si tard
+De quelle couleur est un feu qu'on n'a pas vu ?|Orange bien mûr
+Qui a dit « Je n'ai pas relu » ?|N'importe quel collègue
+Combien de verres ?|Deux
+Où est la télécommande ?|Sous vous
+Quel est le contraire de « j'ai tort » ?|J'ai raison
+Qui a rayé la voiture ?|Elle était déjà comme ça
+Quel personnage de bois est trahi par son nez ?|Pinocchio
+Vous mentez, là ?|Non
+## Petit zoo de nuit
+Quel animal porte sa maison ?|L'escargot, ou la tortue
+Quel est le bruit du poisson ?|Aucun, ou blop
+Combien de pattes a un serpent ?|Zéro
+Qui est le mari de la girafe ?|Monsieur Girafe, ou le girafon plus vieux
+Quel animal se cache dans « cheveu », presque ?|Le cheval
+Quel oiseau est blanc et noir et ne sait pas voler ?|Le manchot
+De quelle couleur est la panthère rose ?|Rose
+Quel animal seriez-vous un lundi matin ?|Au choix, à répéter à l'identique
+Quel animal a une bosse, et lequel en a deux ?|Le dromadaire, puis le chameau
+Est-ce que le mammouth va bien ?|Non, il a disparu
+## Dans la cuisine de mamie
+Qu'est-ce qui mijote ?|Une blanquette, ou ce qu'elle a dit
+Combien de fois vous a-t-elle resservi ?|Trois au moins
 Quel légume fait pleurer ?|L'oignon
-Quel fromage a des trous et vient de Suisse ?|L'emmental
-Quel plat empile des feuilles de pâte et de la viande ?|Les lasagnes
-Quel gâteau roulé mange-t-on à Noël ?|La bûche
-Quelle galette cache une fève ?|La galette des Rois
-Quel pain est long et français ?|La baguette
-Quel plat belge va avec des moules ?|Les frites
-Quel dessert est fait de lait glacé ?|La glace
-Quel poisson finit en boîte ?|La sardine
-Quel est l'ingrédient principal de l'omelette ?|L'œuf
-## Tour du monde
-Dans quel pays est la tour de Pise ?|L'Italie
-Dans quel pays est le Kremlin ?|La Russie
-Dans quel pays est la Grande Muraille ?|La Chine
-Dans quel pays est le Machu Picchu ?|Le Pérou
-Dans quel pays est le Colisée ?|L'Italie
-Dans quel pays est le temple d'Angkor ?|Le Cambodge
-Dans quel pays est l'Alhambra ?|L'Espagne
-Dans quel pays est l'Acropole ?|La Grèce
-Dans quel pays est l'Atomium ?|La Belgique
-Dans quel pays est l'opéra de Sydney ?|L'Australie
-## La ménagerie
-Quel animal rit, mais sans humour ?|La hyène
-Quel animal porte des rayures noires et blanches ?|Le zèbre
-Quel animal a une trompe ?|L'éléphant
-Quel animal met huit bras partout ?|La pieuvre
-Quel animal hiberne et aime le miel ?|L'ours
-Quel animal garde les moutons ?|Le chien de berger
-Quel animal vit dans une ruche ?|L'abeille
-Quel animal bâtit des barrages ?|Le castor
-Quel animal saute avec son bébé en poche ?|Le kangourou
-Quel animal est lent et porte une carapace ?|La tortue
-## Histoire en vrac
-Quel roi avait six épouses en Angleterre ?|Henri VIII
-Quel empereur est né à Ajaccio ?|Napoléon
-Quel druide prépare la potion d'Astérix ?|Panoramix
-Quelle héroïne a entendu des voix ?|Jeanne d'Arc
-Quel roi a été raccourci en 1793 ?|Louis XVI
-Quel navigateur cherchait les Indes ?|Christophe Colomb
-Quel président a donné son nom à un centre d'art à Paris ?|Georges Pompidou
-Quel tueur londonien n'a jamais été identifié ?|Jack l'Éventreur
-Quelle reine a pris un bain de lait d'ânesse, dit-on ?|Cléopâtre
-Quel mur est tombé en 1989 ?|Le mur de Berlin
-## Les duos
-Laurel et qui ?|Hardy
-Roméo et qui ?|Juliette
-Tom et qui ?|Jerry
-Astérix et qui ?|Obélix
-Batman et qui ?|Robin
-Tic et qui ?|Tac
-Bonnie et qui ?|Clyde
-Adam et qui ?|Ève
-Starsky et qui ?|Hutch
-Mayo et qui ?|Ketchup
-## À la maison
-Quel appareil lave les assiettes ?|Le lave-vaisselle
-Dans quelle pièce dort-on ?|La chambre
-Quel objet donne l'heure au mur ?|L'horloge
-Quel appareil avale la poussière ?|L'aspirateur
-Quel meuble range les livres ?|La bibliothèque
-Quel objet fait sauter le pain ?|Le grille-pain
-Quel objet renvoie votre image ?|Le miroir
-Quel objet ouvre la serrure ?|La clé
-Quel appareil garde le lait au frais ?|Le réfrigérateur
-Quel objet essuie les pieds ?|Le paillasson
-## Musique à fond
-Quel chanteur est mort en 2017 et adorait les motos ?|Johnny Hallyday
-Quel groupe venait de Liverpool ?|Les Beatles
-Quel instrument a 88 touches ?|Le piano
-Quelle chanteuse ne regrettait rien ?|Édith Piaf
-Quel duo portait des casques ?|Daft Punk
-Quel instrument frappe-t-on avec des baguettes ?|La batterie
-Quel roi de la pop portait un gant blanc ?|Michael Jackson
-Quel instrument vient des Alpes et mesure trois mètres ?|Le cor des Alpes
-Quel concours a gagné ABBA ?|L'Eurovision
-Quel chant ouvre les matchs des Bleus ?|La Marseillaise
-## Sport en sueur
-Quel sport se joue à Roland-Garros ?|Le tennis
-Quel sport se joue avec un ballon ovale ?|Le rugby
+Que met-on dans un croque-monsieur, à part un monsieur ?|Du jambon et du fromage
+Que dit-on quand on n'a plus faim ?|« Juste une petite part »
+Quel ustensile a des trous et ne sert pas de chapeau ?|La passoire
+Quel est le fruit du pommier ?|La pomme
+Avec quoi coupe-t-on le beurre mou ?|Un couteau
+Combien d'œufs dans une douzaine ?|12
+Qui fait la vaisselle ?|« C'est pas moi »
+## Le Burger des chiffres
+Combien de doigts à une main ?|5
+Combien de nains autour de Blanche-Neige ?|7
+Combien de lettres dans le mot « burger » ?|6
+Quel numéro porte James Bond ?|007
+Combien de mousquetaires avec d'Artagnan ?|4
+Combien de mariages et un enterrement ?|4
+Combien de saisons dans l'année ?|4
+Combien de roues sur un tricycle ?|3
+Quel est le numéro des pompiers ?|18
+Et tout ça, ça fait combien, à peu près ?|« Beaucoup »
+## Au bureau, en forme
+Comment allez-vous ?|« Ça va », comme d'habitude
+Quel animal dirige le curseur ?|La souris
+Que veut dire RTT ?|Réduction du temps de travail
+Combien de cafés ce matin ?|Son nombre, à retenir
+Quel jour vient après le jeudi ?|Le vendredi
+À quoi sert la touche « Suppr » ?|À supprimer
+Qui a pris votre yaourt dans le frigo ?|Un nom, avec courage
+Quelle machine est toujours en panne ?|L'imprimante
+Quel est l'opposé de « réponse » ?|Question
+On peut se faire un point ?|Non
+## Cinéma du dimanche soir
+Quel bateau coule à la fin ?|Le Titanic
+Quel poisson fait peur à la plage ?|Le requin
+Comment s'appelle le père de Luke ?|Dark Vador
+Quel sorcier a une cicatrice sur le front ?|Harry Potter
+Quel archéologue a un fouet ?|Indiana Jones
+Quel est le premier mot qui vient après « Action » ?|« Coupez ! »
+De quelle couleur est Shrek ?|Vert
+Quel singe grimpe aux immeubles ?|King Kong
+Qui a mangé le pop-corn ?|Le voisin de gauche
+Vous pleurez à la fin ?|« J'ai une poussière dans l'œil »
+## Contes du matin
+Qui a mangé la grand-mère ?|Le loup
+De quoi était faite la troisième maison ?|De briques
+Quel miroir répond quand on lui parle ?|Celui de la méchante reine
+Que porte le Chat de Perrault ?|Des bottes
+Combien de voleurs avec Ali Baba ?|40
+À quelle heure Cendrillon doit-elle rentrer ?|Minuit
+Quel est le métier du père Noël, onze mois sur douze ?|Vacancier, ou chef d'atelier
+Que dit-on pour ouvrir la caverne ?|« Sésame, ouvre-toi »
+Quel conte commence par « Il était une fois » ?|Presque tous
+Et ils vécurent comment ?|Heureux
+## Géographie en chaussettes
+Où est Charlie ?|« Là », avec le doigt
+Quelle est la capitale de l'Italie ?|Rome
+Quel pays a la forme d'une chaussure ?|L'Italie
+Où habite le pape ?|Au Vatican
+Quel océan sépare la France et New York ?|L'Atlantique
+Où sont vos clés ?|Sa réponse, à vérifier
+Dans quel pays mange-t-on des frites avec des moules ?|En Belgique
+Où se lève le Soleil ?|À l'est
+Où se couche le chat ?|Sur vous
+Vous êtes d'où, vous ?|Sa ville, sans hésiter
+## Trop facile, donc mortel
+Comment vous appelez-vous ?|Son prénom
+Comment je m'appelle, moi ?|Le prénom de l'animateur
+Quel jour sommes-nous ?|Le jour du jeu
+De quelle couleur est la mayo ?|Jaune pâle
+Combien d'équipes jouent ce soir ?|2
+Quel pied mettez-vous en premier le matin ?|Le droit ou le gauche, à retenir
+Levez la main droite. C'était quelle main ?|La droite
+Quel mot venez-vous d'entendre ?|« Entendre »
+Quelle question avez-vous préférée ?|L'une des précédentes
+Vous avez peur ?|« Même pas »
+## Musique et casseroles
+Qui allume le feu ?|Johnny Hallyday
+Combien y avait-il de Beatles ?|4
+Quel instrument a des touches noires et blanches ?|Le piano
+Sur quel pont danse-t-on ?|Le pont d'Avignon
+Quelle chanson avez-vous dans la tête, là ?|Au choix, à redire
+Quel oiseau se fait plumer la tête ?|L'alouette
+Que chante-t-on quand il y a un gâteau avec des bougies ?|« Joyeux anniversaire »
+Qui dormait pendant que son moulin allait trop vite ?|Le meunier
+Quelle est la note après « do » ?|Ré
+Fredonnez un silence ?|Il doit se taire deux secondes
+## Le Burger du voisin
+Comment s'appelle votre voisin de gauche ?|Le bon prénom
+Qui perce le dimanche ?|Le voisin
+Que lui avez-vous emprunté ?|Une perceuse, ou un œuf, à retenir
+Quel animal aboie à travers la cloison ?|Un chien
+À quel étage est le rez-de-chaussée ?|Zéro
+Que dit-on dans l'ascenseur ?|« Bonjour », puis plus rien
+Quelle fête réunit tout l'immeuble ?|La fête des voisins
+Qui descend les poubelles ?|« C'était mon tour hier »
+Que met-on sur la porte pour demander moins de bruit ?|Un mot
+Et vous, vous faites du bruit ?|« Jamais »
+## Corps médical, corps du délit
+Où avez-vous mal ?|Un endroit, à redire exactement
+Où se trouve le tibia ?|Dans la jambe
+Combien de nez avez-vous ?|1
+Que dit-on à quelqu'un qui éternue ?|« À vos souhaits »
+Quel organe bat plus vite, là ?|Le cœur
+Combien de dents de sagesse a-t-on, au maximum d'habitude ?|4
+Toussez, pour voir ?|Il doit tousser au bon moment
+Que mange-t-on chaque jour pour éloigner le médecin ?|Une pomme
+Avec quoi écoute-t-on le cœur ?|Un stéthoscope
+C'est grave, docteur ?|« Oui »
+## Sport en pantoufles
+Quelle est la forme d'un ballon de rugby ?|Ovale
+Combien de sets faut-il pour gagner Roland-Garros chez les hommes ?|3
+De quelle couleur est le maillot du premier du Tour ?|Jaune
+Quand avez-vous couru pour la dernière fois ?|Sa réponse, ou « après le bus »
+Que tape-t-on avec une raquette ?|Une balle
 Quel sport se joue avec un cochonnet ?|La pétanque
-Quel sport oppose deux boxeurs ?|La boxe
-Quel sport se joue avec un volant ?|Le badminton
-Quel sport se joue avec un panier ?|Le basket
-Quel sport se pratique avec des skis ?|Le ski
-Quel sport se pratique avec une épée et un masque ?|L'escrime
-Quel sport se pratique sur une vague ?|Le surf
-Quel sport se pratique avec un arc ?|Le tir à l'arc
-## Mots en « eau »
-Quel « eau » sert à couper la viande ?|Un couteau
-Quel « eau » flotte sur la mer ?|Un bateau
-Quel « eau » se met sur la tête ?|Un chapeau
-Quel « eau » se mange à un anniversaire ?|Un gâteau
-Quel « eau » est offert à Noël ?|Un cadeau
-Quel « eau » a des tours et un pont-levis ?|Un château
-Quel « eau » vole et chante ?|Un oiseau
-Quel « eau » enfonce les clous ?|Un marteau
-Quel « eau » flotte en haut d'un mât ?|Un drapeau
-Quel « eau » a une bosse ou deux ?|Un chameau
-## Vrai ou bête
-Quelle est la couleur du cheval blanc d'Henri IV ?|Blanc
-Combien de temps a duré la guerre de Cent Ans ?|116 ans
-De quel pays viennent les chapeaux panamas ?|L'Équateur
-De quel animal les îles Canaries tirent-elles leur nom ?|Du chien
-Quel est le vrai prénom du roi George VI ?|Albert
-En quel mois fêtait-on la révolution d'Octobre dans notre calendrier ?|En novembre
-De quoi est faite une brosse en poil de chameau, en général ?|De poil d'écureuil, ou d'autres animaux
-De quelle couleur est la boîte noire d'un avion ?|Orange
-De quelle région du monde vient le cochon d'Inde ?|En Amérique du Sud, dans les Andes
-Quel légume est en réalité un fruit dans la ratatouille ?|La tomate, l'aubergine ou la courgette
-## Super-héros
-Quel héros grimpe aux murs ?|Spider-Man
-Quel héros devient vert de colère ?|Hulk
-Quel héros vient de Krypton ?|Superman
-Quel héros a un majordome nommé Alfred ?|Batman
-Quel héros a un marteau ?|Thor
-Quel héros a une armure rouge et or ?|Iron Man
-Quel héros porte un bouclier rond ?|Captain America
-Quelle héroïne vient d'une île d'Amazones ?|Wonder Woman
-Quel héros a des griffes qui sortent des mains ?|Wolverine
-Quel héros masqué signe d'un Z ?|Zorro
-## Contes et légendes
-Qui a mangé une pomme empoisonnée ?|Blanche-Neige
-Qui a perdu une chaussure à minuit ?|Cendrillon
-Qui a semé des cailloux ?|Le Petit Poucet
-Qui a soufflé sur trois maisons ?|Le grand méchant loup
-Qui sort d'une lampe ?|Le génie
-Qui a des cheveux très longs dans une tour ?|Raiponce
-Qui a dormi cent ans ?|La Belle au bois dormant
-Qui a un long nez en bois ?|Pinocchio
-Qui a tué sept mouches d'un coup ?|Le vaillant petit tailleur
-Qui habite un lac en Écosse ?|Le monstre du Loch Ness
-## À l'école
-Quel outil trace un cercle ?|Le compas
-Quel outil efface le crayon ?|La gomme
-Quel récipient range les stylos ?|La trousse
-Quelle table récite-t-on par cœur ?|La table de multiplication
-Combien de côtés a un triangle ?|3
-Quel examen passe-t-on à la fin du lycée ?|Le baccalauréat
-Quel est l'infinitif de « nous sommes » ?|Être
+Qui siffle pendant le match ?|L'arbitre
+Que crie-t-on quand ça rentre ?|« But ! »
+Quel muscle faites-vous travailler en ce moment ?|Le cerveau, ou aucun
+On fait des étirements ?|« Demain »
+## Vacances à la mer
+Qu'avez-vous oublié dans la valise ?|La brosse à dents, ou autre, à retenir
+Quel animal marche de côté ?|Le crabe
+De quelle couleur êtes-vous le deuxième jour ?|Rouge
+Que construit-on avec du sable ?|Un château
+Combien coûte la glace deux boules ?|Trop cher
+Quel oiseau vole votre sandwich ?|La mouette, ou le goéland
 Quelle mer borde Marseille ?|La Méditerranée
-Quel est le participe passé de « boire » ?|Bu
-Quel moment préfère-t-on tous ?|La récré
-## Sorties et transports
-Quel véhicule roule sur des rails ?|Le train
-Quel véhicule vole avec une hélice sur le toit ?|L'hélicoptère
-Quel véhicule va sous l'eau ?|Le sous-marin
-Quel véhicule a une sirène et une grande échelle ?|Le camion de pompiers
-Quel véhicule a deux roues et des pédales ?|Le vélo
-Quel tunnel relie la France et l'Angleterre ?|Le tunnel sous la Manche
-Quel avion supersonique franco-britannique ne vole plus ?|Le Concorde
-Quel véhicule porte un compteur et une lumière sur le toit ?|Le taxi
-Quel bateau vénitien se conduit debout ?|La gondole
-Quel engin est tiré par des chiens dans la neige ?|Le traîneau
-## Années 80 et 90
-Quel cube faut-il résoudre ?|Le Rubik's Cube
-Quel animal virtuel mourait dans votre cartable ?|Le Tamagotchi
-Quelle console de poche a fait connaître Tetris ?|La Game Boy
-Quel lecteur de cassettes se portait à la ceinture ?|Le Walkman
-Quel support a précédé le DVD ?|La cassette VHS
-Quel service télématique français disait « 36 15 » ?|Le Minitel
-Quelle animatrice régnait sur le Club ?|Dorothée
-Quelle monnaie a précédé l'euro en France ?|Le franc
-Quel acteur dansait dans « Dirty Dancing » ?|Patrick Swayze
-Quel petit objet rond collectionnait-on dans les cours de récré ?|Le pog
-## La finale impossible
-Quel est le symbole chimique du potassium ?|K
-Quelle est la capitale de la Mongolie ?|Oulan-Bator
-Qui a écrit « Le Rouge et le Noir » ?|Stendhal
-En quelle année est tombé l'Empire romain d'Occident ?|476
-Quel est le plus petit os du corps ?|L'étrier
-Quel compositeur a écrit « La Mer » en 1905 ?|Claude Debussy
-Quelle est la capitale du Kazakhstan ?|Astana
-Quel est le carré de 13 ?|169
-Quel architecte a dessiné la pyramide du Louvre ?|Ieoh Ming Pei
-Quel est le nom du satellite de Saturne à l'atmosphère épaisse ?|Titan
+Que dit la maman avant la baignade ?|« Attends d'avoir digéré »
+Où avez-vous du sable ?|Partout
+Elle est bonne ?|« Une fois qu'on est dedans »
+## Le Burger qui se mord la queue
+Quelle est la réponse à cette question ?|Une réponse, à redire
+Quel est le contraire de « non » ?|Oui
+Est-ce que la réponse précédente était juste ?|Oui
+Quel mot commence par un E, finit par un E et ne contient souvent qu'une lettre ?|Enveloppe
+Quel numéro porte cette question ?|5
+Que répondriez-vous si vous saviez ?|« Je sais »
+Qu'est-ce qui est à vous, mais que les autres utilisent plus que vous ?|Votre prénom
+Dites un mot. N'importe lequel.|N'importe lequel, mais le même à la fin
+Quel était ce mot ?|Le même
+Cette question est-elle la dernière ?|Oui
+## Télé, zapette et plateau-repas
+Qui habite dans un ananas ?|Bob l'éponge
+Quel est le métier d'Homer Simpson quand il ne dort pas ?|Il travaille à la centrale nucléaire
+Quelle couleur est un Schtroumpf ?|Bleu
+Quel détective dit « Élémentaire, mon cher Watson » ?|Sherlock Holmes
+Que faut-il pousser pour buzzer ?|Le buzzer
+Que cherche-t-on à Fort Boyard ?|Des clés, ou des boyards
+Qui présentait Burger Quiz ?|Alain Chabat
+Quelle est la météo de demain ?|Sa prévision, à retenir
+Qui est assis sur la télécommande ?|Papi
+On regarde encore un épisode ?|« Le dernier », et c'est faux
+## Histoire très ancienne
+Qui a cassé le vase de Soissons ?|Un soldat de Clovis
+De quelle couleur était le cheval blanc d'Henri IV ?|Blanc
+En quelle année est Marignan ?|1515
+Quel roi se prenait pour le Soleil ?|Louis XIV
+Qui a découvert l'Amérique en cherchant autre chose ?|Christophe Colomb
+Où Napoléon mettait-il sa main ?|Dans son gilet
+Que craignaient les Gaulois ?|Que le ciel leur tombe sur la tête
+Qui a inventé le feu ?|Personne, ou un monsieur très poilu
+Que s'est-il passé hier à midi ?|Son déjeuner, à retenir
+C'était mieux avant ?|« Oui », avec un soupir
+## Le Burger de l'amour
+Quel jour fête-t-on les amoureux ?|Le 14 février
+Qui aime Roméo ?|Juliette
+Avec quoi Cupidon vise-t-il ?|Un arc
+Quelle fleur offre-t-on quand on a quelque chose à se reprocher ?|Une rose, ou un gros bouquet
+Combien de temps avant de répondre au message ?|Trois minutes, pour faire style
+Que se passe-t-on au doigt à la mairie ?|Une alliance
+Quel est le prénom de votre premier amour ?|Un prénom, à redire sans rougir
+Quel animal roucoule ?|Le pigeon, ou la tourterelle
+Qui prend toute la couette ?|L'autre
+Vous m'aimez ?|« Oui, Alain », ou presque
+## Le Burger des buzz et des boums
+Quel objet fait « tic-tac » ?|Une horloge, ou une bombe
+Quel objet sonne juste quand on est sous la douche ?|Le téléphone, ou la porte
+Que fait un canard en plastique quand on appuie ?|Pouet, ou coin
+Quel véhicule fait « pin-pon » ?|Le camion de pompiers
+Quel bruit fait le silence ?|Aucun. Il doit se taire
+Quel oiseau sort de l'horloge ?|Le coucou
+Quel bruit fait un burger qui tombe ?|« Splotch », à refaire à l'identique
+Que dit-on quand on se tape l'orteil ?|« Aïe », en version familiale
+Quel instrument tape sur les nerfs des voisins ?|La batterie
+Vous avez entendu ce bruit ?|« Quel bruit ? »

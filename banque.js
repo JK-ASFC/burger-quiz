@@ -65,6 +65,27 @@ const BQ_BANK = (() => {
     return chosen;
   }
 
+  // Sel ou Poivre : la suite d'une même série (même couple de choix), ou une nouvelle série.
+  function pickSerie(n, wanted = [], used = new Set(), theme = '') {
+    const free = all('S').filter(q => !used.has(q.id));
+    let serie = theme ? free.filter(q => q.theme === theme) : [];
+    if (!serie.length) {
+      const first = pick('S', 1, wanted, new Set(used))[0];
+      serie = first ? free.filter(q => q.theme === first.theme) : [];
+    }
+    serie = serie.slice(0, n);
+    serie.forEach(q => used.add(q.id));
+    return serie;
+  }
+
+  // Comme dans l'émission : deux menus à thème, et un troisième au titre à rallonge.
+  function pickMenus(wanted = [], used = new Set()) {
+    const others = keep => new Set([...used, ...all('L').filter(q => !!q.data.rallonge !== keep).map(q => q.id)]);
+    const qs = [...pick('L', 2, wanted, others(false)), ...pick('L', 1, [], others(true))];
+    qs.forEach(q => used.add(q.id));
+    return qs;
+  }
+
   const clone = o => JSON.parse(JSON.stringify(o));
 
   // Convertit des exemples en données de slide. Un slide « L » prend 3 menus, un slide « C » 2 candidats.
@@ -113,6 +134,6 @@ const BQ_BANK = (() => {
     }
   }
 
-  return { load, all, put, drop, customs, markSynced, mergeRemote, hiddenCount, isBuiltin, pick, shuffle, clone,
+  return { load, all, put, drop, customs, markSynced, mergeRemote, hiddenCount, isBuiltin, pick, pickSerie, pickMenus, shuffle, clone,
            toSlideData, perSlide, bdmThemes, toBdmQuestions, label, get univers() { return univers; } };
 })();

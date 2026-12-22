@@ -1,20 +1,20 @@
 /* Outils de création de l'administration. S'appuie sur les fonctions de admin.html. */
 const $ = id => document.getElementById(id);
 const ORDER = ['C', 'T', 'N', 'S', 'I', 'M', 'L', 'A', 'B', 'G'];
-const COUNT_LABELS = { C: 'Candidats (2 par slide)', T: 'Toss', N: 'Nuggets', S: 'Sel ou Poivre', I: 'Images', M: 'Menus (une question)',
+const COUNT_LABELS = { C: 'Candidats (2 par slide)', T: 'Toss', N: 'Nuggets', S: 'Sel ou Poivre', I: 'Images', M: 'Menus express (une question)',
                        L: 'Choix de 3 menus', A: 'Additions', B: 'Burger de la mort', G: 'Cadeau' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ERR = '#CC0000', OK = '#059669';
 
 const expand = o => ORDER.flatMap(t => Array(o[t] || 0).fill(t));
 const TEMPLATES = [
-  { id: 'full',    name: 'Émission complète', desc: 'Toutes les épreuves, dans l\'ordre de l\'émission', seq: expand({ C: 1, T: 1, N: 8, S: 10, L: 2, A: 10, B: 1, G: 1 }) },
+  { id: 'full',    name: 'Émission complète', desc: 'Toutes les épreuves, dans l\'ordre de l\'émission', seq: expand({ C: 1, T: 1, N: 8, S: 8, L: 2, A: 10, B: 1, G: 1 }) },
   { id: 'short',   name: 'Partie rapide',     desc: 'Un peu de tout, pour un apéro',       seq: expand({ T: 1, N: 4, S: 4, L: 1, A: 4, B: 1, G: 1 }) },
-  { id: 'family',  name: 'En famille',        desc: 'Animaux, contes et cuisine, avec des images', seq: expand({ C: 1, T: 1, N: 5, S: 6, I: 5, L: 1, A: 5, B: 1, G: 1 }),
+  { id: 'family',  name: 'En famille',        desc: 'Animaux, contes et cuisine, avec des images', seq: expand({ C: 1, T: 1, N: 6, S: 8, I: 5, L: 1, A: 5, B: 1, G: 1 }),
     univers: ['Animaux et nature', 'Cuisine', 'Langue et contes', 'Humour et divers'] },
-  { id: 'pop',     name: 'Spécial pop culture', desc: 'Cinéma, musique et télé',            seq: expand({ C: 1, T: 1, N: 8, S: 6, I: 4, L: 1, A: 8, B: 1, G: 1 }),
+  { id: 'pop',     name: 'Spécial pop culture', desc: 'Cinéma, musique et télé',            seq: expand({ C: 1, T: 1, N: 8, S: 8, I: 4, L: 1, A: 8, B: 1, G: 1 }),
     univers: ['Cinéma', 'Musique', 'Télé et pop culture'] },
-  { id: 'brain',   name: 'Culture générale',  desc: 'Histoire, géographie et sciences',     seq: expand({ N: 10, S: 10, I: 5, L: 2, A: 10, B: 1 }),
+  { id: 'brain',   name: 'Culture générale',  desc: 'Histoire, géographie et sciences',     seq: expand({ N: 10, S: 8, I: 5, L: 2, A: 10, B: 1 }),
     univers: ['Histoire', 'Géographie', 'Sciences'] },
   { id: 'images',  name: 'Tout en images',    desc: 'Emojis, drapeaux et silhouettes',      seq: expand({ T: 1, I: 20, B: 1, G: 1 }) },
 ];
@@ -38,7 +38,7 @@ $('more-btn').onclick = e => { e.stopPropagation(); $('more-menu').classList.tog
 document.addEventListener('click', () => $('more-menu').classList.remove('open'));
 
 /* ─── Composer une partie ───────────────────────────────────────────── */
-const comp = { tpl: '', univers: [], draft: [], bdmTheme: '', bdm: [], jingles: true, used: new Set() };
+const comp = { tpl: '', univers: [], draft: [], bdmTheme: '', bdm: [], jingles: true, used: new Set(), serie: '' };
 
 function myTemplates()      { try { return JSON.parse(localStorage.bq_templates || '[]'); } catch (_) { return []; } }
 function saveMyTemplates(l) { localStorage.bq_templates = JSON.stringify(l); }
@@ -50,7 +50,24 @@ async function openComposer() {
   openModal('composer-modal');
 }
 
-function drawOne(type) { return { type, qs: BQ_BANK.pick(type, BQ_BANK.perSlide(type), comp.univers, comp.used) }; }
+function drawOne(type) {
+  let qs;
+  if (type === 'S') qs = BQ_BANK.pickSerie(1, comp.univers, comp.used, comp.serie);
+  else if (type === 'L') qs = BQ_BANK.pickMenus(comp.univers, comp.used);
+  else qs = BQ_BANK.pick(type, BQ_BANK.perSlide(type), comp.univers, comp.used);
+  if (type === 'S') comp.serie = qs[0]?.theme || '';
+  return { type, qs };
+}
+// Les affirmations d'un même couple se jouent à la suite : on change donc toute la série.
+function swapSerie(theme) {
+  const at = comp.draft.flatMap((d, i) => d.type === 'S' && d.qs[0]?.theme === theme ? [i] : []);
+  const used = new Set([...comp.used, ...BQ_BANK.all('S').filter(q => q.theme === theme).map(q => q.id)]);
+  const qs = BQ_BANK.pickSerie(at.length, comp.univers, used);
+  if (qs.length < at.length) return false;
+  at.forEach((i, k) => { comp.draft[i] = { type: 'S', qs: [qs[k]] }; comp.used.add(qs[k].id); });
+  comp.serie = qs[0].theme;
+  return true;
+}
 function drawBdm() {
   const themes = BQ_BANK.bdmThemes();
   if (comp.bdmTheme && themes.has(comp.bdmTheme)) comp.bdm = BQ_BANK.shuffle(themes.get(comp.bdmTheme)).slice(0, 10);
@@ -63,6 +80,7 @@ function applyTemplate(t) {
 }
 function redraw(seq = comp.draft.map(d => d.type)) {
   comp.used = new Set();
+  comp.serie = '';
   comp.draft = seq.filter(t => ORDER.includes(t)).map(t => t === 'B' ? { type: 'B', qs: [] } : drawOne(t));
   drawBdm();
   renderComposer();
@@ -140,6 +158,9 @@ $('cmp-preview').onclick = e => {
   if (s) {
     const i = +s.dataset.swap, type = comp.draft[i].type;
     if (type === 'B') drawBdm();
+    else if (type === 'S') {
+      if (!swapSerie(comp.draft[i].qs[0].theme)) toast('Plus d\'autre série assez longue ici.', ERR);
+    }
     else {
       const next = drawOne(type);
       if (next.qs.length < BQ_BANK.perSlide(type)) { toast('Plus d\'autre exemple disponible ici.', ERR); return; }
@@ -202,7 +223,7 @@ async function saveAsTemplate() {
 /* ─── Banque ────────────────────────────────────────────────────────── */
 const bank = { type: 'N', mode: 'add', sel: new Set(), onPick: null };
 const BANK_TYPES = ['N', 'S', 'I', 'M', 'L', 'A', 'B', 'T', 'C', 'G'];
-const BANK_NAMES = { L: 'Menus à 3 questions', M: 'Menus', B: 'Burger de la mort', I: 'Images' };
+const BANK_NAMES = { L: 'Menus à 5 questions', M: 'Menus express', B: 'Burger de la mort', I: 'Images' };
 
 async function openBank(type = 'N', onPick = null) {
   if (!await bankReady()) return;
@@ -278,6 +299,13 @@ async function restoreHidden() {
 }
 function bankRandom() {
   const pool = bankMatches().filter(q => !bank.sel.has(q.id));
+  if (bank.type === 'S' || bank.type === 'L') {
+    // Une série entière pour Sel ou Poivre ; deux menus à thème et un à rallonge pour les menus.
+    const out = new Set(BQ_BANK.all(bank.type).filter(q => !pool.includes(q)).map(q => q.id));
+    (bank.type === 'S' ? BQ_BANK.pickSerie(Infinity, [], out) : BQ_BANK.pickMenus([], out)).forEach(q => bank.sel.add(q.id));
+    renderBank();
+    return;
+  }
   BQ_BANK.shuffle(pool).slice(0, bank.type === 'B' ? 10 : 5).forEach(q => bank.sel.add(q.id));
   renderBank();
 }
