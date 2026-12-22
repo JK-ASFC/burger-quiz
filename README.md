@@ -4,6 +4,7 @@ Animation de quiz sur ordinateur ou télévision, inspirée de l'émission Burge
 
 - `index.html` : accueil, `burgerquizz.html` + `fonctions.js` : le jeu
 - `admin.html` + `admin-plus.js` : préparation des parties
+- `buzzer.html` : buzzer des candidats, `regie.html` : télécommande du meneur, `telephones.js` + `direct.js` : liaison avec l'écran (Supabase Realtime, rien n'est stocké)
 - `fiche.html` : réponses pour l'animateur, à imprimer
 - `banque/*.txt` : les exemples, 200 au moins par épreuve
 - `supabase/schema.sql` : tables et droits d'accès
@@ -27,4 +28,4 @@ values (encode(extensions.digest(upper('VOTRE-CODE-LONG'), 'sha256'), 'hex'));
 
 ## Crédits
 
-Conception : JK. Emojis : [Twemoji](https://github.com/jdecked/twemoji), CC BY 4.0. Drapeaux : [flag-icons](https://github.com/lipis/flag-icons), MIT. Contours de pays : Natural Earth, domaine public. Client Supabase : MIT.
+Conception : JK. Emojis : [Twemoji](https://github.com/jdecked/twemoji), CC BY 4.0. Drapeaux : [flag-icons](https://github.com/lipis/flag-icons), MIT. Contours de pays : Natural Earth, domaine public. Client Supabase et [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) : MIT.

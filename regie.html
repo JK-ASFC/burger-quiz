@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111111">
+<title>Régie, Burger Quiz</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: #111; color: #eee; font-family: system-ui, sans-serif; }
+  body { padding: max(10px, env(safe-area-inset-top)) 12px 100px; max-width: 640px; margin: auto; touch-action: manipulation; }
+  [hidden] { display: none !important; }
+  button { border: 0; border-radius: 12px; background: #2c2c2c; color: #fff; font: 600 17px system-ui, sans-serif; padding: 14px 10px; min-height: 50px; cursor: pointer; }
+  button:active { filter: brightness(1.4); }
+  .mayo { background: #EDD400; color: #111; } .ketchup { background: #CC0000; color: #fff; }
+  .good { background: #0a8f3c; } .bad { background: #8d2020; }
+  main { display: flex; flex-direction: column; }
+  #buzz-card { order: 1; } #next, #players-card { order: 2; }
+  #buzz-card.live { order: 0; }
+  #teams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .team { border-radius: 14px; padding: 10px; text-align: center; }
+  .team b { display: inline-block; margin-left: 10px; font-size: 30px; vertical-align: middle; line-height: 1.1; }
+  .team div { display: grid; grid-template-columns: 1fr 2fr; gap: 6px; margin-top: 6px; }
+  .team button { background: rgba(0,0,0,.75); color: #fff; }
+  #amount { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
+  #amount button { padding: 8px 0; min-height: 44px; }
+  #amount .on { background: #fff; color: #111; }
+  .card { background: #1c1c1c; border-radius: 14px; padding: 14px; margin: 10px 0; }
+  #head { display: flex; justify-content: space-between; gap: 10px; color: #EDD400; font-weight: 700; }
+  #rule { color: #aaa; font-size: 15px; margin: 6px 0 0; }
+  #question { font-size: 23px; font-weight: 700; line-height: 1.3; margin: 12px 0 0; white-space: pre-line; }
+  #answer { font-size: 20px; line-height: 1.35; margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #0d3b1f; color: #b9ffd2; }
+  #extra { display: grid; gap: 8px; margin-top: 12px; }
+  #extra button { text-align: left; }
+  #extra button.on { outline: 3px solid #fff; }
+  #extra ol { margin: 0; padding-left: 26px; font-size: 17px; line-height: 1.4; }
+  #extra li span { color: #8fe5ae; display: block; }
+  #actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #next { color: #999; font-size: 15px; margin: 10px 2px; }
+  #buzz-name { font-size: 26px; font-weight: 800; border-radius: 10px; padding: 10px; text-align: center; margin-bottom: 10px; }
+  #buzz-actions { display: grid; gap: 8px; }
+  #players { display: flex; flex-wrap: wrap; gap: 6px; }
+  #players span { padding: 4px 12px; border-radius: 16px; font-size: 15px; font-weight: 600; }
+  #nav { position: fixed; left: 0; right: 0; bottom: 0; background: #111; border-top: 1px solid #333; padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
+  #nav div { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; max-width: 616px; margin: auto; }
+  #nav button:disabled { opacity: .35; }
+  #status { background: #5a3b00; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<p id="status" role="status">Connexion à l'écran de jeu…</p>
+<main id="main" hidden>
+  <div id="teams">
+    <div class="team mayo">MAYO<b id="s-mayo">0</b><div><button data-give="mayo" data-sign="-1" aria-label="Retirer à Mayo">−</button><button data-give="mayo" data-sign="1" aria-label="Donner à Mayo">+</button></div></div>
+    <div class="team ketchup">KETCHUP<b id="s-ketchup">0</b><div><button data-give="ketchup" data-sign="-1" aria-label="Retirer à Ketchup">−</button><button data-give="ketchup" data-sign="1" aria-label="Donner à Ketchup">+</button></div></div>
+  </div>
+  <div id="amount" aria-label="Nombre de miams"></div>
+  <div class="card" id="buzz-card"><div id="buzz-name"></div><div id="buzz-actions"></div></div>
+  <div class="card">
+    <div id="head"><span id="name"></span><span id="pos"></span></div>
+    <p id="rule"></p><p id="question"></p><p id="answer"></p><div id="extra"></div>
+  </div>
+  <div id="actions"></div>
+  <p id="next"></p>
+  <div class="card" id="players-card"><div id="players"></div></div>
+</main>
+<nav id="nav" hidden><div><button id="b-prev">◀ Retour</button><button id="b-next" class="good">Suivant ▶</button></div></nav>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="direct.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+if (location.hash.length > 1) localStorage.bq_regie = location.hash.slice(1);
+const secret = localStorage.bq_regie || '';
+let link = null, v = null, amount = 1, amountFor = '', shownAt = '';
+
+const send = (c, more = {}) => { navigator.vibrate?.(15); if (!link?.send('cmd', { c, ...more })) status('Connexion perdue, commande non envoyée.'); };
+const status = t => { $('status').textContent = t; $('status').hidden = !t; };
+const btn = (text, fn, cls = '') => { const b = document.createElement('button'); b.textContent = text; b.className = cls; b.onclick = fn; return b; };
+const cmd = (text, c, cls, more) => btn(text, () => send(c, more), cls);
+
+function render() {
+  if (!v) return;
+  $('main').hidden = $('nav').hidden = false;
+  const key = v.idx + v.type + (v.mode || '');
+  if (key !== amountFor) { amountFor = key; amount = v.points; }
+  $('s-mayo').textContent = v.scores.mayo; $('s-ketchup').textContent = v.scores.ketchup;
+  $('amount').replaceChildren(...[1, 2, 3, 4, 5].map(n => btn(n, () => { amount = n; render(); }, n === amount ? 'on' : '')));
+
+  const { open, winner: w, blocked } = v.buzz;
+  $('buzz-card').classList.toggle('live', !!w);
+  // Nouvelle question ou nouveau buzz : on remonte en haut de l'écran
+  const place = key + (w ? w.id : '');
+  if (place !== shownAt) { shownAt = place; scrollTo(0, 0); }
+  $('buzz-name').className = w ? w.team : '';
+  $('buzz-name').textContent = w ? w.name + ' a buzzé' : open ? (blocked.length ? 'Buzzer ouvert à l\'autre équipe' : 'Buzzers ouverts') : 'Buzzers fermés';
+  $('buzz-actions').replaceChildren(...(w ? [
+    btn(`✓ Juste, +${amount} pour ${w.team === 'mayo' ? 'Mayo' : 'Ketchup'}`, () => send('right', { n: amount }), 'good'),
+    btn(`✗ Faux, +${amount} pour l'autre équipe`, () => send('wrong', { n: amount }), 'bad'),
+    cmd('Faux, l\'autre équipe peut buzzer', 'other'),
+    cmd('Annuler et rouvrir à tous', 'open'),
+  ] : [open ? cmd('Fermer les buzzers', 'close') : cmd('Ouvrir les buzzers', 'open')]));
+
+  $('name').textContent = v.name; $('pos').textContent = v.total ? `${v.idx} / ${v.total}` : '';
+  $('rule').textContent = v.rule || ''; $('question').textContent = v.question || '';
+  $('answer').textContent = v.answer || ''; $('answer').hidden = !v.answer;
+  $('next').textContent = v.next ? 'Ensuite : ' + v.next : '';
+
+  const extra = [];
+  if (v.choices) v.choices.forEach((c, i) => extra.push(cmd(`${c.l}. ${c.t}${c.ok ? '  ✓' : ''}`, 'a' + (i + 1), (c.ok ? 'good' : '') + (v.selected === c.l ? ' on' : ''))));
+  if (v.mode === 'hub') v.menus.forEach(m => extra.push(cmd(`${m.n}. ${m.name}${m.done ? '  (joué)' : ''}`, 'a' + m.n)));
+  if (v.mode === 'recap') {
+    const ol = document.createElement('ol');
+    v.list.forEach(x => { const li = document.createElement('li'), s = document.createElement('span'); li.textContent = x.q; s.textContent = x.a; li.append(s); ol.append(li); });
+    extra.push(ol);
+  }
+  if (v.mode === 'lists') {
+    $('question').textContent = 'Quelle liste pour l\'autre équipe ?';
+    v.lists.forEach(l => extra.push(cmd(l.name, 'bdmList', '', { id: l.id })));
+  }
+  if (v.mode === 'ask') $('question').textContent = '25 miams ! Lancer le Burger de la mort ?';
+  if (v.mode === 'win') $('question').textContent = 'Le Burger de la mort est réussi !';
+  $('extra').replaceChildren(...extra);
+
+  const A = [], can = c => v.can.includes(c);
+  if (v.mode === 'ask') A.push(cmd('Oui, on y va', 'bdmYes', 'good'), cmd('Pas maintenant', 'bdmNo'));
+  else if (v.mode === 'win') A.push(cmd('Générique de fin', 'winCredits', 'good'), cmd('Autre équipe', 'winOther'), cmd('Fermer', 'winClose'));
+  else if (v.mode === 'lists') A.push(cmd('Annuler', 'bdmListNo'));
+  else {
+    if (can('reveal')) A.push(cmd(v.revealed ? 'Réponse affichée' : 'Montrer à l\'écran', 'reveal', v.revealed ? '' : 'good'));
+    if (can('hide')) A.push(cmd('Cacher la réponse', 'hide'));
+    if (can('menuExit')) A.push(cmd('Retour aux menus', 'menuExit'));
+    if (can('replay')) A.push(cmd('Relancer la vidéo', 'replay'));
+    if (can('bdmStart')) A.push(cmd('Lancer le Burger', 'bdmStart', 'good'));
+    if (v.mode === 'recap') A.push(cmd('🎉 Réussi', 'bdmWin', 'good'), cmd('✗ Raté', 'bdmFail', 'bad'));
+    if (v.mode === 'bdm' || v.mode === 'recap') A.push(cmd('Quitter le Burger', 'bdmQuit'));
+  }
+  $('actions').replaceChildren(...A);
+  const modal = ['ask', 'win', 'lists'].includes(v.mode);
+  $('b-prev').disabled = modal || !can('prev'); $('b-next').disabled = modal || !can('next');
+  $('players').replaceChildren(...(v.players.length ? v.players.map(p => { const s = document.createElement('span'); s.className = p.team; s.textContent = p.name; return s; }) : ['Aucun buzzer connecté.']));
+}
+
+document.querySelectorAll('[data-give]').forEach(b => b.onclick = () => send('points', { team: b.dataset.give, n: amount * +b.dataset.sign }));
+$('b-prev').onclick = () => send('prev');
+$('b-next').onclick = () => send('next');
+
+function hello() { link?.send(v ? 'hello' : 'refresh'); }
+if (!BQ_LIVE.enabled || !/^[0-9a-f]{32}$/.test(secret)) status('Scannez le QR code du meneur sur l\'écran de jeu (touche T).');
+else {
+  link = BQ_LIVE.join(BQ_LIVE.host(secret), { view: x => { v = x; status(''); render(); } },
+    ok => { if (ok) { status(v ? '' : 'En attente de l\'écran de jeu. S\'il est ouvert, scannez à nouveau son QR code.'); link?.send('refresh'); } else status('Connexion en cours…'); });
+  setInterval(hello, 8000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { link.send('refresh'); BQ_LIVE.stayAwake(); } });
+  document.addEventListener('click', () => BQ_LIVE.stayAwake(), { once: true });
+}
+</script>
+</body>
+</html>

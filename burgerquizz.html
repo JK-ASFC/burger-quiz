@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="telephones.css">
   <title>Burger Quiz</title>
 </head>
 <body>
@@ -159,8 +160,37 @@
   <button class="bdm-fail-close" onclick="document.getElementById('bdm-fail-overlay').style.display='none'">Annuler</button>
 </div>
 
+<!-- Téléphones : buzzers des candidats et régie du meneur -->
+<button id="tel-btn">📱 Téléphones (T)</button>
+<div id="tel-winner"><span></span><b></b></div>
+<div id="tel-panel">
+  <div class="cols">
+    <section>
+      <h2>Le meneur</h2>
+      <p>Questions, réponses et points sur votre téléphone. Ce code donne les réponses : scannez-le avant l'arrivée des candidats.</p>
+      <button id="tel-host-show">Afficher mon QR code</button>
+      <div id="tel-qr-host"></div>
+      <p id="tel-host-ok">✓ Régie connectée</p>
+    </section>
+    <section>
+      <h2>Les candidats</h2>
+      <div id="tel-qr-play"></div>
+      <p>Ou ouvrez <span id="tel-url"></span> et entrez le code</p>
+      <div id="tel-code"></div>
+    </section>
+  </div>
+  <div id="tel-players"></div>
+  <p id="tel-status" role="status"></p>
+  <div><button id="tel-close">Fermer (T)</button> <button id="tel-renew">Nouveaux codes</button></div>
+</div>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="vendor/qrcode.js"></script>
 <script src="db.js"></script>
+<script src="direct.js"></script>
 <script src="fonctions.js"></script>
+<script src="telephones.js"></script>
 <script>
   // Détection mobile
   (function() {

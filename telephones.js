@@ -1,0 +1,263 @@
+/* Écran de jeu : reçoit les buzzers des candidats et les commandes du meneur, et leur renvoie l'état de la partie. */
+(() => {
+  const $ = id => document.getElementById(id);
+  const TEAMS = { mayo: 'MAYO', ketchup: 'KETCHUP' };
+  const PLAYER_TIMEOUT = 35000, HOST_TIMEOUT = 25000;
+  const RULES = {
+    V: 'Vidéo en cours. Suivant pour continuer.',
+    N: 'Chacun son tour, pas de rapidité. 1 miam par bonne réponse.',
+    S: 'Rapidité : lisez bien les deux choix. Une erreur donne le miam à l\'autre équipe.',
+    I: 'Laissez tout le monde regarder, puis donnez la parole.',
+    M: 'L\'équipe répond ensemble. 1 miam par bonne réponse.',
+    L: 'L\'équipe choisit un menu, puis l\'autre équipe choisit parmi ceux qui restent.',
+    A: 'Faites n\'importe quoi, ils buzzent, et vous donnez les miams.',
+    B: 'Lisez les dix questions à la suite. Aucune réponse avant la fin.',
+    C: 'Présentez les candidats.', G: 'Montrez le cadeau.', T: 'Le gagnant prend la main.',
+  };
+
+  let session = null, players = new Map(), hostSeen = 0, link = null, hostLink = null, online = false;
+  let round = { open: false, winner: null, blocked: [] }, roundKey = null;
+  let askBdm = null, lastView = '', lastState = '';
+
+  const hostHere = () => Date.now() - hostSeen < HOST_TIMEOUT;
+
+  /* ── Connexion ── */
+  function start(renew = false) {
+    if (link) { link.leave(); hostLink.leave(); }
+    try { session = renew ? null : JSON.parse(localStorage.bq_session || 'null'); } catch (_) { session = null; }
+    if (!session?.code || !session?.secret) {
+      session = { code: BQ_LIVE.newCode(), secret: BQ_LIVE.newSecret() };
+      localStorage.bq_session = JSON.stringify(session);
+    }
+    players = new Map(); hostSeen = 0; lastView = lastState = '';
+    link = BQ_LIVE.join(BQ_LIVE.players(session.code), { hello: onHello, buzz: onBuzz, bye: p => { players.delete(p.id); } },
+      ok => { online = ok; lastState = ''; renderPanel(); });
+    hostLink = BQ_LIVE.join(BQ_LIVE.host(session.secret), {
+      hello: () => { const first = !hostHere(); hostSeen = Date.now(); if (first) { lastView = ''; renderPanel(); } },
+      refresh: () => { hostSeen = Date.now(); lastView = ''; },
+      cmd: c => { hostSeen = Date.now(); command(c); tick(); },
+    }, () => { lastView = ''; });
+  }
+
+  function onHello(p) {
+    if (!p.id || !TEAMS[p.team]) return;
+    const old = players.get(p.id);
+    if (!old && players.size >= 60) return;
+    const name = String(p.name || 'Sans nom').slice(0, 20);
+    players.set(p.id, { id: String(p.id), name, team: p.team, seen: Date.now() });
+    if (!old || p.fresh) lastState = '';
+    if (!old || old.name !== name || old.team !== p.team) renderPanel();
+  }
+
+  /* ── Buzzers : l'écran de jeu tranche, le premier message reçu gagne ── */
+  function onBuzz(p) {
+    onHello(p);
+    const who = players.get(p.id);
+    if (!who || !round.open || round.winner || round.blocked.includes(who.team)) return;
+    round.winner = { id: who.id, name: who.name, team: who.team };
+    round.open = false;
+    buzzSound(who.team);
+    tick();
+  }
+  const setRound = r => { round = { open: false, winner: null, blocked: [], ...r }; };
+  const autoOpen = s => !!s && (['S', 'A'].includes(s.type) || (s.type === 'T' && s.gameType === 'buzzer'));
+
+  let audio = null;
+  function buzzSound(team) {
+    try {
+      audio ||= new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume();
+      const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+      o.type = 'square';
+      o.frequency.setValueAtTime(team === 'mayo' ? 660 : 330, t);
+      o.frequency.setValueAtTime(team === 'mayo' ? 880 : 220, t + 0.15);
+      g.gain.setValueAtTime(0.25, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+      o.connect(g).connect(audio.destination);
+      o.start(t); o.stop(t + 0.6);
+    } catch (_) { /* pas de son : le nom s'affiche quand même */ }
+  }
+
+  /* ── Points ── */
+  function give(team, n) {
+    if (!TEAMS[team] || !Number.isInteger(n) || !n || Math.abs(n) > 25) return;
+    const before = state[team];
+    score(team, n);
+    const d = state[team] - before;
+    if (!d) return;
+    const el = document.createElement('div');
+    el.className = 'tel-points ' + team;
+    el.textContent = `${d > 0 ? '+' : '−'}${Math.abs(d)} ${TEAMS[team]}`;
+    document.body.append(el);
+    setTimeout(() => el.remove(), 1900);
+  }
+
+  /* ── Commandes du meneur : les mêmes touches qu'au clavier ── */
+  function key(code) {
+    const e = new Event('keyup', { bubbles: true });
+    e.keyCode = code;
+    document.body.dispatchEvent(e);
+  }
+  const KEYS = { next: 39, prev: 37, reveal: 32, hide: 48, replay: 80, menuExit: 27, a1: 49, a2: 50, a3: 51, a4: 52 };
+  const shown = id => { const d = $(id)?.style.display; return !!d && d !== 'none'; };
+
+  function command({ c, team, n, id }) {
+    if (KEYS[c]) {
+      if (c === 'menuExit' && menuActiveItem === null) return;
+      return key(KEYS[c]);
+    }
+    const w = round.winner;
+    switch (c) {
+      case 'points': return give(team, n);
+      case 'open':   return setRound({ open: true });
+      case 'close':  return setRound({});
+      case 'right':  if (w) { give(w.team, n); setRound({}); } return;
+      case 'wrong':  if (w) { give(w.team === 'mayo' ? 'ketchup' : 'mayo', n); setRound({}); } return;
+      case 'other':  if (w) setRound({ open: true, blocked: [w.team] }); return;
+      case 'bdmYes': case 'bdmNo': if (askBdm) { askBdm(c === 'bdmYes'); askBdm = null; } return;
+      case 'bdmStart':   if (!inBDMMode) lancerBurgerDeLaMort(); return;
+      case 'bdmWin':     if (inBDMMode) bdmSuccess(); return;
+      case 'bdmFail':    if (inBDMMode) bdmFail(); return;
+      case 'bdmQuit':    if (inBDMMode) exitBDM(); return;
+      case 'bdmList':    if (shown('bdm-fail-overlay') && bdmLists().some(l => l.id === id)) bdmStartOtherList(id); return;
+      case 'bdmListNo':  $('bdm-fail-overlay').style.display = 'none'; return;
+      case 'winCredits': if (shown('bdm-win-overlay')) bdmWinGenerique(); return;
+      case 'winOther':   if (shown('bdm-win-overlay')) bdmWinRetourBDM(); return;
+      case 'winClose':   if (shown('bdm-win-overlay')) exitBDMWin(); return;
+    }
+  }
+
+  // À 25 miams, la question s'affiche sur le téléphone du meneur ; sans lui, à l'écran comme avant.
+  window.BQ_ASK_BDM = () => hostHere() ? new Promise(r => { askBdm = r; tick(); }) : confirm('Lancer le Burger de la Mort ?');
+
+  /* ── Ce que voit le meneur ── */
+  const bdmLists = () => {
+    try { return JSON.parse(localStorage.bq_bdm_lists || '[]').filter(l => (l.questions || []).some(q => (q.text || '').trim())); }
+    catch (_) { return []; }
+  };
+  const NAMES = { V: 'Vidéo', N: 'Nuggets', S: 'Sel ou Poivre', I: 'Image', M: 'Menu', L: 'Menus', A: 'Addition',
+                  B: 'Burger de la mort', C: 'Candidats', G: 'Cadeau', T: 'Toss' };
+  function headline(s) {
+    if (!s) return '';
+    const t = { L: [s.item1, s.item2, s.item3].filter(Boolean).join(' / '), C: [s.cand1Name, s.cand2Name].filter(Boolean).join(' et '),
+                A: [s.title, s.answer].filter(Boolean).join(' : '), M: [s.question, s.answer].filter(Boolean).join(' : '),
+                G: s.title, T: s.gameName, V: s.mediaName }[s.type] ?? s.question ?? '';
+    return `${NAMES[s.type] || ''}${t ? ' : ' + t : ''}`;
+  }
+
+  function view() {
+    const s = slides[state.idx] || slides[0];
+    const v = { type: s?.type || '', name: NAMES[s?.type] || 'Aucune question', idx: Math.min(state.idx, slides.length - 1) + 1, total: slides.length,
+                rule: RULES[s?.type] || '', next: headline(slides[state.idx + 1]), scores: { mayo: state.mayo, ketchup: state.ketchup },
+                question: '', answer: '', note: '', points: s?.type === 'A' ? 3 : 1, can: ['prev', 'next'],
+                buzz: round, players: [...players.values()].map(({ id, name, team }) => ({ id, name, team })) };
+    if (askBdm) return { ...v, mode: 'ask' };
+    if (goodbyeActive) return { ...v, mode: 'end', name: 'Fin', rule: '', question: 'Merci à tous, bonne nuit !', can: ['next'] };
+    if (generiqueActive) return { ...v, mode: 'end', name: 'Générique de fin', rule: '', can: ['next'] };
+    if (shown('bdm-fail-overlay')) return { ...v, mode: 'lists', lists: bdmLists().slice(0, 40).map(l => ({ id: l.id, name: l.name || 'Sans nom' })) };
+    if (shown('bdm-win-overlay')) return { ...v, mode: 'win' };
+    if (inBDMMode) {
+      const base = { ...v, name: 'Burger de la mort', rule: RULES.B, next: bdmQuestions[bdmQIdx + 1]?.text || 'Récapitulatif' };
+      if (bdmRecapActive) return { ...base, mode: 'recap', next: '', can: ['prev'], list: bdmQuestions.map(q => ({ q: q.text, a: q.answer || '' })) };
+      const q = bdmQuestions[bdmQIdx];
+      return { ...base, mode: 'bdm', idx: bdmQIdx + 1, total: bdmQuestions.length, question: q?.text || '', answer: q?.answer || '' };
+    }
+    if (!s) return v;
+    if (menuHubActive && menuActiveItem === null) {
+      return { ...v, mode: 'hub', menus: [1, 2, 3].filter(n => s['item' + n]).map(n => ({ n, name: s['item' + n], done: menuDoneSet.has(n - 1) })) };
+    }
+    if (menuActiveItem !== null) {
+      const qs = s[`item${menuActiveItem + 1}Questions`] || [], q = qs[menuQIdx];
+      return { ...v, mode: 'menu', name: s['item' + (menuActiveItem + 1)], idx: menuQIdx + 1, total: qs.length, rule: '',
+               question: q?.q || '', answer: q?.a || '', next: qs[menuQIdx + 1]?.q || 'Retour aux menus', can: ['prev', 'next', 'reveal', 'hide', 'menuExit'], revealed: menuQAnswerRevealed };
+    }
+    switch (s.type) {
+      case 'N':
+        return { ...v, question: s.question, choices: ['A', 'B', 'C', 'D'].map(l => ({ l, t: s['answer' + l] || '', ok: l === s.correctAnswer })),
+                 selected: answerState?.selected || '', revealed: !!answerState?.revealed, can: ['prev', 'next', 'reveal', 'hide'] };
+      case 'S': return { ...v, question: s.question, answer: s.answer, revealed: !!answerState?.revealed, can: ['prev', 'next', 'reveal', 'hide'] };
+      case 'M': return { ...v, question: [s.question, s.answer].filter(Boolean).join('\n'), answer: s.hostNote };
+      case 'I': return { ...v, question: s.question || s.title, answer: s.hostNote };
+      case 'A': return { ...v, question: [s.title, s.answer].filter(Boolean).join('\n'), answer: s.hostNote };
+      case 'C': return { ...v, question: [1, 2].filter(n => s[`cand${n}Name`]).map(n =>
+        [s[`cand${n}Name`], s[`cand${n}Age`] && s[`cand${n}Age`] + ' ans', s[`cand${n}Job`], TEAMS[s[`cand${n}Team`]]].filter(Boolean).join(', ')).join('\n'),
+        can: ['prev', 'next', ...(s.cand2Name && candPhase < 2 ? ['reveal'] : [])] };
+      case 'T': return { ...v, question: [s.gameName, s.instructions].filter(Boolean).join('\n'), can: ['prev', 'next', ...(s.mediaName ? ['reveal'] : [])] };
+      case 'G': return { ...v, question: [s.title, s.description].filter(Boolean).join('\n') };
+      case 'V': return { ...v, question: s.mediaName, can: ['prev', 'next', 'replay'] };
+      case 'B': return { ...v, question: 'Lancez les dix questions quand le candidat est prêt.', can: ['prev', 'next', 'bdmStart'] };
+    }
+    return { ...v, question: s.question };
+  }
+
+  /* ── Diffusion : on compare à la dernière version envoyée, clavier et téléphone restent donc d'accord ── */
+  function tick() {
+    const s = slides[state.idx], k = s ? s.id || state.idx : null;
+    if (k !== roundKey) { roundKey = k; setRound({ open: autoOpen(s) }); }
+    for (const p of players.values()) if (Date.now() - p.seen > PLAYER_TIMEOUT) { players.delete(p.id); renderPanel(); }
+    renderWinner();
+    if (!link) return;
+    const st = JSON.stringify({ open: round.open, winner: round.winner, blocked: round.blocked, mayo: state.mayo, ketchup: state.ketchup });
+    if (st !== lastState && link.send('state', JSON.parse(st))) lastState = st;
+    if (hostHere()) {
+      const vw = JSON.stringify(view());
+      if (vw !== lastView && hostLink.send('view', JSON.parse(vw))) lastView = vw;
+    }
+    const here = hostHere();
+    if (here !== tick.here) { tick.here = here; renderPanel(); }
+  }
+
+  /* ── Affichage à l'écran ── */
+  function renderWinner() {
+    const el = $('tel-winner'), w = round.winner;
+    el.className = w ? 'on ' + w.team : '';
+    if (w) { el.querySelector('b').textContent = w.name; el.querySelector('span').textContent = TEAMS[w.team]; }
+  }
+
+  function qr(text) {
+    const q = qrcode(0, 'M');
+    q.addData(text); q.make();
+    const img = new Image();
+    img.src = q.createDataURL(8, 16);
+    return img;
+  }
+  let hostQr = false;
+  function renderPanel() {
+    const here = hostHere();
+    $('tel-btn').textContent = here || players.size ? `📱 ${players.size} buzzer${players.size > 1 ? 's' : ''}${here ? ' + meneur' : ''}` : '📱 Téléphones (T)';
+    if (!$('tel-panel').classList.contains('on') || !session) return;
+    const url = page => new URL(page, location.href.split(/[?#]/)[0]).href;
+    $('tel-status').textContent = online ? '' : 'Connexion en cours. Une connexion internet est nécessaire.';
+    const play = url('buzzer.html') + '#' + session.code;
+    $('tel-qr-play').replaceChildren(qr(play));
+    $('tel-code').textContent = session.code;
+    $('tel-url').textContent = url('buzzer.html').replace(/^https?:\/\//, '');
+    if (here) hostQr = false;
+    $('tel-host-ok').style.display = here ? '' : 'none';
+    $('tel-host-show').style.display = here || hostQr ? 'none' : '';
+    $('tel-qr-host').replaceChildren(...(hostQr ? [qr(url('regie.html') + '#' + session.secret)] : []));
+    $('tel-players').replaceChildren(...[...players.values()].map(p => {
+      const e = document.createElement('span'); e.className = p.team; e.textContent = p.name; return e;
+    }));
+  }
+  function toggle(on = !$('tel-panel').classList.contains('on')) {
+    if (on && !BQ_LIVE.enabled) { alert('Les téléphones ont besoin de la base en ligne (config.js).'); return; }
+    hostQr = false;
+    $('tel-panel').classList.toggle('on', on);
+    if (on && !link) start();
+    renderPanel();
+  }
+
+  $('tel-btn').onclick = e => { e.currentTarget.blur(); toggle(); };
+  $('tel-close').onclick = () => toggle(false);
+  $('tel-host-show').onclick = () => { hostQr = true; renderPanel(); };
+  $('tel-renew').onclick = () => {
+    if (!confirm('Créer de nouveaux codes ? Tous les téléphones devront scanner à nouveau.')) return;
+    start(true); renderPanel();
+  };
+  document.body.addEventListener('keyup', e => { if (e.keyCode === 84 && !['INPUT', 'TEXTAREA'].includes(e.target.tagName)) toggle(); });
+
+  // Après un rechargement de la page, les téléphones déjà associés se reconnectent seuls.
+  if (BQ_LIVE.enabled && localStorage.bq_session) start();
+  setInterval(tick, 200);
+})();

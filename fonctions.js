@@ -77,11 +77,13 @@ function triggerVictoire(team) {
   afficherBanniereVictoire(label, team);
   startVictoryMusic();
 
-  setTimeout(() => {
+  setTimeout(async () => {
     cacherBanniereVictoire();
     arreterParticules();
     stopVictoryMusic();
-    if (confirm('Lancer le Burger de la Mort ?')) {
+    // Avec un meneur connecté par téléphone, la question lui est posée là-bas
+    const ask = window.BQ_ASK_BDM || (() => confirm('Lancer le Burger de la Mort ?'));
+    if (await ask()) {
       lancerBurgerDeLaMort();
     }
   }, 11000);
