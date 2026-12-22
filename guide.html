@@ -282,6 +282,7 @@
 
     <div class="nav-section">Administration</div>
     <a href="#admin-composer">Composer et banque</a>
+    <a href="#admin-outils">Outils de préparation</a>
     <a href="#admin-listes">Listes de slides</a>
     <a href="#admin-types">Types de slides</a>
     <a href="#admin-bdm">Burger de la Mort</a>
@@ -290,6 +291,7 @@
     <a href="#admin-ligne">Parties en ligne</a>
 
     <div class="nav-section">Jeu</div>
+    <a href="#jeu-equipes">Équipes et sauces</a>
     <a href="#jeu-telephones">Buzzers et régie</a>
     <a href="#jeu-clavier">Touches clavier</a>
     <a href="#jeu-modes">Modes de jeu</a>
@@ -328,6 +330,17 @@
       <p><strong>Ajouter à ma banque</strong>, en bas d'un slide, garde votre propre question pour les prochaines parties. Elle porte l'étiquette PERSO.</p>
       <p><strong>Plus, Garder comme modèle</strong> retient les épreuves et leur ordre. Le modèle apparaît ensuite dans « Composer ».</p>
       <p><strong>Plus, Fiche animateur</strong> ouvre toutes les réponses dans l'ordre du jeu, à imprimer. Les réponses des images, menus, additions et du Burger de la Mort ne sont données que là.</p>
+    </section>
+
+    <section id="admin-outils">
+      <h2>ADMIN — OUTILS DE PRÉPARATION</h2>
+      <p><strong>Questions déjà jouées</strong> : cet ordinateur retient ce qui a été affiché en jeu, et « Composer » l'évite. Vous pouvez tout oublier depuis la même fenêtre.</p>
+      <p><strong>↻</strong> à droite d'un slide le remplace par un autre du même type. <strong>↶ Annuler</strong> (<kbd>Ctrl</kbd> + <kbd>Z</kbd>) revient en arrière. <strong>Sélectionner</strong> permet de remplacer, déplacer, copier ou supprimer plusieurs slides à la fois.</p>
+      <p><strong>Dossiers et corbeille</strong> : cliquez sur le nom de la partie, en haut. Une partie supprimée reste 30 jours dans la corbeille.</p>
+      <p><strong>Répéter sur mon téléphone</strong> (menu Plus) : scannez le code pour lire toute la partie, noter vos vannes et remplacer des questions. L'onglet « Mes idées » garde vos questions, même hors connexion ; elles rejoignent la banque dès que l'administration est ouverte.</p>
+      <p><strong>Questions sur vos invités</strong> (menu Plus) : donnez quelques infos par personne, les questions s'écrivent toutes seules.</p>
+      <p><strong>Vérifier avant la soirée</strong> (menu Plus) : questions incomplètes, vidéos, internet, régie et son. Un contrôle rapide se fait aussi quand vous cliquez sur « Jouer ».</p>
+      <p><strong>Cartes et décorations</strong> (menu Plus) : panneaux d'équipe, badges, cartes A à D, jetons et banderole à imprimer.</p>
     </section>
 
     <section id="admin-listes">
@@ -476,7 +489,7 @@
           </tr>
           <tr>
             <td><strong>Musique de victoire</strong></td>
-            <td>Musique déclenchée quand une équipe atteint 25 points.</td>
+            <td>Musique déclenchée quand une équipe atteint l'objectif de miams.</td>
           </tr>
           <tr>
             <td><strong>Générique de fin</strong></td>
@@ -539,12 +552,20 @@
       <p>Une partie publiée est jouable par toute personne qui ouvre le site, et ses photos sont visibles. Dépubliez-la après la soirée si elle contient des informations personnelles.</p>
     </section>
 
+    <section id="jeu-equipes">
+      <h2>JEU — ÉQUIPES ET SAUCES</h2>
+      <p>De deux à six équipes : Mayo, Ketchup, Barbecue, Roquefort, Pesto, Samouraï, Andalouse et Blanche. Par défaut, une équipe s'ouvre dès que les autres comptent deux joueurs. Avec − et + sur l'écran d'accueil, ou depuis la régie, vous choisissez vous-même.</p>
+      <p>Le nombre de miams à atteindre s'adapte : 25 à deux équipes, 20 à trois, 16 à quatre, 14 à cinq et 12 à six. La régie permet de le changer, d'ajouter une équipe en cours de partie (elle part au niveau de la dernière), de changer une sauce et de répartir les joueurs.</p>
+      <p>À partir de trois équipes, une erreur en Sel ou Poivre laisse les autres buzzer. Vous pouvez aussi donner le miam à toutes les autres.</p>
+    </section>
+
     <section id="jeu-telephones">
       <h2>JEU — BUZZERS ET RÉGIE SUR TÉLÉPHONE</h2>
       <p>À l'ouverture d'une partie, les QR codes s'affichent en premier. Le jeu commence quand vous cliquez sur « Lancer le Burger Quiz », à l'écran ou sur votre téléphone. Si la partie était déjà entamée, vous pouvez aussi la reprendre. Ensuite, la touche <kbd>T</kbd> réaffiche les QR codes. Tous les appareils doivent avoir internet.</p>
       <p><strong>Le meneur</strong> scanne son QR code en premier, car il donne accès aux réponses. Son téléphone affiche la question, la réponse, la suite et les commandes du jeu. Il choisit un nombre de miams (1 à 5), puis les donne ou les retire : ils s'affichent aussitôt à l'écran.</p>
       <p><strong>Les candidats</strong> scannent l'autre QR code, entrent leur prénom et choisissent leur équipe. Les buzzers s'ouvrent seuls pour Sel ou Poivre, l'Addition et le toss au buzzer. Pour les autres épreuves, le meneur les ouvre depuis son téléphone. Le premier buzz reçu par l'écran gagne.</p>
       <p><strong>Présentation des candidats</strong> : dans l'administration, le slide Candidats propose les fiches préparées ou les téléphones. Avec les téléphones, chacun donne sa photo, son prénom et son métier. Depuis la régie, touchez « Présenter » pour montrer quelqu'un, ✕ pour l'écarter, ou « Tous ensemble ». Sans régie, <kbd>Espace</kbd> passe au suivant.</p>
+      <p><strong>Outils de la régie</strong> : clavier de sons, volume, message en grand, pause, écran noir, gages, vainqueurs, coupure de tous les buzzers et annulation du dernier point. « Second meneur » affiche un code pour animer à deux. La batterie des téléphones ne s'affiche que sur Android.</p>
       <p>« Nouveaux codes » déconnecte tous les téléphones, utile entre deux soirées.</p>
     </section>
 
@@ -574,13 +595,16 @@
       <table class="key-table">
         <thead><tr><th>Touche</th><th>Action</th></tr></thead>
         <tbody>
-          <tr><td><kbd>M</kbd></td><td>+1 point à l'équipe Mayo</td></tr>
-          <tr><td><kbd>L</kbd></td><td>−1 point à l'équipe Mayo</td></tr>
+          <tr><td><kbd>M</kbd></td><td>+1 point à la première équipe (Mayo)</td></tr>
+          <tr><td><kbd>L</kbd></td><td>−1 point à la première équipe</td></tr>
+          <tr><td><kbd>I</kbd> <kbd>U</kbd> · <kbd>H</kbd> <kbd>G</kbd> · <kbd>F</kbd> <kbd>D</kbd> · <kbd>C</kbd> <kbd>X</kbd></td><td>+1 et −1 pour la 3e, 4e, 5e et 6e équipe</td></tr>
+          <tr><td><kbd>Z</kbd></td><td>Annuler le dernier point donné</td></tr>
+          <tr><td><kbd>V</kbd></td><td>Montrer les vainqueurs</td></tr>
           <tr><td><kbd>K</kbd></td><td>+1 point à l'équipe Ketchup</td></tr>
           <tr><td><kbd>J</kbd></td><td>−1 point à l'équipe Ketchup</td></tr>
         </tbody>
       </table>
-      <p>Quand une équipe atteint <strong>25 points</strong>, des confettis se déclenchent et la musique de victoire joue automatiquement pendant 11 secondes.</p>
+      <p>Quand une équipe atteint l'objectif (<strong>25 points</strong> à deux équipes), des confettis se déclenchent et la musique de victoire joue automatiquement pendant 11 secondes.</p>
 
       <h3>Réponses (slides Nuggets / Sel ou Poivre)</h3>
       <table class="key-table">
@@ -642,8 +666,8 @@
       <h3>Mode Toss</h3>
       <p>Le slide <span class="badge tT">🎲 T</span> gère le duel d'entrée. <kbd>Espace</kbd> révèle le résultat du tirage au sort.</p>
 
-      <h3>Mode Victoire à 25 pts</h3>
-      <p>Automatique dès qu'un score atteint 25. Confettis aux couleurs de l'équipe + musique de victoire (11 secondes). Une confirmation apparaît ensuite pour officialiser la victoire.</p>
+      <h3>Mode Victoire</h3>
+      <p>Automatique dès qu'un score atteint l'objectif. Confettis aux couleurs de l'équipe + musique de victoire (11 secondes). Une confirmation apparaît ensuite pour officialiser la victoire.</p>
     </section>
 
     <!-- ═══ JEU — BDM ═══ -->

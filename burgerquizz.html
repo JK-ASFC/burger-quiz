@@ -9,6 +9,8 @@
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="telephones.css">
+  <link rel="stylesheet" href="ecran.css">
+  <link rel="manifest" href="manifest.webmanifest">
   <title>Burger Quiz</title>
 </head>
 <body>
@@ -28,24 +30,11 @@
 
   <div id="scores">
     <img id="logo" src="img/logo.png">
-    <div id="mayo">
-      <img id="img-mayo" src="img/mayo.png">
-      <div style="position:relative;width:240px;margin:0 30px">
-        <div id="txt-mayo">00</div>
-        <img id="score-mayo" src="img/score-00.jpg">
-      </div>
-    </div>
-    <div class="spacing"></div>
-    <div id="ketchup">
-      <img id="img-ketchup" src="img/ketchup.png">
-      <div style="position:relative;width:240px;margin:0 30px">
-        <div id="txt-ketchup">00</div>
-        <img id="score-ketchup" src="img/score-00.jpg">
-      </div>
-    </div>
+    <div id="teams"></div>
     <div id="commandes">
       R:Reset / A:Admin / W:Accueil<br>
-      Mayo M:+1 L:-1 / Ketchup K:+1 J:-1<br>
+      <span id="keys-teams"></span><br>
+      Z:Annuler le dernier point / V:Vainqueurs<br>
       ← Prev / → Suiv / P:Rejouer<br>
       1/2/3/4:Reponse &nbsp; Espace:Reveler &nbsp; 0:Reset
     </div>
@@ -160,6 +149,11 @@
   <button class="bdm-fail-close" onclick="document.getElementById('bdm-fail-overlay').style.display='none'">Annuler</button>
 </div>
 
+<!-- Habillage : passage d'une épreuve à l'autre, pause et messages, vainqueurs -->
+<div id="epreuve"><div id="epreuve-nom"></div><video id="epreuve-video" playsinline></video></div>
+<div id="voile"></div>
+<div id="podium"></div>
+
 <!-- Téléphones : buzzers des candidats et régie du meneur -->
 <button id="tel-btn">📱 Téléphones (T)</button>
 <div id="tel-winner"><span></span><b></b></div>
@@ -180,17 +174,22 @@
       <div id="tel-code"></div>
     </section>
   </div>
+  <div id="tel-equipes"><button id="tel-moins" aria-label="Une équipe de moins">−</button><span id="tel-nb"></span><button id="tel-plus" aria-label="Une équipe de plus">+</button></div>
   <div id="tel-players"></div>
+  <p id="tel-media" role="status"></p>
   <p id="tel-status" role="status"></p>
   <div id="tel-launch"><button id="tel-go">Lancer le Burger Quiz</button> <button id="tel-resume"></button></div>
   <div><button id="tel-close">Fermer (T)</button> <button id="tel-renew">Nouveaux codes</button></div>
 </div>
 
+<script src="equipes.js"></script>
+<script src="sons.js"></script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="db.js"></script>
 <script src="direct.js"></script>
+<script src="ecran.js"></script>
 <script src="fonctions.js"></script>
 <script src="telephones.js"></script>
 <script>

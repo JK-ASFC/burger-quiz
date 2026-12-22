@@ -26,25 +26,22 @@ html { background: #0a090a; }
   overflow: hidden;
 }
 #scores #logo         { margin: 48px; width: 150px; height: auto; }
-#scores #img-mayo,
-#scores #img-ketchup  { height: 48px; width: auto; display: block; margin: 0 auto 4px; }
-#scores #score-mayo,
-#scores #score-ketchup { width: 240px; height: auto; }
-
-#txt-mayo {
-  position: absolute;
-  right: 20px; top: 20px;
-  font-family: 'BQ';
-  font-size: 50px;
-  color: #EDD400;
-}
-#txt-ketchup {
-  position: absolute;
-  right: 20px; top: 20px;
-  font-family: 'BQ';
-  font-size: 50px;
-  color: #CC0000;
-}
+#teams { display: grid; gap: 48px 6px; justify-items: center; }
+.team { cursor: pointer; user-select: none; }
+.sauce-logo { height: 48px; width: auto; display: block; margin: 0 auto 4px; }
+.sauce-name { font-family: 'BQ'; font-size: 34px; line-height: 48px; margin-bottom: 4px; color: var(--c); }
+.team.barbecue .sauce-name, .team.barbecue .txt { color: #C77B4C; }
+.team.roquefort .sauce-name, .team.roquefort .txt { color: #6C9BFF; }
+.team.pesto .sauce-name, .team.pesto .txt { color: #4FC46B; }
+.miams { position: relative; width: 240px; }
+.miams img { width: 100%; height: auto; display: block; }
+.txt { position: absolute; right: 20px; top: 20px; font-family: 'BQ'; font-size: 50px; color: var(--c); }
+/* À partir de trois équipes, deux colonnes plus serrées */
+#teams.n3, #teams.n4, #teams.n5, #teams.n6 { grid-template-columns: 1fr 1fr; gap: 16px 4px; }
+#teams:not(.n2) .miams { width: 144px; }
+#teams:not(.n2) .txt { right: 6px; top: 4px; font-size: 34px; }
+#teams:not(.n2) .sauce-logo { height: 26px; }
+#teams:not(.n2) .sauce-name { font-size: 20px; line-height: 26px; white-space: nowrap; }
 
 #commandes {
   color: #444;
@@ -99,7 +96,7 @@ html { background: #0a090a; }
   margin: 20px 250px;
 }
 #img {
-  max-height: 55vh;
+  max-height: calc(55vh / var(--k, 1));
   max-width: 100%;
   width: auto;
   border-radius: 12px;
@@ -249,8 +246,7 @@ html { background: #0a090a; }
   color: #fff;
   letter-spacing: 2px;
 }
-.cand-team.mayo    { background: #EDD400; color: #000; }
-.cand-team.ketchup { background: #CC0000; }
+.cand-team { background: var(--c, #555); color: var(--on, #fff); }
 
 /* Cadeau */
 .cadeau-content {
@@ -273,7 +269,7 @@ html { background: #0a090a; }
 }
 .cadeau-media img,
 .cadeau-media video {
-  max-height: 44vh;
+  max-height: calc(44vh / var(--k, 1));
   max-width: 80%;
   border-radius: 16px;
   object-fit: contain;
@@ -526,7 +522,7 @@ html { background: #0a090a; }
   align-items: center;
   width: 100%;
   max-width: 1100px;
-  max-height: 90vh;
+  max-height: calc(90vh / var(--k, 1));
 }
 .bdm-recap-title {
   font-family: 'BQ', sans-serif;
@@ -539,7 +535,7 @@ html { background: #0a090a; }
   width: 100%;
   overflow-y: auto;
   margin-bottom: 24px;
-  max-height: 52vh;
+  max-height: calc(52vh / var(--k, 1));
 }
 .bdm-recap-item {
   display: flex;
@@ -634,7 +630,7 @@ html { background: #0a090a; }
 }
 .bdm-win-cadeau-media img,
 .bdm-win-cadeau-media video {
-  max-height: 28vh;
+  max-height: calc(28vh / var(--k, 1));
   max-width: 80%;
   border-radius: 14px;
   object-fit: contain;

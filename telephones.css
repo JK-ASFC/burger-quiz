@@ -14,8 +14,7 @@
 #tel-panel #tel-host-ok { color: #00cc50; font-weight: bold; font-size: 18px; }
 #tel-players { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 900px; }
 #tel-players span { padding: 6px 14px; border-radius: 20px; font-weight: bold; }
-#tel-players .mayo, #tel-winner.mayo, .tel-points.mayo { background: #EDD400; color: #111; }
-#tel-players .ketchup, #tel-winner.ketchup, .tel-points.ketchup { background: #CC0000; color: #fff; }
+.tel-points { background: var(--c); color: var(--on); }
 #tel-winner { display: none; position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 800; padding: 18px 48px; border-radius: 20px; font-family: 'AV', sans-serif; font-size: 54px; line-height: 1.1; text-align: center; white-space: nowrap; box-shadow: 0 10px 50px rgba(0,0,0,.5); animation: tel-pop .35s cubic-bezier(.34,1.56,.64,1); }
 #tel-winner.on { display: block; }
 #tel-winner span { display: block; font-size: 20px; letter-spacing: 4px; }
@@ -35,7 +34,7 @@
 #tel-panel #tel-go:hover { background: #e00f0f; }
 
 /* Présentation des candidats inscrits par téléphone */
-.cand-photo-wrap.ketchup { border-color: #CC0000; }
+.cand-photo-wrap { border-color: var(--c, #EDD400); }
 .cand-name.plain { font-family: 'AV'; }
 .cand-letter { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font: 110px 'AV'; color: #999; }
 .candidats-grid.many { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); overflow: auto; }
@@ -47,8 +46,8 @@
 .cand-card { overflow-wrap: anywhere; }
 .cand-wait { height: 100%; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #fff; text-align: center; font-family: 'AV'; }
 .cand-wait-title { font-size: 48px; color: #EDD400; }
-.cand-wait img { width: min(320px, 42vh); border-radius: 12px; image-rendering: pixelated; }
+.cand-wait img { width: min(320px, calc(42vh / var(--k, 1))); border-radius: 12px; image-rendering: pixelated; }
 .cand-wait-text { font-size: 22px; color: #ccc; }
 .cand-names { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .cand-names span { padding: 6px 18px; border-radius: 24px; font-size: 24px; }
-.cand-names .mayo { background: #EDD400; color: #111; } .cand-names .ketchup { background: #CC0000; }
+.cand-names span { background: var(--c); color: var(--on); }

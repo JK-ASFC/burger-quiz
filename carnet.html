@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111111">
+<title>Carnet du meneur, Burger Quiz</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: auto; max-width: 640px; background: #111; color: #eee; font-family: system-ui, sans-serif; padding: max(12px, env(safe-area-inset-top)) 12px 100px; }
+  [hidden] { display: none !important; }
+  button { border: 0; border-radius: 12px; background: #2c2c2c; color: #fff; font: 600 17px system-ui, sans-serif; padding: 14px 10px; min-height: 50px; }
+  button:disabled { opacity: .35; }
+  .good { background: #0a8f3c; } .on { background: #EDD400; color: #111; }
+  #tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  #status { color: #bbb; font-size: 15px; margin: 0 0 12px; }
+  .card { background: #1c1c1c; border-radius: 14px; padding: 16px; }
+  #head { display: flex; justify-content: space-between; color: #EDD400; font-weight: 700; }
+  #q { font-size: 23px; font-weight: 700; line-height: 1.3; white-space: pre-line; margin: 14px 0 0; }
+  #img { max-width: 100%; border-radius: 10px; margin-top: 12px; background: #fff; }
+  .a { font-size: 19px; line-height: 1.35; margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: #262626; }
+  .a.ok { background: #0d3b1f; color: #b9ffd2; }
+  label { display: block; color: #bbb; font-size: 15px; margin-top: 14px; }
+  input, textarea, select { width: 100%; background: #111; color: #fff; border: 1px solid #555; border-radius: 10px; padding: 12px; font: 17px system-ui, sans-serif; margin-top: 6px; }
+  #nav { position: fixed; left: 0; right: 0; bottom: 0; background: #111; border-top: 1px solid #333; padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
+  #nav div { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; max-width: 616px; margin: auto; }
+  #swap { width: 100%; margin-top: 12px; }
+  .idea { display: flex; justify-content: space-between; gap: 10px; background: #1c1c1c; border-radius: 10px; padding: 12px; margin-top: 8px; font-size: 16px; }
+  .idea span:last-child { color: #aaa; white-space: nowrap; font-size: 14px; }
+</style>
+</head>
+<body>
+<div id="tabs"><button id="t-rep" class="on">Répéter</button><button id="t-idea">Mes idées</button></div>
+<p id="status" role="status"></p>
+<main id="rep">
+  <div class="card" id="card" hidden>
+    <div id="head"><span id="kind"></span><span id="pos"></span></div>
+    <p id="q"></p><img id="img" alt="" hidden><div id="answers"></div>
+    <button id="swap">↻ Remplacer cette question</button>
+    <label for="note">Ma note ou ma vanne</label><textarea id="note" rows="3" maxlength="600" placeholder="Vous seul la voyez, ici et sur la régie."></textarea>
+  </div>
+</main>
+<main id="ideas" hidden>
+  <div class="card">
+    <label for="type" style="margin-top:0">Épreuve</label>
+    <select id="type"><option value="N">Nuggets</option><option value="S">Sel ou Poivre</option><option value="A">Addition</option><option value="M">Menu express</option><option value="B">Burger de la mort</option></select>
+    <div id="form"></div><button id="add" class="good" style="width:100%;margin-top:14px">Garder cette idée</button>
+    <p id="err" role="alert" style="color:#ff9a9a;margin:10px 0 0"></p>
+  </div>
+  <div id="list"></div>
+</main>
+<nav id="nav" hidden><div><button id="prev">◀ Retour</button><button id="next" class="good">Suivant ▶</button></div></nav>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="direct.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); e.className = c || ''; e.textContent = x ?? ''; return e; };
+let d = {}; try { d = JSON.parse(localStorage.bq_carnet || '{}'); } catch (_) {}
+if (/^#[0-9a-f]{32}$/.test(location.hash)) { if (d.secret !== location.hash.slice(1)) d.party = null; d.secret = location.hash.slice(1); }
+d.box ||= []; d.sent ||= []; d.at ||= 0;
+const save = () => { localStorage.bq_carnet = JSON.stringify(d); };
+let link = null, online = false, answered = 0, incoming = null, tab = d.party ? 'rep' : 'rep';
+const NAMES = { V: 'Vidéo', N: 'Nuggets', S: 'Sel ou Poivre', I: 'Image', M: 'Menu', L: 'Menus', A: 'Addition', B: 'Burger de la mort', C: 'Candidats', G: 'Cadeau', T: 'Toss', P: 'Fausse pub' };
+
+// Tout ce qui part vers l'ordinateur attend ici jusqu'à son accusé de réception
+function post(event, data) { d.box.push({ event, uid: BQ_LIVE.newSecret(), ...data }); save(); flush(); status(); }
+function flush() { if (online) d.box.forEach(({ event, ...m }, i) => setTimeout(() => link.send(event, m), i * 120)); }
+
+function pages() {
+  const p = d.party; if (!p) return [];
+  return p.slides.flatMap(s => s.type === 'B' ? [{ s }, ...(p.bdm || []).map((q, i) => ({ s, bdm: q, i }))]
+    : s.type === 'L' ? [{ s }, ...[1, 2, 3].flatMap(n => (s[`item${n}Questions`] || []).map((q, i, a) => ({ s, menu: s['item' + n], mq: q, i, n: a.length })))] : [{ s }]);
+}
+function render() {
+  $('t-rep').className = tab === 'rep' ? 'on' : ''; $('t-idea').className = tab === 'idea' ? 'on' : '';
+  $('rep').hidden = tab !== 'rep'; $('ideas').hidden = tab !== 'idea';
+  const all = pages(); $('nav').hidden = tab !== 'rep' || !all.length; $('card').hidden = !all.length;
+  if (all.length) {
+    d.at = Math.max(0, Math.min(d.at, all.length - 1));
+    const { s, bdm, mq, menu, i, n } = all[d.at], ans = [], sub = bdm || mq;
+    $('kind').textContent = NAMES[s.type] + (menu ? '' : ''); $('pos').textContent = `${d.at + 1} / ${all.length}`;
+    let q = s.question || '';
+    if (bdm) { q = `${i + 1}. ${bdm.text}`; if (bdm.answer) ans.push([bdm.answer, 1]); }
+    else if (mq) { q = `${menu}\n${i + 1} sur ${n} : ${mq.q}`; if (mq.a) ans.push([mq.a, 1]); }
+    else if (s.type === 'N') ['A', 'B', 'C', 'D'].forEach(l => ans.push([`${l}. ${s['answer' + l] || ''}`, l === s.correctAnswer]));
+    else if (s.type === 'S') ans.push([s.answer || '', 1]);
+    else if (s.type === 'L') q = [1, 2, 3].map(k => s['item' + k]).filter(Boolean).join('\n');
+    else if (s.type === 'A') { q = [s.title, s.answer].filter(Boolean).join('\n'); }
+    else if (s.type === 'M') { q = [s.question, s.answer].filter(Boolean).join('\n'); }
+    else if (s.type === 'C') q = s.candSource === 'telephones' ? 'Candidats connectés par téléphone' : [1, 2].map(k => [s[`cand${k}Name`], s[`cand${k}Job`]].filter(Boolean).join(', ')).filter(Boolean).join('\n');
+    else if (s.type === 'T') q = [s.gameName, s.instructions].filter(Boolean).join('\n');
+    else if (s.type === 'G') q = [s.title, s.description].filter(Boolean).join('\n');
+    else if (s.type === 'P') { q = [s.brand, s.slogan].filter(Boolean).join('\n'); if (s.small) ans.push([s.small, 0]); }
+    else if (s.type === 'V') q = 'Vidéo : ' + (s.mediaName || '');
+    else if (s.type === 'B') q = 'Les dix questions du Burger de la mort';
+    if (!sub && s.hostNote) ans.push([s.hostNote, 1]);
+    $('q').textContent = q; $('answers').replaceChildren(...ans.map(([t, ok]) => el('p', 'a' + (ok ? ' ok' : ''), t)));
+    const pic = !sub && /^banque\//.test(s.mediaName || ''); $('img').hidden = !pic; if (pic) $('img').src = 'img/' + s.mediaName;
+    $('swap').hidden = !!sub || ['V', 'B'].includes(s.type) || s.candSource === 'telephones';
+    const waiting = d.box.some(x => x.event === 'swap' && x.id === s.id); $('swap').disabled = waiting; $('swap').textContent = waiting ? 'Remplacement en attente…' : s.type === 'S' ? '↻ Remplacer (peut changer toute la série)' : '↻ Remplacer cette question';
+    if (document.activeElement !== $('note') || $('note').dataset.id !== s.id) { $('note').value = s.note || ''; $('note').dataset.id = s.id; }
+    $('prev').disabled = !d.at; $('next').disabled = d.at === all.length - 1;
+  }
+  $('list').replaceChildren(...[...d.box.filter(x => x.event === 'idea').map(x => [x.q, 'en attente']), ...d.sent.map(q => [q, '✓ dans la banque'])].map(([q, st]) => { const r = el('div', 'idea'); r.append(el('span', '', `${NAMES[q.type]} : ${q.data.question || q.data.title}`), el('span', '', st)); return r; }));
+  status();
+}
+function status() {
+  const n = d.box.length, here = Date.now() - answered < 40000 && online;
+  $('status').textContent = !BQ_LIVE.enabled ? 'Le carnet n\'est pas disponible ici.' : !d.secret ? 'Scannez le QR code depuis l\'administration : menu Plus, « Répéter sur mon téléphone ».'
+    : (d.party ? `« ${d.party.name} »` : 'Ouvrez l\'administration sur l\'ordinateur pour recevoir la partie.') + (n ? ` ${n} changement${n > 1 ? 's' : ''} à envoyer, dès que l'administration est ouverte.` : here ? ' À jour avec l\'ordinateur.' : d.party ? ' Copie gardée sur ce téléphone.' : '');
+}
+
+const FORMS = {
+  N: [['question', 'Question'], ['answerA', 'Réponse A'], ['answerB', 'Réponse B'], ['answerC', 'Réponse C'], ['answerD', 'Réponse D, la plus drôle ?'], ['correctAnswer', 'Bonne réponse', ['A', 'B', 'C', 'D']]],
+  S: [['question', 'Choix 1, choix 2 ou les deux : … ?'], ['answer', 'Réponse']], A: [['title', 'Nom de l\'addition'], ['answer', 'Ce qui est affiché'], ['hostNote', 'Réponse, pour vous']],
+  M: [['question', 'Titre du menu'], ['answer', 'Question'], ['hostNote', 'Réponse, pour vous']], B: [['question', 'Question'], ['hostNote', 'Réponse']],
+};
+function form() {
+  $('form').replaceChildren(...FORMS[$('type').value].map(([k, l, opts]) => { const w = el('label', '', l), i = document.createElement(opts ? 'select' : k === 'question' ? 'textarea' : 'input'); if (opts) i.append(...opts.map(o => new Option(o, o))); else i.maxLength = 500; if (k === 'question') i.rows = 2; i.dataset.k = k; w.append(i); return w; }));
+}
+$('type').onchange = form; form();
+$('add').onclick = () => {
+  const data = Object.fromEntries([...$('form').querySelectorAll('[data-k]')].map(i => [i.dataset.k, i.value.trim()]));
+  if (!(data.question || data.title)) { $('err').textContent = 'Écrivez au moins la question.'; return; }
+  $('err').textContent = ''; post('idea', { q: { type: $('type').value, data } }); form(); render();
+};
+$('t-rep').onclick = () => { tab = 'rep'; render(); }; $('t-idea').onclick = () => { tab = 'idea'; render(); };
+$('prev').onclick = () => { d.at--; save(); render(); scrollTo(0, 0); }; $('next').onclick = () => { d.at++; save(); render(); scrollTo(0, 0); };
+$('swap').onclick = () => { post('swap', { id: pages()[d.at].s.id }); render(); };
+$('note').onchange = () => {
+  const s = d.party.slides.find(x => x.id === $('note').dataset.id); if (!s) return;
+  s.note = $('note').value.trim(); d.box = d.box.filter(x => !(x.event === 'note' && x.id === s.id)); post('note', { id: s.id, text: s.note });
+};
+if (BQ_LIVE.enabled && d.secret) {
+  save();
+  link = BQ_LIVE.join('bq-c-' + d.secret, {
+    party: p => {
+      answered = Date.now();
+      if (!incoming || incoming.at !== p.at) incoming = { at: p.at, id: p.id, name: p.name, parts: [], bdm: [] };
+      incoming.parts[p.i] = p.slides; if (p.bdm) incoming.bdm = p.bdm;
+      if (incoming.parts.filter(Boolean).length < p.n) return;
+      const slides = incoming.parts.flat(), same = d.party?.id === incoming.id;
+      // Une note écrite ici et pas encore partie l'emporte sur celle de l'ordinateur
+      d.box.filter(x => x.event === 'note').forEach(x => { const s = slides.find(y => y.id === x.id); if (s) s.note = x.text; });
+      d.party = { id: incoming.id, name: incoming.name, slides, bdm: incoming.bdm }; if (!same) d.at = 0;
+      save(); render();
+    },
+    slides: p => { answered = Date.now(); if (p.none) $('status').textContent = 'Pas d\'autre question disponible.'; if (d.party) p.slides.forEach(s => { const i = d.party.slides.findIndex(x => x.id === s.id); if (i >= 0) d.party.slides[i] = s; }); save(); if (!p.none) render(); },
+    ack: p => { answered = Date.now(); const x = d.box.find(y => y.uid === p.uid); if (!x) return; d.box = d.box.filter(y => y !== x); if (x.event === 'idea') d.sent = [x.q, ...d.sent].slice(0, 30); save(); render(); },
+  }, ok => { online = ok; if (ok) { link.send('hello'); flush(); } status(); });
+  setInterval(() => { if (d.box.length) flush(); if (Date.now() - answered > 30000) link.send('hello'); }, 15000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { link.send('hello'); flush(); } });
+}
+render();
+</script>
+</body>
+</html>

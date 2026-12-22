@@ -75,3 +75,14 @@ label.row input{width:18px;height:18px;flex-shrink:0;accent-color:#EDD400}
 header .btn{white-space:nowrap}
 @media(max-width:1180px){header h1{display:none}header .spacer{flex:1}.cmp{grid-template-columns:360px 1fr}}
 #bdm-modal .modal-close{align-self:flex-end;margin-bottom:-26px;z-index:1}
+
+/* Sélection multiple, dossiers et corbeille */
+#multi-bar{display:none;flex-wrap:wrap;gap:6px;padding:10px;border-top:1px solid #333;background:#1a1a1a;align-items:center}
+#multi-bar span{width:100%;font-size:13px;color:#EDD400}
+.multi-check{width:18px;height:18px;pointer-events:none;accent-color:#EDD400;flex-shrink:0}
+#qlists-ul details,#tool-body details{margin-bottom:10px}
+#qlists-ul summary,#tool-body summary{cursor:pointer;color:#EDD400;font-weight:bold;padding:8px 0}
+.guest{background:#202020;border-radius:10px;padding:14px;margin-bottom:12px}
+.guest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.guest label{font-size:12px;color:#bbb;display:block}
+.bqp-box .guest input{width:100%;margin-top:4px}

@@ -1,8 +1,8 @@
 /* Outils de création de l'administration. S'appuie sur les fonctions de admin.html. */
 const $ = id => document.getElementById(id);
-const ORDER = ['C', 'T', 'N', 'S', 'I', 'M', 'L', 'A', 'B', 'G'];
+const ORDER = ['C', 'T', 'N', 'S', 'I', 'M', 'L', 'A', 'B', 'G', 'P'];
 const COUNT_LABELS = { C: 'Candidats (2 par slide)', T: 'Toss', N: 'Nuggets', S: 'Sel ou Poivre', I: 'Images', M: 'Menus express (une question)',
-                       L: 'Choix de 3 menus', A: 'Additions', B: 'Burger de la mort', G: 'Cadeau' };
+                       L: 'Choix de 3 menus', A: 'Additions', B: 'Burger de la mort', G: 'Cadeau', P: 'Fausses pubs, entre deux épreuves' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ERR = '#CC0000', OK = '#059669';
 
@@ -46,6 +46,8 @@ function saveMyTemplates(l) { localStorage.bq_templates = JSON.stringify(l); }
 async function openComposer() {
   if (!await bankReady()) return;
   $('cmp-name').value = '';
+  $('cmp-teams').value = '';
+  $('cmp-avoid').checked = true; BQ_BANK.avoidPlayed = true; showPlayed();
   applyTemplate(TEMPLATES[0]);
   openModal('composer-modal');
 }
@@ -93,7 +95,12 @@ function changeCount(type, delta) {
     const item = type === 'B' ? { type, qs: [] } : drawOne(type);
     if (type !== 'B' && item.qs.length < BQ_BANK.perSlide(type)) { toast('Tous les exemples de cette catégorie sont déjà utilisés.', ERR); return; }
     let at = idx + 1;
-    if (idx < 0) {
+    if (type === 'P') {
+      // Une pub se glisse au changement d'épreuve, là où il n'y en a pas encore
+      const free = comp.draft.map((d, i) => i).filter(i => i && comp.draft[i].type !== 'P' && comp.draft[i - 1].type !== 'P' && comp.draft[i].type !== comp.draft[i - 1].type);
+      if (!free.length) { toast('Il y a déjà une pub entre toutes les épreuves.', ERR); return; }
+      at = free[Math.floor(free.length / 2)];
+    } else if (idx < 0) {
       at = comp.draft.findIndex(d => ORDER.indexOf(d.type) > ORDER.indexOf(type));
       if (at < 0) at = comp.draft.length;
     }
@@ -135,7 +142,7 @@ function renderComposer() {
       <button class="icon-btn" data-swap="${i}">Changer</button>
       <button class="icon-btn" data-rm="${i}" aria-label="Retirer ce slide">✕</button></div>`;
   }).join('') || '<p class="bqp-note">Choisissez un modèle ou ajoutez des épreuves à gauche.</p>';
-  $('cmp-total').textContent = comp.draft.length + (comp.draft.length > 1 ? ' slides' : ' slide');
+  $('cmp-total').textContent = comp.draft.length + (comp.draft.length > 1 ? ' slides' : ' slide') + ', ' + duration(comp.draft.map(d => d.type));
   $('cmp-create').disabled = !comp.draft.length;
 }
 
@@ -169,6 +176,20 @@ $('cmp-preview').onclick = e => {
     renderComposer();
   }
 };
+// Plus d'équipes : autant de Nuggets pour chacune, et assez de menus pour tout le monde
+$('cmp-teams').onchange = e => {
+  const n = +e.target.value; if (!n) return;
+  const count = t => comp.draft.filter(d => d.type === t).length;
+  if (count('N')) while (count('N') % n) { const b = count('N'); changeCount('N', 1); if (count('N') === b) break; }
+  if (count('L')) while (count('L') * 3 < n) { const b = count('L'); changeCount('L', 1); if (count('L') === b) break; }
+};
+function showPlayed() {
+  const n = Object.keys(BQ_BANK.played()).length;
+  $('cmp-played').textContent = n ? `${n} question${n > 1 ? 's' : ''} déjà jouée${n > 1 ? 's' : ''} sur cet ordinateur.` : 'Aucune question jouée pour le moment sur cet ordinateur.';
+  $('cmp-forget').style.display = n ? '' : 'none';
+}
+$('cmp-avoid').onchange = e => { BQ_BANK.avoidPlayed = e.target.checked; redraw(); };
+$('cmp-forget').onclick = () => { if (confirm('Oublier les questions déjà jouées ? Elles pourront revenir.')) { delete localStorage.bq_played; showPlayed(); redraw(); } };
 function deleteTemplate() {
   if (!confirm('Supprimer ce modèle ?')) return;
   const id = comp.tpl;
@@ -200,7 +221,7 @@ async function createParty() {
   // La liste vide et sans nom créée au premier lancement ne sert plus à rien.
   const all = await BQ_DB.getSlides();
   const lists = getQLists().filter(l => l.name || all.some(s => s.listId === l.id));
-  lists.push({ id, name, bdmId });
+  lists.push({ id, name, bdmId, teams: +$('cmp-teams').value || 0 });
   saveQLists(lists);
   closeModal('composer-modal');
   currentListId = id;
@@ -222,7 +243,7 @@ async function saveAsTemplate() {
 
 /* ─── Banque ────────────────────────────────────────────────────────── */
 const bank = { type: 'N', mode: 'add', sel: new Set(), onPick: null };
-const BANK_TYPES = ['N', 'S', 'I', 'M', 'L', 'A', 'B', 'T', 'C', 'G'];
+const BANK_TYPES = ['N', 'S', 'I', 'M', 'L', 'A', 'B', 'T', 'C', 'G', 'P'];
 const BANK_NAMES = { L: 'Menus à 5 questions', M: 'Menus express', B: 'Burger de la mort', I: 'Images' };
 
 async function openBank(type = 'N', onPick = null) {
@@ -336,10 +357,11 @@ async function bankAdd() {
 
 async function storeQuestion(q) {
   const c = BQ_BANK.put(q);
-  if (cloudAdmin) try { await BQ_CLOUD.saveQuestion(c); BQ_BANK.markSynced(c.id); } catch (e) { toast('Gardé dans ce navigateur, pas en ligne : ' + e.message, ERR); }
+  // Les fausses pubs personnelles restent dans ce navigateur
+  if (cloudAdmin && c.type !== 'P') try { await BQ_CLOUD.saveQuestion(c); BQ_BANK.markSynced(c.id); } catch (e) { toast('Gardé dans ce navigateur, pas en ligne : ' + e.message, ERR); }
 }
 async function dropQuestion(id) {
-  if (cloudAdmin) try { await BQ_CLOUD.deleteQuestion(id); } catch (e) { toast('Suppression en ligne impossible : ' + e.message, ERR); return; }
+  if (cloudAdmin && BQ_BANK.customs()[id]?.type !== 'P') try { await BQ_CLOUD.deleteQuestion(id); } catch (e) { toast('Suppression en ligne impossible : ' + e.message, ERR); return; }
   BQ_BANK.drop(id);
 }
 
@@ -356,7 +378,8 @@ async function applyExample(q, n) {
   const s = slides.find(x => x.id === currentId); if (!s) return;
   if (s.type === 'L') { collectMenuListData(s); s['item' + n] = q.data.name; s[`item${n}Questions`] = BQ_BANK.clone(q.data.questions); }
   else if (s.type === 'C') { await saveCandidatsSlide(s); const p = 'cand' + n; s[p + 'Name'] = q.data.name; s[p + 'Age'] = q.data.age; s[p + 'Job'] = q.data.job; }
-  else Object.assign(s, BQ_BANK.clone(q.data));
+  else Object.assign(s, BQ_BANK.clone(q.data), { qids: [q.id] });
+  if (s.type === 'L' || s.type === 'C') { s.qids = [...(s.qids || [])]; s.qids[n - 1] = q.id; s.qids = Array.from(s.qids, x => x || ''); }
   await BQ_DB.putSlide(s);
   selectSlide(s.id);
 }
@@ -367,7 +390,7 @@ function fillFromBank(n) {
 async function fillRandom() {
   const s = slides.find(x => x.id === currentId);
   if (!s || !await bankReady()) return;
-  const qs = BQ_BANK.pick(s.type, BQ_BANK.perSlide(s.type));
+  const qs = BQ_BANK.pick(s.type, BQ_BANK.perSlide(s.type), [], usedHere());
   for (const [i, q] of qs.entries()) await applyExample(q, i + 1);
 }
 
@@ -380,7 +403,7 @@ async function slideToBank() {
   if (s.type === 'L') [1, 2, 3].forEach(n => { if (s['item' + n]) add.push({ name: s['item' + n], questions: s[`item${n}Questions`] || [] }); });
   else if (s.type === 'C') [1, 2].forEach(n => { const p = 'cand' + n; if (s[p + 'Name']) add.push({ name: s[p + 'Name'], age: s[p + 'Age'], job: s[p + 'Job'] }); });
   else {
-    const { id, listId, order, type, mediaType, mediaName, ...data } = s;
+    const { id, listId, order, type, mediaType, mediaName, note, qids, ...data } = s;
     if (mediaName?.startsWith('banque/')) data.mediaName = mediaName;
     add.push(data);
   }
@@ -400,7 +423,7 @@ async function refreshCloud() {
 async function syncCloud() {
   try {
     const toPush = BQ_BANK.mergeRemote(await BQ_CLOUD.listQuestions());
-    for (const q of toPush) { await BQ_CLOUD.saveQuestion(q); BQ_BANK.markSynced(q.id); }
+    for (const q of toPush.filter(q => q.type !== 'P')) { await BQ_CLOUD.saveQuestion(q); BQ_BANK.markSynced(q.id); }
     const online = (await BQ_CLOUD.listAll()).filter(p => p.is_template), local = myTemplates();
     for (const t of local) if (!online.some(o => o.id === t.id)) await BQ_CLOUD.saveTemplate(t);
     const { data, error } = await fetchTemplates();
@@ -466,6 +489,7 @@ async function renderCloud() {
       <div class="sub">${slides.length} slides dans ce navigateur, ${cur ? 'enregistrée en ligne le ' + new Date(cur.updated_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : 'pas encore en ligne'}</div></div>
       <button class="btn btn-yellow" id="cl-save">Enregistrer en ligne</button></div>
     <p class="bqp-note" style="margin:10px 0 0">Une partie publiée est jouable par tous depuis la page d'accueil, photos des candidats comprises.</p>
+    <label class="bqp-note" style="display:flex;gap:8px;align-items:center;margin-top:12px;cursor:pointer"><input type="checkbox" id="cl-auto" ${localStorage.bq_autosave === '0' ? '' : 'checked'}> Enregistrer en ligne automatiquement après chaque modification</label>
     <span class="bqp-label">Mes parties en ligne</span>` +
     (rows.map(p => `<div class="row"><div class="txt"><div class="main">${esc(p.name)}</div><div class="sub">${p.published ? 'Publiée sur l\'accueil' : 'Privée'}</div></div>
       <button class="icon-btn" data-open="${esc(p.id)}">Ouvrir ici</button>
@@ -478,11 +502,13 @@ async function renderCloud() {
     try { await fn(); } catch (e) { toast('Échec : ' + e.message, ERR); }
     await renderCloud();
   };
+  $('cl-auto').onchange = e => { localStorage.bq_autosave = e.target.checked ? '1' : '0'; autosaveSoon(); };
   $('cl-save').onclick = e => busy(e.target, async () => {
     if (!name) { toast('Donnez d\'abord un nom à la partie (bouton Liste, Renommer).', ERR); return; }
     if (!slides.length) { toast('Cette partie est vide.', ERR); return; }
     if (cur && !confirm('Remplacer la version en ligne par celle de ce navigateur ?')) return;
-    const { tooBig } = await BQ_CLOUD.saveParty(getQLists().find(l => l.id === currentListId), !!cur?.published, m => toast(m, '#2563eb'));
+    const { tooBig, updatedAt } = await BQ_CLOUD.saveParty(getQLists().find(l => l.id === currentListId), !!cur?.published, m => toast(m, '#2563eb'));
+    noteSaved(currentListId, updatedAt);
     toast(tooBig.length ? 'Enregistrée, sauf les fichiers de plus de 50 Mo : ' + tooBig.join(', ') : 'Partie enregistrée en ligne', tooBig.length ? ERR : OK);
   });
   box.querySelectorAll('[data-open]').forEach(b => b.onclick = () => busy(b, async () => {

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Cartes et décorations, Burger Quiz</title>
+<style>
+@font-face{font-family:'BQ';src:url('horse.woff2') format('woff2')}
+@font-face{font-family:'AV';src:url('Avenir-Black.ttf')}
+@page{size:A4;margin:10mm}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:'AV',Arial,sans-serif;color:#111;background:#e9e9e9}
+#bar{position:sticky;top:0;z-index:2;background:#111;color:#eee;padding:16px 24px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;font:15px Arial,sans-serif}
+#bar h1{font-size:20px;color:#EDD400}#bar label{display:flex;gap:7px;align-items:center;cursor:pointer}
+#bar button{margin-left:auto;padding:12px 22px;border:0;border-radius:8px;background:#EDD400;font-weight:bold;font-size:15px;cursor:pointer}
+#bar p{width:100%;color:#bbb;font-size:13px}
+section{width:190mm;margin:10mm auto;background:#fff;page-break-after:always;break-after:page}
+.g{display:grid;gap:4mm}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+.c{border:1px dashed #999;border-radius:4mm;break-inside:avoid;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.team{height:62mm;background:var(--c);color:var(--on)}.team b{font-family:'BQ';font-size:17mm;font-weight:normal;line-height:1.1}.team i{font:normal 16mm sans-serif}
+.name{height:46mm;padding:4mm;justify-content:space-between}.name span{font-size:5mm;align-self:stretch;background:var(--c);color:var(--on);border-radius:3mm;padding:1mm}.name u{text-decoration:none;border-bottom:.6mm solid #111;width:85%;height:14mm}
+.abcd{height:132mm;font-family:'BQ';font-size:88mm;line-height:1}
+.miam{aspect-ratio:1;border-radius:50%;font-size:12mm;background:#fff7c2}.miam small{font:bold 3.4mm Arial}
+.sp{height:88mm;font-size:13mm;color:#fff;padding:5mm}
+.let{height:128mm;font-family:'BQ';font-size:100mm;line-height:1}
+@media print{#bar{display:none}body{background:#fff}section{margin:0;width:auto}section:last-child{page-break-after:auto;break-after:auto}}
+</style>
+</head>
+<body>
+<div id="bar"><h1>Cartes et décorations</h1><span id="opts" style="display:flex;flex-wrap:wrap;gap:10px 18px"></span><button onclick="window.print()">Imprimer</button>
+<p>Choisissez ce que vous voulez, puis imprimez en A4. Si les fonds colorés manquent, cochez « Graphiques d'arrière-plan » dans la fenêtre d'impression.</p></div>
+<div id="out"></div>
+<script src="equipes.js"></script>
+<script>
+const el = (t, c, x) => { const e = document.createElement(t); e.className = c || ''; if (x != null) e.textContent = x; return e; };
+const page = (cls, kids) => { const s = el('section'), g = el('div', 'g ' + cls); g.append(...kids); s.append(g); return s; };
+const chunk = (a, n) => a.length ? [a.slice(0, n), ...chunk(a.slice(n), n)] : [];
+const T = BQ_TEAMS.LIST, col = (e, c, on = '#fff') => { e.style.background = c; e.style.color = on; return e; };
+const SETS = {
+  teams: ['Panneaux des équipes', true, () => chunk(T, 8).map(l => page('g2', l.map(t => { const c = el('div', 'c team ' + t.id); c.append(el('b', '', BQ_TEAMS.caps(t.id)), el('i', '', t.mark)); return c; })))],
+  names: ['Badges à prénom', true, () => chunk([...T.slice(0, 6), ...T.slice(0, 6)], 12).map(l => page('g2', l.slice(0, 10).map(t => { const c = el('div', 'c name ' + t.id); c.append(el('span', '', BQ_TEAMS.name(t.id)), el('u')); return c; })))],
+  abcd: ['Cartes A, B, C, D', true, () => [page('g2', ['A', 'B', 'C', 'D'].map((l, i) => col(el('div', 'c abcd', l), ['#EDD400', '#CC0000', '#2F62C9', '#2C7D3F'][i], i ? '#fff' : '#111')))]],
+  sp: ['Cartes Sel, Poivre, Les deux', true, () => [page('g2', [['SEL', '#fff', '#111'], ['SEL', '#fff', '#111'], ['POIVRE', '#222', '#fff'], ['POIVRE', '#222', '#fff'], ['LES DEUX', '#CC0000', '#fff'], ['LES DEUX', '#CC0000', '#fff']].map(([t, c, o]) => col(el('div', 'c sp', t), c, o)))]],
+  miams: ['Jetons miam', true, () => [page('g6', Array.from({ length: 48 }, (_, i) => { const c = el('div', 'c miam', ['🍔', '🍟', '🥤'][i % 3]); c.append(el('small', '', '1 MIAM')); return c; }))]],
+  banner: ['Banderole BURGER QUIZ', false, () => chunk([...'BURGERQUIZ'], 4).map((l, k) => page('g2', l.map((x, i) => col(el('div', 'c let', x), (k * 4 + i) % 2 ? '#CC0000' : '#EDD400', (k * 4 + i) % 2 ? '#fff' : '#111'))))],
+};
+const on = Object.fromEntries(Object.entries(SETS).map(([k, s]) => [k, s[1]]));
+const draw = () => document.getElementById('out').replaceChildren(...Object.entries(SETS).filter(([k]) => on[k]).flatMap(([, s]) => s[2]()));
+for (const [k, s] of Object.entries(SETS)) { const l = el('label'), i = el('input'); i.type = 'checkbox'; i.checked = on[k]; i.onchange = () => { on[k] = i.checked; draw(); }; l.append(i, s[0]); document.getElementById('opts').append(l); }
+draw();
+</script>
+</body>
+</html>

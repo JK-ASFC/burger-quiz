@@ -1,4 +1,4 @@
-const state = { mayo: 0, ketchup: 0, idx: 0 };
+const state = { mayo: 0, ketchup: 0, idx: 0, teams: ['mayo', 'ketchup'], goal: 25 };
 let slides       = [];
 let blobURLs     = [];
 let bdmAudio     = null;
@@ -29,6 +29,9 @@ let menuDoneSet         = new Set();
 let menuQAnswerRevealed = false;
 
 try { Object.assign(state, JSON.parse(localStorage.bq_state || '{}')); } catch (_) {}
+state.teams = BQ_TEAMS.clean(state.teams);
+state.teams.forEach(t => { state[t] = Math.max(0, parseInt(state[t]) || 0); });
+state.goal  = Math.max(1, Math.min(25, parseInt(state.goal) || 25));
 
 function saveState() {
   localStorage.bq_state = JSON.stringify(state);
@@ -47,39 +50,100 @@ async function init() {
 /* ─── Scores ────────────────────────────────────────────────────────── */
 function pad(n) { return n < 10 ? '0' + n : '' + n; }
 
+// Une image de burger par miam, de 0 à 25 : elle se remplit au rythme de l'objectif de la partie.
+function scoreImage(team) {
+  const n = state[team] ? Math.max(1, Math.round(state[team] * 25 / state.goal)) : 0;
+  return 'img/score-' + pad(Math.min(25, n)) + '.jpg';
+}
+
+function buildTeams() {
+  const box = document.getElementById('teams'), sig = state.teams.join();
+  if (box.dataset.sig === sig) return;
+  box.dataset.sig = sig;
+  box.className = 'n' + state.teams.length;
+  box.innerHTML = state.teams.map(t => {
+    const logo = ['mayo', 'ketchup'].includes(t) ? `<img class="sauce-logo" src="img/${t}.png" alt="${BQ_TEAMS.name(t)}">` : `<div class="sauce-name">${BQ_TEAMS.caps(t)}</div>`;
+    return `<div id="${t}" class="team ${t}" title="Clic : +1, clic droit : −1">${logo}
+      <div class="miams"><div id="txt-${t}" class="txt">00</div><img id="score-${t}" src="img/score-00.jpg" alt=""></div></div>`;
+  }).join('');
+  box.querySelectorAll('.team').forEach(el => {
+    el.onclick = () => score(el.id, +1);
+    el.oncontextmenu = e => { e.preventDefault(); score(el.id, -1); };
+  });
+  const keys = document.getElementById('keys-teams');
+  if (keys) keys.innerHTML = state.teams.map((t, i) => `${BQ_TEAMS.name(t)} ${TEAM_KEYS[i].names[0]}:+1 ${TEAM_KEYS[i].names[1]}:−1`).join('<br>');
+}
+
 function refreshScores() {
-  ['mayo', 'ketchup'].forEach(team => {
-    const s = pad(state[team]);
-    document.getElementById('score-' + team).src         = 'img/score-' + s + '.jpg';
-    document.getElementById('txt-'   + team).textContent = s;
+  buildTeams();
+  state.teams.forEach(team => {
+    document.getElementById('score-' + team).src       = scoreImage(team);
+    document.getElementById('txt-' + team).textContent = pad(state[team]);
   });
   const counter = document.getElementById('slide-counter');
   if (counter && slides.length)
-    counter.textContent = (state.idx + 1) + ' / ' + slides.length;
+    counter.textContent = (state.idx + 1) + ' / ' + slides.length + ' · objectif ' + state.goal;
 }
+
+// Points donnés, du plus ancien au plus récent, pour pouvoir annuler
+const scoreLog = [];
 
 function score(team, delta) {
+  if (!state.teams.includes(team)) return;
   const prev = state[team];
-  state[team] = Math.max(0, Math.min(25, state[team] + delta));
-  const s = pad(state[team]);
-  document.getElementById('score-' + team).src         = 'img/score-' + s + '.jpg';
-  document.getElementById('txt-'   + team).textContent = s;
+  state[team] = Math.max(0, Math.min(state.goal, prev + delta));
+  if (state[team] === prev) return;
+  scoreLog.push({ team, delta: state[team] - prev });
+  if (scoreLog.length > 50) scoreLog.shift();
+  refreshScores();
   saveState();
-  if (state[team] === 25 && prev < 25) triggerVictoire(team);
+  if (state[team] === state.goal) triggerVictoire(team);
 }
 
-/* ─── Victoire à 25 ──────────────────────────────────────────────────── */
+function undoScore() {
+  const last = scoreLog.pop();
+  if (!last || !state.teams.includes(last.team)) return;
+  if (state[last.team] === state.goal) cancelVictoire();
+  state[last.team] = Math.max(0, Math.min(state.goal, state[last.team] - last.delta));
+  refreshScores();
+  saveState();
+}
+
+/* Touches des équipes, dans l'ordre d'affichage : +1 puis −1 */
+const TEAM_KEYS = [[77, 76, 'M', 'L'], [75, 74, 'K', 'J'], [73, 85, 'I', 'U'], [72, 71, 'H', 'G'], [70, 68, 'F', 'D'], [67, 88, 'C', 'X']]
+  .map(([plus, minus, a, b]) => ({ plus, minus, names: [a, b] }));
+
+function scoreKey(k) {
+  if (k === 90) { undoScore(); return true; }                         // Z
+  const i = TEAM_KEYS.findIndex(t => t.plus === k || t.minus === k);
+  if (i < 0 || !state.teams[i]) return false;
+  score(state.teams[i], TEAM_KEYS[i].plus === k ? +1 : -1);
+  return true;
+}
+
+/* ─── Victoire ──────────────────────────────────────────────────── */
+let victoireTimer = null;
+
+function cancelVictoire() {
+  if (!victoireTimer) return;
+  clearTimeout(victoireTimer); victoireTimer = null;
+  cacherBanniereVictoire(); arreterParticules(); stopVictoryMusic();
+}
+
 function triggerVictoire(team) {
-  const label  = team === 'mayo' ? 'MAYO' : 'KETCHUP';
+  const label  = BQ_TEAMS.caps(team), t = BQ_TEAMS.get(team);
   const colors = team === 'mayo'
     ? ['#EDD400','#FFE033','#FFF176','#FFFFFF','#FFC107']
-    : ['#CC0000','#FF1111','#FF6B6B','#FFFFFF','#8B0000'];
+    : team === 'ketchup' ? ['#CC0000','#FF1111','#FF6B6B','#FFFFFF','#8B0000']
+    : [t.color, t.color, '#FFFFFF', '#EDD400'];
 
+  clearTimeout(victoireTimer);
   lancerParticules(colors);
   afficherBanniereVictoire(label, team);
   startVictoryMusic();
 
-  setTimeout(async () => {
+  victoireTimer = setTimeout(async () => {
+    victoireTimer = null;
     cacherBanniereVictoire();
     arreterParticules();
     stopVictoryMusic();
@@ -174,14 +238,17 @@ function afficherBanniereVictoire(label, team) {
     ].join(';');
     document.body.appendChild(el);
   }
-  const color = team === 'mayo' ? '#EDD400' : '#CC0000';
+  const color = BQ_TEAMS.get(team).color;
   el.innerHTML = `
     <div style="font-size:72px;line-height:1">🏆</div>
     <div style="color:${color};font-size:80px;letter-spacing:4px;margin:8px 0">${label}</div>
-    <div style="color:#fff;font-size:36px;letter-spacing:6px">A GAGNÉ !</div>
+    <div style="color:#fff;font-size:36px;letter-spacing:6px;font-family:'AV',sans-serif">A GAGNÉ !</div>
+    <div id="victoire-faces"></div>
     <div style="color:#666;font-size:18px;margin-top:16px;font-family:'AV',sans-serif">
       Burger de la Mort dans quelques instants…
     </div>`;
+  const faces = window.BQ_PHONE?.faces(team);
+  if (faces) document.getElementById('victoire-faces').append(faces);
   requestAnimationFrame(() => { el.style.transform = 'translate(-50%,-50%) scale(1)'; });
 }
 
@@ -443,6 +510,7 @@ function enterBDMOverlay() {
   const qs   = (list?.questions || []).filter(q => (q.text || '').trim());
   if (!qs.length) return false;
   bdmQuestions   = qs;
+  BQ_ECRAN.played(qs.map(q => q.qid));
   bdmQIdx        = 0;
   inBDMMode      = true;
   bdmRecapActive = false;
@@ -788,7 +856,7 @@ async function startBDMMusic() {
   if (!rec?.blob) return;
   bdmAudio = new Audio(URL.createObjectURL(rec.blob));
   bdmAudio.loop   = true;
-  bdmAudio.volume = 0.75;
+  bdmAudio.volume = 0.75 * BQ_ECRAN.volume();
   bdmAudio.play().catch(() => {});
 }
 
@@ -806,7 +874,7 @@ async function startVictoryMusic() {
   if (!rec?.blob) return;
   victoryAudio = new Audio(URL.createObjectURL(rec.blob));
   victoryAudio.loop   = false;
-  victoryAudio.volume = 0.85;
+  victoryAudio.volume = 0.85 * BQ_ECRAN.volume();
   victoryAudio.play().catch(() => {});
 }
 
@@ -836,7 +904,7 @@ async function renderCandidatPhase(s, phase) {
   }
   function teamBadge(team) {
     if (!team) return '';
-    return `<div class="cand-team ${team}">${team === 'mayo' ? 'MAYO' : 'KETCHUP'}</div>`;
+    return `<div class="cand-team ${team}">${BQ_TEAMS.caps(team)}</div>`;
   }
   function card(name, age, job, team, url) {
     return `<div class="cand-card">
@@ -957,7 +1025,7 @@ async function showSlide() {
   clearAnswerHighlight();
   tossRevealed = false;
   candPhase    = 1;
-  document.getElementById('screen').classList.remove('candidats-mode', 'toss-mode', 'cadeau-mode', 'menu-mode');
+  document.getElementById('screen').classList.remove('candidats-mode', 'toss-mode', 'cadeau-mode', 'menu-mode', 'pub-mode');
   bdmReady = false;
   menuHubActive = false; menuSlideRef = null; menuActiveItem = null;
   menuQIdx = 0; menuDoneSet = new Set(); menuQAnswerRevealed = false;
@@ -984,6 +1052,7 @@ async function showSlide() {
   }
 
   const s = slides[state.idx] || slides[0];
+  BQ_ECRAN.shown(s);
 
   switch (s.type) {
 
@@ -1064,10 +1133,14 @@ async function showSlide() {
     case 'T':
       showTossSlide(s);
       break;
+
+    case 'P':
+      await BQ_ECRAN.pub(s);
+      break;
   }
 
   // Media supplementaire (image, vidéo, audio, PDF) pour tous les types sauf V, I, C, G, T
-  if (s.type !== 'V' && s.type !== 'I' && s.type !== 'C' && s.type !== 'G' && s.type !== 'T' && s.mediaName) {
+  if (s.type !== 'V' && s.type !== 'I' && s.type !== 'C' && s.type !== 'G' && s.type !== 'T' && s.type !== 'P' && s.mediaName) {
     const ext = (s.mediaName.split('.').pop() || '').toLowerCase();
     const url = await resolveURL(s.mediaName);
     if (url) {
@@ -1117,10 +1190,12 @@ async function showSlide() {
 function navigate(delta) {
   const n = state.idx + delta;
   if (n >= 0 && n < slides.length) {
+    const from = slides[state.idx];
     state.idx = n;
     saveState();
+    if (delta > 0) BQ_ECRAN.enter(from, slides[n]);
     showSlide();
-  }
+  } else if (n >= slides.length && slides.length) BQ_ECRAN.podium(true);
 }
 
 function reset() {
@@ -1130,7 +1205,9 @@ function reset() {
   stopVictoryMusic();
   stopBDMMusic();
   document.getElementById('screen').classList.remove('bdm-mode');
-  state.mayo = 0; state.ketchup = 0; state.idx = 0;
+  cancelVictoire(); scoreLog.length = 0;
+  state.teams.forEach(t => { state[t] = 0; });
+  state.idx = 0;
   saveState();
   refreshScores();
   showSlide();
@@ -1140,6 +1217,8 @@ function reset() {
 document.body.addEventListener('keyup', e => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
   const k = e.keyCode;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!goodbyeActive && !generiqueActive && scoreKey(k)) return;
 
   // Mode questions de menu
   if (menuActiveItem !== null) {
@@ -1148,10 +1227,6 @@ document.body.addEventListener('keyup', e => {
     else if (k === 32) { e.preventDefault(); menuQReveal(); }
     else if (k === 48) menuQHideAnswer();
     else if (k === 27) exitMenuQ();
-    else if (k === 77) score('mayo',    +1);
-    else if (k === 76) score('mayo',    -1);
-    else if (k === 75) score('ketchup', +1);
-    else if (k === 74) score('ketchup', -1);
     return;
   }
 
@@ -1162,10 +1237,6 @@ document.body.addEventListener('keyup', e => {
     else if (k === 51) enterMenu(2);
     else if (k === 39) { menuHubActive = false; document.getElementById('screen').classList.remove('menu-mode'); navigate(+1); }
     else if (k === 37) { menuHubActive = false; document.getElementById('screen').classList.remove('menu-mode'); navigate(-1); }
-    else if (k === 77) score('mayo',    +1);
-    else if (k === 76) score('mayo',    -1);
-    else if (k === 75) score('ketchup', +1);
-    else if (k === 74) score('ketchup', -1);
     return;
   }
 
@@ -1187,18 +1258,10 @@ document.body.addEventListener('keyup', e => {
     if (bdmRecapActive) {
       if      (k === 37) bdmRecapBack();                            // ← retour aux questions
       else if (k === 69 || k === 27) exitBDM();                    // E ou ESC
-      else if (k === 77) score('mayo',    +1);
-      else if (k === 76) score('mayo',    -1);
-      else if (k === 75) score('ketchup', +1);
-      else if (k === 74) score('ketchup', -1);
     } else {
       if      (k === 39) bdmNext();                                 // →
       else if (k === 37) bdmPrev();                                 // ←
       else if (k === 69 || k === 27) exitBDM();                    // E ou ESC
-      else if (k === 77) score('mayo',    +1);
-      else if (k === 76) score('mayo',    -1);
-      else if (k === 75) score('ketchup', +1);
-      else if (k === 74) score('ketchup', -1);
     }
     return;
   }
@@ -1206,10 +1269,6 @@ document.body.addEventListener('keyup', e => {
   // Navigation normale
   switch (k) {
     case 82: reset(); break;                                          // R
-    case 77: score('mayo',    +1); break;                            // M
-    case 76: score('mayo',    -1); break;                            // L
-    case 75: score('ketchup', +1); break;                            // K
-    case 74: score('ketchup', -1); break;                            // J
     case 39: if (bdmReady) { bdmReady = false; enterBDMOverlay(); } else navigate(+1); break; // →
     case 37: navigate(-1); break;                                    // ←
     case 80: {                                                        // P

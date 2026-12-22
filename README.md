@@ -5,6 +5,11 @@ Animation de quiz sur ordinateur ou télévision, inspirée de l'émission Burge
 - `index.html` : accueil, `burgerquizz.html` + `fonctions.js` : le jeu
 - `admin.html` + `admin-plus.js` : préparation des parties
 - `buzzer.html` : buzzer des candidats, `regie.html` : télécommande du meneur, `telephones.js` + `direct.js` : liaison avec l'écran (Supabase Realtime, rien n'est stocké)
+- `equipes.js` : équipes (deux à six, noms de sauces), `sons.js` : sons fabriqués par le navigateur, `ecran.js` : habillage de l'écran, `pubs.js` : fausses publicités
+- `admin-outils.js` et `invites.js` : annulation, corbeille, vérifications, sauvegarde automatique, questions sur les invités
+- `carnet.html` : répétition et idées de questions sur le téléphone du meneur, reliées à l'administration ouverte
+- `imprimer.html` : cartes et décorations
+- `sw.js` : jeu disponible sans internet. Ajoutez-y tout nouveau fichier du jeu, et changez `CACHE` si une image ou une vidéo existante est remplacée
 - `fiche.html` : réponses pour l'animateur, à imprimer
 - `banque/*.txt` : les exemples, 200 au moins par épreuve
 - `supabase/schema.sql` : tables et droits d'accès

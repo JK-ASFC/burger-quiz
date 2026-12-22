@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/icone-192.png">
   <title>Burger Quiz</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -196,6 +198,8 @@
     </a>
   </div>
 
+  <button id="install" hidden style="margin-top:22px;padding:12px 22px;border:2px solid #EDD400;border-radius:10px;background:none;color:#EDD400;font:bold 15px Arial,sans-serif;cursor:pointer">⬇ Installer sur cet ordinateur</button>
+
   <div class="credit-footer">JK</div>
 
   <!-- Overlay sélection de liste -->
@@ -244,8 +248,13 @@
       content.innerHTML = '';
       document.getElementById('list-overlay').style.display = 'flex';
 
-      if (lists.length) addSection(content, 'Dans ce navigateur');
-      lists.forEach(l => addButton(content, l.name, () => play(l.id)));
+      const loose = lists.filter(l => !l.folder);
+      if (loose.length) addSection(content, 'Dans ce navigateur');
+      loose.forEach(l => addButton(content, l.name, () => play(l.id)));
+      [...new Set(lists.map(l => l.folder).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr')).forEach(f => {
+        addSection(content, '📁 ' + f);
+        lists.filter(l => l.folder === f).forEach(l => addButton(content, l.name, () => play(l.id)));
+      });
 
       const status = document.createElement('p');
       status.style.cssText = 'color:#aaa;margin:18px 0 10px';
@@ -273,6 +282,12 @@
         addButton(content, 'Composer une partie dans l\'administration', () => { window.location.href = 'admin.html'; });
       }
     }
+
+    // Installation comme une application, quand le navigateur la propose
+    navigator.serviceWorker?.register('sw.js').catch(() => {});
+    let installer = null;
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; document.getElementById('install').hidden = false; });
+    document.getElementById('install').onclick = async () => { await installer?.prompt(); installer = null; document.getElementById('install').hidden = true; };
 
     // Fermer l'overlay en cliquant sur le fond
     document.getElementById('list-overlay').addEventListener('click', e => {

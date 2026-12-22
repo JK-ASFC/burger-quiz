@@ -7,7 +7,7 @@ const BQ_BANK = (() => {
     if (!loading) {
       loading = fetch('data/banque.json')
         .then(r => { if (!r.ok) throw new Error('Banque introuvable (' + r.status + ')'); return r.json(); })
-        .then(d => { builtin = d.items; univers = d.univers; })
+        .then(d => { builtin = [...d.items, ...(typeof BQ_PUBS === 'undefined' ? [] : BQ_PUBS)]; univers = d.univers; })
         .catch(e => { loading = null; throw e; });
     }
     return loading;
@@ -56,11 +56,20 @@ const BQ_BANK = (() => {
     return a;
   }
 
+  // Questions déjà affichées en jeu dans ce navigateur : { id: date }. On ne les reprend que s'il n'y a rien d'autre.
+  const played = () => { try { return JSON.parse(localStorage.bq_played || '{}'); } catch (_) { return {}; } };
+  let avoidPlayed = true;
+  function freshFirst(pool) {
+    if (!avoidPlayed) return pool;
+    const p = played();
+    return [...pool.filter(q => !p[q.id]), ...pool.filter(q => p[q.id]).sort((a, b) => p[a.id] - p[b.id])];
+  }
+
   // Tire n exemples d'un type, d'abord dans les univers choisis, sans reprendre ceux déjà utilisés.
   function pick(type, n, wanted = [], used = new Set()) {
     const pool = shuffle(all(type).filter(q => !used.has(q.id)));
     const inside = wanted.length ? pool.filter(q => wanted.includes(q.univers)) : pool;
-    const chosen = [...inside, ...(wanted.length ? pool.filter(q => !wanted.includes(q.univers)) : [])].slice(0, n);
+    const chosen = freshFirst([...inside, ...(wanted.length ? pool.filter(q => !wanted.includes(q.univers)) : [])]).slice(0, n);
     chosen.forEach(q => used.add(q.id));
     return chosen;
   }
@@ -73,7 +82,7 @@ const BQ_BANK = (() => {
       const first = pick('S', 1, wanted, new Set(used))[0];
       serie = first ? free.filter(q => q.theme === first.theme) : [];
     }
-    serie = serie.slice(0, n);
+    serie = freshFirst(serie).slice(0, n);
     serie.forEach(q => used.add(q.id));
     return serie;
   }
@@ -89,7 +98,8 @@ const BQ_BANK = (() => {
   const clone = o => JSON.parse(JSON.stringify(o));
 
   // Convertit des exemples en données de slide. Un slide « L » prend 3 menus, un slide « C » 2 candidats.
-  function toSlideData(type, qs) {
+  const toSlideData = (type, qs) => ({ ...slideData(type, qs), qids: qs.map(q => q.id) });
+  function slideData(type, qs) {
     if (type === 'L') {
       const d = {};
       qs.slice(0, 3).forEach((q, i) => { d['item' + (i + 1)] = q.data.name; d[`item${i + 1}Questions`] = clone(q.data.questions); });
@@ -115,7 +125,7 @@ const BQ_BANK = (() => {
     return m;
   }
   const toBdmQuestions = qs => Array.from({ length: 10 }, (_, i) =>
-    ({ text: qs[i]?.data.question || '', answer: qs[i]?.data.hostNote || '' }));
+    ({ text: qs[i]?.data.question || '', answer: qs[i]?.data.hostNote || '', ...(qs[i] && { qid: qs[i].id }) }));
 
   function label(q) {
     const d = q.data;
@@ -130,10 +140,12 @@ const BQ_BANK = (() => {
       case 'C': return { main: `${d.name}, ${d.age} ans`, sub: d.job };
       case 'G': return { main: d.title, sub: d.description };
       case 'T': return { main: d.gameName, sub: d.instructions };
+      case 'P': return { main: `${d.emoji || ''} ${d.brand}`, sub: d.slogan };
       default:  return { main: '', sub: '' };
     }
   }
 
   return { load, all, put, drop, customs, markSynced, mergeRemote, hiddenCount, isBuiltin, pick, pickSerie, pickMenus, shuffle, clone,
-           toSlideData, perSlide, bdmThemes, toBdmQuestions, label, get univers() { return univers; } };
+           toSlideData, perSlide, bdmThemes, toBdmQuestions, label, played,
+           get avoidPlayed() { return avoidPlayed; }, set avoidPlayed(v) { avoidPlayed = v; }, get univers() { return univers; } };
 })();

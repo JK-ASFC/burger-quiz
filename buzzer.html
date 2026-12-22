@@ -22,7 +22,23 @@
   #code { text-transform: uppercase; letter-spacing: 6px; }
   .teams { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .teams button { padding: 22px 0; font-size: 20px; font-weight: bold; border: 0; border-radius: 14px; }
-  .mayo { background: #EDD400; color: #111; } .ketchup { background: #CC0000; color: #fff; }
+  .sauce-bg { background: var(--c); color: var(--on); }
+  .teams .auto { background: #2c2c2c; color: #fff; grid-column: 1 / -1; padding: 16px 0; }
+  #avatars { display: flex; flex-wrap: wrap; gap: 6px; }
+  #avatars button { width: 48px; height: 48px; border-radius: 12px; border: 2px solid transparent; background: #1e1e1e; font-size: 26px; padding: 0; }
+  #avatars button.on { border-color: #EDD400; background: #3a3400; }
+  #son-line { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 6px; }
+  select, #son-play { padding: 14px; font-size: 18px; border-radius: 10px; border: 1px solid #555; background: #1e1e1e; color: #fff; }
+  #net { display: none; background: #b00000; color: #fff; border-radius: 12px; padding: 12px 14px; font-weight: 700; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  #net.on { display: flex; } #net.back { display: flex; background: #0a7a35; }
+  #net button { background: #fff; color: #111; border: 0; border-radius: 8px; padding: 10px 14px; font-size: 15px; font-weight: 700; }
+  #net.back button { display: none; }
+  #score { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  #score span { border-radius: 16px; padding: 4px 12px; font-size: 16px; font-weight: 700; opacity: .75; }
+  #score span.moi { font-size: 24px; opacity: 1; }
+  .miam { position: fixed; left: 50%; bottom: 90px; font-size: 44px; pointer-events: none; animation: miam 1.4s ease-in forwards; }
+  @keyframes miam { from { transform: translate(var(--x), -55vh) rotate(0); opacity: 1; } 80% { opacity: 1; } to { transform: translate(0, 0) rotate(300deg) scale(.4); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .miam { display: none; } }
   #top { display: flex; justify-content: space-between; align-items: center; font-weight: bold; gap: 12px; }
   #top button { background: #2a2a2a; color: #ccc; border: 0; border-radius: 8px; padding: 10px 14px; font-size: 14px; }
   #me { padding: 6px 14px; border-radius: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -45,22 +61,27 @@
     <input type="file" id="photo" accept="image/*" hidden></div>
   <label>Votre prénom<input type="text" id="name" maxlength="20" autocomplete="given-name"></label>
   <label>Votre métier, vrai ou inventé (facultatif)<input type="text" id="job" maxlength="40" autocomplete="off"></label>
+  <div><label>Pas de photo ? Choisissez une tête</label><div id="avatars" style="margin-top:6px"></div></div>
+  <div><label for="son">Le son de votre buzzer</label><div id="son-line"><select id="son"></select><button type="button" id="son-play">▶ Écouter</button></div></div>
   <label>Choisissez votre équipe pour entrer</label>
-  <div class="teams"><button type="button" class="mayo" data-team="mayo">MAYO</button><button type="button" class="ketchup" data-team="ketchup">KETCHUP</button></div>
+  <div class="teams" id="teams"></div>
   <p id="err" role="alert" style="color:#ff8a8a;margin:0"></p>
 </form>
 <div id="play" hidden>
+  <div id="net" role="alert"><span></span><button type="button" id="retry">Réessayer</button></div>
   <div id="top"><span id="me"></span><button id="change">Changer</button></div>
   <div id="zone"><button id="buzz" class="off">BUZZ</button></div>
   <p id="msg" aria-live="polite"></p>
-  <p id="score"></p>
+  <div id="score"></div>
 </div>
+<script src="equipes.js"></script>
+<script src="sons.js"></script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
 <script src="direct.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-let me = {}, link = null, online = false, st = null;
+let me = {}, link = null, online = false, st = null, joined = false, linkCode = '', lastSign = 0, openedAt = 0, tested = 0, lost = false;
 try { me = JSON.parse(localStorage.bq_buzzer || '{}'); } catch (_) {}
 me.id ||= BQ_LIVE.newSecret();
 const fromUrl = () => location.hash.slice(1).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5);
@@ -85,52 +106,120 @@ async function readPhoto(file) {
     return out;
   } finally { URL.revokeObjectURL(url); }
 }
-const who = () => ({ id: me.id, name: me.name, team: me.team });
-const profile = () => ({ ...who(), job: me.job || '', photoKey: me.photo ? me.photoKey : '' });
+const who = () => ({ id: me.id, name: me.name, team: me.team, sound: me.sound, ...(battery != null && { bat: battery }) });
+const profile = () => ({ ...who(), job: me.job || '', avatar: me.avatar || '', photoKey: me.photo ? me.photoKey : '' });
 
-function showJoin() {
-  link?.leave(); link = null; st = null;
-  $('join').hidden = false; $('play').hidden = true;
-  $('code').value = me.code || ''; $('name').value = me.name || ''; $('job').value = me.job || ''; showPhoto();
-  $('code-line').hidden = !!fromUrl();
+// Android seulement : les iPhone ne donnent pas leur niveau de batterie aux sites
+let battery = null;
+navigator.getBattery?.().then(b => { const f = () => { battery = Math.round(b.level * 20) * 5; }; f(); b.addEventListener('levelchange', f); }).catch(() => {});
+
+function showTeams() {
+  const l = (st?.teams || [['mayo'], ['ketchup']]).map(t => t[0]).filter(BQ_TEAMS.has);
+  const btn = (id, text, cls) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.dataset.team = id; b.textContent = text; b.onclick = () => enter(id); return b; };
+  $('teams').replaceChildren(...l.map(t => btn(t, BQ_TEAMS.get(t).mark + ' ' + BQ_TEAMS.name(t).toUpperCase(), 'sauce-bg ' + t)), btn('auto', 'Peu importe, placez-moi', 'auto'));
 }
-function connect() {
-  $('join').hidden = true; $('play').hidden = false;
-  $('me').textContent = me.name; $('me').className = me.team;
-  link = BQ_LIVE.join(BQ_LIVE.players(me.code), {
+function showAvatars() {
+  $('avatars').replaceChildren(...BQ_TEAMS.AVATARS.map(a => { const b = document.createElement('button'); b.type = 'button'; b.textContent = a; b.className = me.avatar === a ? 'on' : ''; b.setAttribute('aria-pressed', me.avatar === a);
+    b.onclick = () => { me.avatar = me.avatar === a ? '' : a; showAvatars(); }; return b; }));
+}
+function showJoin() {
+  joined = false; lost = false; $('net').className = '';
+  $('join').hidden = false; $('play').hidden = true;
+  $('code').value = me.code || ''; $('name').value = me.name || ''; $('job').value = me.job || ''; showPhoto(); showAvatars(); showTeams();
+  $('son').value = me.sound;
+  $('code-line').hidden = !!fromUrl();
+  if (/^[A-Z]{5}$/.test(me.code || '')) open(me.code);
+}
+// Le canal s'ouvre dès que le code est connu : l'écran annonce les équipes de la partie.
+function open(code, force) {
+  if (link && linkCode === code && !force) { link.send('ask'); return; }
+  link?.leave(); st = null; online = false; linkCode = code;
+  link = BQ_LIVE.join(BQ_LIVE.players(code), {
     state: s => {
-      const won = s.winner?.id === me.id && st?.winner?.id !== me.id;
+      alive();
+      const old = st, won = s.winner?.id === me.id && old?.winner?.id !== me.id;
       st = s;
+      if (s.open && !old?.open) openedAt = performance.now();
+      if (!joined) { if (JSON.stringify(old?.teams?.map(t => t[0])) !== JSON.stringify(s.teams.map(t => t[0]))) showTeams(); return; }
       if (won) navigator.vibrate?.([80, 40, 160]);
+      const mine = l => l?.teams.find(t => t[0] === me.team)?.[1];
+      if (old && !s.lobby && mine(s) > mine(old)) rain(mine(s) - mine(old));
       render();
     },
+    ping: p => { alive(); if (joined && !document.hidden) link.send('hello', { ...profile(), re: p.t }); },
+    assign: p => { if (p.id === me.id && BQ_TEAMS.has(p.team)) { me.team = p.team; save(); if (joined) { badge(); render(); } } },
+    tested: p => { if (p.id === me.id) { tested = Date.now(); navigator.vibrate?.(60); render(); } },
     // L'écran de jeu demande la photo quand il ne l'a pas encore
     need: p => { if (p.id === me.id && me.photo) link.send('photo', { id: me.id, key: me.photoKey, photo: me.photo }); },
-    who: () => setTimeout(() => link?.send('hello', profile()), Math.random() * 800),
-  }, ok => { online = ok; if (ok) link?.send('hello', { ...profile(), fresh: true }); render(); });
+    who: () => { if (joined) setTimeout(() => link?.send('hello', profile()), Math.random() * 800); },
+    forget: () => { localStorage.removeItem('bq_buzzer'); me = { id: BQ_LIVE.newSecret(), code: me.code, sound: me.sound }; showJoin(); $('err').textContent = 'Le meneur a effacé les données de tous les candidats.'; },
+  }, ok => {
+    online = ok;
+    if (ok) { alive(); link?.send(joined ? 'hello' : 'ask', joined ? { ...profile(), fresh: true } : {}); }
+    if (joined) { watch(); render(); }
+  });
+}
+function badge() { $('me').textContent = `${BQ_TEAMS.get(me.team)?.mark || ''} ${me.name}`; $('me').className = 'sauce-bg ' + me.team; }
+function connect() {
+  joined = true; tested = 0;
+  $('join').hidden = true; $('play').hidden = false;
+  badge(); alive();
+  open(me.code);
+  if (online) link.send('hello', { ...profile(), fresh: true });
   BQ_LIVE.stayAwake();
   render();
+}
+
+/* Connexion : on prévient clairement, puis on confirme le retour */
+function alive() { lastSign = Date.now(); if (lost) watch(); }
+function watch() {
+  if (!joined) return;
+  const silent = Date.now() - lastSign > 25000, bad = !online || silent, n = $('net');
+  if (bad && !lost && st) { lost = true; navigator.vibrate?.([200, 100, 200]); }
+  if (lost && bad) { n.className = 'on'; n.querySelector('span').textContent = !navigator.onLine ? 'Plus d\'internet sur ce téléphone.' : !online ? 'Connexion perdue. Reconnexion en cours…' : 'L\'écran de jeu ne répond plus.'; }
+  else if (lost) { lost = false; n.className = 'back'; n.querySelector('span').textContent = '✓ Reconnecté'; navigator.vibrate?.(60); setTimeout(() => { if (!lost) n.className = ''; }, 2500); render(); }
+}
+setInterval(watch, 2000);
+addEventListener('offline', () => { online = false; watch(); render(); });
+addEventListener('online', () => open(me.code, true));
+$('retry').onclick = () => open(me.code, true);
+
+function rain(n) {
+  navigator.vibrate?.(40);
+  for (let i = 0; i < Math.min(n, 10); i++) setTimeout(() => {
+    const m = document.createElement('div'); m.className = 'miam'; m.textContent = ['🍔', '🍟', '🥤'][i % 3];
+    m.style.setProperty('--x', (Math.random() * 240 - 140) + 'px');
+    document.body.append(m); setTimeout(() => m.remove(), 1500);
+  }, i * 160);
 }
 function render() {
   const b = $('buzz');
   let cls = 'off', text = 'BUZZ', msg = '';
+  const secs = ms => ms == null ? '' : ' en ' + (ms / 1000).toFixed(2).replace('.', ',') + ' s';
   if (!online) msg = 'Connexion en cours…';
   else if (!st) msg = 'En attente de l\'écran de jeu. Vérifiez le code : ' + me.code;
-  else if (st.winner?.id === me.id) { cls = 'win'; text = 'À VOUS !'; msg = 'Donnez votre réponse.'; }
-  else if (st.winner) msg = st.winner.name + ' a buzzé en premier.';
-  else if (st.blocked.includes(me.team)) msg = 'C\'est à l\'autre équipe de tenter sa chance.';
+  else if (st.lobby) { cls = me.team; msg = Date.now() - tested < 3000 ? '✓ Votre buzzer marche !' : tested ? 'Tout est prêt. La partie va commencer.' : 'Essayez votre buzzer avant la partie.'; }
+  else if (st.winner?.id === me.id) { cls = 'win'; text = 'À VOUS !'; msg = `Vous avez buzzé${secs(st.winner.ms)}. Donnez votre réponse.`; }
+  else if (st.winner) msg = `${st.winner.name} a buzzé en premier${secs(st.winner.ms)}.`;
+  else if (st.muted) msg = 'Les buzzers sont coupés pour le moment.';
+  else if (st.blocked.includes(me.team)) msg = 'C\'est aux autres de tenter leur chance.';
   else if (st.open) { cls = me.team; msg = 'Le premier qui buzze a la main.'; }
   else msg = 'Attendez la prochaine question.';
-  b.className = cls; b.textContent = text; $('msg').textContent = msg;
-  $('score').textContent = st ? `Mayo ${st.mayo}  ·  Ketchup ${st.ketchup}` : '';
+  b.className = cls + (cls !== 'off' && cls !== 'win' ? ' sauce-bg' : ''); b.textContent = text; $('msg').textContent = msg;
+  $('score').replaceChildren(...(st && !st.lobby ? st.teams.map(([t, n]) => { const x = document.createElement('span'); x.className = `sauce-bg ${t}${t === me.team ? ' moi' : ''}`; x.textContent = `${BQ_TEAMS.name(t)} ${n}${t === me.team ? ' / ' + st.goal : ''}`; return x; }) : []));
 }
-document.querySelectorAll('[data-team]').forEach(b => b.onclick = () => {
+function enter(team) {
   const code = fromUrl() || $('code').value.toUpperCase().trim(), name = $('name').value.trim();
   if (!/^[A-Z]{5}$/.test(code)) { $('err').textContent = 'Le code compte 5 lettres.'; return; }
   if (!name) { $('err').textContent = 'Écrivez votre prénom.'; $('name').focus(); return; }
   $('err').textContent = '';
-  Object.assign(me, { code, name, job: $('job').value.trim(), team: b.dataset.team }); save(); connect();
-});
+  Object.assign(me, { code, name, job: $('job').value.trim(), team }); save(); connect();
+}
+$('code').oninput = () => { const c = $('code').value.toUpperCase().trim(); if (/^[A-Z]{5}$/.test(c)) open(c); };
+if (!Number.isInteger(me.sound)) me.sound = Math.floor(Math.random() * BQ_SONS.BUZZERS.length);
+$('son').replaceChildren(...BQ_SONS.BUZZERS.map((n, i) => new Option(n, i)));
+$('son').onchange = () => { me.sound = +$('son').value; BQ_SONS.buzz(me.sound, .6); };
+$('son-play').onclick = () => BQ_SONS.buzz(me.sound, .6);
 $('photo-btn').onclick = () => $('photo').click();
 $('photo').onchange = async e => {
   const f = e.target.files[0]; e.target.value = '';
@@ -141,16 +230,21 @@ $('photo').onchange = async e => {
 $('photo-del').onclick = () => { me.photo = me.photoKey = ''; showPhoto(); };
 $('join').onsubmit = e => e.preventDefault();
 $('change').onclick = () => { link?.send('bye', { id: me.id }); showJoin(); };
+const press = () => {
+  if (st?.lobby) { link?.send('buzz', who()); return true; }
+  if (!st?.open || st.winner || st.blocked.includes(me.team)) return false;
+  link.send('buzz', { ...who(), ms: Math.round(performance.now() - openedAt) });
+  return true;
+};
 // pointerdown : on n'attend pas que le doigt se relève
 $('buzz').addEventListener('pointerdown', () => {
-  if (!st?.open || st.winner || st.blocked.includes(me.team)) return;
-  link.send('buzz', who());
-  navigator.vibrate?.(30);
+  if (press()) navigator.vibrate?.(30);
 });
-$('buzz').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') link?.send('buzz', who()); });
+$('buzz').addEventListener('keydown', e => { if (!e.repeat && (e.key === 'Enter' || e.key === ' ')) press(); });
 document.addEventListener('contextmenu', e => e.preventDefault());
-setInterval(() => link?.send('hello', profile()), 10000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { link?.send('hello', { ...profile(), fresh: true }); BQ_LIVE.stayAwake(); } });
+// L'écran interroge les téléphones toutes les dix secondes ; sans nouvelles de lui, on se signale
+setInterval(() => { if (joined && Date.now() - lastSign > 14000) link?.send('hello', profile()); }, 10000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && joined) { link?.send('hello', { ...profile(), fresh: true }); BQ_LIVE.stayAwake(); } });
 if (!BQ_LIVE.enabled) { $('join').hidden = false; $('err').textContent = 'Les buzzers ne sont pas disponibles ici.'; }
 else if (me.code && me.name && me.team) connect(); else showJoin();
 </script>

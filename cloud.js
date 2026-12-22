@@ -1,7 +1,9 @@
 /* Parties en ligne : lecture et écriture dans Supabase, médias compris. */
 const BQ_CLOUD = (() => {
   const BUCKET = 'bq-medias';
-  const SPECIAL = ['__bdm_music__', '__victory_music__', '__generique_fin__'];
+  const SPECIAL = ['__bdm_music__', '__victory_music__', '__generique_fin__',
+    ...['debut', 'T', 'N', 'S', 'L', 'I', 'A', 'B', 'G'].map(t => `__jingle_${t}__`),
+    ...['bravo', 'rate', 'tambour', 'applaudir', 'rires', 'gong', 'suspense', 'temps'].map(t => `__son_${t}__`)];
   const MAX_SIZE = 50 * 1024 * 1024;
   const cfg = window.BQ_CONFIG || {};
   const sb = (cfg.supabaseUrl && window.supabase)
@@ -60,7 +62,7 @@ const BQ_CLOUD = (() => {
     const row = {
       id: list.id, name: list.name, published, is_template: false, slides,
       bdm_lists: bdm.filter(l => l.id === active || !l.partyId || l.partyId === list.id),
-      settings: { media, activeBdm: active, retourCalme: read('bq_retour_calme', {}) },
+      settings: { media, activeBdm: active, retourCalme: read('bq_retour_calme', {}), teams: list.teams || 0 },
     };
     const old = must(await sb.storage.from(BUCKET).list(list.id, { limit: 1000 }));
     const keep = new Set();
@@ -82,7 +84,8 @@ const BQ_CLOUD = (() => {
     must(await sb.from('bq_parties').upsert(row));
     const stale = old.filter(o => !keep.has(o.name)).map(o => `${list.id}/${o.name}`);
     if (stale.length) must(await sb.storage.from(BUCKET).remove(stale));
-    return { tooBig };
+    const { updated_at } = must(await sb.from('bq_parties').select('updated_at').eq('id', list.id).single());
+    return { tooBig, updatedAt: updated_at };
   }
 
   // Copie une partie en ligne dans ce navigateur, sans écraser un média local différent.
@@ -115,7 +118,7 @@ const BQ_CLOUD = (() => {
     if (st.retourCalme?.titre || st.retourCalme?.message) localStorage.bq_retour_calme = JSON.stringify(st.retourCalme);
 
     const lists = read('bq_qlists', []).filter(l => l.id !== id);
-    lists.push({ id, name: p.name, bdmId: st.activeBdm || '' });
+    lists.push({ id, name: p.name, bdmId: st.activeBdm || '', teams: st.teams || 0, cloudAt: p.updated_at });
     localStorage.bq_qlists = JSON.stringify(lists);
     return p;
   }

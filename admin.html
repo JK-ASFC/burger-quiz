@@ -79,7 +79,7 @@ main{display:flex;flex:1;overflow:hidden}
 .tV{background:#7c3aed}.tN{background:#d97706}.tS{background:#0891b2}
 .tI{background:#059669}.tM{background:#2563eb}.tL{background:#4f46e5}
 .tA{background:#db2777}.tB{background:#dc2626}
-.tC{background:#0d9488}.tG{background:#b45309}.tT{background:#9333ea}
+.tC{background:#0d9488}.tG{background:#b45309}.tT{background:#9333ea}.tP{background:#c2410c}
 
 /* Candidats form grid */
 .cand-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -121,6 +121,7 @@ main{display:flex;flex:1;overflow:hidden}
 
 </style>
 <link rel="stylesheet" href="admin-plus.css">
+<link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 
@@ -148,22 +149,28 @@ main{display:flex;flex:1;overflow:hidden}
   <button class="btn btn-yellow" onclick="openComposer()">🪄 Composer</button>
   <button class="btn btn-gray"   onclick="openBank()">📚 Banque</button>
   <button class="btn btn-gray"   onclick="addSlide()">＋ Slide</button>
+  <button class="btn btn-gray"   id="undo-btn" onclick="undoChange()" disabled title="Annuler la dernière modification (Ctrl+Z)">↶ Annuler</button>
   <button class="btn btn-gray"   onclick="openBDMPanel()">💀 Listes BDM</button>
-  <button class="btn btn-gray"   onclick="openCloud()">☁ En ligne</button>
+  <button class="btn btn-gray"   id="cloud-btn" onclick="openCloud()">☁ En ligne</button>
   <div class="more">
     <button class="btn btn-gray" id="more-btn" aria-haspopup="true">Plus ▾</button>
     <div class="more-menu" id="more-menu">
+      <button onclick="openCheck()">✅ Vérifier avant la soirée</button>
+      <button onclick="openNotebook()">📱 Répéter sur mon téléphone</button>
+      <button onclick="openGuests()">🎂 Questions sur vos invités</button>
       <button onclick="openSheet()">🖨 Fiche animateur</button>
+      <button onclick="window.open('imprimer.html')">✂ Cartes et décorations</button>
       <button onclick="saveAsTemplate()">⭐ Garder comme modèle</button>
       <button onclick="newListFromHeader()">＋ Liste vide</button>
       <button onclick="openMediaLibrary()">🖼 Médias</button>
       <button onclick="doImport()">⬆ Importer</button>
       <button onclick="doExport()">⬇ Exporter</button>
       <button onclick="openSettings()">⚙ Paramètres</button>
+      <button onclick="forgetCandidates()">🧹 Effacer les candidats</button>
       <button onclick="window.location.href='index.html'">🏠 Accueil</button>
     </div>
   </div>
-  <button class="btn btn-green"  onclick="playCurrentList()">▶ Jouer</button>
+  <button class="btn btn-green"  onclick="playCurrentList()" id="play-btn">▶ Jouer</button>
 </header>
 
 <main>
@@ -171,8 +178,10 @@ main{display:flex;flex:1;overflow:hidden}
   <div id="slide-list">
     <div id="list-header">
       <span id="slide-count">0 slide(s)</span>
+      <button class="icon-btn" id="multi-btn" onclick="multiMode()">Sélectionner</button>
     </div>
     <div id="slides-container"></div>
+    <div id="multi-bar"></div>
   </div>
 
   <!-- Editor -->
@@ -194,6 +203,9 @@ main{display:flex;flex:1;overflow:hidden}
       <div class="type-selector" id="type-selector"></div>
       <div id="fill-bar" class="fill-bar"></div>
       <div id="fields"></div>
+
+      <div class="form-group"><label for="f-note">Mes notes pour animer (visibles seulement sur votre téléphone et la fiche)</label>
+        <textarea id="f-note" rows="2" maxlength="600" placeholder="Une vanne, un rappel, une anecdote…"></textarea></div>
 
       <!-- Media section -->
       <div class="form-group" id="media-section">
@@ -315,6 +327,22 @@ main{display:flex;flex:1;overflow:hidden}
       <div id="generique-info" style="margin-top:12px"></div>
     </div>
 
+    <div style="margin-top:28px">
+      <div class="section-title" style="margin-bottom:12px">📺 Vidéos des épreuves</div>
+      <p style="color:#aaa;font-size:13px;margin-bottom:12px">Ajoutez ici vos vidéos : chacune se lance quand son épreuve commence. Sans vidéo, une courte animation annonce l'épreuve. L'addition et le Burger de la mort ont déjà la leur dans les parties composées.</p>
+      <div id="set-jingles"></div>
+    </div>
+    <div style="margin-top:28px">
+      <div class="section-title" style="margin-bottom:12px">🔊 Clavier de sons</div>
+      <p style="color:#aaa;font-size:13px;margin-bottom:12px">Ces sons se lancent depuis votre téléphone. Vous pouvez remplacer chacun par votre propre fichier.</p>
+      <div id="set-sounds"></div>
+    </div>
+    <div style="margin-top:28px">
+      <div class="section-title" style="margin-bottom:12px">👁 Lecture facilitée</div>
+      <label style="display:flex;gap:10px;align-items:center;cursor:pointer;color:#ddd;font-size:14px"><input type="checkbox" id="set-lisible" onchange="localStorage.bq_lisible = this.checked ? '1' : '0'">
+        Police simple, et bleu et orange à la place du vert et du rouge dans le jeu</label>
+    </div>
+
     <div style="margin-top:28px;padding-bottom:8px">
       <div class="section-title" style="margin-bottom:12px">🌅 Retour au calme</div>
       <p style="color:#666;font-size:13px;margin-bottom:12px">
@@ -370,12 +398,17 @@ main{display:flex;flex:1;overflow:hidden}
         <p class="bqp-note" style="margin-top:8px">Si un thème manque d'exemples pour une épreuve, elle est complétée avec d'autres.</p>
         <span class="bqp-label">Épreuves</span>
         <div id="cmp-counts"></div>
+        <label class="bqp-label" for="cmp-teams">Nombre d'équipes</label>
+        <select id="cmp-teams" style="width:100%"><option value="">Selon le nombre de joueurs connectés</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
         <label class="bqp-label" for="cmp-cand">Présentation des candidats</label>
         <select id="cmp-cand" style="width:100%"><option value="">Fiches préparées (banque)</option><option value="telephones">Téléphones des candidats</option></select>
         <label class="bqp-label" for="cmp-bdm">Burger de la mort</label>
         <select id="cmp-bdm" style="width:100%"></select>
         <label class="bqp-note" style="display:flex;gap:8px;align-items:center;margin-top:16px;cursor:pointer">
           <input type="checkbox" id="cmp-jingles" checked> Lancer les vidéos avant l'addition et le Burger de la mort</label>
+        <label class="bqp-note" style="display:flex;gap:8px;align-items:center;margin-top:12px;cursor:pointer">
+          <input type="checkbox" id="cmp-avoid" checked> Éviter les questions déjà jouées</label>
+        <p class="bqp-note" style="margin-top:6px"><span id="cmp-played"></span> <button class="btn btn-gray btn-small" id="cmp-forget">Tout oublier</button></p>
       </div>
       <div class="cmp-right" id="cmp-preview"></div>
     </div>
@@ -402,6 +435,15 @@ main{display:flex;flex:1;overflow:hidden}
   </div>
 </div>
 
+<!-- Vérification, téléphone et invités : contenu écrit par admin-outils.js -->
+<div id="tool-modal" class="bqp-modal" role="dialog" aria-modal="true" aria-labelledby="tool-title">
+  <div class="bqp-box small" id="tool-box">
+    <div class="bqp-head"><h2 id="tool-title"></h2><button class="bqp-close" onclick="closeModal('tool-modal')" aria-label="Fermer">✕</button></div>
+    <div class="bqp-body" id="tool-body"></div>
+    <div class="bqp-foot" id="tool-foot"></div>
+  </div>
+</div>
+
 <!-- Parties en ligne -->
 <div id="cloud-modal" class="bqp-modal" role="dialog" aria-modal="true" aria-label="Parties en ligne">
   <div class="bqp-box small">
@@ -410,11 +452,18 @@ main{display:flex;flex:1;overflow:hidden}
   </div>
 </div>
 
+<script src="equipes.js"></script>
+<script src="sons.js"></script>
+<script src="pubs.js"></script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="direct.js"></script>
 <script src="db.js"></script>
 <script src="banque.js"></script>
 <script src="cloud.js"></script>
+<script src="invites.js"></script>
+<script src="admin-outils.js"></script>
 <script>
 /* ─── Config des types ─────────────────────────────────────────────── */
 const TYPES = {
@@ -429,6 +478,7 @@ const TYPES = {
   C: { label: 'Candidats',     icon: '👥', cls: 'tC' },
   G: { label: 'Cadeau',        icon: '🎁', cls: 'tG' },
   T: { label: 'Toss',          icon: '🎲', cls: 'tT' },
+  P: { label: 'Fausse pub',    icon: '📣', cls: 'tP' },
 };
 
 const FIELDS = {
@@ -469,6 +519,12 @@ const FIELDS = {
     { id:'description', label:'Description / Valeur', textarea:true },
     { id:'enabled',     label:'Visible en jeu (cocher = cadeau affiche)', type:'checkbox' },
   ],
+  P: [
+    { id:'brand',  label:'Marque inventée' },
+    { id:'slogan', label:'Slogan', textarea:true },
+    { id:'emoji',  label:'Emoji (si pas d\'image)' },
+    { id:'small',  label:'Petites lignes' },
+  ],
   T: [
     { id:'gameName',     label:'Nom affiche du jeu' },
     { id:'gameType',     label:'Type de jeu', type:'select',
@@ -490,7 +546,7 @@ let currentListId     = null;
 
 /* ─── Listes de questions ────────────────────────────────────────────── */
 function getQLists()         { try { return JSON.parse(localStorage.bq_qlists  || '[]'); } catch(_) { return []; } }
-function saveQLists(l)       { localStorage.bq_qlists   = JSON.stringify(l); }
+function saveQLists(l)       { localStorage.bq_qlists   = JSON.stringify(l); autosaveSoon(); }
 function getActiveListId()   { return localStorage.bq_active_qlist  || null; }
 function setActiveListId(id) { localStorage.bq_active_qlist = id || ''; }
 
@@ -553,29 +609,6 @@ function openListsPanel() {
   document.getElementById('qlists-modal').style.display = 'block';
 }
 
-function renderListsModal() {
-  const lists = getQLists();
-  const ul    = document.getElementById('qlists-ul');
-  ul.innerHTML = '';
-  if (!lists.length) {
-    ul.innerHTML = '<p style="color:#555;padding:20px;text-align:center">Aucune liste</p>';
-    return;
-  }
-  lists.forEach(l => {
-    const isActive = l.id === currentListId;
-    const div      = document.createElement('div');
-    div.style.cssText = `display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;background:${isActive ? '#222200' : '#1e1e1e'};border:2px solid ${isActive ? '#EDD400' : 'transparent'};margin-bottom:6px`;
-    div.innerHTML = `
-      <span style="flex:1;font-size:14px;color:${isActive ? '#EDD400' : '#eee'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(l.name || '(non nommee)')}</span>
-      <button class="btn btn-gray" style="padding:4px 10px;font-size:12px;flex-shrink:0" onclick="renameQList('${l.id}')">✏ Renommer</button>
-      ${isActive
-        ? '<span style="font-size:11px;color:#888;flex-shrink:0">actuelle</span>'
-        : `<button class="btn btn-gray" style="padding:4px 10px;font-size:12px;flex-shrink:0" onclick="switchList('${l.id}')">Ouvrir</button>`}
-      <button class="btn btn-red" style="padding:4px 10px;font-size:12px;flex-shrink:0" onclick="deleteQList('${l.id}')">🗑</button>`;
-    ul.appendChild(div);
-  });
-}
-
 function renameQList(id) {
   const lists = getQLists();
   const l     = lists.find(l => l.id === id);
@@ -599,28 +632,9 @@ function switchList(id) {
   loadAll();
 }
 
-async function deleteQList(id) {
-  if (!confirm('Supprimer cette liste et toutes ses questions ?')) return;
-  const all = await BQ_DB.getSlides();
-  for (const s of all.filter(s => s.listId === id)) await BQ_DB.delSlide(s.id);
-  let lists = getQLists().filter(l => l.id !== id);
-  saveQLists(lists);
-  if (currentListId === id) {
-    if (lists.length) {
-      setActiveListId(lists[0].id);
-      currentListId = lists[0].id;
-    } else {
-      ensureList();
-    }
-    clearEditor();
-    loadAll();
-  }
-  renderListsModal();
-  toast('Liste supprimee', '#CC0000');
-}
-
-function playCurrentList() {
+async function playCurrentList(force) {
   if (!currentListId) { alert('Aucune liste active.'); return; }
+  if (!force && !await readyToPlay()) return;
   const l = getQLists().find(l => l.id === currentListId);
   if (l?.bdmId) localStorage.bq_active_bdm = l.bdmId;
   window.open('burgerquizz.html?list=' + currentListId);
@@ -709,7 +723,7 @@ async function loadAll() {
 /* ─── Slide list ────────────────────────────────────────────────────── */
 function renderList() {
   const c = document.getElementById('slides-container');
-  document.getElementById('slide-count').textContent = slides.length + ' slide(s)';
+  document.getElementById('slide-count').textContent = `${slides.length} slide${slides.length > 1 ? 's' : ''}` + (slides.length ? ', ' + duration(slides.map(s => s.type)) : '');
   c.innerHTML = '';
   slides.forEach((s, i) => {
     const div = document.createElement('div');
@@ -719,17 +733,20 @@ function renderList() {
     div.draggable   = true;
     const t = TYPES[s.type] || { icon: '?', cls: '' };
     div.innerHTML = `
-      <span class="drag-handle">⠿</span>
+      ${multi.on ? `<input type="checkbox" class="multi-check" aria-label="Sélectionner" ${multi.sel.has(s.id) ? 'checked' : ''}>` : '<span class="drag-handle">⠿</span>'}
       <div class="type-badge ${t.cls}">${t.icon}</div>
       <div class="slide-info">
         <div class="stype">${t.label || s.type}</div>
         <div class="spreview">${escHtml(getPreview(s))}</div>
       </div>
-      <button class="slide-del" onclick="event.stopPropagation();deleteSlideById('${s.id}')">✕</button>`;
-    div.onclick = () => selectSlide(s.id);
+      ${canSwap(s) ? `<button class="slide-del" title="Remplacer par une autre question" aria-label="Remplacer par une autre question" onclick="event.stopPropagation();swapSlide('${s.id}')">↻</button>` : ''}
+      <button class="slide-del" aria-label="Supprimer" onclick="event.stopPropagation();deleteSlideById('${s.id}')">✕</button>`;
+    div.onclick = () => multi.on ? multiToggle(s.id) : selectSlide(s.id);
     setupDrag(div);
     c.appendChild(div);
   });
+  renderMulti();
+  watchChanges();
 }
 
 function getPreview(s) {
@@ -745,6 +762,7 @@ function getPreview(s) {
     case 'C': if (s.candSource === 'telephones') return 'Candidats connectés par téléphone';
               return [s.cand1Name, s.cand2Name].filter(Boolean).join(' & ') || '(candidats)';
     case 'G': return s.title     || '(cadeau)';
+    case 'P': return s.brand     || '(fausse pub)';
     case 'T': return s.gameName  || s.gameType || '(toss)';
     default:  return '';
   }
@@ -802,6 +820,7 @@ function clearEditor() {
 }
 
 function renderFields(s) {
+  document.getElementById('f-note').value = s.note || '';
   renderFillBar(s);
   if (s.type === 'C') {
     renderCandidatsFieldsSync(s);
@@ -919,8 +938,7 @@ function renderCandidatsFieldsSync(s) {
       <div class="form-group"><label>Equipe</label>
         <select id="f-${p}Team" style="background:#1e1e1e;border:1px solid #333;border-radius:6px;color:#eee;padding:9px 12px;font-size:14px;width:100%">
           <option value="" ${!tv?'selected':''}>— aucune —</option>
-          <option value="mayo"    ${tv==='mayo'   ?'selected':''}>Mayonnaise</option>
-          <option value="ketchup" ${tv==='ketchup'?'selected':''}>Ketchup</option>
+          ${BQ_TEAMS.LIST.map(t => `<option value="${t.id}" ${tv === t.id ? 'selected' : ''}>${t.name}</option>`).join('')}
         </select></div>
       <div class="form-group"><label>Photo</label>
         <div class="media-zone" id="cand-zone-${n}"
@@ -1010,7 +1028,6 @@ async function saveCandidatsSlide(s) {
     const pm  = pendingCandPhotos[n];
     const key = 'cand' + n + 'Photo';
     if (pm?.remove) {
-      if (s[key]) await BQ_DB.delMedia(s[key]).catch(() => {});
       s[key] = '';
     } else if (pm?.blob) {
       await BQ_DB.putMedia(pm.name, pm.blob);
@@ -1050,6 +1067,7 @@ async function saveSlide() {
     updateListHeader();
   }
 
+  s.note = document.getElementById('f-note').value.trim();
   if (s.type === 'C') {
     await saveCandidatsSlide(s);
   } else if (s.type === 'L') {
@@ -1063,7 +1081,6 @@ async function saveSlide() {
       else s[f.id] = el.value.trim();
     });
     if (pendingMedia?.remove) {
-      if (s.mediaName) await BQ_DB.delMedia(s.mediaName).catch(() => {});
       s.mediaName = '';
       s.mediaType = '';
     } else if (pendingMedia?.blob) {
@@ -1140,6 +1157,7 @@ async function doExport() {
       bdmLists:      loadBDMData(),
       activeBdmId:   getActiveBDMId()  || '',
       slides:        allSlides,
+      trash:         getTrash(),
       media:         mediaExport
     };
     const a = Object.assign(document.createElement('a'), {
@@ -1225,6 +1243,7 @@ async function handleImportJSON(input) {
     if (data.activeQListId)    setActiveListId(data.activeQListId);
     if (data.bdmLists?.length) saveBDMData(data.bdmLists);
     if (data.activeBdmId)      setActiveBDMId(data.activeBdmId);
+    if (data.trash)            localStorage.bq_trash = JSON.stringify(data.trash);
     // 4. Recharger l'UI
     currentListId = getActiveListId() || (getQLists()[0]?.id ?? null);
     clearEditor();
@@ -1319,7 +1338,7 @@ let bdmLists     = [];
 let currentBDMId = null;
 
 function loadBDMData()   { try { return JSON.parse(localStorage.bq_bdm_lists || '[]'); } catch(_) { return []; } }
-function saveBDMData(l)  { localStorage.bq_bdm_lists = JSON.stringify(l); }
+function saveBDMData(l)  { localStorage.bq_bdm_lists = JSON.stringify(l); autosaveSoon(); }
 function getActiveBDMId(){ return localStorage.bq_active_bdm || null; }
 function setActiveBDMId(id){
   localStorage.bq_active_bdm = id;
@@ -1424,7 +1443,8 @@ function collectBDMFormData() {
   list.name      = (document.getElementById('bdm-name-field')?.value || '').trim() || 'Sans nom';
   list.questions = list.questions.map((q, i) => ({
     text:   (document.getElementById('bdm-q-' + i)?.value || '').trim(),
-    answer: (document.getElementById('bdm-a-' + i)?.value || '').trim()
+    answer: (document.getElementById('bdm-a-' + i)?.value || '').trim(),
+    ...(q.qid && { qid: q.qid })
   }));
   return list;
 }
@@ -1446,7 +1466,7 @@ function bdmReplace(i) {
   const list = collectBDMFormData();
   if (!list) return;
   openBank('B', q => {
-    list.questions[i] = { text: q.data.question, answer: q.data.hostNote || '' };
+    list.questions[i] = { text: q.data.question, answer: q.data.hostNote || '', qid: q.id };
     saveBDMData(bdmLists);
     renderBDMListPanel();
     renderBDMEditor(list);
@@ -1499,6 +1519,7 @@ async function openSettings() {
   await loadVictoryMusicInfo();
   await loadGeneriqueInfo();
   loadRetourCalmeConfig();
+  await loadCustomMedia();
   document.getElementById('settings-modal').style.display = 'block';
 }
 

@@ -10,15 +10,17 @@
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; background: #111; color: #eee; font-family: system-ui, sans-serif; }
+  #note-edit[hidden] { display: none !important; }
   body { padding: max(10px, env(safe-area-inset-top)) 12px 100px; max-width: 640px; margin: auto; touch-action: manipulation; }
   [hidden] { display: none !important; }
   button { border: 0; border-radius: 12px; background: #2c2c2c; color: #fff; font: 600 17px system-ui, sans-serif; padding: 14px 10px; min-height: 50px; cursor: pointer; }
   button:active { filter: brightness(1.4); }
-  .mayo { background: #EDD400; color: #111; } .ketchup { background: #CC0000; color: #fff; }
+  .sauce-bg { background: var(--c); color: var(--on); }
   .good { background: #0a8f3c; } .bad { background: #8d2020; }
   main { display: flex; flex-direction: column; }
   #buzz-card { order: 1; } #next, #players-card { order: 2; }
   #buzz-card.live { order: 0; }
+  #tools { order: 3; }
   #teams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .team { border-radius: 14px; padding: 10px; text-align: center; }
   .team b { display: inline-block; margin-left: 10px; font-size: 30px; vertical-align: middle; line-height: 1.1; }
@@ -48,7 +50,22 @@
   #buzz-name { font-size: 26px; font-weight: 800; border-radius: 10px; padding: 10px; text-align: center; margin-bottom: 10px; }
   #buzz-actions { display: grid; gap: 8px; }
   #players { display: flex; flex-wrap: wrap; gap: 6px; }
-  #players span { padding: 4px 12px; border-radius: 16px; font-size: 15px; font-weight: 600; }
+  #players button { padding: 6px 12px; border-radius: 16px; font-size: 15px; min-height: 40px; }
+  #players .off { opacity: .45; text-decoration: line-through; }
+  #undo { width: 100%; min-height: 44px; margin-bottom: 4px; font-size: 15px; }
+  #times { color: #ccc; font-size: 15px; margin: 0 0 10px; }
+  #note { font-size: 18px; line-height: 1.35; margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #3a3000; color: #ffe98a; white-space: pre-line; }
+  textarea, input[type=text], select { width: 100%; background: #111; color: #fff; border: 1px solid #555; border-radius: 10px; padding: 12px; font: 17px system-ui, sans-serif; }
+  details { background: #1c1c1c; border-radius: 14px; margin: 10px 0; }
+  summary { padding: 16px 14px; font-weight: 700; font-size: 17px; cursor: pointer; }
+  details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .line { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+  .on-air { outline: 3px solid #EDD400; }
+  #alert { background: #6b1b1b; border-radius: 12px; padding: 12px; margin: 0 0 10px; display: grid; gap: 8px; }
+  input[type=range] { width: 100%; height: 40px; accent-color: #EDD400; }
+  small { color: #aaa; line-height: 1.4; }
+  #qr2 img { width: 100%; max-width: 300px; display: block; margin: auto; border-radius: 10px; image-rendering: pixelated; }
   #nav { position: fixed; left: 0; right: 0; bottom: 0; background: #111; border-top: 1px solid #333; padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
   #nav div { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; max-width: 616px; margin: auto; }
   #nav button:disabled { opacity: .35; }
@@ -58,21 +75,44 @@
 <body>
 <p id="status" role="status">Connexion à l'écran de jeu…</p>
 <main id="main" hidden>
-  <div id="teams">
-    <div class="team mayo">MAYO<b id="s-mayo">0</b><div><button data-give="mayo" data-sign="-1" aria-label="Retirer à Mayo">−</button><button data-give="mayo" data-sign="1" aria-label="Donner à Mayo">+</button></div></div>
-    <div class="team ketchup">KETCHUP<b id="s-ketchup">0</b><div><button data-give="ketchup" data-sign="-1" aria-label="Retirer à Ketchup">−</button><button data-give="ketchup" data-sign="1" aria-label="Donner à Ketchup">+</button></div></div>
-  </div>
+  <div id="alert" hidden></div>
+  <div id="teams"></div>
   <div id="amount" aria-label="Nombre de miams"></div>
-  <div class="card" id="buzz-card"><div id="buzz-name"></div><div id="buzz-actions"></div></div>
+  <button id="undo" hidden></button>
+  <div class="card" id="buzz-card"><div id="buzz-name"></div><p id="times"></p><div id="buzz-actions"></div></div>
   <div class="card">
     <div id="head"><span id="name"></span><span id="pos"></span></div>
-    <p id="rule"></p><p id="question"></p><p id="answer"></p><div id="extra"></div>
+    <p id="rule"></p><p id="question"></p><p id="answer"></p><p id="note"></p><div id="extra"></div>
+    <button id="note-btn" style="margin-top:12px;width:100%;min-height:44px;font-size:15px">✎ Ma note</button>
+    <div id="note-edit" hidden style="display:grid;gap:8px;margin-top:12px"><textarea id="note-text" rows="3" maxlength="600" placeholder="Une vanne, un rappel… Vous seul la voyez."></textarea><div class="grid"><button id="note-no">Annuler</button><button id="note-ok" class="good">Garder</button></div></div>
   </div>
   <div id="actions"></div>
   <p id="next"></p>
-  <div class="card" id="players-card"><div id="players"></div></div>
+  <div class="card" id="players-card"><div id="players"></div><div id="player-edit"></div></div>
+  <div id="tools">
+    <details><summary>🔊 Sons et volume</summary><div><div class="grid" id="sounds"></div><label>Volume de l'écran<input type="range" id="volume" min="0" max="1" step="0.05"></label></div></details>
+    <details><summary>📺 Écran : message, pause, vainqueurs</summary><div>
+      <div class="grid"><button id="t-pause">Pause</button><button id="t-noir">Écran noir</button></div>
+      <textarea id="msg-text" rows="2" maxlength="300" placeholder="Un message à afficher en grand"></textarea>
+      <div class="grid"><button id="msg-send" class="good">Afficher</button><button id="msg-off">Enlever</button></div>
+      <button id="t-podium">🏆 Montrer les vainqueurs</button></div></details>
+    <details><summary>😈 Gages</summary><div><select id="gage-team" aria-label="Équipe"></select>
+      <textarea id="gage-text" rows="2" maxlength="300" placeholder="Écrivez un gage, ou piochez"></textarea>
+      <div class="grid"><button id="gage-random">🎲 Piocher</button><button id="gage-send" class="good">Afficher</button></div></div></details>
+    <details id="d-teams"><summary>👥 Équipes et buzzers</summary><div>
+      <button id="t-mute"></button><div id="team-list" style="display:grid;gap:8px"></div>
+      <div class="grid"><button id="team-add">+ Une équipe</button><button id="team-spread">🎲 Répartir</button></div>
+      <label class="line">Miams pour gagner<select id="goal" style="width:90px"></select></label>
+      <small>« Répartir » mélange les candidats connectés entre les équipes. Pour déplacer une personne, touchez son nom dans la liste au-dessus.</small></div></details>
+    <details id="d-host"><summary>📱 Second meneur et données</summary><div><small>Ce code donne les réponses. Montrez-le seulement à la personne qui anime avec vous.</small>
+      <button id="qr2-btn">Montrer le code du second meneur</button><div id="qr2"></div>
+      <button id="t-forget" class="bad">Effacer les données des candidats</button></div></details>
+  </div>
 </main>
 <nav id="nav" hidden><div><button id="b-prev">◀ Retour</button><button id="b-next" class="good">Suivant ▶</button></div></nav>
+<script src="equipes.js"></script>
+<script src="sons.js"></script>
+<script src="vendor/qrcode.js"></script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
 <script src="direct.js"></script>
@@ -80,10 +120,11 @@
 const $ = id => document.getElementById(id);
 if (location.hash.length > 1) localStorage.bq_regie = location.hash.slice(1);
 const secret = localStorage.bq_regie || '';
+const hostId = BQ_LIVE.newSecret().slice(0, 12);
 let link = null, v = null, amount = 1, amountFor = '', shownAt = '';
 const photos = new Map();
 
-const send = (c, more = {}) => { navigator.vibrate?.(15); if (!link?.send('cmd', { c, ...more })) status('Connexion perdue, commande non envoyée.'); };
+const send = (c, more = {}) => { navigator.vibrate?.(15); if (!link?.send('cmd', { h: hostId, c, ...more })) status('Connexion perdue, commande non envoyée.'); };
 const status = t => { $('status').textContent = t; $('status').hidden = !t; };
 const btn = (text, fn, cls = '') => { const b = document.createElement('button'); b.textContent = text; b.className = cls; b.onclick = fn; return b; };
 const cmd = (text, c, cls, more) => btn(text, () => send(c, more), cls);
@@ -93,7 +134,15 @@ function render() {
   $('main').hidden = $('nav').hidden = false;
   const key = v.idx + v.type + (v.mode || '');
   if (key !== amountFor) { amountFor = key; amount = v.points; }
-  $('s-mayo').textContent = v.scores.mayo; $('s-ketchup').textContent = v.scores.ketchup;
+  $('teams').replaceChildren(...v.teams.map(t => {
+    const box = document.createElement('div'), n = document.createElement('b'), row = document.createElement('div');
+    box.className = 'team sauce-bg ' + t.id; n.id = 's-' + t.id; n.textContent = t.score;
+    [-1, 1].forEach(k => { const b = btn(k > 0 ? '+' : '−', () => send('points', { team: t.id, n: amount * k })); b.dataset.give = t.id; b.dataset.sign = k; b.setAttribute('aria-label', (k > 0 ? 'Donner à ' : 'Retirer à ') + BQ_TEAMS.name(t.id)); row.append(b); });
+    box.append(BQ_TEAMS.name(t.id).toUpperCase(), n, row); return box;
+  }));
+  $('undo').hidden = !v.undo;
+  if (v.undo) $('undo').textContent = `↶ Annuler : ${v.undo.delta > 0 ? '+' : '−'}${Math.abs(v.undo.delta)} ${BQ_TEAMS.name(v.undo.team)}`;
+  renderTools();
   $('amount').replaceChildren(...[1, 2, 3, 4, 5].map(n => btn(n, () => { amount = n; render(); }, n === amount ? 'on' : '')));
 
   const { open, winner: w, blocked } = v.buzz;
@@ -101,18 +150,23 @@ function render() {
   // Nouvelle question ou nouveau buzz : on remonte en haut de l'écran
   const place = key + (w ? w.id : '');
   if (place !== shownAt) { shownAt = place; scrollTo(0, 0); }
-  $('buzz-name').className = w ? w.team : '';
-  $('buzz-name').textContent = w ? w.name + ' a buzzé' : open ? (blocked.length ? 'Buzzer ouvert à l\'autre équipe' : 'Buzzers ouverts') : 'Buzzers fermés';
+  $('buzz-name').className = w ? 'sauce-bg ' + w.team : '';
+  $('buzz-name').textContent = w ? w.name + ' a buzzé' : v.muted ? 'Buzzers coupés' : open ? (blocked.length ? (v.teams.length > 2 ? 'Buzzers ouverts aux autres équipes' : 'Buzzer ouvert à l\'autre équipe') : 'Buzzers ouverts') : 'Buzzers fermés';
+  $('times').textContent = w ? v.buzz.times.filter(t => t.ms != null).map(t => `${t.name} ${(t.ms / 1000).toFixed(2).replace('.', ',')} s`).join('  ·  ') : '';
+  const many = v.teams.length > 2, left = v.teams.length - blocked.length - 1
   $('buzz-actions').replaceChildren(...(w ? [
-    btn(`✓ Juste, +${amount} pour ${w.team === 'mayo' ? 'Mayo' : 'Ketchup'}`, () => send('right', { n: amount }), 'good'),
-    btn(`✗ Faux, +${amount} pour l'autre équipe`, () => send('wrong', { n: amount }), 'bad'),
-    cmd('Faux, l\'autre équipe peut buzzer', 'other'),
+    btn(`✓ Juste, +${amount} pour ${BQ_TEAMS.name(w.team)}`, () => send('right', { n: amount }), 'good'),
+    ...(many ? [cmd(left > 0 ? '✗ Faux, les autres peuvent buzzer' : '✗ Faux, on passe', 'other', 'bad'), btn(`Faux, +${amount} à chaque autre équipe`, () => send('wrong', { n: amount }))]
+      : [btn(`✗ Faux, +${amount} pour l'autre équipe`, () => send('wrong', { n: amount }), 'bad'), cmd('Faux, l\'autre équipe peut buzzer', 'other')]),
     cmd('Annuler et rouvrir à tous', 'open'),
-  ] : [open ? cmd('Fermer les buzzers', 'close') : cmd('Ouvrir les buzzers', 'open')]));
+  ] : [open ? cmd('Fermer les buzzers', 'close') : v.muted ? cmd('Rétablir les buzzers', 'mute') : cmd('Ouvrir les buzzers', 'open')]));
 
   $('name').textContent = v.name; $('pos').textContent = v.total ? `${v.idx} / ${v.total}` : '';
   $('rule').textContent = v.rule || ''; $('question').textContent = v.question || '';
   $('answer').textContent = v.answer || ''; $('answer').hidden = !v.answer;
+  $('note').textContent = v.note || ''; $('note').hidden = !v.note;
+  $('note-btn').hidden = !!v.mode || !v.slideId || !$('note-edit').hidden; $('note-btn').textContent = v.note ? '✎ Modifier ma note' : '✎ Ajouter une note';
+  if (noteFor && noteFor !== v.slideId) closeNote();
   $('next').textContent = v.next ? 'Ensuite : ' + v.next : '';
 
   const extra = [];
@@ -123,7 +177,8 @@ function render() {
       const row = document.createElement('div'), pic = document.createElement('i'), txt = document.createElement('div'), tag = document.createElement('span'), job = document.createElement('small');
       row.className = 'cand' + (c.out ? ' out' : '');
       if (photos.has(c.id)) pic.style.backgroundImage = `url(${photos.get(c.id)})`;
-      tag.className = 'tag ' + c.team; tag.textContent = c.team === 'mayo' ? 'Mayo' : 'Ketchup';
+      else if (c.avatar) { pic.textContent = c.avatar; pic.style.cssText = 'display:flex;align-items:center;justify-content:center;font-size:30px;font-style:normal'; }
+      tag.className = 'tag sauce-bg ' + c.team; tag.textContent = BQ_TEAMS.name(c.team);
       job.textContent = c.job || 'Sans métier'; txt.append(c.name + ' ', tag, job);
       const side = document.createElement('div'); side.style.cssText = 'display:flex;gap:6px';
       if (!c.out) side.append(cmd(v.stage === c.id ? 'À l\'écran' : 'Présenter', 'candShow', v.stage === c.id ? 'good' : '', { id: c.id }));
@@ -141,12 +196,14 @@ function render() {
     $('question').textContent = 'Quelle liste pour l\'autre équipe ?';
     v.lists.forEach(l => extra.push(cmd(l.name, 'bdmList', '', { id: l.id })));
   }
-  if (v.mode === 'ask') $('question').textContent = '25 miams ! Lancer le Burger de la mort ?';
+  if (v.mode === 'ask') $('question').textContent = v.goal + ' miams ! Lancer le Burger de la mort ?';
   if (v.mode === 'win') $('question').textContent = 'Le Burger de la mort est réussi !';
   $('extra').replaceChildren(...extra);
 
   const A = [], can = c => v.can.includes(c);
   if (v.mode === 'lobby') A.push(cmd('🍔 Lancer le Burger Quiz', 'launch', 'good'), ...(v.resume ? [cmd(v.resume, 'resume')] : []));
+  else if (v.mode === 'podium') A.push(cmd('Revenir au jeu', 'podium', 'good'));
+  else if (v.mode === 'jingle') A.push(cmd('Passer la vidéo', 'next', 'good'));
   else if (v.mode === 'ask') A.push(cmd('Oui, on y va', 'bdmYes', 'good'), cmd('Pas maintenant', 'bdmNo'));
   else if (v.mode === 'win') A.push(cmd('Générique de fin', 'winCredits', 'good'), cmd('Autre équipe', 'winOther'), cmd('Fermer', 'winClose'));
   else if (v.mode === 'lists') A.push(cmd('Annuler', 'bdmListNo'));
@@ -163,22 +220,82 @@ function render() {
   }
   $('actions').replaceChildren(...A);
   $('buzz-card').hidden = $('teams').hidden = $('amount').hidden = v.mode === 'lobby';
-  const modal = ['ask', 'win', 'lists'].includes(v.mode);
+  if (v.mode === 'lobby') $('undo').hidden = true;
+  const modal = ['ask', 'win', 'lists', 'podium'].includes(v.mode);
   $('b-prev').disabled = modal || !can('prev'); $('b-next').disabled = modal || !can('next');
-  $('players').replaceChildren(...(v.players.length ? v.players.map(p => { const s = document.createElement('span'); s.className = p.team; s.textContent = p.name; return s; }) : ['Aucun buzzer connecté.']));
+  $('players').replaceChildren(...(v.players.length ? v.players.map(p => {
+    const low = p.bat != null && p.bat <= 20, net = ['⛔', '🔴', '🟠', ''][p.net];
+    const b = btn(`${net ? net + ' ' : ''}${v.mode === 'lobby' && p.tested ? '✓ ' : ''}${p.name}${p.bat != null ? `  ${low ? '🪫' : '🔋'}${p.bat} %` : ''}`, () => { editing = editing === p.id ? '' : p.id; render(); }, `sauce-bg ${p.team}${p.net ? '' : ' off'}`);
+    b.setAttribute('aria-label', `${p.name}, ${BQ_TEAMS.name(p.team)}, ${['déconnecté', 'connexion faible', 'connexion moyenne', 'bonne connexion'][p.net]}`);
+    return b;
+  }) : ['Aucun buzzer connecté.']));
+  const who = v.players.find(p => p.id === editing);
+  $('player-edit').replaceChildren(...(who ? [Object.assign(document.createElement('p'), { textContent: `${who.name} : ${['déconnecté', 'connexion faible', 'connexion moyenne', 'bonne connexion'][who.net]}, son « ${BQ_SONS.BUZZERS[who.sound] || ''} ». Changer d'équipe :` }),
+    ...v.teams.filter(t => t.id !== who.team).map(t => { const b = btn(BQ_TEAMS.name(t.id), () => { send('teamMove', { id: who.id, team: t.id }); editing = ''; }, 'sauce-bg ' + t.id); b.style.margin = '0 6px 6px 0'; return b; })] : []));
 }
 
-document.querySelectorAll('[data-give]').forEach(b => b.onclick = () => send('points', { team: b.dataset.give, n: amount * +b.dataset.sign }));
+/* ── Outils ── */
+let editing = '', noteFor = '', volumeTouched = 0;
+const GAGES = ['Chantez le générique d\'un dessin animé, sans les paroles.', 'Parlez comme un robot jusqu\'à la prochaine bonne réponse.', 'Faites la poule pendant dix secondes.', 'Donnez un surnom glorieux à l\'équipe adverse.',
+  'Dansez un slow avec une chaise.', 'Vendez-nous une cuillère comme au téléachat.', 'Imitez le meneur de jeu.', 'Répondez à la prochaine question en chantant.', 'Racontez votre matinée avec un accent inventé.',
+  'Tenez sur un pied jusqu\'à la fin de la question suivante.', 'Faites une déclaration d\'amour à un cornichon.', 'Commentez la pièce comme un match de foot.', 'Annoncez la météo avec beaucoup trop d\'émotion.',
+  'Faites deviner un animal sans bruit et sans les mains.', 'Applaudissez l\'équipe adverse pendant quinze secondes.', 'Terminez chaque phrase par « à la moutarde » pendant deux questions.', 'Mimez une pizza qui cuit.', 'Faites un discours de remerciement comme aux Oscars.'];
+function renderTools() {
+  const quiet = v.muted || v.veil;
+  $('alert').hidden = !quiet;
+  $('alert').replaceChildren(...(v.veil ? [{ pause: 'Écran en pause.', noir: 'Écran noir.', message: 'Un message est affiché.', gage: 'Un gage est affiché.' }[v.veil], cmd('Revenir au jeu', 'unveil', 'good')] : []),
+    ...(v.muted ? ['Tous les buzzers sont coupés.', cmd('Rétablir les buzzers', 'mute', 'good')] : []));
+  $('t-pause').className = v.veil === 'pause' ? 'on-air' : ''; $('t-noir').className = v.veil === 'noir' ? 'on-air' : '';
+  $('t-podium').textContent = v.podium ? 'Cacher les vainqueurs' : '🏆 Montrer les vainqueurs'; $('t-podium').disabled = v.mode === 'lobby';
+  $('t-mute').textContent = v.muted ? 'Rétablir les buzzers' : '🔇 Couper tous les buzzers'; $('t-mute').className = v.muted ? 'good' : 'bad';
+  if (Date.now() - volumeTouched > 1500) $('volume').value = v.volume;
+  const sig = JSON.stringify([v.teams.map(t => t.id), v.goal, v.mode === 'lobby']);
+  if (sig === renderTools.sig) return;
+  renderTools.sig = sig;
+  const g = $('gage-team').value;
+  $('gage-team').replaceChildren(new Option('Pour tout le monde', ''), ...v.teams.map(t => new Option('Pour ' + BQ_TEAMS.name(t.id), t.id))); $('gage-team').value = v.teams.some(t => t.id === g) ? g : '';
+  const free = BQ_TEAMS.LIST.filter(t => !v.teams.some(x => x.id === t.id));
+  $('team-list').replaceChildren(...v.teams.map(t => {
+    const row = document.createElement('div'), sel = document.createElement('select'), del = btn('✕', () => { if (v.mode === 'lobby' || confirm(`Retirer l'équipe ${BQ_TEAMS.name(t.id)} et ses miams ?`)) send('teamDel', { team: t.id }); });
+    row.className = 'line'; sel.className = 'sauce-bg ' + t.id; sel.setAttribute('aria-label', 'Sauce de l\'équipe');
+    sel.append(new Option(BQ_TEAMS.name(t.id), t.id), ...free.map(f => new Option('→ ' + f.name, f.id)));
+    sel.onchange = () => send('teamSwap', { team: t.id, to: sel.value });
+    del.disabled = v.teams.length <= BQ_TEAMS.MIN; del.setAttribute('aria-label', 'Retirer ' + BQ_TEAMS.name(t.id));
+    row.append(sel, del); return row;
+  }));
+  $('team-add').disabled = v.teams.length >= BQ_TEAMS.MAX;
+  $('goal').replaceChildren(...Array.from({ length: 21 }, (_, i) => new Option(i + 5, i + 5))); $('goal').value = v.goal;
+}
+$('sounds').append(...Object.entries(BQ_SONS.JINGLES).map(([id, j]) => cmd(j.label, 'sound', '', { id })));
+$('volume').oninput = () => { volumeTouched = Date.now(); };
+$('volume').onchange = () => { volumeTouched = Date.now(); send('volume', { v: +$('volume').value }); };
+$('t-pause').onclick = () => send('pause'); $('t-noir').onclick = () => send('noir'); $('t-podium').onclick = () => send('podium'); $('t-mute').onclick = () => send('mute');
+$('msg-send').onclick = () => { if ($('msg-text').value.trim()) send('message', { text: $('msg-text').value }); }; $('msg-off').onclick = () => send('unveil');
+$('gage-random').onclick = () => { const l = GAGES.filter(g => g !== $('gage-text').value); $('gage-text').value = l[Math.floor(Math.random() * l.length)]; };
+$('gage-send').onclick = () => { if (!$('gage-text').value.trim()) $('gage-random').click(); send('gage', { text: $('gage-text').value, team: $('gage-team').value }); };
+$('team-add').onclick = () => send('teamAdd'); $('team-spread').onclick = () => send('spread'); $('goal').onchange = () => send('goal', { n: +$('goal').value });
+$('undo').onclick = () => send('undo');
+$('t-forget').onclick = () => { if (confirm('Effacer photos, prénoms et métiers des candidats, sur l\'écran et sur tous les téléphones connectés ? Ils devront se réinscrire.')) send('forget'); };
+$('qr2-btn').onclick = () => {
+  const box = $('qr2'); if (box.firstChild) { box.replaceChildren(); $('qr2-btn').textContent = 'Montrer le code du second meneur'; return; }
+  const q = qrcode(0, 'M'); q.addData(location.href.split('#')[0] + '#' + secret); q.make();
+  const i = new Image(); i.src = q.createDataURL(8, 16); i.alt = 'QR code du second meneur'; box.append(i); $('qr2-btn').textContent = 'Cacher le code';
+};
+function closeNote() { noteFor = ''; $('note-edit').hidden = true; if (v) $('note-btn').hidden = !!v.mode; }
+$('note-btn').onclick = () => { noteFor = v.slideId; $('note-text').value = v.note || ''; $('note-edit').hidden = false; $('note-btn').hidden = true; $('note-text').focus(); };
+$('note-no').onclick = closeNote;
+$('note-ok').onclick = () => { send('note', { id: noteFor, text: $('note-text').value.trim() }); closeNote(); };
+
 $('b-prev').onclick = () => send('prev');
 $('b-next').onclick = () => send('next');
 
-function hello() { link?.send(v ? 'hello' : 'refresh'); }
+function hello() { link?.send(v ? 'hello' : 'refresh', { h: hostId }); }
 if (!BQ_LIVE.enabled || !/^[0-9a-f]{32}$/.test(secret)) status('Scannez le QR code du meneur sur l\'écran de jeu (touche T).');
 else {
-  link = BQ_LIVE.join(BQ_LIVE.host(secret), { view: x => { v = x; status(''); render(); }, photo: p => { if (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.photo)) { photos.set(p.id, p.photo); render(); } } },
-    ok => { if (ok) { status(v ? '' : 'En attente de l\'écran de jeu. S\'il est ouvert, scannez à nouveau son QR code.'); link?.send('refresh'); } else status('Connexion en cours…'); });
+  link = BQ_LIVE.join(BQ_LIVE.host(secret), { view: x => { v = x; status(''); render(); }, who: hello, forget: () => { photos.clear(); render(); }, photo: p => { if (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.photo)) { photos.set(p.id, p.photo); render(); } } },
+    ok => { if (ok) { status(v ? '' : 'En attente de l\'écran de jeu. S\'il est ouvert, scannez à nouveau son QR code.'); link?.send('refresh', { h: hostId }); } else status('Connexion en cours…'); });
   setInterval(hello, 8000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { link.send('refresh'); BQ_LIVE.stayAwake(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { link.send('refresh', { h: hostId }); BQ_LIVE.stayAwake(); } });
   document.addEventListener('click', () => BQ_LIVE.stayAwake(), { once: true });
 }
 </script>
