@@ -20,6 +20,7 @@
   // Présentation : fiches envoyées par les téléphones, gardées le temps de la page. stage = 'wait', 'all' ou l'id présenté
   const cands = new Map();
   let stage = 'wait';
+  let lobby = null; // accueil avant la partie : { go(reprendre), resume: texte ou '' }
   let askBdm = null, lastView = '', lastState = '';
 
   const hostHere = () => Date.now() - hostSeen < HOST_TIMEOUT;
@@ -72,7 +73,7 @@
   function sendPhotos() {
     [...cands.values()].filter(c => c.photo).forEach((c, i) => setTimeout(() => hostLink.send('photo', { id: c.id, photo: c.photo }), 200 * (i + 1)));
   }
-  const phoneSlide = () => { const s = slides[state.idx]; return s?.type === 'C' && s.candSource === 'telephones' ? s : null; };
+  const phoneSlide = () => { if (lobby) return null; const s = slides[state.idx]; return s?.type === 'C' && s.candSource === 'telephones' ? s : null; };
   const cast = () => [...cands.values()].filter(c => !c.out);
   function show(to) {
     if (!phoneSlide()) return;
@@ -176,6 +177,7 @@
   const shown = id => { const d = $(id)?.style.display; return !!d && d !== 'none'; };
 
   function command({ c, team, n, id }) {
+    if (lobby) { if (c === 'launch' || (c === 'resume' && lobby.resume)) lobby.go(c === 'resume'); return; }
     if (KEYS[c]) {
       if (c === 'menuExit' && menuActiveItem === null) return;
       return key(KEYS[c]);
@@ -235,6 +237,8 @@
                 rule: RULES[s?.type] || '', next: headline(slides[state.idx + 1]), scores: { mayo: state.mayo, ketchup: state.ketchup },
                 question: '', answer: '', note: '', points: s?.type === 'A' ? 3 : 1, can: ['prev', 'next'],
                 buzz: round, players: [...players.values()].map(({ id, name, team }) => ({ id, name, team })) };
+    if (lobby) return { ...v, mode: 'lobby', name: 'Avant la partie', rule: 'Les candidats scannent le QR code affiché à l\'écran.', next: headline(slides[0]), total: 0, can: [],
+                        question: players.size ? `${players.size} candidat${players.size > 1 ? 's' : ''} connecté${players.size > 1 ? 's' : ''}` : 'En attente des candidats', resume: lobby.resume };
     if (askBdm) return { ...v, mode: 'ask' };
     if (goodbyeActive) return { ...v, mode: 'end', name: 'Fin', rule: '', question: 'Merci à tous, bonne nuit !', can: ['next'] };
     if (generiqueActive) return { ...v, mode: 'end', name: 'Générique de fin', rule: '', can: ['next'] };
@@ -282,7 +286,7 @@
 
   /* ── Diffusion : on compare à la dernière version envoyée, clavier et téléphone restent donc d'accord ── */
   function tick() {
-    const s = slides[state.idx], k = s ? s.id || state.idx : null;
+    const s = lobby ? null : slides[state.idx], k = s ? s.id || state.idx : null;
     if (k !== roundKey) { roundKey = k; setRound({ open: autoOpen(s) }); }
     for (const p of players.values()) if (Date.now() - p.seen > PLAYER_TIMEOUT) { players.delete(p.id); renderPanel(); }
     renderWinner();
@@ -331,6 +335,7 @@
     $('tel-players').replaceChildren(...[...players.values()].map(p => el('span', p.team, p.name)));
   }
   function toggle(on = !$('tel-panel').classList.contains('on')) {
+    if (lobby) return;
     if (on && !BQ_LIVE.enabled) { alert('Les téléphones ont besoin de la base en ligne (config.js).'); return; }
     hostQr = false;
     $('tel-panel').classList.toggle('on', on);
@@ -346,6 +351,37 @@
     start(true); renderPanel();
   };
   document.body.addEventListener('keyup', e => { if (e.keyCode === 84 && !['INPUT', 'TEXTAREA'].includes(e.target.tagName)) toggle(); });
+
+  /* ── Accueil : QR codes à l'écran jusqu'au lancement officiel ── */
+  window.BQ_LOBBY = listId => new Promise(done => {
+    // Un simple rechargement en pleine partie ne repasse pas par l'accueil
+    if (!BQ_LIVE.enabled || sessionStorage.bq_started === 'liste:' + listId) return done();
+    const same = localStorage.bq_state_list === listId;
+    const played = same && state.idx < slides.length && (state.idx || state.mayo || state.ketchup);
+    lobby = {
+      resume: played ? `Reprendre à la question ${state.idx + 1} (Mayo ${state.mayo}, Ketchup ${state.ketchup})` : '',
+      go: resume => {
+        if (!lobby) return;
+        lobby = null;
+        if (!resume) { state.mayo = state.ketchup = state.idx = 0; saveState(); refreshScores(); }
+        sessionStorage.bq_started = 'liste:' + listId;
+        localStorage.bq_state_list = listId;
+        window.removeEventListener('keyup', keys, true);
+        $('tel-panel').classList.remove('on', 'lobby');
+        done();
+      },
+    };
+    // Aucune touche du jeu ne doit agir derrière l'accueil ; Entrée lance la partie
+    const keys = e => { e.stopPropagation(); if (e.key === 'Enter' && e.target === document.body) lobby.go(false); };
+    window.addEventListener('keyup', keys, true);
+    $('tel-go').onclick = () => lobby?.go(false);
+    $('tel-resume').onclick = () => lobby?.go(true);
+    $('tel-resume').textContent = lobby.resume;
+    $('tel-resume').style.display = lobby.resume ? '' : 'none';
+    $('tel-panel').classList.add('on', 'lobby');
+    if (!link) start();
+    renderPanel();
+  });
 
   // Après un rechargement de la page, les téléphones déjà associés se reconnectent seuls.
   if (BQ_LIVE.enabled && localStorage.bq_session) start();

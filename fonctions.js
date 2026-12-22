@@ -39,6 +39,8 @@ async function init() {
   const listId = new URLSearchParams(window.location.search).get('list');
   slides = listId ? await BQ_DB.getSlidesByList(listId) : await BQ_DB.getSlides();
   refreshScores();
+  // Accueil avec les QR codes : la partie ne démarre qu'au lancement (telephones.js)
+  if (window.BQ_LOBBY && slides.length) await window.BQ_LOBBY(listId || '');
   await showSlide();
 }
 
@@ -1244,4 +1246,5 @@ document.body.addEventListener('keyup', e => {
   }
 });
 
-init();
+// Attend que tous les scripts de la page soient chargés
+document.addEventListener('DOMContentLoaded', init);

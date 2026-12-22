@@ -146,7 +146,8 @@ function render() {
   $('extra').replaceChildren(...extra);
 
   const A = [], can = c => v.can.includes(c);
-  if (v.mode === 'ask') A.push(cmd('Oui, on y va', 'bdmYes', 'good'), cmd('Pas maintenant', 'bdmNo'));
+  if (v.mode === 'lobby') A.push(cmd('🍔 Lancer le Burger Quiz', 'launch', 'good'), ...(v.resume ? [cmd(v.resume, 'resume')] : []));
+  else if (v.mode === 'ask') A.push(cmd('Oui, on y va', 'bdmYes', 'good'), cmd('Pas maintenant', 'bdmNo'));
   else if (v.mode === 'win') A.push(cmd('Générique de fin', 'winCredits', 'good'), cmd('Autre équipe', 'winOther'), cmd('Fermer', 'winClose'));
   else if (v.mode === 'lists') A.push(cmd('Annuler', 'bdmListNo'));
   else {
@@ -161,6 +162,7 @@ function render() {
     if (v.mode === 'bdm' || v.mode === 'recap') A.push(cmd('Quitter le Burger', 'bdmQuit'));
   }
   $('actions').replaceChildren(...A);
+  $('buzz-card').hidden = $('teams').hidden = $('amount').hidden = v.mode === 'lobby';
   const modal = ['ask', 'win', 'lists'].includes(v.mode);
   $('b-prev').disabled = modal || !can('prev'); $('b-next').disabled = modal || !can('next');
   $('players').replaceChildren(...(v.players.length ? v.players.map(p => { const s = document.createElement('span'); s.className = p.team; s.textContent = p.name; return s; }) : ['Aucun buzzer connecté.']));

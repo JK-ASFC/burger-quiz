@@ -24,6 +24,16 @@
 @keyframes tel-rise { 0% { transform: scale(.2); opacity: 0; } 15% { transform: scale(1.1); opacity: 1; } 70% { transform: none; opacity: 1; } 100% { transform: translateY(-120px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { #tel-winner { animation: none; } }
 
+/* Accueil avant la partie */
+#tel-title, #tel-launch { display: none; }
+#tel-panel.lobby { background: #0a090a; gap: 18px; justify-content: safe center; }
+#tel-panel.lobby #tel-title { display: block; margin: 0; font: 42px 'AV', sans-serif; color: #EDD400; }
+#tel-panel.lobby #tel-launch { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+#tel-panel.lobby #tel-close { display: none; }
+#tel-panel.lobby #tel-renew { position: fixed; right: 16px; bottom: 16px; }
+#tel-panel #tel-go { background: #CC0000; color: #fff; font: 26px 'AV', sans-serif; padding: 16px 36px; }
+#tel-panel #tel-go:hover { background: #e00f0f; }
+
 /* Présentation des candidats inscrits par téléphone */
 .cand-photo-wrap.ketchup { border-color: #CC0000; }
 .cand-name.plain { font-family: 'AV'; }
