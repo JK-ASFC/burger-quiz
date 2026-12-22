@@ -1,0 +1,30 @@
+# Burger Quiz
+
+Animation de quiz sur ordinateur ou télévision, inspirée de l'émission Burger Quiz. Usage privé et non commercial.
+
+- `index.html` : accueil, `burgerquizz.html` + `fonctions.js` : le jeu
+- `admin.html` + `admin-plus.js` : préparation des parties
+- `fiche.html` : réponses pour l'animateur, à imprimer
+- `banque/*.txt` : les exemples, 200 au moins par épreuve
+- `supabase/schema.sql` : tables et droits d'accès
+
+## Modifier la banque
+
+Éditez les fichiers de `banque/`, puis lancez `node scripts/build-banque.mjs`. Le script refuse les lignes mal formées, les doublons et les catégories de moins de 200 exemples. Pour refaire les images : `npm i flag-icons @twemoji/svg world-atlas topojson-client d3-geo`, puis `node scripts/build-images.mjs`.
+
+## Essayer en local
+
+`python -m http.server 8000`, puis http://localhost:8000.
+
+## Base de données
+
+La clé de `config.js` est une clé publiable : la lecture publique se limite aux parties publiées, et l'écriture aux comptes de `bq_admins`. Un compte devient administrateur avec un code à usage unique, dont seule l'empreinte est stockée. Pour en créer un, dans l'éditeur SQL de Supabase :
+
+```sql
+insert into bq_private.invitations (code_hash)
+values (encode(extensions.digest(upper('VOTRE-CODE-LONG'), 'sha256'), 'hex'));
+```
+
+## Crédits
+
+Conception : JK. Emojis : [Twemoji](https://github.com/jdecked/twemoji), CC BY 4.0. Drapeaux : [flag-icons](https://github.com/lipis/flag-icons), MIT. Contours de pays : Natural Earth, domaine public. Client Supabase : MIT.

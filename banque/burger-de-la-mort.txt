@@ -1,0 +1,221 @@
+# Une section = une liste prête de 10 questions. Format : question | réponse (fiche animateur)
+## Le grand classique
+Quel est le prénom du créateur de Burger Quiz ?|Alain (Chabat)
+Combien de pattes a un mille-pattes : mille, ou moins ?|Moins, dans presque toutes les espèces
+Quelle est la capitale de la Belgique ?|Bruxelles
+Quel fruit est jaune et courbé ?|La banane
+Qui a peint la Joconde ?|Léonard de Vinci
+Combien font 9 fois 9 ?|81
+Quel animal fait « cocorico » ?|Le coq
+Quel jour suit le mardi ?|Le mercredi
+De quelle couleur est la mayonnaise ?|Jaune pâle
+Quel est le contraire de « froid » ?|Chaud
+## Tout en jaune
+Quel personnage carré vit sous la mer ?|Bob l'éponge
+Quel maillot porte le leader du Tour de France ?|Le maillot jaune
+Quel agrume est très acide ?|Le citron
+Quel condiment vient de Dijon ?|La moutarde
+Quel insecte jaune et noir fait du miel ?|L'abeille
+Quel métal vaut une médaille de premier ?|L'or
+Quelle famille vit à Springfield ?|Les Simpson
+Quel oiseau agace Grosminet ?|Titi
+Quelle fleur suit le soleil ?|Le tournesol
+Quel Pokémon lance des éclairs ?|Pikachu
+## Que des chiffres
+Combien de nains autour de Blanche-Neige ?|7
+Combien de jours dans une semaine ?|7
+Combien de péchés capitaux ?|7
+Combien de merveilles du monde antique ?|7
+Combien de mercenaires dans le film ?|7
+Combien de notes de musique, sans les altérations ?|7
+Combien de couleurs dans l'arc-en-ciel ?|7
+Combien de boules de cristal dans « Dragon Ball » ?|7
+Combien de vies pour un chat français ?|7
+Combien font 4 plus 4 ?|8
+## Spécial cinéma
+Quel bateau coule chez James Cameron ?|Le Titanic
+Quel archéologue porte un chapeau ?|Indiana Jones
+Quel poisson est perdu chez Pixar ?|Nemo
+Quel acteur joue Forrest Gump ?|Tom Hanks
+Quel ogre est vert ?|Shrek
+Quel boxeur habite Philadelphie ?|Rocky
+Quel sorcier a une cicatrice en éclair ?|Harry Potter
+Quel gorille aime les gratte-ciel ?|King Kong
+Quel agent boit des vodka-martinis ?|James Bond
+Quel robot doré accompagne R2-D2 ?|C-3PO
+## Spécial cuisine
+Quel légume fait pleurer ?|L'oignon
+Quel fromage a des trous et vient de Suisse ?|L'emmental
+Quel plat empile des feuilles de pâte et de la viande ?|Les lasagnes
+Quel gâteau roulé mange-t-on à Noël ?|La bûche
+Quelle galette cache une fève ?|La galette des Rois
+Quel pain est long et français ?|La baguette
+Quel plat belge va avec des moules ?|Les frites
+Quel dessert est fait de lait glacé ?|La glace
+Quel poisson finit en boîte ?|La sardine
+Quel est l'ingrédient principal de l'omelette ?|L'œuf
+## Tour du monde
+Dans quel pays est la tour de Pise ?|L'Italie
+Dans quel pays est le Kremlin ?|La Russie
+Dans quel pays est la Grande Muraille ?|La Chine
+Dans quel pays est le Machu Picchu ?|Le Pérou
+Dans quel pays est le Colisée ?|L'Italie
+Dans quel pays est le temple d'Angkor ?|Le Cambodge
+Dans quel pays est l'Alhambra ?|L'Espagne
+Dans quel pays est l'Acropole ?|La Grèce
+Dans quel pays est l'Atomium ?|La Belgique
+Dans quel pays est l'opéra de Sydney ?|L'Australie
+## La ménagerie
+Quel animal rit, mais sans humour ?|La hyène
+Quel animal porte des rayures noires et blanches ?|Le zèbre
+Quel animal a une trompe ?|L'éléphant
+Quel animal met huit bras partout ?|La pieuvre
+Quel animal hiberne et aime le miel ?|L'ours
+Quel animal garde les moutons ?|Le chien de berger
+Quel animal vit dans une ruche ?|L'abeille
+Quel animal bâtit des barrages ?|Le castor
+Quel animal saute avec son bébé en poche ?|Le kangourou
+Quel animal est lent et porte une carapace ?|La tortue
+## Histoire en vrac
+Quel roi avait six épouses en Angleterre ?|Henri VIII
+Quel empereur est né à Ajaccio ?|Napoléon
+Quel druide prépare la potion d'Astérix ?|Panoramix
+Quelle héroïne a entendu des voix ?|Jeanne d'Arc
+Quel roi a été raccourci en 1793 ?|Louis XVI
+Quel navigateur cherchait les Indes ?|Christophe Colomb
+Quel président a donné son nom à un centre d'art à Paris ?|Georges Pompidou
+Quel tueur londonien n'a jamais été identifié ?|Jack l'Éventreur
+Quelle reine a pris un bain de lait d'ânesse, dit-on ?|Cléopâtre
+Quel mur est tombé en 1989 ?|Le mur de Berlin
+## Les duos
+Laurel et qui ?|Hardy
+Roméo et qui ?|Juliette
+Tom et qui ?|Jerry
+Astérix et qui ?|Obélix
+Batman et qui ?|Robin
+Tic et qui ?|Tac
+Bonnie et qui ?|Clyde
+Adam et qui ?|Ève
+Starsky et qui ?|Hutch
+Mayo et qui ?|Ketchup
+## À la maison
+Quel appareil lave les assiettes ?|Le lave-vaisselle
+Dans quelle pièce dort-on ?|La chambre
+Quel objet donne l'heure au mur ?|L'horloge
+Quel appareil avale la poussière ?|L'aspirateur
+Quel meuble range les livres ?|La bibliothèque
+Quel objet fait sauter le pain ?|Le grille-pain
+Quel objet renvoie votre image ?|Le miroir
+Quel objet ouvre la serrure ?|La clé
+Quel appareil garde le lait au frais ?|Le réfrigérateur
+Quel objet essuie les pieds ?|Le paillasson
+## Musique à fond
+Quel chanteur est mort en 2017 et adorait les motos ?|Johnny Hallyday
+Quel groupe venait de Liverpool ?|Les Beatles
+Quel instrument a 88 touches ?|Le piano
+Quelle chanteuse ne regrettait rien ?|Édith Piaf
+Quel duo portait des casques ?|Daft Punk
+Quel instrument frappe-t-on avec des baguettes ?|La batterie
+Quel roi de la pop portait un gant blanc ?|Michael Jackson
+Quel instrument vient des Alpes et mesure trois mètres ?|Le cor des Alpes
+Quel concours a gagné ABBA ?|L'Eurovision
+Quel chant ouvre les matchs des Bleus ?|La Marseillaise
+## Sport en sueur
+Quel sport se joue à Roland-Garros ?|Le tennis
+Quel sport se joue avec un ballon ovale ?|Le rugby
+Quel sport se joue avec un cochonnet ?|La pétanque
+Quel sport oppose deux boxeurs ?|La boxe
+Quel sport se joue avec un volant ?|Le badminton
+Quel sport se joue avec un panier ?|Le basket
+Quel sport se pratique avec des skis ?|Le ski
+Quel sport se pratique avec une épée et un masque ?|L'escrime
+Quel sport se pratique sur une vague ?|Le surf
+Quel sport se pratique avec un arc ?|Le tir à l'arc
+## Mots en « eau »
+Quel « eau » sert à couper la viande ?|Un couteau
+Quel « eau » flotte sur la mer ?|Un bateau
+Quel « eau » se met sur la tête ?|Un chapeau
+Quel « eau » se mange à un anniversaire ?|Un gâteau
+Quel « eau » est offert à Noël ?|Un cadeau
+Quel « eau » a des tours et un pont-levis ?|Un château
+Quel « eau » vole et chante ?|Un oiseau
+Quel « eau » enfonce les clous ?|Un marteau
+Quel « eau » flotte en haut d'un mât ?|Un drapeau
+Quel « eau » a une bosse ou deux ?|Un chameau
+## Vrai ou bête
+Quelle est la couleur du cheval blanc d'Henri IV ?|Blanc
+Combien de temps a duré la guerre de Cent Ans ?|116 ans
+De quel pays viennent les chapeaux panamas ?|L'Équateur
+De quel animal les îles Canaries tirent-elles leur nom ?|Du chien
+Quel est le vrai prénom du roi George VI ?|Albert
+En quel mois fêtait-on la révolution d'Octobre dans notre calendrier ?|En novembre
+De quoi est faite une brosse en poil de chameau, en général ?|De poil d'écureuil, ou d'autres animaux
+De quelle couleur est la boîte noire d'un avion ?|Orange
+De quelle région du monde vient le cochon d'Inde ?|En Amérique du Sud, dans les Andes
+Quel légume est en réalité un fruit dans la ratatouille ?|La tomate, l'aubergine ou la courgette
+## Super-héros
+Quel héros grimpe aux murs ?|Spider-Man
+Quel héros devient vert de colère ?|Hulk
+Quel héros vient de Krypton ?|Superman
+Quel héros a un majordome nommé Alfred ?|Batman
+Quel héros a un marteau ?|Thor
+Quel héros a une armure rouge et or ?|Iron Man
+Quel héros porte un bouclier rond ?|Captain America
+Quelle héroïne vient d'une île d'Amazones ?|Wonder Woman
+Quel héros a des griffes qui sortent des mains ?|Wolverine
+Quel héros masqué signe d'un Z ?|Zorro
+## Contes et légendes
+Qui a mangé une pomme empoisonnée ?|Blanche-Neige
+Qui a perdu une chaussure à minuit ?|Cendrillon
+Qui a semé des cailloux ?|Le Petit Poucet
+Qui a soufflé sur trois maisons ?|Le grand méchant loup
+Qui sort d'une lampe ?|Le génie
+Qui a des cheveux très longs dans une tour ?|Raiponce
+Qui a dormi cent ans ?|La Belle au bois dormant
+Qui a un long nez en bois ?|Pinocchio
+Qui a tué sept mouches d'un coup ?|Le vaillant petit tailleur
+Qui habite un lac en Écosse ?|Le monstre du Loch Ness
+## À l'école
+Quel outil trace un cercle ?|Le compas
+Quel outil efface le crayon ?|La gomme
+Quel récipient range les stylos ?|La trousse
+Quelle table récite-t-on par cœur ?|La table de multiplication
+Combien de côtés a un triangle ?|3
+Quel examen passe-t-on à la fin du lycée ?|Le baccalauréat
+Quel est l'infinitif de « nous sommes » ?|Être
+Quelle mer borde Marseille ?|La Méditerranée
+Quel est le participe passé de « boire » ?|Bu
+Quel moment préfère-t-on tous ?|La récré
+## Sorties et transports
+Quel véhicule roule sur des rails ?|Le train
+Quel véhicule vole avec une hélice sur le toit ?|L'hélicoptère
+Quel véhicule va sous l'eau ?|Le sous-marin
+Quel véhicule a une sirène et une grande échelle ?|Le camion de pompiers
+Quel véhicule a deux roues et des pédales ?|Le vélo
+Quel tunnel relie la France et l'Angleterre ?|Le tunnel sous la Manche
+Quel avion supersonique franco-britannique ne vole plus ?|Le Concorde
+Quel véhicule porte un compteur et une lumière sur le toit ?|Le taxi
+Quel bateau vénitien se conduit debout ?|La gondole
+Quel engin est tiré par des chiens dans la neige ?|Le traîneau
+## Années 80 et 90
+Quel cube faut-il résoudre ?|Le Rubik's Cube
+Quel animal virtuel mourait dans votre cartable ?|Le Tamagotchi
+Quelle console de poche a fait connaître Tetris ?|La Game Boy
+Quel lecteur de cassettes se portait à la ceinture ?|Le Walkman
+Quel support a précédé le DVD ?|La cassette VHS
+Quel service télématique français disait « 36 15 » ?|Le Minitel
+Quelle animatrice régnait sur le Club ?|Dorothée
+Quelle monnaie a précédé l'euro en France ?|Le franc
+Quel acteur dansait dans « Dirty Dancing » ?|Patrick Swayze
+Quel petit objet rond collectionnait-on dans les cours de récré ?|Le pog
+## La finale impossible
+Quel est le symbole chimique du potassium ?|K
+Quelle est la capitale de la Mongolie ?|Oulan-Bator
+Qui a écrit « Le Rouge et le Noir » ?|Stendhal
+En quelle année est tombé l'Empire romain d'Occident ?|476
+Quel est le plus petit os du corps ?|L'étrier
+Quel compositeur a écrit « La Mer » en 1905 ?|Claude Debussy
+Quelle est la capitale du Kazakhstan ?|Astana
+Quel est le carré de 13 ?|169
+Quel architecte a dessiné la pyramide du Louvre ?|Ieoh Ming Pei
+Quel est le nom du satellite de Saturne à l'atmosphère épaisse ?|Titan

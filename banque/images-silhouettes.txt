@@ -1,0 +1,52 @@
+# Format : code ISO numérique | pays (contours Natural Earth, domaine public)
+## Silhouettes : quel est ce pays ?
+380|Italie
+724|Espagne
+620|Portugal
+826|Royaume-Uni
+372|Irlande
+276|Allemagne
+616|Pologne
+752|Suède
+578|Norvège
+246|Finlande
+352|Islande
+300|Grèce
+642|Roumanie
+804|Ukraine
+756|Suisse
+056|Belgique
+528|Pays-Bas
+208|Danemark
+191|Croatie
+792|Turquie
+643|Russie
+156|Chine
+392|Japon
+356|Inde
+764|Thaïlande
+704|Viêt Nam
+360|Indonésie
+410|Corée du Sud
+682|Arabie saoudite
+364|Iran
+818|Égypte
+231|Éthiopie
+012|Algérie
+788|Tunisie
+686|Sénégal
+466|Mali
+566|Nigeria
+404|Kenya
+450|Madagascar
+710|Afrique du Sud
+434|Libye
+124|Canada
+484|Mexique
+192|Cuba
+076|Brésil
+032|Argentine
+152|Chili
+604|Pérou
+036|Australie
+554|Nouvelle-Zélande

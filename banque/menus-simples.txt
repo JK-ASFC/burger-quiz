@@ -1,0 +1,206 @@
+# Format : titre du menu | question ou défi affiché | réponse ou exemples (fiche animateur)
+## Citez vite
+Menu Liste de courses|Citez 5 légumes verts.|Courgette, haricot vert, poireau, brocoli, épinard, petit pois…
+Menu Plateau de fromages|Citez 6 fromages français.|Brie, comté, roquefort, reblochon, munster, cantal…
+Menu Arche de Noé|Citez 5 animaux qui pondent des œufs.|Poule, tortue, serpent, ornithorynque, autruche…
+Menu Rayures|Citez 3 animaux rayés.|Zèbre, tigre, abeille, okapi (sur les pattes)…
+Menu Tour d'Europe|Citez 7 pays de l'Union européenne.|France, Espagne, Italie, Allemagne, Belgique, Portugal, Grèce…
+Menu Sept nains|Citez les 7 nains de Blanche-Neige.|Prof, Joyeux, Grincheux, Timide, Simplet, Dormeur, Atchoum
+Menu Planètes|Citez les 8 planètes du système solaire.|Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune
+Menu Zodiaque|Citez 8 signes du zodiaque.|Bélier, Taureau, Gémeaux, Cancer, Lion, Vierge, Balance, Scorpion…
+Menu Élysée|Citez 5 présidents de la Ve République.|De Gaulle, Pompidou, Giscard d'Estaing, Mitterrand, Chirac, Sarkozy, Hollande, Macron
+Menu Agent double|Citez 3 acteurs qui ont joué James Bond.|Connery, Lazenby, Moore, Dalton, Brosnan, Craig
+Menu Baguette magique|Citez les 4 maisons de Poudlard.|Gryffondor, Serpentard, Serdaigle, Poufsouffle
+Menu Tartines|Citez 5 choses qu'on étale sur du pain.|Beurre, confiture, miel, pâte à tartiner, fromage frais…
+Menu Garde-robe|Citez 6 vêtements qui se portent au-dessus de la ceinture.|Chemise, pull, veste, tee-shirt, gilet, écharpe…
+Menu Fanfare|Citez 5 instruments à vent.|Trompette, flûte, clarinette, saxophone, hautbois…
+Menu Bleus|Citez 5 joueurs français champions du monde en 1998.|Zidane, Barthez, Deschamps, Thuram, Blanc, Henry, Lizarazu, Desailly, Petit…
+Menu Plage|Citez 6 objets qu'on met dans un sac de plage.|Serviette, crème solaire, livre, bouée, lunettes, bouteille d'eau…
+Menu Outils|Citez 5 outils de bricolage.|Marteau, tournevis, scie, pince, perceuse…
+Menu Molière|Citez 3 pièces de Molière.|L'Avare, Tartuffe, Le Malade imaginaire, Dom Juan, Les Fourberies de Scapin…
+Menu Hugo|Citez 2 romans de Victor Hugo.|Les Misérables, Notre-Dame de Paris, Les Travailleurs de la mer…
+Menu Potion magique|Citez 5 personnages d'« Astérix ».|Obélix, Panoramix, Assurancetourix, Abraracourcix, Idéfix, Bonemine…
+Menu Moulinsart|Citez 5 personnages de « Tintin ».|Milou, Haddock, Tournesol, Dupond, Dupont, Castafiore, Nestor…
+Menu Boulangerie|Citez 5 viennoiseries.|Croissant, pain au chocolat, pain aux raisins, chausson aux pommes, brioche…
+Menu Grands fleuves|Citez 4 fleuves français.|Loire, Seine, Rhône, Garonne
+Menu Métaux|Citez 5 métaux.|Fer, or, argent, cuivre, aluminium, plomb, zinc…
+Menu Panoplie|Citez 4 super-héros de DC Comics.|Superman, Batman, Wonder Woman, Flash, Aquaman…
+Menu Vengeurs|Citez 4 membres des Avengers.|Iron Man, Captain America, Thor, Hulk, Black Widow, Hawkeye…
+Menu Continents|Citez 5 continents.|Afrique, Amérique, Asie, Europe, Océanie, Antarctique
+Menu États|Citez 6 États américains.|Californie, Texas, Floride, Nevada, Ohio, Alaska…
+Menu Boîte à musique|Citez 4 chansons de Johnny Hallyday.|Allumer le feu, Que je t'aime, Gabrielle, Le Pénitencier…
+Menu Monopoly|Citez 4 rues ou avenues du Monopoly français.|Rue de la Paix, Champs-Élysées, rue Lecourbe, avenue Mozart…
+Menu Péchés|Citez 4 péchés capitaux.|Orgueil, avarice, envie, colère, luxure, gourmandise, paresse
+Menu Champignons|Citez 3 champignons comestibles.|Cèpe, girolle, champignon de Paris, morille, pleurote…
+Menu Pizzaiolo|Citez 4 pizzas classiques.|Margherita, reine, quatre fromages, napolitaine, calzone…
+Menu Pâtes à gogo|Citez 5 sortes de pâtes.|Spaghetti, penne, fusilli, tagliatelle, farfalle…
+Menu Gratte-ciel|Citez 3 monuments de Paris.|Tour Eiffel, Arc de triomphe, Notre-Dame, Sacré-Cœur…
+Menu Piscine|Citez 3 nages.|Crawl, brasse, dos, papillon
+Menu Barbe|Citez 3 barbus célèbres.|Père Noël, Victor Hugo, Léonard de Vinci, Gandalf…
+Menu Moustache|Citez 3 moustachus célèbres.|Dalí, Chaplin, Mario, Einstein, Hercule Poirot…
+Menu Chauves|Citez 3 chauves célèbres.|Zidane, Bruce Willis, Fabien Barthez, Kojak…
+Menu Bestiaire de l'expression|Citez 3 expressions avec un animal.|Avoir un chat dans la gorge, poser un lapin, avoir le cafard…
+## Qui suis-je ?
+Menu Mystère en noir|J'ai un casque noir, une cape et un gros problème de respiration. Qui suis-je ?|Dark Vador
+Menu Mystère à moustache|Je suis plombier, je saute sur des tortues et j'aime les champignons. Qui suis-je ?|Mario
+Menu Mystère de fer|Je mesure 330 mètres, je suis née en 1889 et on me monte dessus. Qui suis-je ?|La tour Eiffel
+Menu Mystère au bicorne|Je suis corse, je fus empereur et je cache ma main dans mon gilet. Qui suis-je ?|Napoléon
+Menu Mystère au chapeau|Je suis un détective anglais, je joue du violon et je fume la pipe. Qui suis-je ?|Sherlock Holmes
+Menu Mystère souriant|Je souris depuis cinq siècles et je n'ai presque pas de sourcils. Qui suis-je ?|La Joconde
+Menu Mystère roux|Je suis reporter, j'ai une houppette et un chien blanc. Qui suis-je ?|Tintin
+Menu Mystère gourmand|Je suis jaune, je mange des boules et je fuis des fantômes. Qui suis-je ?|Pac-Man
+Menu Mystère à lunettes|Je suis un sorcier orphelin et j'habitais sous un escalier. Qui suis-je ?|Harry Potter
+Menu Mystère sans repos|Je travaille une nuit par an, mais dans le monde entier. Qui suis-je ?|Le père Noël
+Menu Mystère en plastique|Je suis une poupée née en 1959, j'ai eu plus de cent métiers. Qui suis-je ?|Barbie
+Menu Mystère à la craie|J'ai tiré la langue sur une photo et j'ai révolutionné la physique. Qui suis-je ?|Albert Einstein
+Menu Mystère en armure|J'ai entendu des voix et délivré Orléans. Qui suis-je ?|Jeanne d'Arc
+Menu Mystère des mers|J'ai une jambe de bois ou un crochet, un perroquet et un trésor. Qui suis-je ?|Un pirate
+Menu Mystère au soleil|Je suis roi, j'aime la danse et Versailles. Qui suis-je ?|Louis XIV
+Menu Mystère velu|On me cherche dans l'Himalaya, je laisse de grandes traces. Qui suis-je ?|Le yéti
+Menu Mystère écossais|On me photographie toujours flou dans un lac. Qui suis-je ?|Le monstre du Loch Ness
+Menu Mystère coloré|Je me coupe l'oreille et je peins des tournesols. Qui suis-je ?|Vincent van Gogh
+Menu Mystère en collant|Je vole aux riches pour donner aux pauvres. Qui suis-je ?|Robin des Bois
+Menu Mystère roulant|J'arrive en juillet, je dure trois semaines et je finis à vélo. Quel événement suis-je ?|Le Tour de France
+Menu Mystère qui pique|Je suis verte, je vis dans le désert et je ne supporte pas les câlins. Quelle plante suis-je ?|Un cactus
+Menu Mystère à étages|J'ai du pain en haut, du pain en bas et un steak au milieu. Qui suis-je ?|Un burger
+Menu Mystère de poche|Je sonne, je vibre, je prends des photos et je n'ai jamais assez de batterie. Qui suis-je ?|Un smartphone
+Menu Mystère transparent|Plus je sèche, plus je suis mouillée. Qui suis-je ?|Une serviette
+Menu Mystère à dents|J'ai des dents, mais je ne mords pas. Qui suis-je ?|Un peigne, ou une scie
+Menu Mystère d'aiguilles|J'ai deux ou trois aiguilles, mais je ne couds pas. Qui suis-je ?|Une montre, ou une horloge
+Menu Mystère feuilles|J'ai des feuilles, mais je ne suis pas un arbre. Qui suis-je ?|Un livre, ou un cahier
+Menu Mystère clés|J'ai des touches, mais aucune serrure à ouvrir. Qui suis-je ?|Un piano, ou un clavier
+Menu Mystère d'ombre|Je te suis partout, sauf dans le noir. Qui suis-je ?|Ton ombre
+Menu Mystère troué|Plus on m'enlève de matière, plus je suis grand. Qui suis-je ?|Un trou
+Menu Mystère d'écho|Je réponds toujours, mais je ne parle jamais le premier. Qui suis-je ?|L'écho
+Menu Mystère de nom|Je t'appartiens, mais les autres s'en servent plus que toi. Qui suis-je ?|Ton prénom
+Menu Mystère au four|Je monte quand je suis au chaud et je retombe si on ouvre la porte. Qui suis-je ?|Un soufflé
+Menu Mystère qui coule|J'ai un lit, mais je ne dors jamais. Qui suis-je ?|Un fleuve, ou une rivière
+Menu Mystère d'œil|J'ai un chas, mais je ne miaule pas. Qui suis-je ?|Une aiguille à coudre
+Menu Mystère qui fond|Je suis née dans un congélateur et je meurs dans un verre. Qui suis-je ?|Un glaçon
+Menu Mystère en ville|Je suis rouge, orange ou vert, et tout le monde m'obéit, en principe. Qui suis-je ?|Un feu tricolore
+Menu Mystère d'hiver|J'ai une carotte à la place du nez et je crains le soleil. Qui suis-je ?|Un bonhomme de neige
+Menu Mystère ailé|J'habite sur les toits et on m'accuse de livrer les bébés. Qui suis-je ?|La cigogne
+Menu Mystère en boîte|Je suis collé dans un coin, j'ai fait le tour du monde sans bouger. Qui suis-je ?|Un timbre
+## Quel est le point commun ?
+Menu Tout rouge|Quel est le point commun entre une tomate, un camion de pompiers et une Ferrari ?|La couleur rouge
+Menu Couronnes|Quel est le point commun entre un dentiste, une reine et une galette ?|La couronne
+Menu Bulles|Quel est le point commun entre une bande dessinée, un bain et le champagne ?|Les bulles
+Menu Grilles|Quel est le point commun entre le loto, une prison et des mots croisés ?|La grille
+Menu Pépins|Quel est le point commun entre une pomme, un parapluie et un ennui ?|Le pépin
+Menu Souris|Quel est le point commun entre un ordinateur, un chat et un gigot ?|La souris
+Menu Avocats|Quel est le point commun entre un tribunal et un guacamole ?|L'avocat
+Menu Glaces|Quel est le point commun entre un miroir, un cornet et un patineur ?|La glace
+Menu Feuilles|Quel est le point commun entre un arbre, un cahier et les impôts ?|La feuille
+Menu Bouchons|Quel est le point commun entre Lyon, une bouteille et le périphérique ?|Le bouchon
+Menu Étoiles|Quel est le point commun entre un shérif, un grand restaurant et la nuit ?|Les étoiles
+Menu Vagues|Quel est le point commun entre un surfeur et un coiffeur ?|Les vagues, ou les ondulations
+Menu Fils|Quel est le point commun entre un funambule, une couturière et un électricien ?|Le fil
+Menu Pieds|Quel est le point commun entre une chaise, un poète et un champignon ?|Le pied
+Menu Volants|Quel est le point commun entre une voiture, une robe et le badminton ?|Le volant
+Menu Plateaux|Quel est le point commun entre un serveur, la télé et la montagne ?|Le plateau
+Menu Trompes|Quel est le point commun entre un éléphant et un chasseur ?|La trompe
+Menu Poires|Quel est le point commun entre une ampoule à l'ancienne, un naïf et un verger ?|La poire
+Menu Écailles|Quel est le point commun entre un poisson, un serpent et une paire de lunettes ?|L'écaille
+Menu Vers|Quel est le point commun entre un poète et un pêcheur ?|Les vers
+Menu Croissants|Quel est le point commun entre la Lune et la boulangerie ?|Le croissant
+Menu Queues|Quel est le point commun entre un billard, un chat et la caisse du supermarché ?|La queue
+Menu Tableaux|Quel est le point commun entre une école, un musée et une voiture ?|Le tableau
+Menu Cartes|Quel est le point commun entre un restaurant, un magicien et un randonneur ?|La carte
+Menu Mines|Quel est le point commun entre un crayon, un charbonnier et un visage fatigué ?|La mine
+Menu Clés|Quel est le point commun entre une porte, une partition et un mécanicien ?|La clé
+Menu Palais|Quel est le point commun entre un roi, la bouche et un hockeyeur, à l'oreille ?|Le palais (et le palet)
+Menu Baguettes|Quel est le point commun entre un boulanger, un batteur et une fée ?|La baguette
+Menu Timbres|Quel est le point commun entre une lettre et une voix ?|Le timbre
+Menu Bras|Quel est le point commun entre un fauteuil, un fleuve et un manchot ?|Le bras, même s'il en manque un
+Menu Sept|Quel est le point commun entre les nains, les jours de la semaine et les merveilles du monde ?|Le nombre sept
+Menu Oncles|Quel est le point commun entre Riri, Fifi et Loulou ?|Ce sont les neveux de Donald
+Menu Mousquetaires|Quel est le point commun entre Athos, Porthos et Aramis ?|Ce sont les trois mousquetaires
+Menu Tortues|Quel est le point commun entre Leonardo, Raphael, Donatello et Michelangelo ?|Peintres ou sculpteurs, et Tortues Ninja
+Menu Présidents américains|Quel est le point commun entre Washington, Lincoln, Jefferson et Roosevelt ?|Leurs visages sont sculptés au mont Rushmore
+Menu Tout rond|Quel est le point commun entre un ballon, la Terre et un petit pois ?|Ils sont ronds
+Menu Belges|Quel est le point commun entre Stromae, Tintin et les gaufres de Liège ?|Ils sont belges
+Menu Nocturnes|Quel est le point commun entre un boulanger, une chouette et un fêtard ?|Ils sont actifs la nuit
+Menu Pommes|Quel est le point commun entre Newton, Blanche-Neige et Steve Jobs ?|La pomme
+Menu Papillons|Quel est le point commun entre un nageur, un nœud et une chenille ?|Le papillon
+## Devinettes et pièges
+Menu Tiroir-caisse|Un burger et une boisson coûtent 11 €. Le burger coûte 10 € de plus que la boisson. Combien coûte la boisson ?|0,50 €
+Menu Famille nombreuse|Le père de Toto a trois fils : Riri, Fifi et… ?|Toto
+Menu Allumette|Dans le noir, tu as une bougie, une lampe à huile et une seule allumette. Qu'allumes-tu d'abord ?|L'allumette
+Menu Coq|Un coq pond un œuf au sommet d'un toit pointu. De quel côté tombe l'œuf ?|Un coq ne pond pas
+Menu Moutons|Un fermier a 17 moutons. Tous meurent sauf 9. Combien en reste-t-il ?|9
+Menu Bissextile|Quel mois compte 28 jours ?|Tous, au moins
+Menu Conducteur|Tu conduis un bus. 5 personnes montent, 2 descendent. Quel âge a le conducteur ?|Ton âge : c'est toi qui conduis
+Menu Moïse|Combien d'animaux de chaque espèce Moïse a-t-il emmenés sur son arche ?|Aucun : c'était Noé
+Menu Pommes volées|Il y a 5 pommes, tu en prends 3. Combien de pommes as-tu ?|3
+Menu Escargot|Un escargot monte 3 m le jour et glisse de 2 m la nuit. En combien de jours sort-il d'un puits de 10 m ?|8 jours
+Menu Médecin|Un médecin te donne 3 pilules, une toutes les demi-heures. En combien de temps les as-tu prises ?|Une heure
+Menu Veuve|Un homme peut-il épouser la sœur de sa veuve ?|Non : s'il a une veuve, il est mort
+Menu Dictionnaire|Quel mot est toujours mal prononcé ?|« Mal »
+Menu Hier|Où trouve-t-on demain avant hier ?|Dans le dictionnaire
+Menu Électrique|Un train électrique roule vers le nord, le vent souffle vers le sud. Où va la fumée ?|Un train électrique n'en fait pas
+Menu Deux pères|Deux pères et deux fils mangent un œuf chacun, et pourtant seuls trois œufs sont mangés. Pourquoi ?|Ils sont trois : grand-père, père et fils
+Menu Nénuphar|Un nénuphar double chaque jour et couvre l'étang en 30 jours. Quand en couvrait-il la moitié ?|Le 29e jour
+Menu Cinq machines|5 machines font 5 burgers en 5 minutes. Combien de temps pour 100 burgers avec 100 machines ?|5 minutes
+Menu Ascenseur|Quel escalier peut-on prendre sans jamais monter ?|Celui qu'on descend
+Menu Neuf|Écrivez 100 avec quatre fois le chiffre 9.|99 + 9/9
+Menu Lettre|Qu'y a-t-il une fois dans une minute, deux fois dans un moment, jamais dans une heure ?|La lettre M
+Menu Paris|Qu'est-ce qui se trouve au milieu de Paris ?|La lettre R
+Menu Fin du monde|Qu'est-ce qui se trouve à la fin de tout ?|La lettre T
+Menu Trois chats|Trois chats attrapent trois souris en trois minutes. Combien de chats pour cent souris en cent minutes ?|3
+Menu Gâteau|Comment couper un gâteau en 8 parts égales avec 3 coups de couteau ?|Deux coups en croix, puis un coup à l'horizontale
+Menu Monte-charge|Qu'est-ce qui monte et qui descend sans bouger ?|Un escalier, ou la température
+Menu Vaisselle|Qu'est-ce qu'on achète pour manger, mais qu'on ne mange pas ?|Des couverts, ou une assiette
+Menu Froid|Qu'est-ce qu'on peut attraper, mais pas lancer ?|Un rhume
+Menu Coiffeur|Dans un village, il y a deux coiffeurs : l'un bien coiffé, l'autre mal coiffé. Lequel choisir ?|Le mal coiffé : c'est lui qui coiffe l'autre
+Menu Pluie|Un homme sort sans chapeau ni parapluie sous la pluie, et aucun de ses cheveux n'est mouillé. Pourquoi ?|Il est chauve
+Menu Âge|J'avais 10 ans avant-hier, j'en aurai 13 l'an prochain. Quel est mon jour d'anniversaire ?|Le 31 décembre, et on parle le 1er janvier
+Menu Bouteille|Une bouteille est fermée par un bouchon de liège. Comment vider le vin sans retirer ni percer le bouchon ?|En poussant le bouchon à l'intérieur
+Menu Interrupteurs|Trois interrupteurs, une ampoule dans la pièce d'à côté, un seul aller. Comment trouver le bon ?|On allume le 1 longtemps, on l'éteint, on allume le 2, puis on touche l'ampoule
+Menu Verres|Six verres alignés, les trois premiers pleins. Comment alterner plein et vide en touchant un seul verre ?|On verse le 2e dans le 5e
+Menu Course|Tu doubles le dernier d'une course. À quelle place es-tu ?|C'est impossible de doubler le dernier
+Menu Heure|Combien de fois l'aiguille des minutes croise-t-elle celle des heures entre midi inclus et minuit exclu ?|11 fois
+Menu Bateau|L'échelle d'un bateau a 10 barreaux hors de l'eau. La mer monte de 3 barreaux. Combien en reste-t-il dehors ?|10 : le bateau monte aussi
+Menu Dix doigts|J'ai dix doigts, mais ni os ni peau. Que suis-je ?|Une paire de gants
+Menu Lundi matin|Peux-tu nommer trois jours de suite sans dire lundi, mercredi ni vendredi ?|Hier, aujourd'hui, demain
+Menu Sac|Qu'est-ce qui est plein de trous et retient pourtant l'eau ?|Une éponge
+## Langue au chat
+Menu Verlan|Que veut dire « chelou » en verlan ?|Louche
+Menu Verlan bis|Quel mot se cache derrière « ouf » ?|Fou
+Menu Proverbe à moustaches|Complétez : « Quand le chat n'est pas là, les souris… »|Dansent
+Menu Proverbe à l'eau|Complétez : « Il n'est pire eau que… »|L'eau qui dort
+Menu Proverbe du soir|Complétez : « Qui dort… »|Dîne
+Menu Proverbe rapide|Complétez : « Rien ne sert de courir… »|Il faut partir à point
+Menu Proverbe de pierre|Complétez : « Faire d'une pierre… »|Deux coups
+Menu Proverbe charpentier|Complétez : « C'est en forgeant qu'on devient… »|Forgeron
+Menu Proverbe du matin|Complétez : « L'avenir appartient à ceux qui… »|Se lèvent tôt
+Menu Proverbe familial|Complétez : « Tel père… »|Tel fils
+Menu Anagramme|Quelle maison obtient-on en mélangeant les lettres de « CHIEN » ?|NICHE
+Menu Anagramme fruitée|Quel fruit peut-on écrire avec les lettres de « GNAROE » ?|ORANGE
+Menu Anagramme marine|Quel mot du bord de mer peut-on écrire avec les lettres de « GALEP » ?|PLAGE
+Menu Charade du soir|Mon premier miaule, mon second se boit, mon tout a des tours. Qui suis-je ?|Château (chat, eau)
+Menu Charade de l'épicier|Mon premier se mange avec des baguettes, mon second est l'arrière du corps, mon tout s'accroche à la fenêtre. Qui suis-je ?|Rideau (riz, dos)
+Menu Rime en « ette »|Donnez 5 mots qui finissent en « ette ».|Fourchette, assiette, baguette, trompette, chaussette…
+Menu Rime en « ou »|Citez 4 des 7 noms en « ou » qui prennent un « x » au pluriel.|Bijou, caillou, chou, genou, hibou, joujou, pou
+Menu Palindromes|Citez 3 mots qui se lisent dans les deux sens.|Kayak, radar, été, ici, rotor, ressasser…
+Menu Sans E|Dites une phrase de cinq mots sans la lettre E.|Au choix : « Mon chat a trois amis. »
+Menu Anglais de cuisine|Que veut dire « piece of cake » en anglais familier ?|Très facile, du gâteau
+Menu Espagnol de vacances|Que veut dire « mañana » en espagnol ?|Demain, ou le matin
+Menu Italien de pizzeria|Que veut dire « grazie mille » ?|Merci beaucoup, mille mercis
+Menu Allemand de poche|Que veut dire « Auf Wiedersehen » ?|Au revoir
+Menu Latin de cuisine|Que veut dire « carpe diem » ?|Cueille le jour, profite du moment présent
+Menu Japonais de sushi|Que veut dire « arigatō » ?|Merci
+Menu Expression belge|Quel nombre un Belge appelle-t-il « septante » ?|Soixante-dix
+Menu Expression suisse|Que veut dire « huitante » dans certains cantons suisses ?|Quatre-vingts
+Menu Expression du Sud|Que désigne « le cagnard » ?|Un soleil très fort, la grosse chaleur
+Menu Expression du Nord|Que désigne « une drache » ?|Une grosse averse
+Menu Expression lyonnaise|Que désigne « un gone » à Lyon ?|Un enfant
+Menu Mot savant|Que fait quelqu'un qui « procrastine » ?|Il remet à plus tard
+Menu Mot dodu|Que veut dire « callipyge » ?|Qui a de belles fesses
+Menu Mot rare|Qu'est-ce qu'un « nycthémère » ?|Une durée de 24 heures, un jour et une nuit
+Menu Mot à piège|Que veut dire « décimer », à l'origine ?|Tuer une personne sur dix
+Menu Mot de marin|Que veut dire « souquer » ?|Ramer fort, ou serrer un nœud
+Menu Mot de théâtre|Que se souhaitent les acteurs avant de jouer ?|« Merde »
+Menu Acronyme|Que veut dire « TGV » ?|Train à grande vitesse
+Menu Acronyme volant|Que veut dire « OVNI » ?|Objet volant non identifié
+Menu Acronyme piège|Que désigne « SOS », à l'origine ?|Un signal morse choisi pour sa simplicité, pas des initiales
+Menu Accent|Combien d'accents y a-t-il dans le mot « déshérité » ?|3

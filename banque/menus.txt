@@ -1,0 +1,211 @@
+# Format : nom du menu | question > réponse | question > réponse | question > réponse
+## Animaux
+Menu Poulailler|Comment appelle-t-on le petit de la poule ? > Le poussin|Quel est le cri de la poule ? > Elle glousse ou elle caquette|Combien de temps couve une poule ? > 21 jours
+Menu Miaou|Combien de vies prête-t-on au chat en France ? > 7 (9 chez les Anglais)|Quel chat orange adore les lasagnes ? > Garfield|Quelle race de chat n'a pas de poils ? > Le sphynx
+Menu Wouaf|Quel chien était dans Spoutnik 2 ? > Laïka|Quelle race sauve les gens en montagne avec un tonneau ? > Le saint-bernard|Comment s'appelle le chien de Mickey ? > Pluto
+Menu Longues oreilles|Quelle est la femelle du lièvre ? > La hase|Quel est le petit du lapin ? > Le lapereau|Quel lapin mange des carottes en disant « Quoi de neuf, docteur ? » > Bugs Bunny
+Menu Savane|Quel est le roi des animaux ? > Le lion|Quel animal a la plus grande corne sur le nez ? > Le rhinocéros|Quel cri pousse l'éléphant ? > Il barrit
+Menu Banquise|Quel oiseau noir et blanc ne vole pas mais nage très bien ? > Le manchot|Quelle est la couleur de peau de l'ours polaire ? > Noire|Quel cétacé a une longue corne ? > Le narval
+Menu Bzzz|Qui dirige la ruche ? > La reine|Quel insecte s'éclaire la nuit ? > La luciole|Combien d'ailes a une mouche ? > 2
+Menu Grandes dents|Quel animal construit des barrages ? > Le castor|Quelle matière forme les défenses de l'éléphant ? > L'ivoire|Quel poisson d'Amazonie a une réputation de croqueur ? > Le piranha
+Menu Ferme|Quel est le mâle de la chèvre ? > Le bouc|Quel est le petit de la vache ? > Le veau|Quel cri pousse l'âne ? > Il brait
+Menu Aquarium|Quel poisson se gonfle quand il a peur ? > Le poisson-globe|Combien de bras a une étoile de mer, en général ? > 5|Quel crustacé marche de côté ? > Le crabe
+Menu Plumes|Quel oiseau peut imiter la voix humaine ? > Le perroquet|Quel est le plus grand oiseau du monde ? > L'autruche|Quel oiseau est le symbole de la paix ? > La colombe
+Menu Rampant|Quel serpent porte des lunettes sur le cou ? > Le cobra|Quel reptile change de couleur ? > Le caméléon|Quel reptile porte sa maison ? > La tortue
+Menu Australie sauvage|Où le bébé kangourou grandit-il ? > Dans une poche|Que mange le koala ? > De l'eucalyptus|Quel chien sauvage vit en Australie ? > Le dingo
+Menu Mini-bêtes|Quelle bête à points est appelée « bête à bon Dieu » ? > La coccinelle|Que devient la chenille ? > Un papillon|Quel insecte transporte des miettes en file indienne ? > La fourmi
+Menu Cheval|Quel est le petit du cheval ? > Le poulain|Quel métier fait celui qui ferre les chevaux ? > Maréchal-ferrant|Quel cheval mythique a des ailes ? > Pégase
+Menu Dinosaures|Quel dinosaure a de tout petits bras ? > Le tyrannosaure|Combien de cornes a un tricératops ? > 3|Quel film de Spielberg les a ressuscités ? > Jurassic Park
+Menu Forêt|Quel animal cache des noisettes ? > L'écureuil|Qui est le mâle de la biche ? > Le cerf|Quel animal se met en boule et pique ? > Le hérisson
+Menu Nocturne|Quel mammifère dort la tête en bas ? > La chauve-souris|Quel oiseau de nuit a des aigrettes, la chouette ou le hibou ? > Le hibou|Quel ver brille dans l'herbe ? > Le ver luisant
+Menu Animaux de cinéma|Comment s'appelle l'orque du film « Sauvez Willy » ? > Willy|Comment s'appelle la chienne colley la plus célèbre ? > Lassie|Quel petit cochon devient berger ? > Babe
+Menu Records à poils|Quel est l'animal le plus haut ? > La girafe|Quel est l'animal terrestre le plus lourd ? > L'éléphant d'Afrique|Quel félin court le plus vite ? > Le guépard
+## Cinéma
+Menu Popcorn|Quel trophée remet-on à Hollywood ? > L'Oscar|Quel trophée remet-on à Cannes pour le meilleur film ? > La Palme d'or|Quel trophée remet-on aux films français ? > Le César
+Menu Louis de Funès|Quel gendarme joue-t-il à Saint-Tropez ? > Cruchot|Dans quel film devient-il un faux rabbin ? > Les Aventures de Rabbi Jacob|Dans quel film critique-t-il les restaurants ? > L'Aile ou la Cuisse
+Menu Galaxie lointaine|Quelle est la couleur du sabre laser de Dark Vador ? > Rouge|Quel petit maître vert parle à l'envers ? > Yoda|Comment s'appelle le vaisseau de Han Solo ? > Le Faucon Millenium
+Menu Sorciers|Quelle est la maison de Harry Potter ? > Gryffondor|Comment s'appelle la chouette de Harry ? > Hedwige|Quel est le numéro du quai du Poudlard Express ? > 9 ¾
+Menu Agent secret|Quel est le matricule de James Bond ? > 007|Comment veut-il sa vodka-martini ? > Au shaker, pas à la cuillère|Qui fut le premier James Bond du cinéma ? > Sean Connery
+Menu Disney|Qui est le meilleur ami de Timon ? > Pumbaa|Combien y a-t-il de dalmatiens dans le titre ? > 101|Dans quoi le génie d'Aladdin habite-t-il ? > Une lampe
+Menu Pixar|Quel est le métier de Rémy dans « Ratatouille » ? > Cuisinier|Dans « Là-haut », qu'est-ce qui soulève la maison ? > Des ballons|Dans « Vice-versa », quelle émotion est bleue ? > Tristesse
+Menu Anneaux|Quelle est la race de Frodon ? > Un hobbit|Qui répète « Mon précieux » ? > Gollum|Dans quel pays le film a-t-il été tourné ? > La Nouvelle-Zélande
+Menu Frissons|Comment s'appelle le clown de « Ça » ? > Pennywise (Grippe-Sou)|Quel motel tient Norman Bates ? > Le Bates Motel|Quel tueur a des griffes et un pull rayé ? > Freddy Krueger
+Menu Archéologue|De quoi Indiana Jones a-t-il peur ? > Des serpents|Quelle arche cherche-t-il ? > L'arche d'alliance|Quel acteur le joue ? > Harrison Ford
+Menu Super-héros|Quel est le vrai nom de Superman sur Terre ? > Clark Kent|De quoi le bouclier de Captain America est-il fait ? > De vibranium|Dans quelle ville vit Batman ? > Gotham City
+Menu Nuls au cinéma|Quel festival sert de décor à « La Cité de la peur » ? > Le Festival de Cannes|Quelles armes le tueur utilise-t-il ? > Une faucille et un marteau|Quelle danse Serge et Odile dansent-ils ? > La carioca
+Menu Gaulois au cinéma|Qui joue Obélix dans « Mission Cléopâtre » ? > Gérard Depardieu|Qui joue Cléopâtre ? > Monica Bellucci|Qui a réalisé le film ? > Alain Chabat
+Menu Splendid|Quel film se passe au Club Med en Côte d'Ivoire ? > Les Bronzés|Quel film se passe un soir de Noël à SOS Détresse Amitié ? > Le Père Noël est une ordure|Qui joue Jean-Claude Dusse ? > Michel Blanc
+Menu Futur|En quelle année Marty arrive-t-il dans le premier « Retour vers le futur » ? > 1955|À quelle vitesse doit rouler la DeLorean ? > 88 miles à l'heure|Comment surnomme-t-on Emmett Brown ? > Doc
+Menu Muet|Quel acteur portait un chapeau melon et une canne ? > Charlie Chaplin|Quel film muet français a gagné l'Oscar en 2012 ? > The Artist|Qui en était l'acteur principal ? > Jean Dujardin
+Menu Pirates|Comment s'appelle le bateau de Jack Sparrow ? > Le Black Pearl|Quel acteur joue Jack Sparrow ? > Johnny Depp|Qui est l'ennemi de Peter Pan ? > Le capitaine Crochet
+Menu Monstres|Quel gorille grimpe sur l'Empire State Building ? > King Kong|Quel monstre japonais écrase Tokyo ? > Godzilla|Quel comte vit dans un château de Transylvanie ? > Dracula
+Menu Ch'tis|Quel est le métier de Philippe Abrams ? > Directeur d'un bureau de poste|Quel instrument joue Antoine ? > Le carillon|Quel fromage odorant trempe-t-on dans le café ? > Le maroilles
+Menu Titres traduits|Quel film s'appelle « Jaws » en anglais ? > Les Dents de la mer|Quel film s'appelle « Home Alone » ? > Maman, j'ai raté l'avion !|Quel film s'appelle « Die Hard » ? > Piège de cristal
+## Musique
+Menu Johnny|Quelle chanson de 1998 demande de brûler la scène ? > Allumer le feu|Complétez son titre de 1969 : « Que je… » > T'aime|Quelle moto aimait-il conduire ? > La Harley-Davidson
+Menu Cordes|Combien de cordes a un violon ? > 4|Combien de cordes a une basse classique ? > 4|Quel petit instrument à cordes vient d'Hawaï ? > Le ukulélé
+Menu Souffleurs|Quel instrument Adolphe Sax a-t-il inventé ? > Le saxophone|Quel instrument l'Écossais en kilt gonfle-t-il ? > La cornemuse|Quelle flûte apprend-on au collège ? > La flûte à bec
+Menu Beatles|De quelle couleur est leur sous-marin ? > Jaune|Quel fruit donne son nom à des champs pour toujours ? > La fraise|Quel est le prénom de McCartney ? > Paul
+Menu Années 80|Qui chante « Les Démons de minuit » ? > Images|Qui chante « Voyage, voyage » ? > Desireless|Qui chante « Femme libérée » ? > Cookie Dingler
+Menu Années 90|Qui chante « Wannabe » ? > Les Spice Girls|Qui chante « Smells Like Teen Spirit » ? > Nirvana|Qui chante « Partir un jour » ? > Les 2Be3
+Menu Rap français|De quelle ville vient IAM ? > Marseille|De quel duo faisait partie JoeyStarr ? > NTM (Suprême NTM)|Qui rappait « Caroline » ? > MC Solaar
+Menu Comptines|Que fait-on sur le pont d'Avignon ? > On y danse|À qui plume-t-on la tête ? > À l'alouette|Quel animal n'est pas dans les bois quand on s'y promène ? > Le loup
+Menu Classique|Quel compositeur a écrit « Le Boléro » ? > Maurice Ravel|Quel compositeur a écrit « Le Lac des cygnes » ? > Tchaïkovski|Dans quelle ville est né Mozart ? > Salzbourg
+Menu Reines de la pop|Quelle chanteuse a sorti « Bad Romance » ? > Lady Gaga|Quelle chanteuse a sorti « Umbrella » ? > Rihanna|Quelle chanteuse a sorti « …Baby One More Time » ? > Britney Spears
+Menu Belge|Qui chante « Papaoutai » ? > Stromae|Qui chante « Ça plane pour moi » ? > Plastic Bertrand|Qui chante « Balance ton quoi » ? > Angèle
+Menu Céline|Pour quel pays a-t-elle gagné l'Eurovision 1988 ? > La Suisse|Dans quel film chante-t-elle avec un paquebot ? > Titanic|Qui a écrit « Pour que tu m'aimes encore » ? > Jean-Jacques Goldman
+Menu Goldman|Avec quelle chanteuse et quel guitariste a-t-il formé un trio ? > Carole Fredericks et Michael Jones|Complétez son titre de 1984 : « Encore un… » > Matin|Quelle troupe a-t-il soutenue chaque année pour les Restos ? > Les Enfoirés
+Menu Danse|Quelle danse est née à Vienne, à trois temps ? > La valse|Quelle danse demande de passer sous un bâton ? > Le limbo|Quelle danse porte un tutu ? > Le ballet classique
+Menu Prénoms chantés|Quel prénom crie Christophe sur la plage ? > Aline|Qui chante « Gabrielle » ? > Johnny Hallyday|Quel prénom de femme chantent les Beatles avec « ma belle » ? > Michelle
+Menu Électro|Quel DJ français a produit « I Gotta Feeling » ? > David Guetta|Quel Français joue de la harpe laser ? > Jean-Michel Jarre|De quel pays venait Kraftwerk ? > L'Allemagne
+Menu Rock|Quel groupe tire la langue rouge ? > Les Rolling Stones|Quel groupe a pour guitariste Angus Young, en tenue d'écolier ? > AC/DC|Quel guitariste jouait « Purple Haze » ? > Jimi Hendrix
+Menu Eurovision|Quel pays a gagné en 1977 avec Marie Myriam ? > La France|Quel groupe italien de rock a gagné en 2021 ? > Måneskin|Quelle note maximale un jury peut-il donner ? > 12 points
+Menu Orchestre|Qui tient la baguette ? > Le chef d'orchestre|Quel instrument donne le la à l'orchestre ? > Le hautbois|Quel instrument métallique à trois côtés tinte ? > Le triangle
+Menu Zouk et soleil|Quel groupe chante « Zouk la sé sèl médikaman nou ni » ? > Kassav'|Quelle danse a lancé Kaoma en 1989 ? > La lambada|Quel duo espagnol chante « Macarena » ? > Los del Río
+## Cuisine
+Menu Fromage|De quel pays vient la feta ? > La Grèce|De quel pays vient le gouda ? > Les Pays-Bas|Quel fromage normand est vendu dans une boîte ronde en bois ? > Le camembert
+Menu Pain|Quel ingrédient fait lever la pâte ? > La levure ou le levain|Quel pain long symbolise la France ? > La baguette|Quel pain rond indien accompagne le curry ? > Le naan
+Menu Pâtes|Quelle forme ont les farfalle ? > Des papillons|Que signifie « al dente » ? > Ferme sous la dent|Quel plat empile pâtes, sauce et fromage au four ? > Les lasagnes
+Menu Pizza|Quelle ville a inventé la pizza moderne ? > Naples|Quelle pizza est pliée en deux ? > La calzone|Quel fruit exotique fait débat sur la pizza ? > L'ananas
+Menu Desserts|Quel dessert flambe, en crêpe et à l'orange ? > La crêpe Suzette|Quel dessert italien contient du café et du mascarpone ? > Le tiramisu|Quel dessert a été renversé par deux sœurs, dit-on ? > La tarte Tatin
+Menu Bretagne|Avec quelle farine fait-on les galettes ? > Le sarrasin|Quelle boisson les accompagne ? > Le cidre|Quel caramel local contient du sel ? > Le caramel au beurre salé
+Menu Alsace|Quel plat mélange chou et saucisses ? > La choucroute|Quel gâteau a un moule en forme de couronne ? > Le kouglof|Quelle tarte fine porte crème, lardons et oignons ? > La tarte flambée (flammekueche)
+Menu Sud-Ouest|Quel plat mijote haricots et canard ? > Le cassoulet|Quelle eau-de-vie vient de Gascogne ? > L'armagnac|Quel piment vient du Pays basque ? > Le piment d'Espelette
+Menu Provence|Quelle soupe de poisson vient de Marseille ? > La bouillabaisse|Quelle purée d'olives met-on sur les toasts ? > La tapenade|Quel plat mijote courgettes, aubergines et tomates ? > La ratatouille
+Menu Lyon|Comment appelle-t-on un petit restaurant lyonnais ? > Un bouchon|Quelle quenelle célèbre est faite avec un poisson de rivière ? > La quenelle de brochet|Quel bonbon chocolaté lyonnais est en forme de coussin ? > Le coussin de Lyon
+Menu Japon|Quelle algue entoure les makis ? > Le nori|Quelle pâte verte pique le nez ? > Le wasabi|Quelle soupe se boit avec des nouilles et un œuf ? > Le ramen
+Menu Mexique|Quelle galette sert à faire les tacos ? > La tortilla|Quelle sauce verte est à l'avocat ? > Le guacamole|Quel alcool boit-on avec du sel et du citron vert ? > La tequila
+Menu Petit-déjeuner|Quel produit fabriquent les abeilles ? > Le miel|Quelle viennoiserie a une forme de lune ? > Le croissant|Comment dit-on « pain au chocolat » à Toulouse ? > Chocolatine
+Menu Chocolat|De quelle plante vient-il ? > Le cacaoyer|Quel pays est le premier producteur de cacao ? > La Côte d'Ivoire|Quelle fête apporte des œufs en chocolat ? > Pâques
+Menu Fast-food|Quelle ville allemande a donné son nom au hamburger ? > Hambourg|Quelle sauce rouge est à la tomate ? > Le ketchup|Quel est l'ingrédient d'une rondelle frite en anneau ? > L'oignon
+Menu Épices|Quelle épice est la plus chère du monde ? > Le safran|Quelle épice met-on sur le riz au lait et dans les roulés ? > La cannelle|Quelle gousse parfume la crème anglaise ? > La vanille
+Menu Verger|Que devient la prune séchée ? > Un pruneau|Quel fruit est une Golden ou une Granny ? > La pomme|Quel fruit contient un noyau et une peau de velours ? > La pêche
+Menu Potager|Quel légume orange aime-t-on dire bon pour la vue ? > La carotte|Quel légume est utilisé pour Halloween ? > La citrouille|Quel légume devient cornichon quand on le cueille petit ? > Le concombre
+Menu Barbecue|Quelle saucisse rouge et piquante vient du Maghreb ? > La merguez|Quelle brochette grecque grille au barbecue ? > Le souvlaki|Quel combustible noir met-on dedans ? > Du charbon de bois
+Menu Boissons|Quelle boisson est faite de raisin et de bulles, près de Reims ? > Le champagne|Quelle boisson met-on dans une théière ? > Le thé|Quelle boisson anisée trouble au contact de l'eau ? > Le pastis
+## Histoire
+Menu Guillotine|Quel roi y est passé en 1793 ? > Louis XVI|Quelle reine l'a suivi ? > Marie-Antoinette|Quel révolutionnaire y est passé en juillet 1794 ? > Robespierre
+Menu Napoléon|Sur quelle île est-il né ? > La Corse|Quel était le prénom de sa première épouse ? > Joséphine|Dans quelle cathédrale a-t-il été sacré ? > Notre-Dame de Paris
+Menu Pharaons|Quel pharaon a été retrouvé avec un masque d'or en 1922 ? > Toutânkhamon|Quel fleuve traverse l'Égypte ? > Le Nil|Quel monstre à corps de lion garde les pyramides ? > Le Sphinx
+Menu Romains|Quels jumeaux ont été élevés par une louve ? > Romulus et Remus|Où combattaient les gladiateurs à Rome ? > Au Colisée|Quel fleuve César a-t-il franchi en disant « Alea jacta est » ? > Le Rubicon
+Menu Grecs|Quel dieu lance la foudre ? > Zeus|Quel cheval a piégé une ville ? > Le cheval de Troie|Quelle partie d'Achille était fragile ? > Son talon
+Menu Vikings|Comment appelle-t-on leurs bateaux ? > Les drakkars|Quelle région française leur doit son nom ? > La Normandie|Dans quel paradis les guerriers festoient-ils ? > Le Valhalla
+Menu Chevaliers|Quelle épée Arthur retire-t-il du rocher ? > Excalibur|Quelle protection porte-t-on à la tête ? > Le heaume, ou le casque|Quel fossé rempli d'eau protège le château ? > Les douves
+Menu Louis XIV|Quel château a-t-il fait agrandir ? > Versailles|Quel astre était son emblème ? > Le Soleil|Quel auteur comique jouait pour lui ? > Molière
+Menu Lune|Quelle mission s'est posée la première avec des hommes ? > Apollo 11|En quelle année ? > 1969|Quel dessinateur belge y avait envoyé Tintin avant ? > Hergé
+Menu Présidents|Qui a été élu en 1981 ? > François Mitterrand|Qui a été élu en 1995 ? > Jacques Chirac|Où habitent-ils ? > Au palais de l'Élysée
+Menu Résistance|Quel préfet résistant est entré au Panthéon en 1964 ? > Jean Moulin|Depuis quelle ville De Gaulle a-t-il lancé son appel ? > Londres|Quel était le jour du Débarquement ? > Le 6 juin 1944
+Menu Explorateurs|Quel Vénitien est parti pour la Chine au XIIIe siècle ? > Marco Polo|Qui a donné son nom à un détroit au sud de l'Amérique ? > Magellan|Quel Malouin a exploré le Saint-Laurent ? > Jacques Cartier
+Menu Femmes célèbres|Quelle femme a gagné deux prix Nobel ? > Marie Curie|Quelle femme a défendu la loi sur l'IVG en 1975 ? > Simone Veil|Quelle femme a délivré Orléans ? > Jeanne d'Arc
+Menu Gaulois|Quelle est la fameuse bataille perdue par Vercingétorix ? > Alésia|Quel prêtre cueille le gui ? > Le druide|Quelle boisson à base d'orge buvaient-ils ? > La cervoise
+Menu Préhistoire|Quelle grotte ornée se visite en copie en Dordogne ? > Lascaux|Quel gros animal poilu a disparu ? > Le mammouth|Quel prénom a-t-on donné à une célèbre australopithèque ? > Lucy
+Menu Catastrophes|Quel paquebot a coulé en 1912 ? > Le Titanic|Quel dirigeable a brûlé en 1937 ? > Le Hindenburg|Quelle centrale a explosé en 1986 ? > Tchernobyl
+Menu Révolution|Quelle prison a été prise le 14 juillet ? > La Bastille|Quelle est la devise de la République ? > Liberté, Égalité, Fraternité|Quel bonnet portaient les sans-culottes ? > Le bonnet phrygien
+Menu Rois|Quel roi aimait la poule au pot ? > Henri IV|Quel roi rendait la justice sous un chêne ? > Saint Louis|Quel roi barbu fut le vainqueur de Marignan ? > François Ier
+Menu Dates|Que s'est-il passé en 1515 ? > La bataille de Marignan|En quelle année l'euro est-il arrivé en pièces et en billets ? > 2002|En quelle année la Première Guerre mondiale a-t-elle commencé ? > 1914
+Menu Inventeurs|Qui a inventé l'imprimerie à caractères mobiles en Europe ? > Gutenberg|Qui a mis au point le vaccin contre la rage ? > Louis Pasteur|Quels frères ont fait voler un avion en 1903 ? > Les frères Wright
+## Géographie
+Menu Paris|Combien d'arrondissements y a-t-il ? > 20|Quel fleuve traverse la ville ? > La Seine|Sur quelle butte se trouve le Sacré-Cœur ? > Montmartre
+Menu Montagnes|Quel est le plus haut sommet du monde ? > L'Everest|Quelle chaîne sépare la France de l'Espagne ? > Les Pyrénées|Quelle chaîne longe l'Amérique du Sud ? > La cordillère des Andes
+Menu Îles|Quelle île est surnommée l'île de Beauté ? > La Corse|Quelle île porte des statues géantes appelées moaï ? > L'île de Pâques|Sur quelle île se trouve Saint-Denis, chef-lieu d'outre-mer ? > La Réunion
+Menu New York|Quelle statue garde le port ? > La statue de la Liberté|Quel est le grand parc de Manhattan ? > Central Park|De quelle couleur sont les taxis ? > Jaunes
+Menu Londres|Comment surnomme-t-on la grande horloge ? > Big Ben|De quelle couleur sont les bus à étage ? > Rouges|Quelle famille habite Buckingham ? > La famille royale
+Menu Italie|Quelle ville a des canaux et des gondoles ? > Venise|Quelle ville a une tour penchée ? > Pise|Quelle île se trouve au bout de la botte ? > La Sicile
+Menu Espagne|Quelle ville abrite la Sagrada Família ? > Barcelone|Quel est le nom des petites assiettes à partager ? > Les tapas|Quelle danse va avec des castagnettes ? > Le flamenco
+Menu Japon éternel|Quel est le mont sacré ? > Le mont Fuji|Quel arbre fleurit au printemps ? > Le cerisier|Comment s'appelle le train à grande vitesse ? > Le Shinkansen
+Menu Drapeaux|Quel pays a une feuille d'érable ? > Le Canada|Quel pays a un cercle rouge sur fond blanc ? > Le Japon|Quel pays a un drapeau rouge avec une croix blanche carrée ? > La Suisse
+Menu Fleuves|Quel fleuve traverse Le Caire ? > Le Nil|Quel fleuve traverse Budapest et Vienne ? > Le Danube|Quel fleuve sépare en partie les États-Unis et le Mexique ? > Le Rio Grande
+Menu Déserts|Dans quel continent est le Sahara ? > L'Afrique|Quel désert est en Mongolie et en Chine ? > Le Gobi|Quel animal à une bosse le traverse ? > Le dromadaire
+Menu Monnaies|Quelle est la monnaie du Japon ? > Le yen|Quelle est la monnaie du Royaume-Uni ? > La livre sterling|Quelle est la monnaie de la Suisse ? > Le franc suisse
+Menu Départements|Quel département porte le numéro 13 ? > Les Bouches-du-Rhône|Quel département porte le numéro 75 ? > Paris|Quel département porte le numéro 29 ? > Le Finistère
+Menu Monuments|Dans quel pays est le Taj Mahal ? > L'Inde|Dans quel pays est Pétra ? > La Jordanie|Dans quelle ville est le Parthénon ? > Athènes
+Menu Bretagne nord et sud|Quelle ville a servi aux corsaires et a des remparts ? > Saint-Malo|Quel site aligne des milliers de menhirs ? > Carnac|Comment se dit la Bretagne en breton ? > Breizh
+Menu Afrique|Quel est le pays des pharaons ? > L'Égypte|Quel est le plus grand lac d'Afrique ? > Le lac Victoria|Quelle grande île se trouve à l'est ? > Madagascar
+Menu Amérique du Sud|Dans quel pays est Rio ? > Le Brésil|Quel pays est tout en longueur, comme un haricot vert ? > Le Chili|Quelle forêt géante couvre le nord ? > L'Amazonie
+Menu Grand Nord|Quel vieux monsieur vit en Laponie ? > Le père Noël|Quel phénomène colore le ciel la nuit ? > Les aurores boréales|Quelle maison est faite de neige ? > L'igloo
+Menu Gentilés|Comment appelle-t-on les habitants de Lille ? > Les Lillois|Comment appelle-t-on les habitants de Monaco ? > Les Monégasques|Comment appelle-t-on les habitants de Madagascar ? > Les Malgaches
+Menu Mers|Dans quelle mer se baigne-t-on à Nice ? > La Méditerranée|Quel canal relie l'Atlantique et le Pacifique ? > Le canal de Panama|Quelle mer sépare la France et l'Angleterre ? > La Manche
+## Sport
+Menu Ballon rond|Combien de temps dure une mi-temps ? > 45 minutes|Quel carton exclut un joueur ? > Le rouge|Quel poste peut toucher la balle à la main ? > Le gardien
+Menu Ovalie|Combien de points vaut une transformation ? > 2|Quelle danse font les All Blacks ? > Le haka|De quelle forme est le ballon ? > Ovale
+Menu Raquettes|Comment appelle-t-on 40-40 ? > Égalité|Quel tournoi se joue sur gazon à Londres ? > Wimbledon|Quel Espagnol a gagné 14 fois Roland-Garros ? > Rafael Nadal
+Menu Petite reine|De quelle couleur est le maillot du leader ? > Jaune|Sur quelle avenue finit traditionnellement le Tour ? > Les Champs-Élysées|Quel cycliste français était surnommé « le Blaireau » ? > Bernard Hinault
+Menu Olympique|Quelle flamme voyage avant les Jeux ? > La flamme olympique|Quelle ville a accueilli les Jeux d'été de 2024 ? > Paris|Dans quel pays sont nés les Jeux antiques ? > La Grèce
+Menu Piscine|Quelle nage se fait sur le dos ? > Le dos crawlé|Quel animal donne son nom à une nage ? > Le papillon|Quelle pièce de tissu met-on sur la tête ? > Le bonnet
+Menu Glisse|Comment appelle-t-on une piste noire ? > Une piste très difficile|Sur quoi glisse-t-on en luge ? > Sur la neige|Dans quel sport pousse-t-on un engin à quatre dans un couloir de glace ? > Le bobsleigh
+Menu Combat|Quelle ceinture est la plus connue au judo ? > La noire|Quel sport japonais oppose des hommes très lourds ? > Le sumo|Comment s'appelle le boxeur né Cassius Clay ? > Mohamed Ali
+Menu Pétanque|Quel est le but en bois ? > Le cochonnet|Que fait-on si on perd 13 à 0 ? > On embrasse Fanny|De quelle région vient la pétanque ? > La Provence
+Menu Formule 1|Quel drapeau termine la course ? > Le drapeau à damier|Quelle écurie italienne est rouge ? > Ferrari|Quel Allemand a été sept fois champion du monde ? > Michael Schumacher
+Menu Basket|Combien de points vaut un panier de loin ? > 3|Quel joueur portait le 23 à Chicago ? > Michael Jordan|Quel Français a gagné quatre titres NBA avec San Antonio ? > Tony Parker
+Menu Les Bleus|Qui était capitaine en 1998 ? > Didier Deschamps|Quel pays ont-ils battu en finale en 2018 ? > La Croatie|Quel animal est sur le maillot ? > Le coq
+Menu Voile|Quelle course fait le tour du monde en solitaire ? > Le Vendée Globe|Quelle est la gauche d'un bateau ? > Bâbord|Quelle est la droite d'un bateau ? > Tribord
+Menu Athlétisme|Combien de haies y a-t-il sur un 110 mètres haies ? > 10|Combien d'épreuves compte un décathlon ? > 10|Quel objet se passe-t-on au relais ? > Le témoin
+Menu Gymnastique|Quel agrès est une longue planche étroite ? > La poutre|Quelle Américaine a dominé à Rio en 2016 ? > Simone Biles|Quelle poudre blanche met-on sur les mains ? > La magnésie
+Menu Sports bizarres|Quel sport imaginaire se joue sur un balai ? > Le quidditch|Dans quel pays joue-t-on au buzkashi ? > L'Afghanistan|Quel animal affronte-t-on en rodéo ? > Un taureau ou un cheval
+Menu Échecs|Quelle pièce se déplace en L ? > Le cavalier|Quelle pièce est la plus puissante ? > La dame|Que dit-on quand le roi est pris au piège ? > Échec et mat
+Menu Équitation|Quelle est l'allure la plus rapide du cheval ? > Le galop|Où met-on le pied pour monter ? > Dans l'étrier|Dans quelle ville est le Cadre noir ? > Saumur
+Menu Golf|Sur quoi pose-t-on la balle au départ ? > Un tee|Quelle voiture transporte les joueurs ? > La voiturette|Quel exploit consiste à rentrer la balle en un coup ? > Un trou en un
+Menu Marathon|D'où à où courait le messager grec de la légende ? > De Marathon à Athènes|Quelle ville américaine organise un marathon par ses cinq quartiers ? > New York|Quel aliment mange-t-on la veille ? > Des pâtes
+## Télé et pop culture
+Menu Kaamelott|Que répète Perceval quand il ne sait pas quoi dire ? > « C'est pas faux »|Quel est le nom du meilleur ami de Perceval ? > Karadoc|Que cherchent-ils ? > Le Graal
+Menu Simpson|Quel est le nom de famille du patron d'Homer ? > Burns|Quel est le bar préféré d'Homer ? > La taverne de Moe|Quel instrument joue Lisa ? > Le saxophone
+Menu Friends|Quel est le métier de Joey ? > Acteur|Que chante Phoebe à propos d'un chat ? > « Tu pues le chat » (Smelly Cat)|Quel animal avait Ross ? > Un singe
+Menu Fort Boyard|Quelle monnaie cherche-t-on ? > Les boyards|Que doit-on trouver pour ouvrir la salle du trésor ? > Un mot-code|Quels félins gardent le trésor ? > Des tigres
+Menu Dessins animés|Quel chat poursuit Jerry ? > Tom|Quel coyote rate toujours sa proie ? > Vil Coyote|Quel canari dit avoir vu un gros minet ? > Titi
+Menu Club Dorothée|Combien de boules de cristal faut-il réunir ? > 7|Quel est le métier de Nicky Larson ? > Garde du corps et détective|Dans quel sport jouent Olive et Tom ? > Le football
+Menu Nintendo|Quelle princesse Mario sauve-t-il ? > Peach|Comment s'appelle le héros de « Zelda » ? > Link|Quel gorille lance des tonneaux ? > Donkey Kong
+Menu Pokémon|Quelle balle sert à les capturer ? > Une Poké Ball|En quoi Salamèche évolue-t-il ? > Reptincel|Quel est le type de Pikachu ? > Électrik
+Menu Trône|Quelle famille a un lion pour emblème ? > Les Lannister|Quelle reine a des dragons ? > Daenerys Targaryen|De quoi est fait le trône ? > D'épées
+Menu Téléréalité|Dans quelle émission mange-t-on des vers sur une île ? > Koh-Lanta|Dans quelle émission Philippe Etchebest sauve-t-il des restaurants ? > Cauchemar en cuisine|Dans quelle émission cherche-t-on un époux agriculteur ? > L'amour est dans le pré
+Menu Tintin|Quel capitaine crie « Mille sabords ! » ? > Haddock|Quels policiers sont presque jumeaux ? > Dupond et Dupont|Quel professeur est dur d'oreille ? > Tournesol
+Menu Astérix|Que livre Obélix ? > Des menhirs|Qui chante faux ? > Assurancetourix|Quel est le métier d'Ordralfabétix ? > Poissonnier
+Menu Smartphone|Quel est le logo d'Apple ? > Une pomme croquée|Quel petit oiseau bleu a disparu en 2023 ? > Celui de Twitter|Quel assistant répond sur iPhone ? > Siri
+Menu Jeux de société|Quel jeu fait tomber une tour en bois ? > Le Jenga|Dans quel jeu pose-t-on un +4 noir pour se fâcher avec sa famille ? > Le Uno|Quel jeu parle du loup caché dans le village ? > Les Loups-garous de Thiercelieux
+Menu Séries policières|Quel lieutenant parle de sa femme et porte un imperméable ? > Columbo|Quel commissaire fume la pipe ? > Maigret|Quelle série suit la police scientifique de Las Vegas ? > Les Experts
+Menu Star Trek|Quel est le nom du vaisseau ? > L'Enterprise|Qui a les oreilles pointues ? > Spock|Quel appareil fait voyager l'équipage en un instant ? > Le téléporteur
+Menu Muppets|De quelle couleur est Kermit ? > Vert|Qui est la cochonne coquette ? > Peggy la cochonne|Quel ours raconte de mauvaises blagues ? > Fozzie
+Menu Stranger Things|Quel est le prénom-chiffre de l'héroïne ? > Onze (Eleven)|Quelles gaufres adore-t-elle ? > Les Eggo|Comment s'appelle le monde parallèle ? > Le Monde à l'envers
+Menu Barbapapa|De quelle couleur est Barbapapa ? > Rose|Quel est son pouvoir ? > Changer de forme|Qui est sa compagne noire ? > Barbamama
+Menu Générique TV|Dans quelle émission disait-on « Le compte est bon » ? > Des chiffres et des lettres|Qui a longtemps présenté « Questions pour un champion » ? > Julien Lepers|Quelle roue tourne-t-on pour gagner ? > La Roue de la fortune
+## Sciences
+Menu Système solaire|Quelle planète est rouge ? > Mars|Quelle planète a les plus beaux anneaux ? > Saturne|Combien y a-t-il de planètes ? > 8
+Menu Squelette|Quelle boîte osseuse protège le cerveau ? > Le crâne|Quels os protègent les poumons ? > Les côtes|Quel est l'os de la mâchoire du bas ? > La mandibule
+Menu Tableau périodique|Quel est le symbole du fer ? > Fe|Quel est le symbole de l'argent ? > Ag|Quel élément porte le numéro 1 ? > L'hydrogène
+Menu Météo|Quel appareil mesure la pression ? > Le baromètre|Quel appareil mesure le vent ? > L'anémomètre|De quoi est fait un nuage ? > De gouttelettes d'eau ou de cristaux de glace
+Menu Médecins|Quel médecin soigne la peau ? > Le dermatologue|Quel médecin soigne les enfants ? > Le pédiatre|Quel médecin soigne le cœur ? > Le cardiologue
+Menu Maths|Combien vaut pi, à deux décimales ? > 3,14|Combien de côtés a un hexagone ? > 6|Quel théorème parle du triangle rectangle ? > Celui de Pythagore
+Menu Volcans|Comment appelle-t-on la roche en fusion qui sort ? > La lave|Quel volcan domine la Sicile ? > L'Etna|Quel volcan de La Réunion est très actif ? > Le piton de la Fournaise
+Menu Fleurs|Quelle fleur a des épines et parle d'amour ? > La rose|Quelle fleur offre-t-on le 1er mai ? > Le muguet|Quelle fleur suit le soleil ? > Le tournesol
+Menu Arbres|Quel arbre donne des pommes ? > Le pommier|Que compte-t-on sur le tronc pour l'âge ? > Les cernes|Quel arbre pleure ? > Le saule
+Menu Champignons|Quel champignon rouge à points blancs est toxique ? > L'amanite tue-mouches|Quel champignon noir se cherche avec un chien ? > La truffe|Quels petits êtres bleus habitent dans des champignons ? > Les Schtroumpfs
+Menu Informatique|Combien de chiffres a le binaire ? > 2|Quel animal désigne le boîtier qui bouge le curseur ? > La souris|Quel est le raccourci pour copier sous Windows ? > Ctrl + C
+Menu Électricité|Quelle unité mesure la tension ? > Le volt|Quelle unité mesure la puissance ? > Le watt|Quel Américain faisait voler un cerf-volant sous l'orage ? > Benjamin Franklin
+Menu Couleurs|Que donne le bleu et le jaune ? > Du vert|Que donne le rouge et le blanc ? > Du rose|Que donne le rouge et le jaune ? > De l'orange
+Menu Savants|Qui a vu tomber une pomme, selon la légende ? > Newton|Qui a crié « Eurêka » dans son bain ? > Archimède|Qui a écrit E = mc² ? > Einstein
+Menu Cinq sens|Avec quoi sent-on les odeurs ? > Le nez|Avec quoi goûte-t-on ? > La langue|Quel est le sens de la peau ? > Le toucher
+Menu Temps qui passe|Combien d'années dans un siècle ? > 100|Combien d'années dans un millénaire ? > 1 000|Combien de jours dans une année bissextile ? > 366
+Menu Océan|Quel est le plus grand océan ? > Le Pacifique|Quel astre cause surtout les marées ? > La Lune|Quelle fosse est la plus profonde ? > La fosse des Mariannes
+Menu Espace habité|Quel Français a passé six mois dans l'ISS en 2016-2017 ? > Thomas Pesquet|Quel fut le premier homme dans l'espace ? > Youri Gagarine|Quel robot de la NASA porte un nom de curiosité ? > Curiosity
+Menu Pierres|Quelle pierre est rouge ? > Le rubis|Quelle pierre est verte ? > L'émeraude|Quelle pierre est la plus dure ? > Le diamant
+Menu Groupes sanguins|Quel groupe est dit donneur universel ? > O négatif|Combien de grands groupes existe-t-il, sans le rhésus ? > 4|Quelle cellule donne sa couleur au sang ? > Le globule rouge
+## Langue et absurde
+Menu En O|Un engin à deux roues, en O ? > Un vélo|Un jeu de cartes avec des couleurs et des +4 ? > Uno|Une danse argentine ? > Tango
+Menu Ça rime avec burger|Quel métier consiste à garder les moutons ? > Berger|Quel verbe veut dire « loger quelqu'un chez soi » ? > Héberger|Quel espace vert plein d'arbres fruitiers ? > Un verger
+Menu Sel|Quelle fleur récolte-t-on à Guérande ? > La fleur de sel|Quel est l'autre nom du sel, en chimie ? > Le chlorure de sodium|Comment appelle-t-on celui qui récolte le sel ? > Un paludier, ou un saunier
+Menu Patates|Qui a popularisé la pomme de terre en France ? > Parmentier|Quel plat mélange purée et viande hachée ? > Le hachis parmentier|Quel gratin vient du Dauphiné ? > Le gratin dauphinois
+Menu Chaussettes|Quel personnage est libre grâce à une chaussette ? > Dobby|Combien en faut-il pour faire une paire ? > 2|Dans quelle machine l'une des deux disparaît-elle ? > La machine à laver
+Menu Lundi|De quel astre vient le nom du lundi ? > La Lune|Quel jour vient de Mars ? > Mardi|Quel jour vient de Vénus ? > Vendredi
+Menu Contraires|Quel est le contraire de « concave » ? > Convexe|Quel est le contraire de « synonyme » ? > Antonyme|Quel est le contraire de « prodigue » ? > Avare
+Menu Homonymes|Je suis une maman, ou l'élu d'une commune ? > Mère et maire|Je sers à boire, ou je sors quand il pleut ? > Verre et ver|Je suis un liquide blanc, ou le contraire de beau ? > Lait et laid
+Menu Vrais métiers|Que fabrique le luthier ? > Des instruments à cordes|Que vend l'apothicaire ? > Des médicaments|Que fait le rémouleur ? > Il aiguise les lames
+Menu Collectionneurs|Que collectionne le philatéliste ? > Les timbres|Que collectionne le numismate ? > Les pièces de monnaie|Que collectionne l'œnophile dans sa cave ? > Le vin
+Menu Phobies|De quoi a peur le claustrophobe ? > Des espaces clos|De quoi a peur l'acrophobe ? > Du vide, des hauteurs|De quoi a peur le coulrophobe ? > Des clowns
+Menu Cris bizarres|Que fait le canard ? > Il cancane|Que fait la cigogne ? > Elle claquette ou craquette|Que fait le cerf ? > Il brame
+Menu Superstitions|Combien d'années de malheur pour un miroir brisé ? > 7|Sous quoi ne faut-il pas passer ? > Une échelle|Quel trèfle porte bonheur ? > Celui à quatre feuilles
+Menu Noël|Quel renne a le nez rouge ? > Rudolphe|Quel gâteau roulé mange-t-on ? > La bûche|Que met-on en haut du sapin ? > Une étoile
+Menu Mariage|Combien d'années pour les noces d'or ? > 50|Combien d'années pour les noces d'argent ? > 25|Que lance la mariée ? > Son bouquet
+Menu Astrologie|Combien y a-t-il de signes ? > 12|Quel signe est représenté par des jumeaux ? > Les Gémeaux|Quel signe porte des pinces ? > Le Cancer
+Menu Argot|Que signifie « le blé » en argot ? > L'argent|Qu'est-ce qu'une « bagnole » ? > Une voiture|Qu'est-ce qu'un « pif » ? > Un nez
+Menu Québécois|Que signifie « magasiner » ? > Faire des courses|Que signifie « char » ? > Une voiture|Que signifie « avoir frette » ? > Avoir froid
+Menu Alphabet|Combien de points vaut le Z au Scrabble français ? > 10|Quelle est la 13e lettre ? > Le M|Combien y a-t-il de lettres ? > 26
+Menu Dernier métro|Dans quelle ville est le métro « Bir-Hakeim » ? > Paris|Quelle ville a le métro appelé « Tube » ? > Londres|Quelle ville a eu le premier métro automatique VAL en France ? > Lille

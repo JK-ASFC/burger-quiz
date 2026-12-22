@@ -1,0 +1,211 @@
+# Format : nom du toss | consigne affichée
+## Imitations
+Koala assoupi|Imitez un koala qui s'endort sur sa branche. Le plus convaincant gagne la main.
+Poule stressée|Imitez une poule qui cherche son œuf. Le public vote.
+Dauphin bavard|Imitez le cri du dauphin. Celui qui rit le premier a perdu.
+Mouette voleuse|Imitez une mouette qui vole une frite. Le public vote.
+Chat devant la porte|Imitez un chat qui veut sortir, puis rentrer, puis sortir.
+Paresseux pressé|Traversez la scène comme un paresseux en retard. Le plus lent gagne.
+Pingouin sur glace|Marchez comme un pingouin sur une patinoire. Le plus élégant gagne.
+Loup enroué|Hurlez à la lune, mais avec une extinction de voix.
+Vache philosophe|Faites « meuh » comme si vous posiez une grande question.
+Moustique nocturne|Imitez un moustique à trois heures du matin. Le plus agaçant gagne.
+Dindon fier|Imitez un dindon qui vient de gagner un concours de beauté.
+Grenouille lyrique|Coassez un air d'opéra. Le public vote.
+Tyrannosaure|Essayez de lacer vos chaussures avec des bras de tyrannosaure.
+Yéti enrhumé|Imitez un yéti qui éternue. Le public vote.
+Cheval de manège|Imitez un cheval de manège qui en a assez.
+Abeille perdue|Imitez une abeille qui demande son chemin.
+Âne têtu|Imitez un âne à qui on demande d'avancer.
+Chèvre chanteuse|Bêlez le refrain de votre choix. Le public doit le reconnaître.
+Crabe pressé|Faites la course en marchant comme un crabe.
+Otarie jongleuse|Applaudissez comme une otarie qui réclame un poisson.
+## Voix et accents
+Annonce de gare|Annoncez un retard de train de trois jours, avec le ton officiel.
+Commentateur sportif|Commentez quelqu'un qui beurre une tartine comme une finale de Coupe du monde.
+Bande-annonce|Présentez un gratin de courgettes avec une voix de bande-annonce.
+Météo catastrophe|Présentez la météo de demain comme la fin du monde.
+Guide de musée|Présentez l'animateur comme une œuvre du XVIIe siècle.
+Répondeur|Improvisez le message de répondeur de Dark Vador.
+Pilote de ligne|Annoncez aux passagers que l'avion a oublié ses ailes.
+Doublage|Doublez une dispute entre une fourchette et un couteau.
+Voix de GPS|Guidez l'animateur jusqu'à sa chaise comme un GPS.
+Chanteur d'opéra|Chantez votre liste de courses à l'opéra.
+Rappeur du terroir|Improvisez deux rimes sur le fromage de votre région.
+Slam du frigo|Slamez sur ce qu'il reste dans votre frigo. Le public vote.
+Berceuse métal|Chantez une berceuse en version heavy metal.
+Marchand de marché|Vendez une chaussette seule comme sur un marché.
+Télévente|Vendez un caillou en trente secondes. Le public vote.
+Discours de ministre|Inaugurez un paillasson en trois phrases.
+Père Fouras|Posez une énigme absurde avec la voix d'un vieux sage.
+Robot sentimental|Déclarez votre flamme à un grille-pain, avec une voix de robot.
+Bébé en colère|Protestez contre la purée, comme un bébé.
+Cow-boy fatigué|Commandez un verre d'eau comme dans un western.
+## Rapidité
+Premier au buzzer|Au signal, le premier qui touche le buzzer gagne la main.
+Dernier debout|Au signal, asseyez-vous. Le dernier debout a perdu.
+Main au nez|Au mot « burger », touchez votre nez. Le plus rapide gagne.
+Alphabet express|Récitez l'alphabet le plus vite possible, sans erreur.
+Alphabet à l'envers|Récitez l'alphabet à l'envers. Le plus loin gagne.
+Compte à rebours|Comptez de 30 à 0 sans vous tromper. Le plus rapide gagne.
+Table de 7|Récitez la table de 7. Le premier qui finit gagne.
+Dix mots en F|Citez dix mots qui commencent par F. Le plus rapide gagne.
+Cinq capitales|Citez cinq capitales d'Europe. Le premier qui finit gagne.
+Couleurs à la chaîne|Citez chacun votre tour une couleur. Le premier qui sèche a perdu.
+Prénoms en ping-pong|Citez chacun votre tour un prénom en « a ». Pas de répétition.
+Fromages en ping-pong|Citez chacun votre tour un fromage. Le premier qui sèche a perdu.
+Animaux en ping-pong|Citez chacun votre tour un animal de la ferme. Pas de répétition.
+Marques de voiture|Citez chacun votre tour une marque de voiture.
+Objet rouge|Le premier qui rapporte un objet rouge gagne la main.
+Objet rond|Le premier qui rapporte un objet rond gagne la main.
+Chaussure volante|Le premier qui enlève et remet une chaussure gagne la main.
+Pièce de monnaie|Le premier qui trouve une pièce dans la salle gagne la main.
+Trois spectateurs|Le premier qui serre la main de trois spectateurs gagne.
+Nœud papillon|Faites un nœud dans un foulard. Le premier qui finit gagne.
+## Adresse
+Bouteille retournée|Lancez une bouteille d'eau à moitié pleine. Le premier qui la fait tenir debout gagne.
+Boulette dans le gobelet|Lancez une boulette de papier dans un gobelet. Trois essais chacun.
+Pièce sur le nez|Tenez une pièce en équilibre sur le nez. Le plus longtemps gagne.
+Cuillère et œuf|Traversez la scène avec un œuf en plastique dans une cuillère.
+Équilibre du flamant|Tenez sur une jambe, les yeux fermés. Le dernier debout gagne.
+Tour de gobelets|Montez une pyramide de six gobelets. Le premier qui finit gagne.
+Château de cartes|Trente secondes pour monter le plus haut château de cartes.
+Avion en papier|Pliez un avion. Celui qui vole le plus loin gagne.
+Frite en équilibre|Tenez un crayon entre le nez et la lèvre. Le dernier gagne.
+Biscuit au front|Faites descendre un biscuit du front à la bouche, sans les mains.
+Bouchon au bord|Poussez un bouchon vers le bord de la table. Le plus près sans tomber gagne.
+Pile de sucres|Empilez des sucres d'une seule main. La tour la plus haute gagne.
+Dessin les yeux fermés|Dessinez un cochon les yeux fermés. Le public vote.
+Portrait express|Dessinez l'animateur en vingt secondes. Le public vote.
+Serviette pliée|Pliez un cygne avec une serviette. Le plus ressemblant gagne.
+Ballon en l'air|Gardez un ballon de baudruche en l'air sans les mains.
+Dé de la chance|Lancez deux dés. Le plus grand total gagne.
+Trombones|Accrochez dix trombones. Le premier qui finit gagne.
+Paille et papier|Transportez cinq bouts de papier en aspirant avec une paille.
+Marche du mannequin|Traversez la scène avec un livre sur la tête.
+## Hasard et duel
+Pierre feuille ciseaux|En deux manches gagnantes. Pas de puits, pas de dynamite.
+Pierre feuille ciseaux géant|Avec tout le corps, dos à dos, puis on se retourne.
+Pile ou face|Un joueur choisit, l'animateur lance. Simple et cruel.
+Courte paille|Celui qui tire la plus courte laisse la main à l'autre.
+Bataille de cartes|Une carte chacun. La plus forte gagne la main.
+Bataille de pouces|Une manche, dix secondes. Pas de triche avec le coude.
+Bras de fer chinois|Coincez le pouce de l'autre pendant trois secondes.
+Main la plus froide|L'animateur touche les mains. La plus froide gagne.
+Nombre secret|L'animateur a écrit un nombre de 1 à 100. Le plus proche gagne.
+Bonbons dans le bocal|Combien y en a-t-il ? Le plus proche gagne.
+Main cachée|Dans quelle main est la pièce ? Trois essais chacun.
+Barbichette|Je te tiens, tu me tiens. Le premier qui rit a perdu.
+Regard de cow-boy|Regardez-vous dans les yeux. Le premier qui cligne a perdu.
+Chi-fou-mi du public|Chaque joueur désigne un champion dans la salle.
+Anniversaire le plus proche|Celui dont l'anniversaire arrive en premier gagne la main.
+Numéro de rue|Le plus grand numéro de rue gagne la main.
+Dernier SMS|Le dernier message reçu le plus récent gagne. On ne lit pas à voix haute.
+Batterie la plus basse|Le téléphone le moins chargé gagne la main.
+Poches pleines|Le joueur qui a le plus d'objets dans les poches gagne.
+Réveil matin|Celui qui s'est levé le plus tôt aujourd'hui gagne la main.
+## Mimes
+Mime du matin|Mimez quelqu'un qui a raté son réveil. Le public vote.
+Mime de la porte|Mimez quelqu'un qui pousse une porte marquée « tirez ».
+Mime du meuble|Mimez le montage d'un meuble en kit, vis manquante comprise.
+Mime du homard|Mimez quelqu'un qui mange un homard pour la première fois.
+Mime du moustique|Mimez quelqu'un qui chasse un moustique dans le noir.
+Mime de l'ascenseur|Mimez un trajet d'ascenseur très gênant.
+Mime du piment|Mimez quelqu'un qui dit que ce n'est pas si piquant.
+Mime de la piscine|Mimez l'entrée dans une piscine beaucoup trop froide.
+Mime du créneau|Mimez un créneau devant dix personnes qui regardent.
+Mime du trésor|Mimez la découverte d'un trésor… vide.
+Mime du ski|Mimez une première leçon de ski.
+Mime du chewing-gum|Mimez quelqu'un qui a marché dans un chewing-gum.
+Mime du parapluie|Mimez un parapluie qui se retourne en pleine tempête.
+Mime de la visio|Mimez une visioconférence avec le micro coupé.
+Mime du chat sur les genoux|Mimez quelqu'un qui n'ose plus bouger, à cause du chat.
+Mime du barbecue|Mimez l'allumage d'un barbecue sous la pluie.
+Mime du selfie|Mimez un selfie de groupe avec des bras trop courts.
+Mime de la valise|Mimez la fermeture d'une valise trop pleine.
+Mime du fromage|Mimez quelqu'un qui ouvre le frigo après l'achat d'un munster.
+Mime du film|Mimez un film de votre choix. Le premier trouvé par le public gagne.
+## Danse et musique
+Danse du robot|Dansez comme un robot dont la batterie est faible.
+Danse de la mayo|Inventez la danse de la mayonnaise. Le public vote.
+Danse du ketchup|Inventez la danse du ketchup. Le public vote.
+Slow avec un balai|Dansez un slow avec un balai. Le plus romantique gagne.
+Statues musicales|Dansez, puis ne bougez plus quand la musique s'arrête.
+Chaise musicale|Deux joueurs, une chaise. Vous connaissez la suite.
+Air guitar|Jouez le plus beau solo de guitare, sans guitare.
+Orchestre invisible|Dirigez un orchestre invisible qui joue de plus en plus vite.
+Fredonnement|Fredonnez une chanson. Le premier reconnu par le public gagne.
+Percussions de table|Jouez un rythme connu sur la table. Le public devine.
+Karaoké sans paroles|Chantez un tube en « la la la ». Le premier reconnu gagne.
+Moonwalk|Faites votre meilleur moonwalk. Le public vote.
+Flash mob|Faites danser trois spectateurs en dix secondes.
+Chenille express|Lancez une chenille. La plus longue en quinze secondes gagne.
+Applaudimètre|Faites applaudir le public. Le plus de bruit gagne.
+Ola|Lancez une ola. La plus belle gagne la main.
+Sifflet d'or|Sifflez un air connu. Le premier reconnu gagne.
+Note tenue|Tenez une note le plus longtemps possible. Sans tomber.
+Beatbox|Faites dix secondes de beatbox. Le public vote.
+Danse au ralenti|Dansez la macarena au ralenti. Le plus sérieux gagne.
+## Paroles et bluff
+Ni oui ni non|L'animateur pose des questions. Le premier qui dit oui ou non a perdu.
+Compliments|Faites-vous des compliments à tour de rôle. Le premier qui sèche a perdu.
+Excuse en retard|Inventez la meilleure excuse pour un retard. Le public vote.
+Mensonge ou vérité|Racontez une anecdote. L'autre doit dire si elle est vraie.
+Deux vérités, un mensonge|Dites trois choses sur vous. L'autre trouve la fausse.
+Vire-langue des chaussettes|Répétez trois fois « Les chaussettes de l'archiduchesse sont-elles sèches ? ».
+Vire-langue du chasseur|Répétez trois fois « Un chasseur sachant chasser sait chasser sans son chien ».
+Vire-langue des scies|Répétez trois fois « Si six scies scient six cyprès ».
+Histoire à deux|Racontez une histoire, un mot chacun. Le premier qui hésite a perdu.
+Blague la plus nulle|Racontez votre pire blague. Celle qui fait le plus soupirer gagne.
+Slogan|Inventez un slogan pour un yaourt au poisson. Le public vote.
+Éloge|Faites l'éloge d'une chaise pendant vingt secondes.
+Pitch de film|Inventez un film avec un poney et une machine à laver.
+Lettre interdite|Parlez quinze secondes sans la lettre « i ».
+Définition inventée|Donnez une définition au mot « zygomuffle ». Le public vote.
+Proverbe inventé|Inventez un proverbe avec le mot « cornichon ».
+Bruitage|Racontez votre matinée uniquement avec des bruitages.
+Visage impassible|L'autre joueur a vingt secondes pour vous faire rire.
+Discours d'Oscar|Remerciez votre micro-ondes pour ce trophée.
+Négociation|Convainquez l'animateur de vous donner la main en dix secondes.
+## Burger et cuisine
+Miam d'or|Dites « miam » de la façon la plus gourmande. Le public vote.
+Burger mental|Citez chacun votre tour un ingrédient de burger. Pas de répétition.
+Épluchage|Épluchez une clémentine en un seul morceau. Le plus long ruban gagne.
+Biscotte|Mangez une biscotte et sifflez. Le premier qui siffle gagne.
+Goût mystère|Les yeux bandés, reconnaissez un aliment. Attention aux allergies.
+Commande impossible|Répétez la commande de l'animateur sans oublier un ingrédient.
+Serveur chargé|Portez trois gobelets sur un plateau sans rien renverser.
+Le chef est fâché|Imitez un grand chef qui découvre du ketchup sur ses pâtes.
+Critique gastronomique|Décrivez un verre d'eau comme un grand vin.
+Cornichon têtu|Ouvrez un bocal. Le premier qui l'ouvre gagne.
+Frite la plus longue|Tirez une frite au hasard. La plus longue gagne la main.
+Mayo ou ketchup|Défendez votre sauce en dix secondes. Le public vote.
+Tour de burger|Empilez des coussins comme un burger. Le premier qui tombe a perdu.
+Recette à l'envers|Récitez la recette des crêpes en commençant par la fin.
+Quatre couleurs|Citez un aliment rouge, un vert, un jaune et un bleu. Le premier gagne.
+Prix juste|Donnez le prix d'un kilo de carottes. Le plus proche gagne.
+Le poids exact|Soupesez un sac de pommes de terre. Le plus proche du poids gagne.
+Service en salle|Prenez la commande d'un spectateur très difficile, joué par l'animateur.
+Toque en papier|Fabriquez une toque de chef en papier. Le public vote.
+Cri du steak|Inventez le cri du steak. Le public vote, malheureusement.
+## Fous rires sages
+Chaussette au pied levé|Enlevez une chaussette sans vous asseoir. Le premier gagne.
+Dernier doigt|Trouvez un point commun entre vous. Le premier qui lève le doigt gagne.
+Coiffure express|Coiffez un spectateur volontaire en vingt secondes.
+Nez contre nez|Tenez une feuille entre vos deux nez. Celui qui la lâche a perdu.
+Télépathie|Dites un mot en même temps, jusqu'à dire le même. Le premier qui rit a perdu.
+Photo d'identité|Faites la tête la plus sérieuse. Le public essaie de vous faire rire.
+Grimace|Faites votre plus belle grimace. Le public vote.
+Rire de méchant|Faites le meilleur rire de méchant de dessin animé.
+Pleurs d'acteur|Pleurez comme au cinéma. Le plus crédible gagne.
+Chute au ralenti|Tombez au ralenti, sans vous faire mal. Le public vote.
+Entrée de star|Entrez en scène comme une star. Le public vote.
+Super-pouvoir nul|Inventez le super-pouvoir le plus inutile.
+Salut royal|Saluez la foule comme un membre de la famille royale.
+Garde de Buckingham|Restez immobile. Le premier qui bouge a perdu.
+Combat de regards tendres|Regardez-vous avec amour. Le premier qui rit a perdu.
+Photographe animalier|Commentez l'animateur comme un animal rare.
+Remise de médaille|Improvisez l'hymne d'un pays qui n'existe pas.
+Chapeau invisible|Essayez cinq chapeaux invisibles. Le public devine lesquels.
+Téléphone cassé|Un message passe par cinq spectateurs. Le moins déformé gagne.
+Poignée de main secrète|Inventez une poignée de main avec un spectateur. Le public vote.

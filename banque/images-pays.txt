@@ -1,0 +1,52 @@
+# Format : code du drapeau | pays (drapeaux tirés de flag-icons)
+## Drapeaux : à quel pays est-ce ?
+ar|Argentine
+au|Australie
+at|Autriche
+be|Belgique
+br|Brésil
+ca|Canada
+cl|Chili
+cn|Chine
+co|Colombie
+kr|Corée du Sud
+ci|Côte d'Ivoire
+hr|Croatie
+cu|Cuba
+dk|Danemark
+eg|Égypte
+es|Espagne
+fi|Finlande
+gr|Grèce
+in|Inde
+ie|Irlande
+is|Islande
+il|Israël
+it|Italie
+jm|Jamaïque
+jp|Japon
+ke|Kenya
+lb|Liban
+mg|Madagascar
+ma|Maroc
+mx|Mexique
+np|Népal
+no|Norvège
+nz|Nouvelle-Zélande
+nl|Pays-Bas
+pe|Pérou
+pl|Pologne
+pt|Portugal
+qa|Qatar
+cz|République tchèque
+gb|Royaume-Uni
+sn|Sénégal
+se|Suède
+ch|Suisse
+th|Thaïlande
+tn|Tunisie
+tr|Turquie
+ua|Ukraine
+uy|Uruguay
+vn|Viêt Nam
+za|Afrique du Sud

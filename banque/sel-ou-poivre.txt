@@ -1,0 +1,211 @@
+# Format : affirmation | S (sel = vrai) ou P (poivre = faux) | explication affichée avec la réponse
+## Animaux
+Les autruches enfoncent la tête dans le sable quand elles ont peur.|P|Elles se couchent au sol, c'est tout
+Les flamants roses doivent leur couleur à leur nourriture.|S|Aux caroténoïdes des crevettes et des algues
+Les chauves-souris sont aveugles.|P|Elles voient, et utilisent en plus l'écholocation
+Un escargot peut dormir pendant des mois.|S|Il hiberne ou estive, bien à l'abri dans sa coquille
+Les poissons rouges ont une mémoire de trois secondes.|P|Elle dure au moins plusieurs mois
+La girafe a autant de vertèbres cervicales que l'être humain.|S|Sept, mais beaucoup plus longues
+Le rouge énerve les taureaux.|P|C'est le mouvement de la muleta qui les fait charger
+Les dauphins sont des poissons.|P|Ce sont des mammifères
+Le wombat fait des crottes en forme de cube.|S|Pratique : elles ne roulent pas
+Les chameaux stockent de l'eau dans leurs bosses.|P|C'est de la graisse
+L'hippocampe mâle porte les petits.|S|Il les incube dans une poche ventrale
+Tous les moustiques piquent.|P|Seules les femelles piquent
+Une abeille domestique meurt en général après avoir piqué un humain.|S|Son dard barbelé reste dans la peau
+Les ours polaires mangent des manchots.|P|Les uns vivent au nord, les autres au sud
+Les loutres de mer se tiennent parfois la patte en dormant.|S|Pour ne pas dériver, et aussi pour nous attendrir
+Les vaches ont quatre estomacs séparés.|P|Un seul estomac, avec quatre compartiments
+Le cœur d'une crevette se trouve dans sa tête.|S|Dans le céphalothorax, plus exactement
+Un poulpe a du sang bleu.|S|Grâce à une protéine riche en cuivre
+Les lapins raffolent des carottes et doivent en manger tous les jours.|P|C'est trop sucré : leur vrai menu, c'est le foin
+Le paresseux ne descend de son arbre qu'environ une fois par semaine pour faire ses besoins.|S|Tout un voyage
+## Corps humain
+On n'utilise que 10 % de son cerveau.|P|On l'utilise tout entier, même en réunion
+Les oreilles et le nez paraissent plus grands avec l'âge.|S|Le cartilage se relâche et la peau s'affaisse
+Se raser fait repousser les poils plus épais.|P|La pointe coupée donne juste cette impression
+Un bébé a plus d'os qu'un adulte.|S|Environ 300, dont certains fusionnent ensuite
+Craquer ses doigts donne de l'arthrose.|P|Aucune étude ne l'a montré
+Il est impossible de dormir les yeux ouverts pour un humain.|P|Cela s'appelle la lagophtalmie nocturne
+Les empreintes digitales des vrais jumeaux sont identiques.|P|Elles se forment différemment dans le ventre
+La langue a des zones réservées à chaque goût.|P|Toutes les zones perçoivent tous les goûts
+Le plus petit os du corps se trouve dans l'oreille.|S|C'est l'étrier
+Les ongles continuent de pousser après la mort.|P|La peau se rétracte, d'où l'illusion
+On est légèrement plus grand le matin que le soir.|S|Les disques de la colonne se tassent dans la journée
+Un chewing-gum avalé reste sept ans dans l'estomac.|P|Il ressort au bout de quelques jours
+Le fémur est l'os le plus long du corps.|S|Environ un quart de la taille d'une personne
+L'être humain a cinq litres de sang environ.|S|Pour un adulte moyen
+La peau est le plus grand organe du corps humain.|S|Près de deux mètres carrés
+Tout le monde rêve en couleurs, sans exception.|P|Certaines personnes rêvent en noir et blanc
+L'estomac renouvelle régulièrement sa paroi pour ne pas se digérer lui-même.|S|En quelques jours
+Lire dans le noir abîme définitivement les yeux.|P|Cela les fatigue seulement
+Les hommes ont une côte de moins que les femmes.|P|Douze paires pour tout le monde
+Éternuer en gardant les yeux ouverts est impossible.|P|C'est difficile, mais possible
+## Espace et sciences
+La Grande Muraille de Chine est visible à l'œil nu depuis la Lune.|P|Elle est bien trop étroite
+Il fait plus chaud sur Vénus que sur Mercure.|S|À cause d'un énorme effet de serre
+Le Soleil est une étoile.|S|La plus proche de nous
+Une journée sur Vénus dure plus longtemps qu'une année sur Vénus.|S|Elle tourne très lentement sur elle-même
+Pluton est toujours officiellement une planète.|P|Planète naine depuis 2006
+La foudre ne tombe jamais deux fois au même endroit.|P|La tour Eiffel en prend plusieurs fois par an
+Le son se propage dans le vide de l'espace.|P|Il lui faut de la matière pour voyager
+Saturne pourrait flotter sur l'eau, avec une très grande baignoire.|S|Sa densité est plus faible que celle de l'eau
+L'eau chaude peut parfois geler plus vite que l'eau froide.|S|C'est l'effet Mpemba, encore débattu
+Le verre est un liquide qui coule très lentement.|P|C'est un solide amorphe
+Le diamant est fait de carbone.|S|Comme une mine de crayon, en plus cher
+Sur la Lune, on pèse environ six fois moins que sur Terre.|S|Le régime le plus cher du monde
+Les saisons viennent de la distance entre la Terre et le Soleil.|P|Elles viennent de l'inclinaison de la Terre
+Neptune est la planète la plus éloignée du Soleil.|S|Depuis que Pluton a été rétrogradée
+La Terre est parfaitement ronde.|P|Elle est légèrement aplatie aux pôles
+Une goutte de pluie a une forme de larme.|P|Plutôt celle d'un petit pain à burger
+Le Soleil est jaune.|P|Vu de l'espace, il est blanc
+La tour Eiffel grandit de plusieurs centimètres en été.|S|Le métal se dilate avec la chaleur
+L'hélium rend la voix plus aiguë.|S|Le son y va plus vite que dans l'air
+Les astronautes sont en apesanteur dans l'ISS parce qu'il n'y a pas de gravité là-haut.|P|Elle y est encore forte : ils sont en chute libre permanente
+## Cuisine
+La tomate est un fruit, au sens botanique.|S|Mais évitez-la dans la salade de fruits
+Les frites ont été officiellement inventées à Francfort.|P|La dispute oppose la France et la Belgique
+Le chocolat blanc ne contient pas de pâte de cacao.|S|Juste du beurre de cacao, du lait et du sucre
+Le miel bien conservé ne se périme presque jamais.|S|On en a retrouvé dans des tombes antiques
+Les épinards sont l'aliment le plus riche en fer.|P|Popeye nous a menti
+La fraise est couverte de ses vrais fruits : les petits grains.|S|Ce sont des akènes
+Le croissant a été inventé à Marseille.|P|Il descend du kipferl autrichien
+La banane pousse sur un arbre.|P|Le bananier est une herbe géante
+Le wasabi servi en France est souvent du raifort coloré.|S|Le vrai est rare et cher
+Mettre de l'huile dans l'eau empêche les pâtes de coller.|P|Elle flotte : il faut plutôt remuer
+Le piment est mesuré avec l'échelle de Scoville.|S|Elle mesure la force de la capsaïcine
+Le café est fabriqué à partir de fèves au sens botanique.|P|Ce sont les graines d'une cerise
+Le hamburger tire son nom de la ville de Hambourg.|S|Pas du jambon, malgré le mot « ham »
+Le ketchup a déjà été vendu comme médicament.|S|Aux États-Unis, au XIXe siècle
+Il y a de la pomme de terre dans la tarte Tatin.|P|Seulement des pommes, du beurre et du sucre
+La mayonnaise se fait avec du jaune d'œuf et de l'huile.|S|Et un peu de moutarde pour les amateurs
+Le roquefort est fait avec du lait de vache.|P|Uniquement du lait cru de brebis
+Les carottes ont toujours été orange.|P|Il y en a eu beaucoup de violettes et de jaunes
+Le sushi désigne d'abord le riz vinaigré, pas le poisson.|S|Le poisson cru seul, c'est le sashimi
+La noix de coco est un légume-racine.|P|C'est le fruit du cocotier
+## Histoire
+Napoléon était très petit pour son époque.|P|Environ 1,69 m, plutôt au-dessus de la moyenne
+Les Vikings portaient des casques à cornes au combat.|P|C'est une invention des opéras du XIXe siècle
+Cléopâtre a vécu plus près des premiers pas sur la Lune que de la construction de la grande pyramide.|S|De près de 500 ans
+Marie-Antoinette a dit « Qu'ils mangent de la brioche ».|P|Rien ne le prouve : la phrase circulait déjà avant elle
+La tour Eiffel devait être démontée au bout de vingt ans.|S|La radio l'a sauvée
+La guerre la plus courte de l'histoire a duré moins d'une heure.|S|Entre le Royaume-Uni et Zanzibar, en 1896
+Louis XIV ne s'est jamais lavé de sa vie.|P|Il se lavait, mais prenait très peu de bains
+La statue de la Liberté a été offerte par la France.|S|Inaugurée à New York en 1886
+Les pyramides d'Égypte ont été construites par des extraterrestres.|P|Par des ouvriers égyptiens, bien payés en bière
+Albert Einstein était nul en maths à l'école.|P|Il y était excellent
+Le premier Tour de France a eu lieu en 1903.|S|Maurice Garin l'a remporté
+La guillotine a servi en France jusqu'en 1977.|S|La peine de mort a été abolie en 1981
+Christophe Colomb a prouvé que la Terre était ronde.|P|On le savait depuis l'Antiquité
+Jules César était empereur romain.|P|Dictateur, oui. Le premier empereur fut Auguste
+La Joconde a déjà été volée.|S|En 1911, par Vincenzo Peruggia
+La Révolution française a commencé sous Louis XV.|P|Sous Louis XVI
+Le drapeau français est bleu, blanc, rouge depuis Vercingétorix.|P|Il date de la Révolution
+Les Romains utilisaient de l'urine pour laver le linge.|S|L'ammoniac nettoie très bien
+La Première Guerre mondiale a duré plus de quatre ans.|S|D'août 1914 à novembre 1918
+Abraham Lincoln a inventé le téléphone.|P|Le brevet revient à Graham Bell
+## Géographie
+Istanbul est la capitale de la Turquie.|P|C'est Ankara
+La France a sa plus longue frontière terrestre avec le Brésil.|S|Environ 730 km, grâce à la Guyane
+La Russie possède une frontière terrestre avec la Norvège.|S|Dans le Grand Nord
+Il n'y a pas de rivière permanente en Arabie saoudite.|S|Seulement des oueds, souvent à sec
+Reno, dans le Nevada, est plus à l'ouest que Los Angeles.|S|La côte californienne penche beaucoup
+Le Groenland est un pays plus vaste que l'Afrique.|P|L'Afrique est environ quatorze fois plus grande
+L'Islande est presque entièrement recouverte de glace.|P|Environ 10 %. Le Groenland, lui, en est couvert
+La Chine n'utilise officiellement qu'un seul fuseau horaire.|S|L'heure de Pékin pour tous
+Le mont Blanc se trouve dans les Pyrénées.|P|Dans les Alpes
+Monaco est plus petit que Central Park.|S|Environ 2 km² contre 3,4 km²
+Le Nil se jette dans la mer Rouge.|P|Dans la Méditerranée
+La Suisse fait partie de l'Union européenne.|P|Elle n'en est pas membre
+Le Canada est le pays qui possède le plus de lacs.|S|Plus que tous les autres réunis, dit-on souvent
+L'Équateur est traversé par l'équateur.|S|C'était dans le nom
+La capitale de la Suisse s'appelle Genève.|P|C'est à Berne que siègent les autorités
+La mer Morte est si salée qu'on y flotte sans effort.|S|Environ dix fois plus salée que l'océan
+Lille est plus proche de Londres que de Lyon.|S|À vol d'oiseau, très largement
+Le Japon est composé d'une seule île.|P|De plusieurs milliers
+Venise repose en partie sur des millions de pieux en bois.|S|Enfoncés dans la vase de la lagune
+Le Portugal a une frontière avec la France.|P|Seulement avec l'Espagne
+## Sport
+Un match de football professionnel dure deux fois 40 minutes.|P|Deux fois 45. C'est au rugby qu'on joue 40
+Le ping-pong a déjà été une épreuve olympique.|S|Il l'est depuis 1988
+Le maillot jaune récompense le meilleur sprinteur du Tour de France.|P|Il récompense le premier du classement général
+Le tir à la corde a été un sport olympique.|S|De 1900 à 1920
+Une balle de golf est parfaitement lisse.|P|Ses alvéoles l'aident à voler plus loin
+Au tennis, le score passe de 30 à 45.|P|De 30 à 40
+Le basket a été inventé avec des paniers de pêches.|S|Par James Naismith, en 1891
+Il y a quinze joueurs dans une équipe de rugby à XV.|S|Le piège était qu'il n'y en avait pas
+Usain Bolt a couru le 100 mètres en moins de 9 secondes.|P|Son record est de 9,58 s
+Aux Jeux olympiques, les médailles d'or sont en or massif.|P|Elles sont surtout en argent
+La France a organisé la Coupe du monde de football en 1998.|S|Et un et deux et trois zéro
+Le Brésil a gagné cinq Coupes du monde de football masculines.|S|1958, 1962, 1970, 1994 et 2002
+Un marathon mesure exactement 40 kilomètres.|P|42,195 km
+Au judo, la ceinture noire est la première ceinture qu'on reçoit.|P|On commence par la blanche
+Le curling se joue avec des balais.|S|On frotte la glace pour guider la pierre
+Les échecs ont un championnat du monde.|S|Même si on transpire surtout de l'intérieur
+Au handball, il y a sept joueurs par équipe sur le terrain.|S|Gardien compris
+Zinédine Zidane a marqué deux buts en finale de la Coupe du monde 1998.|S|Deux fois de la tête
+La boxe est interdite aux Jeux olympiques.|P|Elle y figure
+Le vélo est obligatoire dans un triathlon.|S|Natation, vélo, course à pied
+## Culture
+Vincent van Gogh a vendu des centaines de tableaux de son vivant.|P|Très peu, à peine quelques-uns
+Le vrai nom de Molière était Jean-Baptiste Poquelin.|S|Molière était son nom de scène
+Mickey a été créé par Walt Disney et Ub Iwerks.|S|En 1928
+La Joconde est peinte sur une toile.|P|Sur un panneau de bois de peuplier
+Beethoven était sourd à la fin de sa vie.|S|Il a pourtant composé la 9e symphonie
+Dark Vador dit exactement « Luke, je suis ton père ».|P|Il dit « Non, je suis ton père »
+Agatha Christie a créé Hercule Poirot.|S|Un détective belge, une fois
+Harry Potter a été écrit par J. R. R. Tolkien.|P|Par J. K. Rowling
+Le petit bonhomme en mousse est une chanson de Patrick Sébastien.|S|Et maintenant, elle est dans votre tête
+Sherlock Holmes a réellement existé.|P|Arthur Conan Doyle l'a inventé
+Les Beatles étaient cinq sur la pochette d'« Abbey Road ».|P|Quatre, sur un passage piéton
+Pablo Picasso est né en Espagne.|S|À Malaga, en 1881
+Le personnage de Frankenstein est le monstre.|P|C'est le savant qui l'a créé
+La Belle au bois dormant dort cent ans.|S|Dans le conte de Perrault
+Tintin est français.|P|Il est belge
+Mario était d'abord appelé « Jumpman ».|S|Dans le jeu Donkey Kong
+« Les Misérables » a été écrit par Émile Zola.|P|Par Victor Hugo
+Le Louvre était une forteresse avant d'être un musée.|S|Puis un palais royal
+Pinocchio est un conte italien.|S|De Carlo Collodi
+Dans « Titanic », Jack monte sur la porte avec Rose et survit.|P|Et le débat n'est toujours pas clos
+## Inventions et objets
+La fermeture éclair a été inventée avant l'avion.|S|Un premier brevet date de 1851
+Le micro-ondes a été inventé grâce à une barre chocolatée fondue.|S|Dans la poche de Percy Spencer
+Le Post-it est né d'une colle ratée.|S|Elle collait trop mal
+Le papier bulle devait d'abord être du papier peint.|S|On aurait passé nos soirées contre les murs
+Le briquet a été inventé après les allumettes modernes.|P|Le briquet de Döbereiner date de 1823, avant elles
+Thomas Edison a inventé le vélo.|P|On lui doit surtout le phonographe et une ampoule durable
+Le premier SMS disait « Merry Christmas ».|S|Envoyé en décembre 1992
+Une boîte noire d'avion est noire.|P|Elle est orange pour qu'on la retrouve
+Le clavier AZERTY est classé par ordre alphabétique.|P|Essayez de réciter l'alphabet dessus
+Le stylo à bille s'appelle « biro » en anglais britannique.|S|Du nom de son inventeur, László Bíró
+Le Rubik's Cube a été inventé par un Hongrois.|S|Ernő Rubik, en 1974
+Le Wi-Fi a besoin de câbles entre l'ordinateur et la box.|P|C'est tout l'intérêt
+Le premier ordinateur tenait dans une poche.|P|L'ENIAC occupait une pièce entière
+La poubelle porte le nom d'un préfet.|S|Eugène Poubelle, préfet de la Seine
+La montgolfière a d'abord transporté un mouton, un canard et un coq.|S|À Versailles, en 1783
+Les frères Lumière ont inventé l'ampoule électrique.|P|On leur doit le cinématographe
+Le jeu vidéo Tetris a été créé en Union soviétique.|S|Par Alekseï Pajitnov
+Le sandwich doit son nom à un comte anglais.|S|Le comte de Sandwich
+Les Lego viennent de Suède.|P|Du Danemark
+Le tire-bouchon a été inventé avant le bouchon.|P|Il aurait eu du mal à se trouver un métier
+## Langue
+Le mot « oiseau » contient cinq voyelles différentes.|S|O, I, E, A, U
+« Bistro » vient avec certitude du russe.|P|C'est une légende très contestée
+Le verlan de « femme » a donné « meuf ».|S|Et « meuf » a donné « feumeu »
+« Après que » est suivi de l'indicatif.|S|Contrairement à « avant que »
+Le pluriel de « cheval » est « chevals ».|P|Ce sont des chevaux
+« Autoroute » est un mot masculin.|P|Une autoroute, même quand elle est belle
+Le français est une langue officielle du Canada.|S|Avec l'anglais
+Un palindrome se lit dans les deux sens.|S|Comme « radar » ou « ressasser »
+Le mot « week-end » vient de l'allemand.|P|De l'anglais
+« Anticonstitutionnellement » compte 25 lettres.|S|Vous pouvez recompter
+« Pétale » est un mot féminin.|P|On dit un pétale
+« Amour » peut être féminin au pluriel.|S|De belles amours, comme « délices » et « orgues »
+Le mot « algèbre » vient de l'arabe.|S|D'« al-jabr »
+« Au temps pour moi » est une forme correcte.|S|C'est celle que recommande l'Académie française
+L'espéranto est la langue officielle de l'Espagne.|P|C'est une langue construite internationale
+Le « w » est la lettre la plus utilisée en français.|P|C'est le « e »
+Le mot « clavicule » signifie « petite clé ».|S|Du latin « clavicula »
+Le chinois mandarin s'écrit avec un alphabet de 26 lettres.|P|Avec des milliers de caractères
+« Tomber des cordes » veut dire qu'il pleut fort.|S|Prenez quand même un parapluie
+« Quatre-vingts » s'écrit toujours avec un « s ».|P|Pas dans « quatre-vingt-deux », par exemple

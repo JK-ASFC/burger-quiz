@@ -1,0 +1,209 @@
+# Profils fictifs. Format : prénom | âge | métier
+## Métiers de bouche
+Gaston|52|Goûteur de frites professionnel
+Colette|67|Championne de blanquette
+Mehdi|29|Architecte de kebab
+Suzanne|41|Dompteuse de soufflés
+Bruno|38|Sommelier en eau du robinet
+Fatou|33|Reine du thiéboudiène
+Léon|58|Confident de camemberts
+Ginette|73|Gardienne de la recette secrète
+Paolo|45|Pizzaiolo contrarié par l'ananas
+Awa|26|Testeuse de sauces piquantes
+Marcel|61|Boucher végétarien le lundi
+Inès|31|Sculptrice sur beurre
+Yann|36|Retourneur de crêpes certifié
+Rosalie|49|Critique de cantine
+Hugo|22|Livreur de pizzas tièdes
+Paulette|70|Trésorière du club cassoulet
+Kenji|34|Maître sushi, élève en patience
+Odile|55|Experte en restes du frigo
+Farid|42|Négociateur en couscous royal
+Clémence|28|Influenceuse gratin
+Raymond|64|Éplucheur olympique
+Lucia|39|Traductrice de menus incompréhensibles
+Théo|24|Barista qui écrit mal les prénoms
+Bernadette|59|Présidente des Amis de la mayo
+Simon|47|Inspecteur de miettes
+## Bureau et administration
+Didier|50|Responsable de la machine à café
+Nathalie|44|Reine du tableau croisé dynamique
+Kevin|27|Chef de projet sans projet
+Sylvie|56|Gardienne du formulaire B12
+Amine|32|Spécialiste du « comme dit dans mon mail »
+Corinne|48|Organisatrice de réunions sur les réunions
+Patrick|60|Compteur de trombones
+Élodie|35|Traductrice du jargon de bureau
+Jérôme|41|Expert en imprimante coincée
+Véronique|53|Collectionneuse de tampons officiels
+Bastien|25|Stagiaire depuis 2019
+Monique|62|Mémoire vivante de l'accueil
+Karim|37|Négociateur de places de parking
+Audrey|30|Responsable des pots de départ
+Philippe|57|Souffleur sur la photocopieuse
+Laure|46|Archiviste de post-it
+Romain|33|Consultant en consultation
+Sabrina|40|Cheffe du micro coupé
+Alain|59|Vérificateur de vérifications
+Manon|23|Community manager d'une boulangerie
+Gérard|63|Expert-comptable en miams
+Hélène|51|Directrice des chaises à roulettes
+Quentin|28|Développeur de bugs inédits
+Mireille|58|Championne de la file d'attente
+Nabil|36|Urgentiste du mot de passe oublié
+## Sport et plein air
+Kylian|21|Gardien remplaçant du remplaçant
+Martine|54|Arbitre de pétanque très stricte
+Loïc|34|Surfeur de baignoire
+Sandrine|43|Marathonienne du dimanche soir
+Boris|39|Haltérophile de sacs de courses
+Capucine|27|Grimpeuse de canapés
+Roger|66|Entraîneur de pigeons
+Aïcha|30|Championne de saut dans les flaques
+Denis|49|Cycliste, mais seulement en descente
+Lola|25|Professeure de sieste acrobatique
+Fabrice|46|Skieur sur herbe
+Yvette|69|Doyenne du club de marche rapide
+Malik|28|Commentateur de parties de ping-pong
+Estelle|37|Capitaine d'un pédalo
+Olivier|52|Randonneur perdu mais optimiste
+Noémie|24|Vice-championne de cache-cache
+Christian|61|Pêcheur de bottes
+Djamila|33|Coach en motivation du lundi
+Arthur|20|Espoir du mini-golf
+Pascale|50|Nageuse en eau tiède
+Rémi|31|Lanceur de disques vinyles
+Josette|72|Terreur du loto sportif
+Steven|35|Judoka tombé trop souvent
+Maëlle|29|Dresseuse d'escargots de course
+Gilles|56|Collectionneur de maillots trop petits
+## Arts et spectacles
+Violette|38|Chanteuse sous la douche
+Anatole|45|Mime bavard
+Joséphine|32|Actrice dans des publicités pour matelas
+Barnabé|27|Joueur de triangle soliste
+Carmen|51|Danseuse de flamenco en chaussons
+Edgar|60|Poète pour cartes d'anniversaire
+Naïma|29|Doubleuse de cris dans les films
+Félix|42|Magicien qui perd vraiment ses lapins
+Apolline|26|Peintre de murs et de paysages
+Georges|68|Souffleur à la retraite
+Clara|34|Figurante professionnelle, dos à la caméra
+Oscar|30|Réalisateur de vidéos de vacances
+Marguerite|55|Cheffe d'une chorale d'enfants très bruyants
+Ludovic|40|DJ de mariages et de vide-greniers
+Solène|28|Costumière pour chiens
+Basile|36|Sculpteur sur savon
+Iris|23|Autrice d'un roman de deux pages
+Raoul|64|Imitateur de voix inconnues
+Bérénice|47|Critique de films qu'elle n'a pas vus
+Ibrahim|31|Compositeur de musiques d'ascenseur
+Zoé|22|Bruiteuse de pas dans la neige
+Lucien|57|Ventriloque enroué
+Agathe|39|Photographe de fromages
+Maxence|33|Danseur étoile filante
+Dalila|44|Marionnettiste de chaussettes
+## Animaux et nature
+Hubert|53|Coiffeur pour caniches exigeants
+Lucette|65|Psychologue pour poules
+Tanguy|35|Traducteur chat-français
+Jasmine|28|Fleuriste allergique au pollen
+Baptiste|41|Bûcheron qui parle aux arbres
+Églantine|37|Gardienne d'oies susceptibles
+Norbert|58|Ornithologue myope
+Sarah|30|Apicultrice en musique
+Firmin|62|Berger d'un seul mouton
+Coralie|26|Baby-sitter de plantes vertes
+Achille|48|Inspecteur de nids-de-poule
+Yasmina|34|Vétérinaire pour peluches
+Edmond|71|Éleveur de vers luisants
+Prune|24|Cueilleuse de pommes et de compliments
+Thibault|39|Promeneur de sept chiens à la fois
+Rachida|50|Jardinière de balcon conquérante
+Ambroise|44|Guide de forêt sans boussole
+Louise|29|Dresseuse de poissons rouges
+Désiré|56|Vigneron amateur de grenadine
+Mathilde|32|Toiletteuse de lapins angoras
+Vincent|47|Météorologue par la fenêtre
+Océane|21|Sauveteuse de hérissons
+Fernand|67|Champion de la plus grosse citrouille
+Leïla|36|Botaniste de cactus câlins
+Côme|27|Observateur de nuages
+## Sciences et techniques
+Isidore|59|Inventeur de la roue carrée
+Margaux|33|Astronaute refusée, mais très motivée
+Rachid|45|Réparateur d'objets qui marchaient
+Philomène|63|Chercheuse de lunettes sur sa tête
+Tom|26|Testeur de matelas
+Ada|38|Programmeuse de grille-pain
+Ernest|70|Horloger toujours en retard
+Samia|31|Chimiste en vinaigrettes
+Victor|42|Ingénieur en châteaux de sable
+Blanche|54|Spécialiste du bouton « redémarrer »
+Moussa|29|Pilote de drone dans les arbres
+Adèle|35|Mathématicienne qui compte sur ses doigts
+Jules|24|Archéologue de fond de canapé
+Henriette|66|Électricienne au courant
+Sacha|28|Concepteur de labyrinthes trop difficiles
+Khadija|40|Médecin pour plantes d'intérieur
+Armand|51|Collectionneur de câbles inconnus
+Lise|37|Géologue de graviers
+Igor|46|Assistant de savant pas si fou
+Pauline|30|Dentiste pour requins
+Gaël|34|Monteur de meubles sans notice
+Simone|72|Radioamatrice depuis toujours
+Anthony|39|Plombier et sauveur de princesses
+Eva|25|Physicienne en chute libre
+Lazare|55|Restaurateur de robots ménagers
+## Transports et voyages
+Bertrand|49|Pilote de caddie
+Chantal|57|Contrôleuse de tickets imaginaires
+Ousmane|32|Chauffeur de taxi et de salle
+Marine|28|Capitaine d'un bateau gonflable
+Régis|60|Conducteur de petit train touristique
+Flora|35|Exploratrice de zones commerciales
+Joachim|43|Spécialiste du créneau en trois heures
+Solange|64|Voyageuse immobile
+Dylan|22|Auto-stoppeur sans pouce
+Hortense|50|Guide touristique d'un rond-point
+Samir|37|Contrôleur aérien de cerfs-volants
+Perrine|31|Hôtesse de l'air du temps
+Augustin|46|Collectionneur de cartes routières
+Nora|27|Testeuse de trottinettes
+Serge|61|Garde du corps très loyal
+Lætitia|40|Rangeuse de valises impossibles à fermer
+Ulysse|34|Navigateur qui rentre toujours tard
+Gwendoline|29|Coureuse après les bus
+Émile|68|Ancien facteur poursuivi par les chiens
+Tatiana|44|Traductrice pour perroquets voyageurs
+Corentin|26|Pilote de sous-marin de bain
+Jacqueline|74|Championne de la visite en autocar
+Wassim|33|Mécanicien du dimanche et des jours fériés
+Annabelle|38|Experte en correspondances ratées
+Maurice|65|Pompiste sentimental
+## Métiers improbables
+Balthazar|48|Chasseur de fantômes à mi-temps
+Philippine|29|Testeuse de toboggans
+Ferdinand|54|Compteur de moutons
+Nadège|36|Professionnelle du fou rire
+Cyprien|41|Vendeur de sable en plein désert
+Hermine|58|Voyante du passé
+Tristan|25|Plieur de draps-housses
+Yolande|67|Gardienne de phare en pleine ville
+Enzo|23|Nettoyeur d'arcs-en-ciel
+Clotilde|45|Accordeuse de sonnettes
+Bilal|31|Dégustateur de glaçons
+Gudule|62|Sorcière en reconversion
+Donovan|28|Cascadeur prudent
+Irène|52|Remplisseuse de grilles de loto
+Abel|39|Réveilleur de coqs
+Séraphine|33|Coiffeuse pour chauves
+Octave|56|Détective de chaussettes perdues
+Mélanie|30|Doublure de statue
+Casimir|44|Mangeur de gloubi-boulga
+Lucille|27|Souffleuse de bougies diplômée
+Anselme|69|Président du club des indécis, peut-être
+Rose|35|Peintre de passages piétons
+Nestor|60|Majordome sans château
+Célestine|47|Allumeuse de guirlandes
+Tarek|32|Champion du monde de rien pour l'instant

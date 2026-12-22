@@ -1,0 +1,211 @@
+# Format : titre du cadeau | description
+## Cadeaux de gourmand
+Un an de cornichons|Un bocal par mois, à retirer chez l'animateur.
+Le burger à votre nom|Votre recette, votre nom, et une photo au mur de la cuisine.
+Un dîner pour deux|Au restaurant de votre choix, dans la limite du raisonnable.
+Le panier du fromager|Cinq fromages et aucune excuse pour partager.
+La boîte de chocolats|Vide en dix minutes, garantie.
+Le brunch du dimanche|Pour deux personnes, avec supplément grasse matinée.
+Le seau de pop-corn|Taille « je n'en mangerai que la moitié ».
+La fondue pour quatre|Le perdant du pain fait la vaisselle.
+La raclette de l'année|Fromage, charcuterie et appareil prêtés pour une soirée.
+Le petit-déjeuner au lit|Livré par la personne qui vous l'aura promis devant témoins.
+Un cours de pâtisserie|Pour enfin réussir les macarons, ou presque.
+Un an de baguettes|Une baguette par semaine, à la boulangerie du coin.
+Le coffret d'épices|Douze épices, dont trois que vous n'utiliserez jamais.
+Le plateau de fruits de mer|Avec les outils et le mode d'emploi.
+Une dégustation de thés|Six thés à découvrir, sans lever le petit doigt.
+Le pot de pâte à tartiner géant|Une cuillère fournie, une seule.
+Le gâteau d'anniversaire en avance|Avec les bougies, mais sans l'âge.
+Le barbecue chez l'animateur|Vous apportez l'appétit, on apporte le reste.
+Le coffret de confitures|Quatre parfums, faits maison par une vraie grand-mère.
+Le kit crêpes party|Farine, poêle, cidre et chansons bretonnes.
+## Sorties
+Deux places de cinéma|Pour le film de votre choix, pop-corn non compris.
+Deux places de théâtre|Applaudir fort est obligatoire.
+Deux billets de concert|Bouchons d'oreilles offerts.
+Une entrée au zoo|Pour rencontrer enfin un koala, si le zoo en a un.
+Une journée au parc d'attractions|Estomac bien accroché conseillé.
+Une visite d'aquarium|Saluez les poissons de notre part.
+Une soirée bowling|Chaussures moches comprises.
+Une partie d'escape game|Pour quatre personnes qui s'entendaient bien avant.
+Une séance de karaoké|Une heure de salle, et beaucoup de courage.
+Une partie de laser game|Pour régler vos comptes en famille.
+Une balade en bateau|Capitaine fourni, mal de mer possible.
+Une visite de château|Avec pose royale pour la photo.
+Une entrée au musée|Vous pourrez dire « moi aussi je peux le faire ».
+Une soirée stand-up|Évitez le premier rang.
+Une partie de mini-golf|Dix-huit trous et autant d'excuses.
+Une séance de patinoire|Coussin non fourni.
+Un match au stade|Écharpe de supporter comprise.
+Une après-midi accrobranche|Pour parler aux écureuils à leur hauteur.
+Une soirée jeux de société|Avec un arbitre pour le Monopoly.
+Une visite guidée de la ville|Pour découvrir la rue d'à côté.
+## Week-ends et détente
+Un week-end à la mer|Deux nuits, vue sur la mer en se penchant un peu.
+Un week-end à la montagne|Air pur et raclette comprise.
+Une nuit insolite|Dans une cabane, une yourte ou une bulle.
+Une nuit à l'hôtel|Avec petits savons à emporter.
+Un massage d'une heure|Le téléphone reste au vestiaire.
+Une journée au spa|Peignoir blanc et air important inclus.
+Une journée sans rien faire|Bon officiel, à montrer à toute la famille.
+La grasse matinée garantie|Quelqu'un d'autre s'occupe des enfants et du chien.
+Un tour en montgolfière|Pour prendre enfin de la hauteur.
+Un baptême de l'air|Aller-retour, si tout va bien.
+Un cours de surf|Combinaison comprise, dignité non garantie.
+Un cours de yoga|Pour toucher ses pieds avant la fin de l'année.
+Une balade à cheval|Le cheval connaît le chemin.
+Une journée de pêche|Le silence est offert.
+Une nuit sous la tente|Dans le jardin de l'animateur.
+Une sortie en canoë|Deux pagaies et une direction commune, c'est mieux.
+Un week-end chez des amis|Vos amis ne sont pas encore au courant.
+Une séance de sieste|Oreiller, plaid et bouchons d'oreilles.
+Un pique-nique royal|Nappe à carreaux et fourmis comprises.
+Une randonnée guidée|Avec un guide qui dit toujours « on arrive ».
+## Objets utiles
+Un casque audio|Pour ne plus entendre les voisins.
+Une enceinte portable|Pour que les voisins vous entendent.
+Une plante verte|Difficile à tuer, d'après le vendeur.
+Un plaid tout doux|Effet sieste immédiat.
+Une gourde|Pour boire comme un aventurier au bureau.
+Un parapluie solide|Résiste au vent, pas à l'oubli dans le train.
+Une lampe de bureau|Pour avoir l'air de travailler tard.
+Un grille-pain|Quatre fentes, comme les grands de ce monde.
+Une machine à pop-corn|Votre salon devient un cinéma.
+Une crêpière|Pour devenir la personne la plus invitée du quartier.
+Un appareil à raclette|Huit poêlons et des amis pour la vie.
+Un puzzle de mille pièces|Il en manque peut-être une. Bonne chance.
+Un jeu de société|Règles simples, disputes comprises.
+Un jeu de cartes géant|Pour tricher de façon bien visible.
+Un livre surprise|Choisi par quelqu'un qui l'a lu jusqu'au bout.
+Un carnet et un beau stylo|Pour écrire enfin votre grand roman, ou vos courses.
+Un sac à dos|Avec beaucoup trop de poches.
+Un réveil simulateur d'aube|Pour détester le matin en douceur.
+Une bougie parfumée|Senteur « linge propre », pas « frites ».
+Une boîte à outils|Pour visser, dévisser et appeler un ami.
+## Cadeaux absurdes
+Une chaussette|Une seule. L'autre est à gagner la prochaine fois.
+Un caillou de compagnie|Propre, calme, ne mange presque rien.
+Une boîte vide|Pour y ranger vos espoirs de cadeau.
+Un certificat de champion|Encadré, signé, tamponné et sans aucune valeur.
+Un miam en or|En carton doré, soyons honnêtes.
+Un abonnement à rien|Résiliable à tout moment.
+La place de parking imaginaire|Toujours libre, jamais trouvable.
+Un bocal d'air de Paris|Mis en bouteille à la main.
+Un ticket de métro d'occasion|Déjà composté, plein de souvenirs.
+Une tringle à rideaux|Sans rideaux. Et sans tringle, à bien y regarder.
+Un demi-parapluie|Idéal pour les demi-averses.
+Un poster de l'animateur|Format trop grand, regard trop intense.
+Une cuillère à trous|Parfaite pour la soupe au régime.
+Un poisson en plastique|Il chante. Il ne s'arrête jamais.
+Un annuaire de 1997|Pour appeler des gens qui ont déménagé.
+Une cravate à motif burger|Obligatoire au prochain entretien.
+Le droit de dire « je l'avais dit »|Valable trois fois.
+Une tong gauche|Pour une demi-journée à la plage.
+Un grain de riz décoré|Loupe non comprise.
+Une photo floue|D'un animal, sans doute.
+## Bons pour…
+Bon pour un café|Servi par l'équipe perdante.
+Bon pour une vaisselle|Faite par quelqu'un d'autre. N'importe qui d'autre.
+Bon pour un câlin|Avec la personne de votre choix, si elle est d'accord.
+Bon pour choisir le film|Sans aucune discussion, même un documentaire.
+Bon pour un trajet à l'avant|Et le choix de la musique.
+Bon pour un repas sans débarrasser|Restez assis, champion.
+Bon pour un lavage de voiture|Intérieur compris, miettes incluses.
+Bon pour un service|Raisonnable et légal.
+Bon pour un dessert en plus|Sans commentaire de la table.
+Bon pour la télécommande|Une soirée complète de pouvoir absolu.
+Bon pour une discussion évitée|Montrez le bon et quittez la pièce.
+Bon pour une tournée|Offerte par l'équipe perdante.
+Bon pour un petit mensonge|Couvert par l'animateur, une seule fois.
+Bon pour une garde de chat|Deux jours, griffes comprises.
+Bon pour un repas fait maison|Par l'équipe perdante, sans vengeance.
+Bon pour un joker|À utiliser dans le prochain Burger Quiz.
+Bon pour un choix de sauce|Pour toute la table, sans appel.
+Bon pour une ovation|Debout, dix secondes, quand vous le voulez.
+Bon pour un arrosage de plantes|Pendant vos prochaines vacances.
+Bon pour dix minutes de silence|Très demandé par les parents.
+## Expériences
+Un cours de cuisine|Avec un chef qui ne crie pas.
+Un cours de danse|Rock, salsa ou n'importe quoi.
+Un cours de magie|Pour faire disparaître la dernière part de gâteau.
+Un atelier poterie|Vous repartirez avec un cendrier, comme tout le monde.
+Une séance photo|Avec éclairage flatteur.
+Un cours de guitare|Pour jouer enfin autre chose que trois accords.
+Un tour en voiture de sport|Côté passager, c'est plus sûr.
+Un cours d'escalade|Pour voir le monde d'en haut et regretter.
+Une initiation à la plongée|Pour dire bonjour à Nemo.
+Un atelier parfum|Créez votre odeur officielle.
+Une dégustation à l'aveugle|Eau plate, eau du robinet, eau de pluie.
+Une séance de réalité virtuelle|Attention à la vraie table basse.
+Un vol en simulateur|Atterrissage non garanti, conséquences nulles.
+Un atelier chocolat|On goûte plus qu'on ne fabrique.
+Un cours de photo|Pour ne plus couper les têtes.
+Une initiation au golf|Pantalon à carreaux facultatif.
+Un tour de karting|Dix minutes pour se prendre pour un champion.
+Un cours de dessin|Le bonhomme bâton, niveau expert.
+Une nuit à regarder les étoiles|Avec quelqu'un qui connaît leurs noms.
+Une journée avec les abeilles|Combinaison fournie, miel compris.
+## Trophées et honneurs
+La coupe Burger Quiz|À poser au milieu du salon.
+La couronne en carton|À porter jusqu'à la fin de la soirée.
+Le titre de Roi ou Reine du Miam|Valable jusqu'à la prochaine partie.
+Le tablier du champion|Taché d'avance pour faire vrai.
+La médaille en chocolat|À manger avant qu'elle ne fonde.
+Le sceptre en frite|En mousse, pour durer.
+La cape de super-héros|Machine à laver, trente degrés.
+Votre nom au générique|Écrit en gros, prononcé correctement.
+Un discours en votre honneur|Écrit par l'équipe adverse.
+Une statue en pâte à modeler|Réalisée sur place, en deux minutes.
+Un hymne à votre gloire|Chanté par le public, juste ou non.
+Le fauteuil du champion|La meilleure place pour la soirée.
+La photo encadrée|Avec votre tête de vainqueur.
+Le livre d'or|Tout le monde doit écrire un compliment.
+Le tee-shirt de l'équipe gagnante|Une taille unique qui ne va à personne.
+La clé de la ville|D'une très petite ville. Imaginaire.
+La haie d'honneur|Formée par tout le public à la sortie.
+Une rue à votre nom|Le couloir de l'animateur, pour une semaine.
+Une minute de gloire|Soixante secondes au micro.
+Le droit de poser la prochaine question|Et de dire « mauvaise réponse ».
+## Bien-être et maison
+Une box de thés et biscuits|Pour les dimanches de pluie.
+Un coussin ergonomique|Votre nuque vous remerciera.
+Un diffuseur d'huiles|Votre salon sentira la forêt.
+Des chaussons fourrés|La classe absolue, de novembre à mars.
+Un peignoir brodé|Avec le mot « Champion », évidemment.
+Un masque de sommeil|Pour disparaître vingt minutes.
+Un coffret de savons|Trop jolis pour être utilisés.
+Une couverture à manches|Vous ne quitterez plus le canapé.
+Un tapis de yoga|Il servira peut-être un jour.
+Un bouquet de fleurs|Frais du jour, sourire compris.
+Un kit de jardinage|Pour des tomates en août, ou en septembre.
+Un nichoir à oiseaux|Vos nouveaux voisins sont bruyants.
+Un arbre à planter|Rendez-vous dans vingt ans pour l'ombre.
+Un kit de tricot|Pour une écharpe de douze mètres.
+Une théière|Pour quatre tasses, ou une très grande soif.
+Un ensemble de mugs|Dont un que tout le monde se disputera.
+Un hamac|Mode d'emploi pour en sortir non compris.
+Une guirlande lumineuse|Ambiance guinguette toute l'année.
+Un cadre photo|Livré avec la famille d'un inconnu dedans.
+Une machine à bulles|Soirée réussie en trois secondes.
+## Petits prix
+Un paquet de bonbons|À partager. C'est marqué dessus.
+Un porte-clés burger|Pour ne plus jamais perdre ses clés de la même façon.
+Un magnet de frigo|Pour tenir la facture d'électricité.
+Un paquet de graines|Fleur surprise dans trois mois.
+Un stylo quatre couleurs|Clic, clic, clic, clic.
+Un yo-yo|Des hauts et des bas.
+Un ballon gonflable|Déjà gonflé, avec amour.
+Des autocollants|Pour décorer le frigo des autres.
+Un badge de champion|À porter au bureau dès lundi.
+Une carte postale|Timbrée, à envoyer à votre tante.
+Un paquet de pâtes|En forme de quelque chose.
+Un cube casse-tête|Résolu, à vous de le mélanger.
+Une paire de lunettes rigolotes|Avec nez et moustache intégrés.
+Un sifflet|Le cadeau que votre entourage redoute.
+Un jeu de sept familles|Pour demander la grand-mère.
+Un sachet de pop-corn|À faire soi-même, trois minutes au micro-ondes.
+Un éventail|Pour se donner un genre en juillet.
+Une bouteille de limonade|Bulles et souvenirs d'enfance.
+Un carnet de coloriage|Dépasser est autorisé.
+Une boule à neige|Il y neige même en août.

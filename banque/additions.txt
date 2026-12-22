@@ -1,0 +1,211 @@
+# Format : titre affiché | question affichée | réponse (fiche animateur uniquement)
+## Calcul
+Addition de comptoir|3 cafés à 1,50 € et 2 croissants à 1,20 €. Ça fait combien ?|6,90 €
+Addition de pattes|2 chiens, 3 poules et 1 araignée. Combien de pattes ?|22
+Addition de roues|1 voiture, 2 vélos et 1 tricycle. Combien de roues, sans la roue de secours ?|11
+Addition de cinéma|Les 7 mercenaires + les 12 salopards. Combien de gars ?|19
+Addition de contes|Les 7 nains + les 3 petits cochons + les 40 voleurs. Combien ?|50
+Addition de cartes|Combien de cartes dans deux jeux de 52, sans les jokers ?|104
+Addition de dés|Quelle est la somme de toutes les faces d'un dé classique ?|21
+Addition de temps|Combien de minutes dans trois heures et quart ?|195 minutes
+Addition de semaines|Combien de jours dans quatre semaines et demie, si la demie compte 3 jours ?|31 jours
+Addition de foot|Deux équipes complètes et l'arbitre central sur le terrain. Combien de personnes ?|23
+Addition de rugby|Deux équipes de rugby à XV sur la pelouse. Combien de joueurs ?|30
+Addition de burgers|4 burgers avec 2 steaks chacun, et 1 burger végétarien. Combien de steaks ?|8
+Addition de bougies|Marie a 34 ans et son fils 9 ans. Combien de bougies en tout ?|43
+Addition de doigts|Cinq personnes lèvent leurs deux mains. Combien de doigts ?|50
+Addition de mousquetaires|Les trois mousquetaires + d'Artagnan + leurs quatre chevaux. Combien de têtes ?|8
+Addition de pizzas|3 pizzas coupées en 8, il manque 5 parts. Combien de parts reste-t-il ?|19
+Addition d'octets|Combien de bits dans 3 octets ?|24
+Addition de Romains|XIV + VI, en chiffres arabes ?|20
+Addition d'œufs|Deux douzaines d'œufs, moins une omelette de six. Combien d'œufs ?|18
+Addition de cordes|Une guitare classique et un violon. Combien de cordes ?|10
+## Séries logiques
+La suite, s'il vous plaît|2, 4, 8, 16… Quel est le nombre suivant ?|32
+La suite de carrés|1, 4, 9, 16… Quel est le nombre suivant ?|25
+La suite célèbre|1, 1, 2, 3, 5, 8… Quel est le nombre suivant ?|13 (suite de Fibonacci)
+La suite des jours|L, M, M, J, V… Quelle est la lettre suivante ?|S, comme samedi
+La suite des mois|J, F, M, A, M… Quelle est la lettre suivante ?|J, comme juin
+La suite des chiffres|U, D, T, Q, C… Quelle est la lettre suivante ?|S, comme six
+La suite à l'envers|100, 93, 86, 79… Quel est le nombre suivant ?|72
+La suite des couleurs|Violet, indigo, bleu, vert, jaune, orange… Quelle est la dernière ?|Rouge
+La suite des notes|Do, ré, mi, fa… Quelle est la suivante ?|Sol
+La suite des planètes|Mercure, Vénus, Terre… Quelle est la suivante ?|Mars
+La suite des présidents|De Gaulle, Pompidou, Giscard d'Estaing… Qui vient ensuite ?|François Mitterrand
+La suite des Louis|Louis XIV, Louis XV… Qui régna ensuite ?|Louis XVI
+La suite triple|3, 9, 27… Quel est le nombre suivant ?|81
+La suite des premiers|2, 3, 5, 7… Quel est le nombre premier suivant ?|11
+La suite du goûter|Entrée, plat, fromage… Que vient-il ensuite dans un repas français classique ?|Le dessert
+La suite des saisons|Printemps, été, automne… Et après ?|L'hiver
+La suite des lettres|A, E, I, O… Quelle est la suivante ?|U
+La suite grecque|Alpha, bêta, gamma… Quelle est la suivante ?|Delta
+La suite des médailles|Bronze, argent… Et après ?|Or
+La suite moitié|80, 40, 20… Quel est le nombre suivant ?|10
+## Capitales
+Capitale express|Quelle est la capitale de l'Espagne ?|Madrid
+Capitale scandinave|Quelle est la capitale de la Norvège ?|Oslo
+Capitale du froid|Quelle est la capitale de la Finlande ?|Helsinki
+Capitale du sirtaki|Quelle est la capitale de la Grèce ?|Athènes
+Capitale du fado|Quelle est la capitale du Portugal ?|Lisbonne
+Capitale du goulasch|Quelle est la capitale de la Hongrie ?|Budapest
+Capitale du kiwi|Quelle est la capitale de la Nouvelle-Zélande ?|Wellington
+Capitale du tango|Quelle est la capitale de l'Argentine ?|Buenos Aires
+Capitale du manga|Quelle est la capitale du Japon ?|Tokyo
+Capitale du tajine|Quelle est la capitale du Maroc ?|Rabat
+Capitale du trèfle|Quelle est la capitale de l'Irlande ?|Dublin
+Capitale du curry|Quelle est la capitale de l'Inde ?|New Delhi
+Capitale du cigare|Quelle est la capitale de Cuba ?|La Havane
+Capitale du volcan|Quelle est la capitale de l'Islande ?|Reykjavik
+Capitale du thiéboudiène|Quelle est la capitale du Sénégal ?|Dakar
+Capitale du kebab|Quelle est la capitale de l'Allemagne ?|Berlin
+Capitale de la valse|Quelle est la capitale de l'Autriche ?|Vienne
+Capitale de la bière|Quelle est la capitale de la République tchèque ?|Prague
+Capitale du lama|Quelle est la capitale du Pérou ?|Lima
+Capitale du kimchi|Quelle est la capitale de la Corée du Sud ?|Séoul
+## Cinéma
+Qui est-ce ?|Quel acteur joue James Bond dans « Casino Royale » en 2006 ?|Daniel Craig
+Réplique culte|« Je vais lui faire une offre qu'il ne pourra pas refuser. » Quel film ?|Le Parrain
+Réplique spatiale|« Que la Force soit avec toi. » Quelle saga ?|Star Wars
+Réplique enneigée|« Quand te reverrai-je, pays merveilleux ? » Quel film ?|Les Bronzés font du ski
+Réplique étoilée|« E.T. téléphone… » Complétez.|Maison
+Titre à trou|« Le Seigneur des… » Complétez.|Anneaux
+Titre animal|« Le Silence des… » Complétez.|Agneaux
+Titre chiffré|« … hommes et un couffin ». Combien ?|Trois
+Titre météo|« Chantons sous la… » Complétez.|Pluie
+Titre sucré|« Charlie et la… » Complétez.|Chocolaterie
+Réalisateur express|Qui a réalisé « E.T. » et « Jurassic Park » ?|Steven Spielberg
+Dessin animé|Comment s'appelle le lion héros du « Roi Lion » ?|Simba
+Film glacé|Quel bonhomme de neige rêve d'été dans « La Reine des neiges » ?|Olaf
+Duo comique|Quel acteur donnait la réplique à Bourvil dans « La Grande Vadrouille » ?|Louis de Funès
+Super-héros|Quel super-héros est aussi Peter Parker ?|Spider-Man
+Film de sorciers|Quel est le nom de famille de Hermione ?|Granger
+Bateau|Quel paquebot heurte un iceberg dans le film de James Cameron ?|Le Titanic
+Film de boxe|Quel boxeur monte en courant les marches du musée de Philadelphie ?|Rocky
+Ogre vert|Comment s'appelle l'ogre vert de DreamWorks ?|Shrek
+Poisson perdu|Quel poisson-clown est recherché par son père Marin ?|Nemo
+## Musique
+Complétez les paroles|« Allumer le… » de Johnny Hallyday. Quoi ?|Feu
+Chanson de marin|Dans la comptine, que n'avait jamais fait le petit navire ?|Navigué
+Instrument à trouver|Quel instrument compte des touches blanches et noires et une queue, parfois ?|Le piano
+Groupe à trouver|Quel groupe rassemble John, Paul, George et Ringo ?|Les Beatles
+Voix à trouver|Quelle chanteuse québécoise interprète « My Heart Will Go On » ?|Céline Dion
+Années 80|Qui chante « Marcia Baïla » ?|Les Rita Mitsouko
+Pays de la chanson|De quel pays vient le groupe U2 ?|L'Irlande
+Paris bohème|Qui chantait « La Bohème » ?|Charles Aznavour
+Comptine|Au clair de la lune, que demande-t-on à Pierrot de prêter ?|Sa plume
+Surnom|Quel chanteur était surnommé « Cloclo » ?|Claude François
+Roi de la pop|Qui faisait le moonwalk sur « Billie Jean » ?|Michael Jackson
+Reine de la pop|Quelle chanteuse a sorti « Like a Virgin » ?|Madonna
+Opéra|Qui a composé « Carmen » ?|Georges Bizet
+Saisons|Qui a composé « Les Quatre Saisons » ?|Antonio Vivaldi
+Danse|De quelle ville vient surtout le tango, avec Montevideo ?|Buenos Aires
+Concours|Quel concours de chanson européen a lieu chaque année en mai ?|L'Eurovision
+Rock anglais|De quel groupe Mick Jagger est-il le chanteur ?|Les Rolling Stones
+Hymne|Quel est le nom de l'hymne national français ?|La Marseillaise
+Compositeur|Qui a écrit la Marseillaise, à Strasbourg ?|Rouget de Lisle
+Fête de la Musique|Quel jour a lieu la Fête de la Musique ?|Le 21 juin
+## Expressions
+Expression animale|Que donne-t-on au chat quand on ne trouve pas la réponse ?|Sa langue
+Expression pluvieuse|Quand la météo est affreuse, il fait un temps de…|Chien
+Expression de cuisine|Que met-on dans les épinards quand on gagne un peu plus ?|Du beurre
+Expression de jardin|On ne raconte pas de… quoi, en forme de légume ?|Salades
+Expression de basse-cour|Quand les poules auront des…|Dents
+Expression de ferme|Il ne faut pas mettre la charrue avant les…|Bœufs
+Expression de bain|Il ne faut pas jeter le bébé avec…|L'eau du bain
+Expression de tête|Avoir le melon, c'est avoir la grosse…|Tête
+Expression nocturne|La nuit, tous les chats sont…|Gris
+Expression de moine|L'habit ne fait pas le…|Moine
+Expression de fer|Il faut battre le fer tant qu'il est…|Chaud
+Expression d'ours|Il ne faut pas vendre la peau de l'ours avant de…|L'avoir tué
+Expression d'hirondelle|Une hirondelle ne fait pas le…|Printemps
+Expression de carrosse|Être la cinquième roue du…|Carrosse
+Expression de coq|Passer du coq à…|L'âne
+Expression de lune|Être distrait, c'est être dans la…|Lune
+Expression de Pâques|Remettre à Pâques ou à la…|Trinité
+Expression de cheveux|Couper les cheveux en…|Quatre
+Expression de fromage|Discuter à la fin du repas, c'est parler entre la poire et le…|Fromage
+Expression de saint|Déshabiller Pierre pour habiller…|Paul
+## Vie quotidienne
+À la caisse|Combien font 25 % de réduction sur 80 € ?|20 €, donc on paie 60 €
+Au garage|Combien de litres faut-il pour 200 km, à 6 litres aux 100 ?|12 litres
+Au supermarché|3 paquets achetés, le 4e offert. Pour 12 paquets emportés, combien en paie-t-on ?|9
+À la gare|Le train de 14 h 47 a 25 minutes de retard. À quelle heure part-il ?|15 h 12
+Au four|Il est 18 h 50, le gratin cuit 45 minutes. À quelle heure est-il prêt ?|19 h 35
+Au réveil|Couché à 23 h 30, levé à 7 h. Combien d'heures de sommeil ?|7 h 30
+À la poste|Quel est le numéro du département du Rhône ?|69
+Au téléphone|Quel numéro appelle-t-on pour les pompiers en France ?|Le 18 ou le 112
+En voiture|Quelle couleur de feu oblige à s'arrêter ?|Le rouge
+À la maison|Combien de degrés dans un angle droit ?|90
+À l'école|Combien font 7 fois 8 ?|56
+Au calendrier|Combien de jours en février lors d'une année bissextile ?|29
+Au bricolage|Combien de centimètres dans 2 mètres et demi ?|250
+En cuisine|Combien de grammes dans trois quarts de kilo ?|750
+Au bar|Combien de verres de 25 cl dans une bouteille d'un litre et demi ?|6
+En réunion|Combien de poignées de main si quatre personnes se saluent toutes une fois ?|6
+En famille|Le fils de la sœur de ma mère, c'est mon…|Cousin
+Encore en famille|La mère de mon père, c'est ma…|Grand-mère
+Au jardin|À la Sainte-Catherine, tout bois prend…|Racine
+Au lit|Combien d'heures dort-on en deux nuits de 7 h 30 ?|15 heures
+## Sciences éclair
+Symbole chimique|Quel élément se cache derrière la lettre O ?|L'oxygène
+Formule|Quelle est la formule chimique de l'eau ?|H₂O
+Os|Dans quelle partie du corps se trouve le tibia ?|La jambe
+Os encore|Dans quelle partie du corps se trouve l'humérus ?|Le bras
+Dents|Combien de dents possède un adulte, dents de sagesse comprises ?|32
+Température|À combien de degrés Celsius l'eau gèle-t-elle ?|0
+Animal à bosses|Combien de bosses a un dromadaire ?|Une
+Bébé animal|Comment appelle-t-on le petit de la grenouille ?|Le têtard
+Bébé animal, suite|Comment appelle-t-on le petit de la chèvre ?|Le chevreau
+Habitat|Où vit l'abeille domestique ?|Dans une ruche
+Astre|Quel est le satellite naturel de la Terre ?|La Lune
+Étoile|En combien de temps environ la lumière du Soleil nous arrive-t-elle ?|8 minutes
+Mesure|Avec quel instrument mesure-t-on la température ?|Un thermomètre
+Séismes|Quelle échelle est associée au nom de Charles Richter ?|Celle de la magnitude des séismes
+Insecte|Combien de pattes a un insecte ?|6
+Arbre|Quel arbre donne des glands ?|Le chêne
+Arbre encore|Quel arbre donne des dattes ?|Le palmier dattier
+Roche|Quel état prend la lave en refroidissant ?|Solide : elle devient de la roche
+Vitesse|Qu'est-ce qui va le plus vite, le son ou la lumière ?|La lumière
+Savante|Qui a reçu deux prix Nobel, en physique et en chimie ?|Marie Curie
+## Télé et pop culture
+Robots|Dans quelle franchise une Chevrolet jaune se change-t-elle en robot nommé Bumblebee ?|Transformers
+Jeu vidéo|De quelle couleur est la casquette de Luigi ?|Verte
+Jeu vidéo bleu|Quel hérisson bleu court très vite ?|Sonic
+Bande dessinée|Comment s'appelle le chien de Tintin ?|Milou
+Bande dessinée gauloise|Comment s'appelle le chien d'Obélix ?|Idéfix
+Bande dessinée de l'Ouest|Qui tire plus vite que son ombre ?|Lucky Luke
+Bande dessinée de bureau|Quel gaffeur travaille au journal de Spirou ?|Gaston Lagaffe
+Schtroumpfs|Quel sorcier poursuit les Schtroumpfs ?|Gargamel
+Série médicale|Quel docteur boiteux Hugh Laurie incarne-t-il ?|Dr House
+Série de zombies|Quelle série suit Rick Grimes parmi les morts-vivants ?|The Walking Dead
+Série espagnole|Quelle série met des braqueurs en rouge avec un masque de Dalí ?|La Casa de papel
+Famille jaune|Comment s'appelle la mère de Bart Simpson ?|Marge
+Jouet|Quelles briques danoises font mal quand on marche dessus ?|Les Lego
+Jeu de société|Dans quel jeu achète-t-on la rue de la Paix ?|Le Monopoly
+Jeu d'enquête|Dans quel jeu accuse-t-on le colonel Moutarde ?|Le Cluedo
+Jeu de lettres|Dans quel jeu cherche-t-on à poser un mot compte triple ?|Le Scrabble
+Super-héroïne|Quelle héroïne utilise un lasso de vérité ?|Wonder Woman
+Burger Quiz|Quelles sont les deux équipes de Burger Quiz ?|Mayo et Ketchup
+Burger Quiz encore|Combien de miams faut-il pour accéder au Burger de la mort ?|25
+Burger Quiz toujours|Combien de questions compte le Burger de la mort ?|10
+## Littérature et contes
+Conte pressé|Quel objet Cendrillon perd-elle en quittant le bal ?|Sa pantoufle de verre
+Conte gourmand|De quoi est faite la maison de la sorcière dans « Hansel et Gretel » ?|De pain d'épices et de sucreries
+Conte poilu|Qui se déguise en grand-mère dans « Le Petit Chaperon rouge » ?|Le loup
+Conte chaussé|Quel animal porte des bottes chez Charles Perrault ?|Le chat
+Conte menteur|Qu'est-ce qui s'allonge quand Pinocchio ment ?|Son nez
+Fable de saison|Dans la fable, qui a chanté tout l'été ?|La cigale
+Fable de course|Dans la fable, qui bat le lièvre à la course ?|La tortue
+Fable fromagère|Dans la fable, qui lâche son fromage ?|Le corbeau
+Roman voyageur|En combien de jours Phileas Fogg fait-il le tour du monde ?|80
+Roman animalier|Dans « Le Petit Prince », quel animal demande à être apprivoisé ?|Le renard
+Roman de cape et d'épée|Quel est le nom du quatrième mousquetaire, avec Athos, Porthos et Aramis ?|D'Artagnan
+Roman de baleine|Comment s'appelle la baleine blanche du capitaine Achab ?|Moby Dick
+Roman londonien|Quel docteur se transforme en Mister Hyde ?|Le docteur Jekyll
+Roman de cambrioleur|Quel gentleman cambrioleur Maurice Leblanc a-t-il créé ?|Arsène Lupin
+Théâtre|Qui se cache sous le balcon de Roxane, avec un long nez ?|Cyrano de Bergerac
+Théâtre anglais|Quel couple de Vérone Shakespeare a-t-il rendu célèbre ?|Roméo et Juliette
+Théâtre avare|Comment s'appelle l'avare de Molière ?|Harpagon
+Mythologie|Quel héros a accompli douze travaux ?|Hercule
+Mythologie encore|Quelle créature à tête de taureau vit dans un labyrinthe ?|Le Minotaure
+Pays imaginaire|Quel garçon refuse de grandir au Pays imaginaire ?|Peter Pan

@@ -1,0 +1,118 @@
+/* Banque d'exemples : data/banque.json + questions personnelles (navigateur, puis Supabase si connecté). */
+const BQ_BANK = (() => {
+  const CUSTOM_KEY = 'bq_custom_questions';
+  let builtin = [], univers = [], loading = null;
+
+  function load() {
+    if (!loading) {
+      loading = fetch('data/banque.json')
+        .then(r => { if (!r.ok) throw new Error('Banque introuvable (' + r.status + ')'); return r.json(); })
+        .then(d => { builtin = d.items; univers = d.univers; })
+        .catch(e => { loading = null; throw e; });
+    }
+    return loading;
+  }
+
+  // { id: {id, type, theme, data, hidden, synced} }
+  function customs() { try { return JSON.parse(localStorage[CUSTOM_KEY] || '{}'); } catch (_) { return {}; } }
+  function saveCustoms(c) { localStorage[CUSTOM_KEY] = JSON.stringify(c); }
+
+  // Une question personnelle de même identifiant remplace celle d'origine ; « hidden » la masque.
+  function all(type) {
+    const c = customs();
+    const base = builtin.filter(q => q.type === type && !c[q.id]);
+    const mine = Object.values(c).filter(q => q.type === type && !q.hidden)
+      .map(q => ({ ...q, univers: builtin.find(b => b.id === q.id)?.univers || 'Mes questions', mine: true }));
+    return [...mine, ...base];
+  }
+
+  const hiddenCount = type => Object.values(customs()).filter(q => q.type === type && q.hidden).length;
+
+  function put(q) {
+    const c = customs();
+    c[q.id] = { id: q.id, type: q.type, theme: q.theme || 'Mes questions', data: q.data, hidden: !!q.hidden, synced: false };
+    saveCustoms(c);
+    return c[q.id];
+  }
+  function markSynced(id) { const c = customs(); if (c[id]) { c[id].synced = true; saveCustoms(c); } }
+  function drop(id) { const c = customs(); delete c[id]; saveCustoms(c); }
+  const isBuiltin = id => builtin.some(q => q.id === id);
+
+  // La base fait foi pour ce qui a déjà été synchronisé ; le reste est à envoyer.
+  function mergeRemote(rows) {
+    const c = customs(), remote = new Map(rows.map(r => [r.id, r])), toPush = [];
+    for (const id of Object.keys(c)) {
+      if (!c[id].synced) toPush.push(c[id]);
+      else if (!remote.has(id)) delete c[id];
+    }
+    for (const r of rows) if (!c[r.id] || c[r.id].synced) c[r.id] = { id: r.id, type: r.type, theme: r.theme, data: r.data, hidden: r.hidden, synced: true };
+    saveCustoms(c);
+    return toPush;
+  }
+
+  function shuffle(a) {
+    a = [...a];
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+
+  // Tire n exemples d'un type, d'abord dans les univers choisis, sans reprendre ceux déjà utilisés.
+  function pick(type, n, wanted = [], used = new Set()) {
+    const pool = shuffle(all(type).filter(q => !used.has(q.id)));
+    const inside = wanted.length ? pool.filter(q => wanted.includes(q.univers)) : pool;
+    const chosen = [...inside, ...(wanted.length ? pool.filter(q => !wanted.includes(q.univers)) : [])].slice(0, n);
+    chosen.forEach(q => used.add(q.id));
+    return chosen;
+  }
+
+  const clone = o => JSON.parse(JSON.stringify(o));
+
+  // Convertit des exemples en données de slide. Un slide « L » prend 3 menus, un slide « C » 2 candidats.
+  function toSlideData(type, qs) {
+    if (type === 'L') {
+      const d = {};
+      qs.slice(0, 3).forEach((q, i) => { d['item' + (i + 1)] = q.data.name; d[`item${i + 1}Questions`] = clone(q.data.questions); });
+      return d;
+    }
+    if (type === 'C') {
+      const d = {};
+      qs.slice(0, 2).forEach((q, i) => {
+        const p = 'cand' + (i + 1);
+        d[p + 'Name'] = q.data.name; d[p + 'Age'] = q.data.age; d[p + 'Job'] = q.data.job;
+        d[p + 'Team'] = i ? 'ketchup' : 'mayo';
+      });
+      return d;
+    }
+    return clone(qs[0]?.data || {});
+  }
+  const perSlide = type => type === 'L' ? 3 : type === 'C' ? 2 : 1;
+
+  // Dix questions : une liste thématique complète, ou un mélange.
+  function bdmThemes() {
+    const m = new Map();
+    all('B').forEach(q => { if (!m.has(q.theme)) m.set(q.theme, []); m.get(q.theme).push(q); });
+    return m;
+  }
+  const toBdmQuestions = qs => Array.from({ length: 10 }, (_, i) =>
+    ({ text: qs[i]?.data.question || '', answer: qs[i]?.data.hostNote || '' }));
+
+  function label(q) {
+    const d = q.data;
+    switch (q.type) {
+      case 'N': return { main: d.question, sub: ['A', 'B', 'C', 'D'].map(l => (l === d.correctAnswer ? '✓ ' : '') + (d['answer' + l] || '')).join('  ·  ') };
+      case 'S': return { main: d.question, sub: d.answer };
+      case 'I': return { main: d.question || d.title, sub: d.hostNote ? 'Réponse : ' + d.hostNote : '', image: d.mediaName };
+      case 'M': return { main: `${d.question} : ${d.answer}`, sub: d.hostNote ? 'Réponse : ' + d.hostNote : '' };
+      case 'L': return { main: d.name, sub: (d.questions || []).map(x => `${x.q} → ${x.a}`).join('  ·  ') };
+      case 'A': return { main: `${d.title} : ${d.answer}`, sub: d.hostNote ? 'Réponse : ' + d.hostNote : '' };
+      case 'B': return { main: d.question, sub: d.hostNote ? 'Réponse : ' + d.hostNote : '' };
+      case 'C': return { main: `${d.name}, ${d.age} ans`, sub: d.job };
+      case 'G': return { main: d.title, sub: d.description };
+      case 'T': return { main: d.gameName, sub: d.instructions };
+      default:  return { main: '', sub: '' };
+    }
+  }
+
+  return { load, all, put, drop, customs, markSynced, mergeRemote, hiddenCount, isBuiltin, pick, shuffle, clone,
+           toSlideData, perSlide, bdmThemes, toBdmQuestions, label, get univers() { return univers; } };
+})();

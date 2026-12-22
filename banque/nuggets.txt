@@ -1,0 +1,221 @@
+# Format : question | bonne réponse | fausse 1 | fausse 2 | fausse 3 (l'ordre est mélangé à la construction)
+## Cinéma
+Dans « La Cité de la peur », quel est le métier de Serge Karamazov ?|Garde du corps|Projectionniste|Commissaire|Attaché de presse
+Quel réalisateur a signé « Le Grand Bleu » ?|Luc Besson|Jean-Jacques Annaud|Claude Lelouch|Bertrand Blier
+Dans « Titanic », quel est le prénom du personnage joué par Leonardo DiCaprio ?|Jack|John|Joe|James
+Dans « Retour vers le futur », quelle marque de voiture sert de machine à voyager dans le temps ?|DeLorean|Ford|Chevrolet|Cadillac
+Quel est le métier d'Indiana Jones quand il ne porte pas son fouet ?|Professeur d'archéologie|Pilote de ligne|Antiquaire|Journaliste
+Dans « Les Bronzés font du ski », dans quelle station se passe le film ?|Val-d'Isère|Courchevel|Chamonix|Avoriaz
+Qui joue Amélie dans « Le Fabuleux Destin d'Amélie Poulain » ?|Audrey Tautou|Marion Cotillard|Mélanie Laurent|Cécile de France
+Dans « Le Dîner de cons », avec quoi François Pignon fabrique-t-il ses maquettes ?|Des allumettes|Des cure-dents|Des bouchons|Des trombones
+Quel animal est la terreur du film « Les Dents de la mer » ?|Un grand requin blanc|Une orque|Un requin-marteau|Un calamar géant
+Dans « Astérix et Obélix : Mission Cléopâtre », qui joue Numérobis ?|Jamel Debbouze|Édouard Baer|Gérard Darmon|Dieudonné
+Combien d'Oscars le film « Titanic » a-t-il remportés ?|11|7|9|14
+Quel acteur incarne le Joker dans « The Dark Knight » ?|Heath Ledger|Joaquin Phoenix|Jack Nicholson|Jared Leto
+Dans « Matrix », quelle pilule Néo avale-t-il ?|La rouge|La bleue|La verte|Les deux
+Quel film met en scène un rat cuisinier à Paris ?|Ratatouille|Stuart Little|Fievel et le Nouveau Monde|Souris City
+Dans « Bienvenue chez les Ch'tis », dans quelle ville le héros est-il muté ?|Bergues|Lille|Dunkerque|Lens
+Qui a réalisé « Pulp Fiction » ?|Quentin Tarantino|Martin Scorsese|Les frères Coen|David Fincher
+Quel est le nom du cow-boy dans « Toy Story » ?|Woody|Buzz|Rex|Andy
+Dans « Le Père Noël est une ordure », quel cadeau Thérèse a-t-elle tricoté pour Pierre ?|Un gilet qui ressemble à une serpillière|Un bonnet à trois pompons|Des moufles collées|Une écharpe de douze mètres
+Dans « Star Wars », qui est le père de Luke Skywalker ?|Dark Vador|Obi-Wan Kenobi|Yoda|Han Solo
+Dans « Les Visiteurs », qui est l'écuyer de Godefroy de Montmirail ?|Jacquouille la Fripouille|Perceval le Gallois|Guillaume le Hutin|Gontran la Fouine
+Dans « Forrest Gump », à quoi la vie ressemble-t-elle, selon la maman de Forrest ?|À une boîte de chocolats|À un long fleuve tranquille|À une course à pied|À une plume au vent
+## Musique
+Quel groupe a chanté « Bohemian Rhapsody » ?|Queen|The Beatles|Pink Floyd|Led Zeppelin
+Quel était le vrai nom de famille de Johnny Hallyday ?|Smet|Moine|Dupont|Martin
+Combien de cordes compte une guitare classique ?|6|4|5|8
+Quel duo français portait des casques de robots ?|Daft Punk|Justice|Air|Cassius
+Qui chante « Alexandrie Alexandra » ?|Claude François|Michel Sardou|Joe Dassin|Patrick Juvet
+Dans quelle ville les Beatles se sont-ils formés ?|Liverpool|Londres|Manchester|Birmingham
+Dans la comptine, qu’est-ce que Frère Jacques oublie de sonner ?|Les matines|Le dîner|La fin des cours|Les pompiers
+Quel instrument Louis Armstrong jouait-il ?|De la trompette|Du saxophone|Du piano|De la contrebasse
+Qui a composé « La Flûte enchantée » ?|Mozart|Beethoven|Vivaldi|Bach
+Quel chanteur belge a interprété « Ne me quitte pas » en 1959 ?|Jacques Brel|Stromae|Salvatore Adamo|Arno
+Quel chanteur a sorti « Alors on danse » ?|Stromae|Maître Gims|Christophe Maé|Soprano
+Quel groupe suédois a gagné l'Eurovision 1974 avec « Waterloo » ?|ABBA|Roxette|Ace of Base|Europe
+Quel est le surnom d'Elvis Presley ?|Le King|Le Boss|Le Prince|Le Parrain
+Combien de touches compte un piano standard ?|88|76|92|101
+Quel chanteur a sorti l'album « Thriller » en 1982 ?|Michael Jackson|Prince|Stevie Wonder|Lionel Richie
+Selon Renaud, qui est-ce qui prend l'homme, et pas l'inverse ?|La mer|La bière|La colère|La moto
+Quel groupe chante « L'Aventurier », inspiré de Bob Morane ?|Indochine|Téléphone|Noir Désir|Taxi Girl
+Quelle chanteuse surnomme-t-on « la Môme » ?|Édith Piaf|Barbara|Dalida|Juliette Gréco
+De quel pays vient le reggae ?|La Jamaïque|Cuba|Le Brésil|Trinité-et-Tobago
+Quel compositeur devenu sourd a écrit une 9e symphonie avec « L'Ode à la joie » ?|Beethoven|Schubert|Haydn|Brahms
+Dans la chanson de Joe Dassin, qu'est-ce qu'on trouve aux Champs-Élysées, à midi ou à minuit ?|Tout ce que vous voulez|Une place pour se garer|Un taxi libre|Un café à un euro
+## Histoire
+En quelle année a eu lieu la prise de la Bastille ?|1789|1792|1776|1804
+Quel roi était surnommé le Roi-Soleil ?|Louis XIV|Louis XVI|François Ier|Henri IV
+Sur quelle île Napoléon est-il mort ?|Sainte-Hélène|L'île d'Elbe|La Corse|Malte
+Quel président français a précédé François Mitterrand ?|Valéry Giscard d'Estaing|Georges Pompidou|Jacques Chirac|Charles de Gaulle
+En quelle année le mur de Berlin est-il tombé ?|1989|1987|1991|1985
+Qui fut le premier homme à marcher sur la Lune ?|Neil Armstrong|Buzz Aldrin|Youri Gagarine|Michael Collins
+Selon une idée reçue chantée par France Gall, qu’est-ce que Charlemagne aurait inventé ?|L'école|La fourchette|Le parapluie|La brouette
+Quelle reine d'Égypte a eu une liaison avec Jules César ?|Cléopâtre|Néfertiti|Hatchepsout|Isis
+En quelle année les Françaises ont-elles obtenu le droit de vote ?|1944|1936|1918|1958
+Quelle bataille a mis fin au règne de Napoléon en 1815 ?|Waterloo|Austerlitz|Iéna|Trafalgar
+Dans quelle ville Jeanne d'Arc a-t-elle été brûlée ?|Rouen|Orléans|Reims|Paris
+Quel volcan a enseveli Pompéi ?|Le Vésuve|L'Etna|Le Stromboli|Le Krakatoa
+Quel vase célèbre est associé à Clovis ?|Le vase de Soissons|Le vase de Reims|Le vase de Ming|Le vase de Sèvres
+Quel peuple a construit le Machu Picchu ?|Les Incas|Les Mayas|Les Aztèques|Les Olmèques
+Quel roi de France a été guillotiné en 1793 ?|Louis XVI|Louis XV|Louis XVIII|Charles X
+Combien de temps a duré la guerre de Cent Ans ?|116 ans|100 ans|99 ans|50 ans
+Quel chef gaulois s'est rendu à César après Alésia ?|Vercingétorix|Ambiorix|Abraracourcix|Brennus
+Quel navigateur a atteint l'Amérique en 1492 ?|Christophe Colomb|Vasco de Gama|Magellan|Jacques Cartier
+Quel général a lancé l'appel du 18 juin 1940 ?|De Gaulle|Leclerc|Pétain|Foch
+Quel roi a dit, paraît-il, que Paris valait bien une messe ?|Henri IV|Henri III|Louis XIII|François Ier
+Quel aviateur a traversé la Manche le premier en avion, en 1909 ?|Louis Blériot|Roland Garros|Charles Lindbergh|Clément Ader
+## Géographie
+Quelle est la capitale de l'Australie ?|Canberra|Sydney|Melbourne|Perth
+Quel est le plus long fleuve de France ?|La Loire|La Seine|Le Rhône|La Garonne
+Quel est le plus petit pays du monde ?|Le Vatican|Monaco|Saint-Marin|Le Liechtenstein
+Quel pays a la forme d'une botte ?|L'Italie|La Grèce|Le Portugal|La Croatie
+Quelle est la capitale du Canada ?|Ottawa|Toronto|Montréal|Vancouver
+Quel océan borde la côte ouest des États-Unis ?|Le Pacifique|L'Atlantique|L'Arctique|L'océan Indien
+Quel est le chef-lieu du département du Finistère ?|Quimper|Brest|Vannes|Morlaix
+Sur quel continent se trouve l'Égypte, pour sa plus grande partie ?|L'Afrique|L'Asie|L'Europe|L'Océanie
+Quelle est la capitale de la Turquie ?|Ankara|Istanbul|Izmir|Antalya
+Quel est le plus haut sommet d'Afrique ?|Le Kilimandjaro|Le mont Kenya|L'Atlas|Le mont Cameroun
+Quel désert est le plus grand désert chaud du monde ?|Le Sahara|Le Gobi|Le Kalahari|L'Atacama
+Quel pays compte la plus grande superficie au monde ?|La Russie|Le Canada|La Chine|Les États-Unis
+Dans quelle ville française se trouve la Canebière ?|Marseille|Nice|Toulon|Montpellier
+Quelle mer sépare l'Italie de la Croatie ?|L'Adriatique|L'Égée|La mer Noire|La mer Ionienne
+Quelle est la capitale du Brésil ?|Brasilia|Rio de Janeiro|São Paulo|Salvador
+Combien d'étoiles compte le drapeau des États-Unis ?|50|48|51|52
+Quel pays n'a pas de frontière avec la France métropolitaine ?|L'Autriche|Le Luxembourg|Andorre|La Suisse
+Dans quel pays se trouve la ville de Tombouctou ?|Le Mali|Le Niger|Le Tchad|La Mauritanie
+Quelle est la plus grande île de la Méditerranée ?|La Sicile|La Sardaigne|La Corse|Chypre
+Quel fleuve traverse Londres ?|La Tamise|La Severn|Le Danube|La Clyde
+Dans quel pays peut-on visiter le temple d'Angkor Vat ?|Le Cambodge|La Thaïlande|Le Vietnam|Le Laos
+## Cuisine
+Quel est l'ingrédient principal du houmous ?|Le pois chiche|La lentille|La fève|Le haricot blanc
+De quelle région vient le kouign-amann ?|La Bretagne|L'Alsace|La Normandie|Le Pays basque
+Avec quel poisson fait-on traditionnellement la brandade de Nîmes ?|La morue|Le thon|Le hareng|La sardine
+Quel fromage met-on dans une vraie tartiflette ?|Du reblochon|Du comté|Du morbier|Du beaufort
+Quel « fruit sec » de l’apéro pousse en réalité sous terre ?|La cacahuète|La noisette|La noix de cajou|La pistache
+Quel ingrédient donne sa couleur jaune à la paella ?|Le safran|Le maïs|Le citron|La moutarde
+Quelle pâtisserie doit son nom à un phénomène météo ?|L'éclair|Le millefeuille|Le baba|Le financier
+Avec quoi fait-on le guacamole ?|De l'avocat|Du concombre|Du kiwi|Des petits pois
+De quel animal vient le lait du roquefort ?|La brebis|La vache|La chèvre|La bufflonne
+Quel alcool trouve-t-on dans un mojito ?|Du rhum|De la vodka|Du gin|De la tequila
+Quel légume fait pleurer quand on l'épluche ?|L'oignon|La carotte|Le navet|Le poireau
+Dans la recette classique, combien d'ingrédients de base compte le quatre-quarts ?|4|3|5|16
+Quel pays a inventé la pizza Margherita ?|L'Italie|Les États-Unis|La Grèce|L'Argentine
+Avec quelle céréale fabrique-t-on principalement le saké ?|Du riz|Du blé|De l'orge|Du millet
+Que contient un croque-madame de plus qu'un croque-monsieur ?|Un œuf|Une tomate|Un oignon|Un cornichon
+Quel condiment est fabriqué à partir de graines jaunes ou brunes, notamment à Dijon ?|La moutarde|Le ketchup|Le wasabi|La harissa
+De quelle plante tire-t-on la tequila ?|L'agave|Le cactus|La canne à sucre|L'aloe vera
+Quelle partie du safran utilise-t-on en cuisine ?|Les stigmates de la fleur|La racine|Les graines|Les feuilles
+Comment appelle-t-on un œuf cuit 3 minutes dans sa coquille ?|À la coque|Mollet|Poché|Cocotte
+Quel est le fromage râpé typique des pâtes à la carbonara romaine ?|Le pecorino|L'emmental|Le gorgonzola|La mozzarella
+Quelle sauce accompagne les nuggets dans cette émission, face au ketchup ?|La mayo|La béchamel|La sauce samouraï|La vinaigrette
+## Sciences et nature
+Quelle planète est la plus proche du Soleil ?|Mercure|Vénus|Mars|La Terre
+Combien de pattes a une araignée ?|8|6|10|12
+Quel est le symbole chimique de l'or ?|Au|Or|Ag|Go
+Quel gaz les plantes absorbent-elles pour la photosynthèse ?|Le dioxyde de carbone|L'oxygène|L'azote|L'hélium
+Quel est le plus grand animal du monde ?|La baleine bleue|L'éléphant d'Afrique|Le requin-baleine|La girafe
+Combien d'os compte à peu près le squelette d'un adulte ?|206|106|306|412
+Quel savant a énoncé la théorie de la relativité ?|Albert Einstein|Isaac Newton|Galilée|Niels Bohr
+Quel organe pompe le sang ?|Le cœur|Le foie|Les poumons|La rate
+À quelle température l'eau bout-elle au niveau de la mer ?|100 °C|90 °C|110 °C|120 °C
+Quel mammifère pond des œufs ?|L'ornithorynque|La chauve-souris|Le koala|Le dauphin
+Combien de cœurs possède une pieuvre ?|3|1|2|8
+Quel est l'animal terrestre le plus rapide ?|Le guépard|Le lion|L'antilope|L'autruche
+Quel métal est liquide à température ambiante ?|Le mercure|Le plomb|L'étain|Le zinc
+Quelle est la planète la plus grosse du système solaire ?|Jupiter|Saturne|Neptune|Uranus
+Comment appelle-t-on la femelle du sanglier ?|La laie|La hase|La biche|La truie
+Quel est le cri de la chouette ?|Elle hulule|Elle cancane|Elle glousse|Elle blatère
+Qui a découvert la pénicilline ?|Alexander Fleming|Louis Pasteur|Marie Curie|Robert Koch
+De quoi se nourrit presque exclusivement le koala ?|D'eucalyptus|De bambou|D'insectes|De miel
+Combien de temps la Terre met-elle pour faire un tour sur elle-même ?|Environ 24 heures|Environ 7 jours|Environ 30 jours|Environ 365 jours
+Quel animal dort debout et peut verrouiller ses pattes ?|Le cheval|Le chat|Le lapin|Le cochon
+Quel est le pH d'une solution neutre à 25 °C ?|7|0|10|14
+## Sport
+Combien de joueurs une équipe de football aligne-t-elle sur le terrain ?|11|10|12|15
+En quelle année la France a-t-elle gagné sa première Coupe du monde de football masculine ?|1998|1984|2000|2018
+Combien de points vaut un essai au rugby à XV ?|5|3|4|7
+Sur quelle surface se joue Roland-Garros ?|La terre battue|Le gazon|Le dur|La moquette
+De quelle couleur est le maillot du meilleur grimpeur du Tour de France ?|Blanc à pois rouges|Jaune|Vert|Blanc uni
+Tous les combien d'années ont lieu les Jeux olympiques d'été ?|4 ans|2 ans|3 ans|5 ans
+Dans quel sport s'illustre Teddy Riner ?|Le judo|La boxe|La lutte|Le karaté
+Quelle est la distance officielle d'un marathon ?|42,195 km|40 km|45,2 km|38,5 km
+Combien de sets faut-il gagner pour remporter un match masculin en Grand Chelem ?|3|2|4|5
+Quel pays a remporté la Coupe du monde de football 2022 ?|L'Argentine|La France|Le Maroc|La Croatie
+Au bowling, comment appelle-t-on dix quilles tombées du premier coup ?|Un strike|Un spare|Un split|Un grelot
+Dans quel sport utilise-t-on un volant à plumes ?|Le badminton|Le squash|Le tennis de table|La pelote basque
+Quel sportif jamaïcain détient le record du monde du 100 mètres depuis 2009 ?|Usain Bolt|Yohan Blake|Carl Lewis|Asafa Powell
+Combien d'anneaux compte le drapeau olympique ?|5|4|6|7
+Quel joueur a donné un coup de tête en finale de la Coupe du monde 2006 ?|Zinédine Zidane|Marco Materazzi|Thierry Henry|Franck Ribéry
+Au golf, comment appelle-t-on un trou joué un coup sous le par ?|Un birdie|Un eagle|Un bogey|Un albatros
+Quel art martial japonais se pratique avec un sabre de bambou ?|Le kendo|L'aïkido|Le sumo|Le jujitsu
+Dans quelle ville se sont tenus les Jeux olympiques d'été de 2016 ?|Rio de Janeiro|Londres|Pékin|Athènes
+Combien de joueurs par équipe y a-t-il sur un terrain de basket ?|5|6|7|4
+À la pétanque, comment appelle-t-on la petite boule en bois ?|Le cochonnet|Le bouchonnet|Le poulet|Le jokari
+Dans quel sport peut-on faire un « ippon » ?|Le judo|L'escrime|Le curling|Le surf
+## Télé et pop culture
+Qui a créé l'émission Burger Quiz ?|Alain Chabat|Dominique Farrugia|Antoine de Caunes|Édouard Baer
+Dans « Kaamelott », qui joue le roi Arthur ?|Alexandre Astier|Franck Pitiot|Thomas Cousseau|Jean-Christophe Hembert
+De quelle couleur sont les Schtroumpfs ?|Bleus|Verts|Violets|Orange
+Dans « Les Simpson », quel est le métier d'Homer ?|Agent de sécurité dans une centrale nucléaire|Barman|Pompier|Vendeur de donuts
+Quel est le vrai prénom de Batman ?|Bruce|Clark|Peter|Tony
+Dans « Friends », comment s'appelle le café préféré de la bande ?|Central Perk|Monk's Café|MacLaren's|Luke's Diner
+Quel Pokémon accompagne Sacha ?|Pikachu|Bulbizarre|Salamèche|Rondoudou
+Dans « Game of Thrones », quelle est la devise de la maison Stark ?|L'hiver vient|Feu et sang|Entends-moi rugir|Nous ne semons pas
+Quel est le nom du plombier vedette de Nintendo ?|Mario|Link|Sonic|Kirby
+Dans quelle école Harry Potter étudie-t-il ?|Poudlard|Beauxbâtons|Durmstrang|Pré-au-Lard
+Quel dieu nordique manie un marteau chez Marvel ?|Thor|Loki|Odin|Balder
+Dans « Tintin », comment s'appelle la cantatrice ?|Bianca Castafiore|Maria Callas|Peggy Alcazar|Irma
+Quel héros habite dans un ananas sous la mer ?|Bob l'éponge|Patrick l'étoile|Nemo|Le capitaine Haddock
+Dans « Astérix », qui est tombé dans la marmite de potion quand il était petit ?|Obélix|Astérix|Assurancetourix|Idéfix
+Quelle émission a rendu célèbre la phrase « C'est votre dernier mot ? » ?|Qui veut gagner des millions ?|Fort Boyard|Le Maillon faible|Questions pour un champion
+Dans « Fort Boyard », qui pose des énigmes en haut de la vigie ?|Le père Fouras|Passe-Partout|La Boule|Félindra
+Quel magicien accompagne la communauté de l'Anneau ?|Gandalf|Merlin|Dumbledore|Saroumane
+Dans « Breaking Bad », quelle matière Walter White enseigne-t-il ?|La chimie|La physique|Les maths|L'histoire
+Quel jeu vidéo consiste à empiler des pièces appelées tétriminos ?|Tetris|Pac-Man|Arkanoid|Pong
+En quelle année la poupée Barbie a-t-elle été lancée ?|1959|1949|1969|1979
+Dans « Kaamelott », quel est le métier de Merlin ?|Enchanteur|Tavernier|Évêque|Maître d'armes
+## Langue et littérature
+Qui a écrit « Les Misérables » ?|Victor Hugo|Émile Zola|Honoré de Balzac|Alexandre Dumas
+Quel est le féminin de « hébreu » pour parler d'un texte ?|Hébraïque|Hébreuse|Hébrelle|Hébrette
+Quel animal parle au corbeau dans la fable de La Fontaine ?|Le renard|Le loup|La fourmi|Le lièvre
+Complétez : « Pierre qui roule… »|n'amasse pas mousse|finit au fond|fait mal au pied|chante du rock
+Quel détective habite au 221B Baker Street ?|Sherlock Holmes|Hercule Poirot|Arsène Lupin|Le commissaire Maigret
+Combien y a-t-il de mousquetaires si on compte d'Artagnan ?|4|3|5|2
+Dans « Le Petit Prince », que demande le petit prince à l'aviateur de lui dessiner ?|Un mouton|Un avion|Une rose|Un renard
+Quel mot désigne la peur des araignées ?|Arachnophobie|Agoraphobie|Acrophobie|Aquaphobie
+Quel auteur a créé Jean Valjean ?|Victor Hugo|Stendhal|Gustave Flaubert|Jules Verne
+Que signifie « tomber dans les pommes » ?|S'évanouir|Faire une bonne affaire|Se tromper|Tomber amoureux
+Quel est le pluriel de « œil » ?|Yeux|Œils-de-perdrix|Yeuxs|Œillets
+Qui a écrit « Vingt Mille Lieues sous les mers » ?|Jules Verne|Herman Melville|Robert Louis Stevenson|Jack London
+Quel mot se lit pareil dans les deux sens ?|Kayak|Canoë|Voilier|Radeau
+Quel personnage de Molière est un malade… en parfaite santé ?|Argan|Harpagon|Tartuffe|Scapin
+Complétez : « Qui vole un œuf… »|vole un bœuf|vole une poule|fait une omelette|finit au poulailler
+Quel pronom personnel est de la 2e personne du singulier ?|Tu|Il|Nous|Elles
+De quelle langue vient le mot « robot » ?|Le tchèque|L'anglais|Le japonais|L'allemand
+Quelle est la première lettre de l'alphabet grec ?|Alpha|Oméga|Bêta|Delta
+Quel poète a écrit « Les Fleurs du mal » ?|Charles Baudelaire|Arthur Rimbaud|Paul Verlaine|Guillaume Apollinaire
+Que mange-t-on quand on « casse la croûte » ?|Un petit repas|Uniquement du pain dur|Une croûte de fromage|Du plâtre
+Quel mot contient toutes les voyelles, « y » non compris ?|Oiseau|Oseille|Oursin|Otarie
+## Absurde et quotidien
+Combien de doigts a une main de Mickey ?|4|5|3|6
+Combien y a-t-il de secondes dans une heure ?|3 600|360|6 000|1 440
+Quel jour vient deux jours après avant-hier ?|Aujourd'hui|Demain|Hier|Lundi, toujours
+Combien de mois ont au moins 28 jours ?|12|1|11|6
+Si je double la personne qui est deuxième dans une course, je suis…|Deuxième|Premier|Disqualifié|Essoufflé, donc dernier
+Quel animal ne peut pas sauter ?|L'éléphant|Le kangourou|Le lapin|La puce
+De quelle couleur est la boîte noire d'un avion ?|Orange|Noire|Grise|Transparente
+Combien de roues motrices compte une brouette ?|Aucune|Une|Deux|Quatre, sur le modèle sport
+Que prend-on si on « prend la poudre d'escampette » ?|La fuite|Un médicament|Du sucre glace|Une amende
+Combien de faces a un dé classique ?|6|4|8|12
+Quel nombre obtient-on en additionnant les faces opposées d'un dé ?|7|6|8|12
+Quel est le contraire de « l'envers » ?|L'endroit|Le verlan|Le travers|Le revers
+Combien de couleurs y a-t-il traditionnellement dans l'arc-en-ciel ?|7|5|6|8
+Quel objet perd la tête le matin et la retrouve le soir ?|L'oreiller|Le chapeau|La brosse à dents|Le réveil
+Qu'est-ce qui est plus lourd : un kilo de plumes ou un kilo de plomb ?|Ils pèsent pareil|Le plomb|Les plumes|Ça dépend du canard
+Combien de cartes compte un jeu classique, sans les jokers ?|52|54|48|56
+Comment appelle-t-on la peur irrationnelle du vendredi 13 ?|La paraskevidékatriaphobie|La treizophobie|La vendrediphobie|La calendrophobie
+Quel est l'autre nom du petit doigt ?|L'auriculaire|L'annulaire|L'index|Le riquiqui
+Combien de zéros y a-t-il dans un million ?|6|5|7|9
+Quel animal compte-t-on pour s'endormir ?|Des moutons|Des lamas|Des poules|Des factures
+Combien d'années y a-t-il dans un lustre ?|5|10|20|100
