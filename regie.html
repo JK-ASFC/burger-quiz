@@ -18,7 +18,7 @@
   .sauce-bg { background: var(--c); color: var(--on); }
   .good { background: #0a8f3c; } .bad { background: #8d2020; }
   main { display: flex; flex-direction: column; }
-  #buzz-card { order: 1; } #next, #players-card { order: 2; }
+  #ans-card { order: 0; } #buzz-card { order: 1; } #next, #players-card { order: 2; }
   #buzz-card.live { order: 0; }
   #tools { order: 3; }
   #teams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -53,6 +53,20 @@
   #players button { padding: 6px 12px; border-radius: 16px; font-size: 15px; min-height: 40px; }
   #players .off { opacity: .45; text-decoration: line-through; }
   #undo { width: 100%; min-height: 44px; margin-bottom: 4px; font-size: 15px; }
+  #ans-teams { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  #ans-teams span { border-radius: 10px; padding: 4px 10px; font-size: 14px; font-weight: 700; } #ans-teams .vide { opacity: .35; }
+  #ans-info { font-size: 20px; font-weight: 800; margin: 0 0 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .grid3 button { font-size: 15px; padding: 8px 6px; min-height: 46px; }
+  .hist { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; } .hist button { padding: 8px 12px; min-height: 42px; font-size: 15px; }
+  .hist .tag, #chat-list .tag { border-radius: 8px; padding: 2px 8px; font-size: 14px; font-weight: 700; }
+  #hist-list, #chat-list { display: grid; gap: 8px; max-height: 420px; overflow-y: auto; }
+  #chat-list p { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; overflow-wrap: anywhere; } #chat-list button { padding: 6px 12px; min-height: 40px; }
+  /* Plus de six équipes : la question passe avant la grille des scores */
+  #main:not([hidden]):has(#teams.many) { display: flex; flex-direction: column; }
+  #main:has(#teams.many) > :is(#teams, #amount, #undo) { order: 1; } #main:has(#teams.many) > #teams { margin-top: 14px; } #main:has(#teams.many) > :is(#players-card, #tools) { order: 2; }
+  #teams.many { grid-template-columns: 1fr 1fr; gap: 6px; } #teams.many .team { padding: 6px; font-size: 14px; } #teams.many .team b { font-size: 22px; margin-left: 6px; } #teams.many .team div { grid-template-columns: 1fr 1fr; margin-top: 4px; } #teams.many .team button { min-height: 44px; padding: 4px; }
+  #news { background: #17351f; border-radius: 10px; padding: 10px 12px; margin: 0 0 10px; }
+  .opt { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 16px; min-height: 44px; } .opt input { width: 26px; height: 26px; accent-color: #EDD400; flex: none; }
   #times { color: #ccc; font-size: 15px; margin: 0 0 10px; }
   #note { font-size: 18px; line-height: 1.35; margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #3a3000; color: #ffe98a; white-space: pre-line; }
   textarea, input[type=text], select { width: 100%; background: #111; color: #fff; border: 1px solid #555; border-radius: 10px; padding: 12px; font: 17px system-ui, sans-serif; }
@@ -76,6 +90,7 @@
 <p id="status" role="status">Connexion à l'écran de jeu…</p>
 <main id="main" hidden>
   <div id="alert" hidden></div>
+  <p id="news" role="status" hidden></p>
   <div id="teams"></div>
   <div id="amount" aria-label="Nombre de miams"></div>
   <button id="undo" hidden></button>
@@ -83,13 +98,24 @@
   <div class="card">
     <div id="head"><span id="name"></span><span id="pos"></span></div>
     <p id="rule"></p><p id="question"></p><p id="answer"></p><p id="note"></p><div id="extra"></div>
+    <div id="media" class="grid3" style="margin-top:12px" hidden></div>
     <button id="note-btn" style="margin-top:12px;width:100%;min-height:44px;font-size:15px">✎ Ma note</button>
     <div id="note-edit" hidden style="display:grid;gap:8px;margin-top:12px"><textarea id="note-text" rows="3" maxlength="600" placeholder="Une vanne, un rappel… Vous seul la voyez."></textarea><div class="grid"><button id="note-no">Annuler</button><button id="note-ok" class="good">Garder</button></div></div>
   </div>
+  <div class="card" id="ans-card" hidden><p id="ans-info"></p><div id="ans-btns" class="grid3"></div><div id="ans-teams"></div></div>
   <div id="actions"></div>
   <p id="next"></p>
   <div class="card" id="players-card"><div id="players"></div><div id="player-edit"></div></div>
   <div id="tools">
+    <details id="d-mode"><summary>📱 Réponses et réglages</summary><div>
+      <div class="grid"><button id="m-oral">🗣️ À l'oral</button><button id="m-tel">📱 Sur les téléphones</button></div>
+      <small>Pour les Nuggets, les images mystères, les intrus et les blind tests. Vous pouvez changer à chaque question.</small>
+      <label class="opt">Donner le miam tout seul aux équipes qui ont juste<input type="checkbox" data-opt="auto"></label>
+      <label class="opt">Petit QR code à l'écran pour les retardataires<input type="checkbox" data-opt="qr"></label>
+      <label class="opt">Photos des candidats<input type="checkbox" data-opt="photos"></label>
+      <label class="opt">Discussion entre coéquipiers<input type="checkbox" data-opt="chat"></label></div></details>
+    <details id="d-hist"><summary>🧮 Corriger un ancien point</summary><div><small>Retirer un point ici ne touche pas aux suivants. Pour en ajouter un, utilisez les boutons + des équipes.</small><div id="hist-list"></div></div></details>
+    <details id="d-chat"><summary>💬 Discussions des équipes<span id="chat-n"></span></summary><div><small>Les joueurs savent que vous pouvez lire. Rien n'est enregistré.</small><div id="chat-list"></div></div></details>
     <details><summary>🔊 Sons et volume</summary><div><div class="grid" id="sounds"></div><label>Volume de l'écran<input type="range" id="volume" min="0" max="1" step="0.05"></label></div></details>
     <details><summary>📺 Écran : message, pause, vainqueurs</summary><div>
       <div class="grid"><button id="t-pause">Pause</button><button id="t-noir">Écran noir</button></div>
@@ -134,6 +160,7 @@ function render() {
   $('main').hidden = $('nav').hidden = false;
   const key = v.idx + v.type + (v.mode || '');
   if (key !== amountFor) { amountFor = key; amount = v.points; }
+  $('teams').className = v.teams.length > 6 ? 'many' : '';
   $('teams').replaceChildren(...v.teams.map(t => {
     const box = document.createElement('div'), n = document.createElement('b'), row = document.createElement('div');
     box.className = 'team sauce-bg ' + t.id; n.id = 's-' + t.id; n.textContent = t.score;
@@ -141,7 +168,9 @@ function render() {
     box.append(BQ_TEAMS.name(t.id).toUpperCase(), n, row); return box;
   }));
   $('undo').hidden = !v.undo;
-  if (v.undo) $('undo').textContent = `↶ Annuler : ${v.undo.delta > 0 ? '+' : '−'}${Math.abs(v.undo.delta)} ${BQ_TEAMS.name(v.undo.team)}`;
+  if (v.undo) $('undo').textContent = `↶ Annuler : ${v.undo.delta > 0 ? '+' : '−'}${Math.abs(v.undo.delta)} ${v.undo.n > 1 ? 'pour ' + v.undo.n + ' équipes' : BQ_TEAMS.name(v.undo.team)}`;
+  if (v.news && v.news.id !== newsSeen) { newsSeen = v.news.id; $('news').textContent = v.news.text; $('news').hidden = false; clearTimeout(newsT); newsT = setTimeout(() => { $('news').hidden = true; }, 8000); }
+  renderAnswers();
   renderTools();
   $('amount').replaceChildren(...[1, 2, 3, 4, 5].map(n => btn(n, () => { amount = n; render(); }, n === amount ? 'on' : '')));
 
@@ -219,7 +248,7 @@ function render() {
     if (v.mode === 'bdm' || v.mode === 'recap') A.push(cmd('Quitter le Burger', 'bdmQuit'));
   }
   $('actions').replaceChildren(...A);
-  $('buzz-card').hidden = $('teams').hidden = $('amount').hidden = v.mode === 'lobby';
+  $('buzz-card').hidden = $('teams').hidden = $('amount').hidden = v.mode === 'lobby'; if (v.ans) $('buzz-card').hidden = true;
   if (v.mode === 'lobby') $('undo').hidden = true;
   const modal = ['ask', 'win', 'lists', 'podium'].includes(v.mode);
   $('b-prev').disabled = modal || !can('prev'); $('b-next').disabled = modal || !can('next');
@@ -230,12 +259,32 @@ function render() {
     return b;
   }) : ['Aucun buzzer connecté.']));
   const who = v.players.find(p => p.id === editing);
-  $('player-edit').replaceChildren(...(who ? [Object.assign(document.createElement('p'), { textContent: `${who.name} : ${['déconnecté', 'connexion faible', 'connexion moyenne', 'bonne connexion'][who.net]}, son « ${BQ_SONS.BUZZERS[who.sound] || ''} ». Changer d'équipe :` }),
-    ...v.teams.filter(t => t.id !== who.team).map(t => { const b = btn(BQ_TEAMS.name(t.id), () => { send('teamMove', { id: who.id, team: t.id }); editing = ''; }, 'sauce-bg ' + t.id); b.style.margin = '0 6px 6px 0'; return b; })] : []));
+  $('player-edit').replaceChildren(...(who ? [Object.assign(document.createElement('p'), { textContent: `${who.name} : ${['déconnecté', 'connexion faible', 'connexion moyenne', 'bonne connexion'][who.net]}, son « ${BQ_SONS.BUZZERS[who.sound] || ''} ». Titre secret : ${who.title || ''}. Changer d'équipe :` }),
+    ...v.teams.filter(t => t.id !== who.team).map(t => { const b = btn(BQ_TEAMS.name(t.id), () => { send('teamMove', { id: who.id, team: t.id }); editing = ''; }, 'sauce-bg ' + t.id); b.style.margin = '0 6px 6px 0'; return b; }),
+    cmd(who.hush ? 'Lui rendre la parole dans la discussion' : 'Bloquer ses messages', 'hush', '', { id: who.id })] : []));
+}
+
+/* ── Réponses des téléphones, image et son ── */
+let newsSeen = 0, newsT = 0;
+function renderAnswers() {
+  const a = v.ans, m = v.media;
+  $('media').hidden = !m || v.revealed || !!v.mode;
+  if (m) $('media').replaceChildren(...(m.kind === 'image' ? [cmd('Dévoiler un peu', 'imgMore'), cmd(m.paused ? '▶ Continuer' : '⏸ Pause', 'imgPause'), cmd('Tout montrer', 'imgAll')] : [cmd(m.playing ? '⏹ Arrêter le son' : '▶ Écouter', 'clip', m.playing ? 'on-air' : 'good')]));
+  $('ans-card').hidden = !a || v.revealed;
+  if (!a) return;
+  $('ans-info').textContent = (a.left != null ? `⏱ ${a.left} s, ` : '') + `${a.n} réponse${a.n > 1 ? 's' : ''} sur ${a.total}` + (a.open ? '' : ', fermé');
+  const right = v.choices?.find(c => c.ok)?.l;
+  $('ans-btns').replaceChildren(...[10, 20, 30].map(n => cmd('⏱ ' + n + ' s', 'timer', '', { n })), a.open ? cmd('Fermer', 'ansClose', 'bad') : cmd('Rouvrir', 'ansOpen', 'good'));
+  const sel = document.createElement('select'); sel.setAttribute('aria-label', 'Qui répond ?'); sel.style.gridColumn = 'span 2';
+  sel.append(new Option('Toutes les équipes', ''), ...v.teams.map(t => new Option('Seulement ' + BQ_TEAMS.name(t.id), t.id))); sel.value = a.team; sel.onchange = () => send('ansTeam', { team: sel.value });
+  $('ans-btns').append(sel);
+  $('ans-teams').replaceChildren(...a.teams.map(([t, l]) => { const s = document.createElement('span'); s.className = 'sauce-bg ' + t + (l ? '' : ' vide'); s.textContent = `${BQ_TEAMS.name(t)}${l ? ' ' + l + (l === right ? ' ✓' : ' ✗') : ''}`; return s; }));
 }
 
 /* ── Outils ── */
 let editing = '', noteFor = '', volumeTouched = 0;
+const GAGES_PUBLIC = { colo: ['Imitez l\'animateur le plus bruyant de la colo.', 'Rangez une tente imaginaire en dix secondes.', 'Chantez une chanson à gestes, avec seulement les gestes.', 'Faites le moustique jusqu\'à la prochaine question.', 'Présentez le menu de la cantine comme un grand chef.', 'Faites la chenille tout seul autour de votre chaise.'],
+  adulte: ['Donnez votre pire phrase de drague à une plante verte.', 'Défendez votre dernier achat inutile devant un juge.', 'Faites un discours de dictateur, dans une langue inventée.', 'Expliquez votre découvert à un banquier très déçu.', 'Racontez un premier rendez-vous raté en trois mots.', 'Portez un toast, à l\'eau, à l\'équipe adverse.'] };
 const GAGES = ['Chantez le générique d\'un dessin animé, sans les paroles.', 'Parlez comme un robot jusqu\'à la prochaine bonne réponse.', 'Faites la poule pendant dix secondes.', 'Donnez un surnom glorieux à l\'équipe adverse.',
   'Dansez un slow avec une chaise.', 'Vendez-nous une cuillère comme au téléachat.', 'Imitez le meneur de jeu.', 'Répondez à la prochaine question en chantant.', 'Racontez votre matinée avec un accent inventé.',
   'Tenez sur un pied jusqu\'à la fin de la question suivante.', 'Faites une déclaration d\'amour à un cornichon.', 'Commentez la pièce comme un match de foot.', 'Annoncez la météo avec beaucoup trop d\'émotion.',
@@ -248,6 +297,8 @@ function renderTools() {
   $('t-pause').className = v.veil === 'pause' ? 'on-air' : ''; $('t-noir').className = v.veil === 'noir' ? 'on-air' : '';
   $('t-podium').textContent = v.podium ? 'Cacher les vainqueurs' : '🏆 Montrer les vainqueurs'; $('t-podium').disabled = v.mode === 'lobby';
   $('t-mute').textContent = v.muted ? 'Rétablir les buzzers' : '🔇 Couper tous les buzzers'; $('t-mute').className = v.muted ? 'good' : 'bad';
+  $('m-oral').className = v.answers === 'tel' ? '' : 'on-air'; $('m-tel').className = v.answers === 'tel' ? 'on-air' : '';
+  document.querySelectorAll('[data-opt]').forEach(i => { i.checked = !!v.opts?.[i.dataset.opt]; });
   if (Date.now() - volumeTouched > 1500) $('volume').value = v.volume;
   const sig = JSON.stringify([v.teams.map(t => t.id), v.goal, v.mode === 'lobby']);
   if (sig === renderTools.sig) return;
@@ -266,12 +317,38 @@ function renderTools() {
   $('team-add').disabled = v.teams.length >= BQ_TEAMS.MAX;
   $('goal').replaceChildren(...Array.from({ length: 21 }, (_, i) => new Option(i + 5, i + 5))); $('goal').value = v.goal;
 }
+$('m-oral').onclick = () => send('answers', { v: '' }); $('m-tel').onclick = () => send('answers', { v: 'tel' });
+document.querySelectorAll('[data-opt]').forEach(i => { i.onchange = () => {
+  if (i.dataset.opt === 'photos' && i.checked && v.public === 'colo' && !confirm('Mode Colo : avez-vous l\'autorisation des familles pour montrer des photos d\'enfants ?')) { i.checked = false; return; }
+  send('opt', { id: i.dataset.opt, v: i.checked });
+}; });
+/* Historique des points : demandé seulement quand le panneau est ouvert */
+const askHistory = first => { if ($('d-hist').open && !document.hidden) link?.send('cmd', { h: hostId, c: 'history', v: first === true }); };
+$('d-hist').addEventListener('toggle', () => askHistory(true)); setInterval(askHistory, 8000);
+function showHistory(l) {
+  $('hist-list').replaceChildren(...(l.length ? l.map(e => {
+    const row = document.createElement('div'), t = document.createElement('div'), tag = document.createElement('span'), s = document.createElement('small');
+    row.className = 'hist'; tag.className = 'tag sauce-bg ' + e.team; tag.textContent = `${e.delta > 0 ? '+' : '−'}${Math.abs(e.delta)} ${BQ_TEAMS.name(e.team)}`;
+    s.textContent = `  question ${e.q}${e.name ? ', ' + e.name : ''}, ${new Date(e.at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`;
+    t.append(tag, s); row.append(t, cmd(e.delta > 0 ? 'Retirer' : 'Rendre', 'fix', '', { n: e.id })); return row;
+  }) : ['Aucun point donné pour le moment.']));
+}
+/* Discussions */
+let talk = [], unread = 0;
+function showChat() {
+  $('chat-n').textContent = unread ? ` (${unread} nouveau${unread > 1 ? 'x' : ''})` : '';
+  $('chat-list').replaceChildren(...(talk.length ? talk.slice(-60).reverse().map(m => {
+    const p = document.createElement('p'), d = document.createElement('div'), tag = document.createElement('span'), x = cmd('✕', 'chatDel', '', { id: m.id });
+    tag.className = 'tag sauce-bg ' + m.team; tag.textContent = m.name; d.append(tag, ' ' + m.text); x.setAttribute('aria-label', 'Supprimer ce message'); p.append(d, x); return p;
+  }) : ['Aucun message.']));
+}
+$('d-chat').addEventListener('toggle', () => { unread = 0; showChat(); });
 $('sounds').append(...Object.entries(BQ_SONS.JINGLES).map(([id, j]) => cmd(j.label, 'sound', '', { id })));
 $('volume').oninput = () => { volumeTouched = Date.now(); };
 $('volume').onchange = () => { volumeTouched = Date.now(); send('volume', { v: +$('volume').value }); };
 $('t-pause').onclick = () => send('pause'); $('t-noir').onclick = () => send('noir'); $('t-podium').onclick = () => send('podium'); $('t-mute').onclick = () => send('mute');
 $('msg-send').onclick = () => { if ($('msg-text').value.trim()) send('message', { text: $('msg-text').value }); }; $('msg-off').onclick = () => send('unveil');
-$('gage-random').onclick = () => { const l = GAGES.filter(g => g !== $('gage-text').value); $('gage-text').value = l[Math.floor(Math.random() * l.length)]; };
+$('gage-random').onclick = () => { const l = [...GAGES, ...(GAGES_PUBLIC[v?.public] || [])].filter(g => g !== $('gage-text').value); $('gage-text').value = l[Math.floor(Math.random() * l.length)]; };
 $('gage-send').onclick = () => { if (!$('gage-text').value.trim()) $('gage-random').click(); send('gage', { text: $('gage-text').value, team: $('gage-team').value }); };
 $('team-add').onclick = () => send('teamAdd'); $('team-spread').onclick = () => send('spread'); $('goal').onchange = () => send('goal', { n: +$('goal').value });
 $('undo').onclick = () => send('undo');
@@ -292,11 +369,15 @@ $('b-next').onclick = () => send('next');
 function hello() { link?.send(v ? 'hello' : 'refresh', { h: hostId }); }
 if (!BQ_LIVE.enabled || !/^[0-9a-f]{32}$/.test(secret)) status('Scannez le QR code du meneur sur l\'écran de jeu (touche T).');
 else {
-  link = BQ_LIVE.join(BQ_LIVE.host(secret), { view: x => { v = x; status(''); render(); }, who: hello, forget: () => { photos.clear(); render(); }, photo: p => { if (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.photo)) { photos.set(p.id, p.photo); render(); } } },
+  link = BQ_LIVE.join(BQ_LIVE.host(secret), {
+    history: p => showHistory(p.l), noPhotos: () => { photos.clear(); render(); },
+    chat: m => { if (!BQ_TEAMS.has(m.team) || talk.some(x => x.id === m.id)) return; talk.push(m); if (talk.length > 200) talk.shift(); if (!$('d-chat').open) unread++; showChat(); },
+    chats: p => { talk = Object.entries(p.all).flatMap(([team, l]) => l.map(m => ({ ...m, team }))).sort((a, b) => parseInt(a.id) - parseInt(b.id)); showChat(); },
+    chatDel: p => { talk = talk.filter(m => m.id !== p.id); showChat(); }, view: x => { v = x; status(''); render(); }, who: hello, forget: () => { photos.clear(); talk = []; unread = 0; showChat(); render(); }, photo: p => { if (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.photo)) { photos.set(p.id, p.photo); render(); } } },
     ok => { if (ok) { status(v ? '' : 'En attente de l\'écran de jeu. S\'il est ouvert, scannez à nouveau son QR code.'); link?.send('refresh', { h: hostId }); } else status('Connexion en cours…'); });
   setInterval(hello, 8000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { link.send('refresh', { h: hostId }); BQ_LIVE.stayAwake(); } });
-  document.addEventListener('click', () => BQ_LIVE.stayAwake(), { once: true });
+  BQ_LIVE.stayAwake();
 }
 </script>
 </body>

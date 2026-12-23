@@ -30,7 +30,7 @@ Menu Continents|Citez 5 continents.|Afrique, Amérique, Asie, Europe, Océanie, 
 Menu États|Citez 6 États américains.|Californie, Texas, Floride, Nevada, Ohio, Alaska…
 Menu Boîte à musique|Citez 4 chansons de Johnny Hallyday.|Allumer le feu, Que je t'aime, Gabrielle, Le Pénitencier…
 Menu Monopoly|Citez 4 rues ou avenues du Monopoly français.|Rue de la Paix, Champs-Élysées, rue Lecourbe, avenue Mozart…
-Menu Péchés|Citez 4 péchés capitaux.|Orgueil, avarice, envie, colère, luxure, gourmandise, paresse
+(grands) Menu Péchés|Citez 4 péchés capitaux.|Orgueil, avarice, envie, colère, luxure, gourmandise, paresse
 Menu Champignons|Citez 3 champignons comestibles.|Cèpe, girolle, champignon de Paris, morille, pleurote…
 Menu Pizzaiolo|Citez 4 pizzas classiques.|Margherita, reine, quatre fromages, napolitaine, calzone…
 Menu Pâtes à gogo|Citez 5 sortes de pâtes.|Spaghetti, penne, fusilli, tagliatelle, farfalle…
@@ -84,7 +84,7 @@ Menu Mystère en boîte|Je suis collé dans un coin, j'ai fait le tour du monde 
 ## Quel est le point commun ?
 Menu Tout rouge|Quel est le point commun entre une tomate, un camion de pompiers et une Ferrari ?|La couleur rouge
 Menu Couronnes|Quel est le point commun entre un dentiste, une reine et une galette ?|La couronne
-Menu Bulles|Quel est le point commun entre une bande dessinée, un bain et le champagne ?|Les bulles
+(grands) Menu Bulles|Quel est le point commun entre une bande dessinée, un bain et le champagne ?|Les bulles
 Menu Grilles|Quel est le point commun entre le loto, une prison et des mots croisés ?|La grille
 Menu Pépins|Quel est le point commun entre une pomme, un parapluie et un ennui ?|Le pépin
 Menu Souris|Quel est le point commun entre un ordinateur, un chat et un gigot ?|La souris
@@ -154,7 +154,7 @@ Menu Froid|Qu'est-ce qu'on peut attraper, mais pas lancer ?|Un rhume
 Menu Coiffeur|Dans un village, il y a deux coiffeurs : l'un bien coiffé, l'autre mal coiffé. Lequel choisir ?|Le mal coiffé : c'est lui qui coiffe l'autre
 Menu Pluie|Un homme sort sans chapeau ni parapluie sous la pluie, et aucun de ses cheveux n'est mouillé. Pourquoi ?|Il est chauve
 Menu Âge|J'avais 10 ans avant-hier, j'en aurai 13 l'an prochain. Quel est mon jour d'anniversaire ?|Le 31 décembre, et on parle le 1er janvier
-Menu Bouteille|Une bouteille est fermée par un bouchon de liège. Comment vider le vin sans retirer ni percer le bouchon ?|En poussant le bouchon à l'intérieur
+(grands) Menu Bouteille|Une bouteille est fermée par un bouchon de liège. Comment vider le vin sans retirer ni percer le bouchon ?|En poussant le bouchon à l'intérieur
 Menu Interrupteurs|Trois interrupteurs, une ampoule dans la pièce d'à côté, un seul aller. Comment trouver le bon ?|On allume le 1 longtemps, on l'éteint, on allume le 2, puis on touche l'ampoule
 Menu Verres|Six verres alignés, les trois premiers pleins. Comment alterner plein et vide en touchant un seul verre ?|On verse le 2e dans le 5e
 Menu Course|Tu doubles le dernier d'une course. À quelle place es-tu ?|C'est impossible de doubler le dernier
@@ -195,11 +195,11 @@ Menu Expression du Sud|Que désigne « le cagnard » ?|Un soleil très fort, la 
 Menu Expression du Nord|Que désigne « une drache » ?|Une grosse averse
 Menu Expression lyonnaise|Que désigne « un gone » à Lyon ?|Un enfant
 Menu Mot savant|Que fait quelqu'un qui « procrastine » ?|Il remet à plus tard
-Menu Mot dodu|Que veut dire « callipyge » ?|Qui a de belles fesses
+(grands) Menu Mot dodu|Que veut dire « callipyge » ?|Qui a de belles fesses
 Menu Mot rare|Qu'est-ce qu'un « nycthémère » ?|Une durée de 24 heures, un jour et une nuit
 Menu Mot à piège|Que veut dire « décimer », à l'origine ?|Tuer une personne sur dix
 Menu Mot de marin|Que veut dire « souquer » ?|Ramer fort, ou serrer un nœud
-Menu Mot de théâtre|Que se souhaitent les acteurs avant de jouer ?|« Merde »
+(grands) Menu Mot de théâtre|Que se souhaitent les acteurs avant de jouer ?|« Merde »
 Menu Acronyme|Que veut dire « TGV » ?|Train à grande vitesse
 Menu Acronyme volant|Que veut dire « OVNI » ?|Objet volant non identifié
 Menu Acronyme piège|Que désigne « SOS », à l'origine ?|Un signal morse choisi pour sa simplicité, pas des initiales

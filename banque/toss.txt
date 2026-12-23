@@ -176,7 +176,7 @@ Goût mystère|Les yeux bandés, reconnaissez un aliment. Attention aux allergie
 Commande impossible|Répétez la commande de l'animateur sans oublier un ingrédient.
 Serveur chargé|Portez trois gobelets sur un plateau sans rien renverser.
 Le chef est fâché|Imitez un grand chef qui découvre du ketchup sur ses pâtes.
-Critique gastronomique|Décrivez un verre d'eau comme un grand vin.
+Critique gastronomique|Décrivez un verre d'eau comme un plat de grand chef.
 Cornichon têtu|Ouvrez un bocal. Le premier qui l'ouvre gagne.
 Frite la plus longue|Tirez une frite au hasard. La plus longue gagne la main.
 Mayo ou ketchup|Défendez votre sauce en dix secondes. Le public vote.

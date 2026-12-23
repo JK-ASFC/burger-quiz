@@ -51,7 +51,7 @@ crache de la lave|2|L'autre, c'est surtout des conseils
 vient déjeuner le dimanche|1|Un volcan prévient avant
 peut être éteint|2|On a essayé, avec l'autre
 est surveillé par des scientifiques|2|L'autre est surveillé par sa femme
-fume|D|L'un des deux a promis d'arrêter
+(grands) fume|D|L'un des deux a promis d'arrêter
 chante « Les Lacs du Connemara » au dessert|1|Le volcan a plus de retenue
 ## Un GPS / Un copilote @ Géographie
 dit « faites demi-tour dès que possible »|1|L'autre dit « je te l'avais dit »

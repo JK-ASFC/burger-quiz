@@ -51,3 +51,67 @@
 .cand-names { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .cand-names span { padding: 6px 18px; border-radius: 24px; font-size: 24px; }
 .cand-names span { background: var(--c); color: var(--on); }
+
+/* Réponses sur les téléphones, bilan d'une question, arrivées et QR code permanent */
+#tel-rep { display: none; position: fixed; left: calc(50% + 150px); bottom: 26px; transform: translateX(-50%); z-index: 560; align-items: center; gap: 16px; background: #111; color: #fff; border-radius: 40px; padding: 10px 28px; font: 26px 'AV', sans-serif; white-space: nowrap; }
+#tel-rep.on { display: flex; }
+#tel-rep b { font-size: 44px; color: #EDD400; min-width: 1.2em; text-align: center; font-variant-numeric: tabular-nums; }
+#tel-rep.vite b { color: #fff; background: #CC0000; border-radius: 50%; animation: vite 1s infinite; }
+@keyframes vite { 30% { transform: scale(1.25); } }
+.tel-bilan { position: fixed; left: calc(50% + 150px); top: 50%; transform: translate(-50%, -50%); z-index: 850; background: rgba(10,9,10,.94); color: #fff; border-radius: 28px; padding: 26px 40px; max-width: min(1100px, 70vw); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; font: 30px 'AV', sans-serif; animation: bilan 4.5s both; pointer-events: none; }
+.tel-bilan b { flex-basis: 100%; text-align: center; font-size: 52px; color: #EDD400; }
+.tel-bilan span { border-radius: 30px; padding: 6px 20px; }
+@keyframes bilan { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } 8%, 85% { opacity: 1; transform: translate(-50%, -50%); } 100% { opacity: 0; transform: translate(-50%, -80%); } }
+.tel-arrivee { position: fixed; right: 24px; top: 24px; z-index: 860; background: var(--c); color: var(--on); border-radius: 30px; padding: 10px 24px; font: 22px 'AV', sans-serif; animation: arrivee 4s both; pointer-events: none; }
+@keyframes arrivee { 0%, 100% { opacity: 0; transform: translateX(60px); } 10%, 88% { opacity: 1; transform: none; } }
+#tel-mini { display: none; position: fixed; right: 18px; bottom: 18px; z-index: 555; background: #fff; border-radius: 12px; padding: 6px 6px 4px; box-shadow: 0 2px 14px rgba(0,0,0,.35); text-align: center; color: #111; font: bold 15px sans-serif; letter-spacing: 2px; }
+#tel-mini.on { display: block; }
+#tel-mini img { display: block; width: 104px; image-rendering: pixelated; }
+.face small { display: block; font: 16px 'AV', sans-serif; color: #EDD400; }
+.podium-equipe .face small { color: inherit; opacity: .85; }
+
+/* Écran d'attente : les joueurs arrivent avec leur tête */
+#tel-pluie, #tel-public { display: none; }
+#tel-panel.lobby > * { position: relative; z-index: 1; }
+#tel-panel.lobby #tel-pluie { display: block; position: fixed; inset: 0; overflow: hidden; z-index: 0; opacity: .3; pointer-events: none; }
+#tel-pluie i { position: absolute; top: -12%; font: normal 54px sans-serif; animation: pluie 14s linear infinite; }
+#tel-pluie i:nth-child(1) { left: 4%; } #tel-pluie i:nth-child(2) { left: 14%; animation-delay: -4s; animation-duration: 11s; } #tel-pluie i:nth-child(3) { left: 23%; animation-delay: -9s; }
+#tel-pluie i:nth-child(4) { left: 34%; animation-delay: -2s; animation-duration: 17s; } #tel-pluie i:nth-child(5) { left: 45%; animation-delay: -7s; } #tel-pluie i:nth-child(6) { left: 56%; animation-delay: -12s; animation-duration: 16s; }
+#tel-pluie i:nth-child(7) { left: 67%; animation-delay: -5s; animation-duration: 12s; } #tel-pluie i:nth-child(8) { left: 77%; animation-delay: -10s; } #tel-pluie i:nth-child(9) { left: 87%; animation-delay: -1s; animation-duration: 15s; } #tel-pluie i:nth-child(10) { left: 95%; animation-delay: -8s; }
+@keyframes pluie { to { transform: translateY(125vh) rotate(320deg); } }
+#tel-panel.lobby #tel-public:not(:empty) { display: block; background: #222; border-radius: 20px; padding: 6px 18px; font-size: 17px; }
+#tel-panel.lobby #tel-players { max-width: 1300px; gap: 14px; }
+#tel-panel.lobby #tel-players span { position: relative; display: flex; flex-direction: column; align-items: center; background: none; color: #fff; padding: 0; width: 96px; animation: flotte var(--t, 2.6s) ease-in-out var(--d, 0s) infinite alternate; }
+#tel-players span i { width: 72px; height: 72px; border-radius: 50%; border: 5px solid var(--c); background: #2a2a2a; display: flex; align-items: center; justify-content: center; overflow: hidden; font: normal 38px sans-serif; box-sizing: border-box; animation: naissance .6s cubic-bezier(.3,1.7,.5,1) both; }
+#tel-panel #tel-players span i img { width: 100%; height: 100%; max-width: none; object-fit: cover; border-radius: 0; image-rendering: auto; }
+#tel-players span i > div { width: auto; height: auto; }
+#tel-players span b { background: var(--c); color: var(--on); border-radius: 12px; padding: 2px 10px; margin-top: -10px; z-index: 1; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+#tel-players span.ok::after { content: '✓'; position: absolute; right: 8px; top: 0; width: 24px; height: 24px; border-radius: 50%; background: #0a9a45; color: #fff; font: bold 15px/24px sans-serif; text-align: center; }
+#tel-panel.lobby #tel-players span.essai { outline: 0; animation: saute .6s; }
+@keyframes flotte { from { transform: translateY(-4px) rotate(-2deg); } to { transform: translateY(5px) rotate(2deg); } }
+@keyframes naissance { from { transform: scale(0); } }
+@keyframes saute { 40% { transform: translateY(-24px) scale(1.35); } }
+#tel-panel.lobby[data-foule=moyenne] #tel-players { gap: 8px; } #tel-panel.lobby[data-foule=moyenne] #tel-players span { width: 76px; } #tel-panel.lobby[data-foule=moyenne] #tel-players span i { width: 54px; height: 54px; font-size: 28px; border-width: 4px; } #tel-panel.lobby[data-foule=moyenne] #tel-players span b { font-size: 13px; }
+#tel-panel.lobby[data-foule=grande] #tel-players { gap: 5px; } #tel-panel.lobby[data-foule=grande] #tel-players span { width: 62px; } #tel-panel.lobby[data-foule=grande] #tel-players span i { width: 40px; height: 40px; font-size: 20px; border-width: 3px; } #tel-panel.lobby[data-foule=grande] #tel-players span b { font-size: 11px; padding: 1px 6px; margin-top: -7px; }
+#tel-panel.lobby #tel-equipes { flex-wrap: wrap; justify-content: center; }
+#tel-equipes #tel-nb { display: flex; flex-wrap: wrap; gap: 6px 0; justify-content: center; align-items: center; max-width: 1050px; }
+#tel-launch.reprise { flex-direction: row-reverse !important; }
+#tel-panel #tel-launch.reprise #tel-resume { background: #CC0000; color: #fff; font: 26px 'AV', sans-serif; padding: 16px 30px; }
+#tel-panel #tel-launch.reprise #tel-go { background: #333; font: 16px sans-serif; padding: 12px 18px; }
+#tel-panel #tel-options button { padding: 9px 16px; }
+@media (max-height: 820px) { #tel-panel.lobby #tel-players span i { width: 56px; height: 56px; font-size: 30px; } #tel-panel.lobby #tel-players span { width: 84px; } }
+@media (prefers-reduced-motion: reduce) { #tel-pluie i, #tel-panel.lobby #tel-players span, #tel-players span i, #tel-rep.vite b { animation: none; } #tel-panel.lobby #tel-pluie { display: none; } }
+/* Beaucoup de joueurs : portraits plus petits, bouton de lancement toujours visible */
+#tel-panel.lobby #tel-launch { position: sticky; bottom: -24px; z-index: 3; width: min(100%, 700px); margin-bottom: -24px; padding: 14px 0 20px; background: linear-gradient(transparent, #0a090a 14px); }
+@media (max-height: 900px) and (min-width: 900px) {
+  /* Écran bas : le code des candidats passe à côté de son texte */
+  #tel-panel.lobby { gap: 10px; }
+  #tel-panel.lobby section { padding: 16px; }
+  #tel-panel.lobby section:last-child { width: 480px; display: grid; grid-template-columns: 220px 1fr; column-gap: 16px; align-content: center; }
+  #tel-panel.lobby #tel-qr-play { grid-row: 1 / 4; }
+  #tel-panel.lobby section:last-child > :not(#tel-qr-play) { grid-column: 2; }
+  #tel-panel.lobby #tel-qr-play img { width: 220px; display: block; }
+  #tel-panel.lobby #tel-code { font-size: 36px; letter-spacing: 5px; }
+}
+#tel-panel.lobby[data-foule=grande] { gap: 10px; }
+#tel-panel.lobby[data-foule=grande] #tel-title { font-size: 30px; }

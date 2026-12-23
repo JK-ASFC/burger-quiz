@@ -15,7 +15,7 @@ const out = path.join(root, 'img/banque');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 const lines = f => fs.readFileSync(path.join(root, 'banque', f), 'utf8').split('\n')
-  .filter(l => l.trim() && !l.startsWith('#')).map(l => l.split('|').map(x => x.trim()));
+  .filter(l => l.trim() && !l.startsWith('#')).map(l => l.replace(/^\(grands\) /, '').split('|').map(x => x.trim()));
 
 // Énigmes en emojis
 lines('images-emojis.txt').forEach(([emojis], i) => {

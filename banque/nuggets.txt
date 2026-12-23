@@ -1,14 +1,14 @@
 # Format : question | bonne réponse | la proposition drôle | piège crédible | piège crédible (l'ordre est mélangé à la construction)
 ## Cinéma
-Dans « La Cité de la peur », avec quoi le tueur s'en prend-il aux projectionnistes ?|Une faucille et un marteau|Une salade de fruits, jolie, jolie, jolie|Une tronçonneuse|Un harpon
+(grands) Dans « La Cité de la peur », avec quoi le tueur s'en prend-il aux projectionnistes ?|Une faucille et un marteau|Une salade de fruits, jolie, jolie, jolie|Une tronçonneuse|Un harpon
 Dans « Titanic », qu'est-ce qui coule le bateau ?|Un iceberg|Le poids des valises de Céline Dion|Une torpille|Une tempête
 Dans « Les Dents de la mer », de quoi le chef Brody dit-il avoir besoin en voyant le requin ?|D'un plus gros bateau|D'un plus gros maillot de bain|D'un plus gros harpon|D'un plus gros équipage
 Dans « E.T. », que veut faire l'extra-terrestre avec son doigt ?|Téléphoner à sa maison|Goûter la mayo|Arrêter un taxi|Appuyer sur l'ascenseur
-Dans « Le Dîner de cons », quel monument François Pignon a-t-il fabriqué en allumettes ?|La tour Eiffel|Le rond-point de Bourg-en-Bresse|Le Sacré-Cœur|L'Arc de triomphe
-Dans « Ghost », quelle activité Demi Moore et Patrick Swayze ont-ils rendue très sensuelle ?|La poterie|La déclaration d'impôts|La peinture|Le piano
+(grands) Dans « Le Dîner de cons », quel monument François Pignon a-t-il fabriqué en allumettes ?|La tour Eiffel|Le rond-point de Bourg-en-Bresse|Le Sacré-Cœur|L'Arc de triomphe
+(grands) Dans « Ghost », quelle activité Demi Moore et Patrick Swayze ont-ils rendue très sensuelle ?|La poterie|La déclaration d'impôts|La peinture|Le piano
 Dans « Le Roi Lion », que veut dire « Hakuna Matata » ?|Pas de souci|Le lave-vaisselle est propre|Bon appétit|Longue vie au roi
 Dans « Le Grand Bleu », quel métier exerce-t-on en restant le plus longtemps possible sans respirer ?|Plongeur en apnée|Testeur de fromages|Scaphandrier|Maître-nageur
-Dans « Psychose », où vaut-il mieux ne pas s'attarder ?|Sous la douche|Au rayon surgelés|Dans l'ascenseur|Dans la cave
+(grands) Dans « Psychose », où vaut-il mieux ne pas s'attarder ?|Sous la douche|Au rayon surgelés|Dans l'ascenseur|Dans la cave
 Dans « Retour vers le futur », à quelle vitesse faut-il rouler pour voyager dans le temps ?|88 miles à l'heure|30, c'est une zone scolaire|100 miles à l'heure|75 miles à l'heure
 Dans « Jurassic Park », où trouve-t-on l'ADN des dinosaures ?|Dans un moustique coincé dans l'ambre|Dans le peigne d'un diplodocus|Dans un œuf congelé|Dans un os de musée
 Dans « Forrest Gump », à quoi ressemble la vie ?|À une boîte de chocolats|À une réunion qui aurait pu être un mail|À une longue route|À une partie de ping-pong
@@ -159,7 +159,7 @@ Que veut dire le « Q » de FAQ ?|Questions|On est une émission familiale|Quali
 Que perd Cendrillon dans l'escalier ?|Une pantoufle de verre|Son forfait mobile|Un gant|Sa couronne
 En quoi se transforme son carrosse à minuit ?|En citrouille|En trottinette en libre-service|En potiron volant|En panier
 Qui souffle la maison des trois petits cochons ?|Le grand méchant loup|Une VMC mal réglée|L'ogre|Le vent du nord
-Que portait le Petit Chaperon rouge à sa grand-mère ?|Une galette et un pot de beurre|Son linge sale|Des pommes|Un gâteau et du vin de messe
+Que portait le Petit Chaperon rouge à sa grand-mère ?|Une galette et un pot de beurre|Son linge sale|Des pommes|Un gâteau et un pot de cornichons
 Que fait le nez de Pinocchio quand il ment ?|Il s'allonge|Il se présente aux élections|Il rougit|Il tombe
 Quelle est la faiblesse des vampires ?|L'ail|Les devis de dentiste|Le sel|Le miel
 Que doit-on faire à une grenouille pour obtenir un prince ?|L'embrasser|La faire revenir au beurre|La relâcher|La nourrir
@@ -190,7 +190,7 @@ Que cultive un trufficulteur ?|Des truffes|Le nez des clowns|Des champignons de 
 Que dirige un chef de gare ?|Une gare|Une brigade de sandwichs triangle|Un train|Un orchestre de sifflets
 Que mesure un géomètre ?|Des terrains|Georges|Des angles de tir|Des routes de mer
 Que soigne un orthophoniste ?|Les troubles de la parole|Les fautes d'orthographe au téléphone|Les pieds plats|Les dents
-Que fait un sommelier ?|Il conseille le vin|Il répare les sommiers|Il fait les additions|Il cuisine les sauces
+(grands) Que fait un sommelier ?|Il conseille le vin|Il répare les sommiers|Il fait les additions|Il cuisine les sauces
 Que fait un taxidermiste ?|Il empaille des animaux|Il soigne la peau des taxis|Il soigne la peau|Il dresse des animaux
 Qui porte une toque et crie « Oui, chef ! » ?|Un commis de cuisine|Un Schtroumpf en burn-out|Un juge|Un groom
 Que fait un clown blanc ?|Il joue le sérieux face à l'auguste|Il lave plus blanc|Il fait le mime|Il dompte les fauves

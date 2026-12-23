@@ -156,9 +156,13 @@
 
 <!-- Téléphones : buzzers des candidats et régie du meneur -->
 <button id="tel-btn">📱 Téléphones (T)</button>
+<div id="tel-rep" role="status"></div>
+<div id="tel-mini" aria-hidden="true"></div>
 <div id="tel-winner"><span></span><b></b></div>
 <div id="tel-panel">
+  <div id="tel-pluie" aria-hidden="true"><i>🍔</i><i>🍟</i><i>🌭</i><i>🥤</i><i>🍔</i><i>🧀</i><i>🍟</i><i>🥒</i><i>🍔</i><i>🍅</i></div>
   <h1 id="tel-title">Prenez vos téléphones !</h1>
+  <b id="tel-public"></b>
   <div class="cols">
     <section>
       <h2>Le meneur</h2>
@@ -178,18 +182,22 @@
   <div id="tel-players"></div>
   <p id="tel-media" role="status"></p>
   <p id="tel-status" role="status"></p>
+  <div id="tel-options"><button id="tel-answers"></button> <button id="tel-scores">🖥️ Second écran pour les scores</button></div>
   <div id="tel-launch"><button id="tel-go">Lancer le Burger Quiz</button> <button id="tel-resume"></button></div>
   <div><button id="tel-close">Fermer (T)</button> <button id="tel-renew">Nouveaux codes</button></div>
 </div>
 
 <script src="equipes.js"></script>
 <script src="sons.js"></script>
+<script src="airs.js"></script>
+<script src="extras.js"></script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="db.js"></script>
 <script src="direct.js"></script>
 <script src="ecran.js"></script>
+<script src="nuggets.js"></script>
 <script src="fonctions.js"></script>
 <script src="telephones.js"></script>
 <script>

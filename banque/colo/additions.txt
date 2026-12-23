@@ -1,0 +1,21 @@
+## L'animateur en pleine forme
+Mime de colo|L'animateur mime quelqu'un qui monte une tente en plein vent.|Monter une tente. 3 miams, sardines comprises
+Mime de colo|L'animateur mime une bataille contre un moustique.|Un moustique. 3 miams et un bouton
+Mime de colo|L'animateur mime la douche froide.|La douche froide. 3 miams et une serviette
+Mime de colo|L'animateur mime quelqu'un qui cherche sa chaussette.|Chercher sa chaussette. 3 miams, une seule chaussette
+Mime de colo|L'animateur mime un chamallow qui grille.|Un chamallow. 3 miams, un peu collants
+Dessin animé en danger|L'animateur raconte « La Reine des neiges » comme la météo.|La Reine des neiges. 3 miams, verglas possible
+Dessin animé en danger|L'animateur raconte « Le Roi lion » comme un match de foot.|Le Roi lion. 3 miams, carton rouge pour Scar
+Dessin animé en danger|L'animateur raconte « Cars » en voix de GPS.|Cars. 3 miams, faites demi-tour
+Dessin animé en danger|L'animateur raconte « Nemo » comme un poissonnier.|Le Monde de Nemo. 3 miams au kilo
+Dessin animé en danger|L'animateur raconte « Toy Story » du point de vue d'un aspirateur.|Toy Story. 3 miams, attention sous le lit
+Bruitage de nuit|L'animateur fait la fermeture éclair du duvet, coincée.|Une fermeture éclair. 3 miams
+Bruitage de nuit|L'animateur fait la chouette enrhumée.|Une chouette. 3 miams et un mouchoir
+Bruitage de nuit|L'animateur fait le copain qui mange des chips en cachette.|Des chips. 3 miams, à partager
+Bruitage de nuit|L'animateur fait un orage à lui tout seul.|Un orage. 3 miams, rentrez les serviettes
+Bruitage de nuit|L'animateur fait l'animateur qui marche sans bruit. Raté.|Un animateur dans le couloir. 3 miams
+Menu de la cantine|L'animateur décrit la purée comme un grand chef. Trouvez le plat.|La purée. 3 miams et un volcan de sauce
+Menu de la cantine|L'animateur décrit les épinards comme un méchant de film.|Les épinards. 3 miams, courage
+Menu de la cantine|L'animateur décrit la glace comme un vendeur de voitures.|La glace. 3 miams, avant qu'elle fonde
+Menu de la cantine|Citez trois plats qui feraient pleurer toute la colo.|3 miams, 5 si le cuisinier est là
+Menu de la cantine|Inventez le pire parfum de yaourt.|3 miams au plus dégoûtant

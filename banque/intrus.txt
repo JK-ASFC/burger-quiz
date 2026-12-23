@@ -1,0 +1,42 @@
+# intrus | autre | autre | autre | explication
+## Trouvez l'intrus
+La tomate|La carotte|Le navet|Le radis|La tomate est un fruit, les autres sont des racines
+Le dauphin|Le requin|Le thon|La sardine|Le dauphin est un mammifère
+La chauve-souris|Le merle|La mouette|Le pigeon|Ce n'est pas un oiseau
+L'araignée|La fourmi|Le papillon|La coccinelle|Elle a huit pattes, ce n'est pas un insecte
+Pluton|Mars|Vénus|Saturne|Pluton n'est plus une planète depuis 2006
+La Lune|Jupiter|Mercure|Neptune|C'est un satellite, pas une planète
+Sydney|Paris|Rome|Madrid|La capitale de l'Australie est Canberra
+Lyon|Berlin|Lisbonne|Vienne|Lyon n'est pas une capitale
+Le Brésil|Le Mexique|L'Argentine|Le Chili|On y parle portugais, ailleurs espagnol
+Le Rhin|La Loire|La Seine|La Garonne|Le Rhin prend sa source en Suisse et finit aux Pays-Bas
+La trompette|Le violon|La guitare|La harpe|Elle n'a pas de cordes
+Le tambour|La flûte|Le hautbois|La clarinette|On ne souffle pas dedans
+Donatello|Porthos|Athos|Aramis|C'est une Tortue ninja, pas un mousquetaire
+Grincheux|Joyeux|Prof|Rêveur|Rêveur n'est pas un des sept nains
+Garfield|Idéfix|Rantanplan|Milou|Garfield est un chat
+Le ballon ovale|Le panier|Le dunk|Le lancer franc|C'est du rugby, les autres sont au basket
+Le judo|Le tennis|Le badminton|Le squash|Pas de raquette au judo
+Le perroquet|L'autruche|Le manchot|Le kiwi|Le perroquet vole
+La baleine|Le lézard|Le serpent|La tortue|Ce n'est pas un reptile
+Mercredi|Janvier|Mars|Juillet|C'est un jour, pas un mois
+Le triangle|Le carré|Le rectangle|Le losange|Il n'a que trois côtés
+9|2|4|8|C'est le seul nombre impair
+Le bleu|Le vert|L'orange|Le violet|C'est une couleur primaire
+Le roquefort|Le brie|Le camembert|Le coulommiers|C'est un bleu, au lait de brebis
+La baguette|Le croissant|Le pain au chocolat|La brioche|Elle ne contient pas de beurre
+Le ketchup|La mayonnaise|L'aïoli|La béarnaise|Il ne contient pas d'œuf
+Victor Hugo|Monet|Picasso|Van Gogh|Il est connu pour ses livres, pas pour ses tableaux
+Mozart|Molière|Racine|Corneille|C'est un compositeur
+Le vélo|La voiture|Le camion|Le bus|Il n'a pas de moteur
+Le sous-marin|L'avion|L'hélicoptère|La montgolfière|Il ne vole pas
+Sonic|Luigi|Peach|Mario|Sonic ne vient pas du royaume Champignon
+Poudlard|Gryffondor|Serpentard|Poufsouffle|C'est l'école, les autres sont des maisons
+La Russie|L'Asie|L'Europe|L'Afrique|La Russie est un pays
+Le chocolat noir|Le citron|Le vinaigre|Le pamplemousse|Il n'est pas acide
+Le zèbre|Le léopard|Le guépard|Le tigre|Le zèbre mange de l'herbe
+La cerise|La framboise|La mûre|La fraise|La cerise a un noyau
+Napoléon|François Ier|Henri IV|Louis XIV|Napoléon était empereur, pas roi
+Le Colisée|Le Louvre|Notre-Dame|La tour Eiffel|Le Colisée est à Rome
+Le brocoli|Le thym|Le romarin|Le basilic|Le brocoli est un légume
+Le nombril|Le genou|La cheville|Le coude|Ce n'est pas une articulation

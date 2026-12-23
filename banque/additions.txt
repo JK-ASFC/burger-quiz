@@ -8,7 +8,7 @@ C'est l'histoire d'un parc|Un grand-père ouvre un zoo, les clients sont mangés
 C'est l'histoire d'un rat|Un rongeur tire les cheveux d'un cuisinier et tout le monde se régale.|Ratatouille. 3 miams, sauf si vous êtes de l'hygiène
 C'est l'histoire d'une famille|Ils partent en vacances et oublient le petit.|Maman, j'ai raté l'avion ! 3 miams, 4 si on crie les mains sur les joues
 C'est l'histoire d'une maison|Un vieux monsieur déménage sans enlever la maison.|Là-haut. 3 miams, à retenir par une ficelle
-C'est l'histoire d'un dîner|Un monsieur invite un comptable passionné d'allumettes et le regrette.|Le Dîner de cons. 3 miams et un contrôle fiscal
+(grands) C'est l'histoire d'un dîner|Un monsieur invite un comptable passionné d'allumettes et le regrette.|Le Dîner de cons. 3 miams et un contrôle fiscal
 C'est l'histoire d'un facteur|Un monsieur est muté au nord, il pleure deux fois.|Bienvenue chez les Ch'tis. 3 miams, 4 avec l'accent
 C'est l'histoire d'un palais|Un architecte a trois mois et un druide.|Astérix et Obélix : Mission Cléopâtre. 3 miams, 5 pour la tirade d'Otis en entier
 ## Expressions traduites par un robot
@@ -145,7 +145,7 @@ Pas juste, mais drôle|Vendez un caillou à l'animateur.|3 miams au meilleur ven
 Pas juste, mais drôle|Pierre, papier, ciseaux contre l'animateur, qui a le droit d'inventer une arme.|3 miams si vous gagnez. Vous jouez « le puits en feu », donc bon courage
 ## Mots interdits
 Sans dire le mot|Faites deviner « fourchette » sans dire manger, couteau ni table.|3 miams si l'équipe trouve en 20 secondes. L'animateur dérange
-Sans dire le mot|Faites deviner « belle-mère » sans dire famille, mari, femme ni mariage.|3 miams, 5 si elle est dans la salle
+(grands) Sans dire le mot|Faites deviner « belle-mère » sans dire famille, mari, femme ni mariage.|3 miams, 5 si elle est dans la salle
 Sans dire le mot|Faites deviner « pingouin » sans dire glace, oiseau ni froid.|3 miams, 4 sans le mimer
 Sans dire le mot|Faites deviner « parking » sans dire voiture, place ni garer.|3 miams, premier arrivé, premier garé
 Sans dire le mot|Faites deviner « raclette » sans dire fromage, hiver ni pomme de terre.|3 miams, fondus
@@ -177,7 +177,7 @@ Histoire approximative|Un surintendant fait une trop belle fête, le roi est jal
 Histoire approximative|Un empereur va voir les écoliers, qui lui en veulent encore.|Charlemagne. 3 miams, avec un mot dans le carnet
 Histoire approximative|Deux frères filment un train, la salle se sauve, paraît-il.|Les frères Lumière. 3 miams, au premier rang
 ## Le dessert du chef
-Dernière tournée|Citez trois choses qu'on ne dit jamais à un contrôleur des impôts.|3 miams, 5 si vous notez les réponses « pour le dossier »
+(grands) Dernière tournée|Citez trois choses qu'on ne dit jamais à un contrôleur des impôts.|3 miams, 5 si vous notez les réponses « pour le dossier »
 Dernière tournée|Citez trois mauvais cadeaux de Saint-Valentin.|3 miams, 4 si quelqu'un dans la salle se reconnaît
 Dernière tournée|Citez trois prénoms qu'on ne peut pas crier de façon menaçante.|3 miams. Testez-les en criant
 Dernière tournée|Citez trois choses plus lentes que le service.|3 miams, servis très lentement

@@ -14,6 +14,7 @@ const BQ_ECRAN = (() => {
     if (bdmAudio) bdmAudio.volume = 0.75 * vol;
     if (victoryAudio) victoryAudio.volume = 0.85 * vol;
     if (custom) custom.volume = vol;
+    BQ_NUGGETS.volume(vol);
   }
   document.addEventListener('play', e => { if ('volume' in e.target) e.target.volume = vol; }, true);
 

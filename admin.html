@@ -154,7 +154,10 @@ main{display:flex;flex:1;overflow:hidden}
   <button class="btn btn-gray"   id="cloud-btn" onclick="openCloud()">☁ En ligne</button>
   <div class="more">
     <button class="btn btn-gray" id="more-btn" aria-haspopup="true">Plus ▾</button>
+    <input type="file" id="blind-files" accept="audio/*,.mp3,.wav,.ogg,.m4a" multiple hidden>
     <div class="more-menu" id="more-menu">
+      <button onclick="$('blind-files').click()">🎵 Blind test avec vos sons</button>
+      <button onclick="openPublic()">🏕️ Colo, tous publics ou adultes</button>
       <button onclick="openCheck()">✅ Vérifier avant la soirée</button>
       <button onclick="openNotebook()">📱 Répéter sur mon téléphone</button>
       <button onclick="openGuests()">🎂 Questions sur vos invités</button>
@@ -388,6 +391,8 @@ main{display:flex;flex:1;overflow:hidden}
     <div class="bqp-head"><h2>Composer une partie</h2><button class="bqp-close" onclick="closeModal('composer-modal')" aria-label="Fermer">✕</button></div>
     <div class="cmp">
       <div class="cmp-left">
+        <span class="bqp-label">Pour qui ?</span>
+        <div class="cmp-publics" id="cmp-publics"></div>
         <label class="bqp-label" for="cmp-name">Nom de la partie</label>
         <input type="text" id="cmp-name" placeholder="Ex : Anniversaire de Léa" style="width:100%">
         <span class="bqp-label">Modèle</span>
@@ -399,7 +404,9 @@ main{display:flex;flex:1;overflow:hidden}
         <span class="bqp-label">Épreuves</span>
         <div id="cmp-counts"></div>
         <label class="bqp-label" for="cmp-teams">Nombre d'équipes</label>
-        <select id="cmp-teams" style="width:100%"><option value="">Selon le nombre de joueurs connectés</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+        <select id="cmp-teams" style="width:100%"><option value="">Selon le nombre de joueurs connectés</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select>
+        <label class="bqp-label" for="cmp-answers">Réponses aux Nuggets</label>
+        <select id="cmp-answers" style="width:100%"><option value="">À l'oral, chacun son tour</option><option value="tel">Sur les téléphones, toutes les équipes en même temps</option></select>
         <label class="bqp-label" for="cmp-cand">Présentation des candidats</label>
         <select id="cmp-cand" style="width:100%"><option value="">Fiches préparées (banque)</option><option value="telephones">Téléphones des candidats</option></select>
         <label class="bqp-label" for="cmp-bdm">Burger de la mort</label>
@@ -425,6 +432,7 @@ main{display:flex;flex:1;overflow:hidden}
     <div class="bank-tabs" id="bank-tabs"></div>
     <div class="bank-filters">
       <input type="search" id="bank-search" placeholder="Rechercher un mot, une réponse…" aria-label="Rechercher">
+      <select id="bank-public" aria-label="Public"></select>
       <select id="bank-theme" aria-label="Thème"></select>
     </div>
     <div class="bqp-body" id="bank-list"></div>
@@ -454,6 +462,7 @@ main{display:flex;flex:1;overflow:hidden}
 
 <script src="equipes.js"></script>
 <script src="sons.js"></script>
+<script src="airs.js"></script>
 <script src="pubs.js"></script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
@@ -479,11 +488,17 @@ const TYPES = {
   G: { label: 'Cadeau',        icon: '🎁', cls: 'tG' },
   T: { label: 'Toss',          icon: '🎲', cls: 'tT' },
   P: { label: 'Fausse pub',    icon: '📣', cls: 'tP' },
+  // Nuggets particuliers : même slide, choisis à part dans la banque et le composeur
+  NI: { label: 'Images mystères', icon: '🔍', cls: 'tN' },
+  NT: { label: 'Intrus',          icon: '🕵️', cls: 'tN' },
+  NB: { label: 'Blind test',      icon: '🎵', cls: 'tN' },
 };
 
 const FIELDS = {
   V: [{ id:'mediaName', label:'Nom du fichier vidéo (ex: intro.mp4)',  hint:'Uploadez ci-dessous ou tapez le nom d\'un fichier dans le dossier videos/' }],
   N: [
+    { id:'variant',       label:'Présentation', type:'select', options:['','image','intrus','blind'], labels:['Nuggets classique','Image mystère, dévoilée petit à petit','Trouvez l\'intrus','Blind test'],
+      hint:'Image mystère : ajoutez une image ci-dessous. Blind test : ajoutez un son. Il se lance depuis l\'écran ou la régie.' },
     { id:'question',      label:'Question', textarea:true },
     { id:'answerA',       label:'Réponse A' },
     { id:'answerB',       label:'Réponse B' },
@@ -491,6 +506,9 @@ const FIELDS = {
     { id:'answerD',       label:'Réponse D' },
     { id:'correctAnswer', label:'Bonne réponse', type:'select',
       options:['','A','B','C','D'], labels:['— choisir —','A','B','C','D'] },
+    { id:'hostNote',      label:'Explication, visible seulement par le meneur (facultatif)' },
+    { id:'clipStart',     label:'Blind test : commencer à (secondes)' },
+    { id:'clipLength',    label:'Blind test : durée de l\'extrait (secondes)' },
   ],
   S: [
     { id:'question', label:'Question : « Choix 1, Choix 2 ou les deux : … ? »', textarea:true, hint:'Exemple : Un cerf, Le Caire ou les deux : se trouve en Égypte ? Gardez les deux mêmes choix pour une série de 8 à 10 questions.' },
@@ -570,6 +588,7 @@ function ensureList() {
     setActiveListId(id);
   }
   currentListId = id;
+  usePublic(id);
   updateListHeader();
 }
 
@@ -594,6 +613,7 @@ function newListFromHeader() {
   const id    = BQ_DB.uuid();
   const lists = getQLists();
   lists.push({ id, name: '' });
+  lists[lists.length - 1].public = BQ_BANK.public;
   saveQLists(lists);
   setActiveListId(id);
   currentListId = id;
@@ -626,6 +646,7 @@ function renameQList(id) {
 
 function switchList(id) {
   setActiveListId(id);
+  usePublic(id);
   currentListId = id;
   document.getElementById('qlists-modal').style.display = 'none';
   clearEditor();
@@ -700,7 +721,7 @@ function collectMenuListData(s) {
 /* ─── Init ─────────────────────────────────────────────────────────── */
 // Build type buttons
 const typeSel = document.getElementById('type-selector');
-Object.entries(TYPES).forEach(([k, v]) => {
+Object.entries(TYPES).filter(([k]) => k.length === 1).forEach(([k, v]) => {
   const b = document.createElement('button');
   b.className = `type-btn ${v.cls}`;
   b.dataset.type = k;
@@ -731,7 +752,7 @@ function renderList() {
     div.dataset.id  = s.id;
     div.dataset.idx = i;
     div.draggable   = true;
-    const t = TYPES[s.type] || { icon: '?', cls: '' };
+    const t = TYPES[BQ_BANK.codeOf(s)] || { icon: '?', cls: '' };
     div.innerHTML = `
       ${multi.on ? `<input type="checkbox" class="multi-check" aria-label="Sélectionner" ${multi.sel.has(s.id) ? 'checked' : ''}>` : '<span class="drag-handle">⠿</span>'}
       <div class="type-badge ${t.cls}">${t.icon}</div>
@@ -752,7 +773,7 @@ function renderList() {
 function getPreview(s) {
   switch (s.type) {
     case 'V': return s.mediaName || '(vidéo)';
-    case 'N': return s.question  || '(question)';
+    case 'N': return (s.question || '(question)') + (s.variant && s.correctAnswer ? ' : ' + (s['answer' + s.correctAnswer] || '') : '');
     case 'S': return s.question  || '(question)';
     case 'I': return s.question  || s.title || '(image)';
     case 'M': return s.question  || '(menu)';

@@ -5,7 +5,7 @@ const mk = (tag, attrs = {}, ...kids) => { const e = Object.assign(document.crea
 const RED = '#CC0000', GREEN = '#059669', BLUE = '#2563eb';
 
 // Durée moyenne d'un slide, en secondes, animation comprise
-const SECONDS = { V: 30, C: 90, T: 120, N: 45, S: 30, I: 35, M: 60, L: 270, A: 90, B: 360, G: 60, P: 30 };
+const SECONDS = { NI: 50, NT: 40, NB: 50, V: 30, C: 90, T: 120, N: 45, S: 30, I: 35, M: 60, L: 270, A: 90, B: 360, G: 60, P: 30 };
 function duration(types) {
   const m = Math.round(types.reduce((n, t) => n + (SECONDS[t] || 40), 0) / 60);
   return m < 60 ? `environ ${Math.max(1, m)} min` : `environ ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
@@ -114,11 +114,19 @@ function renderListsModal() {
   ul.replaceChildren(...out);
 }
 
+/* ─── Public de la partie ────────────────────────────────────────────── */
+// La partie ouverte décide du public : la banque et les remplacements suivent
+function usePublic(id) {
+  const l = getQLists().find(x => x.id === id);
+  // Les parties d'avant les modes Colo et Adultes étaient tous publics
+  BQ_BANK.public = l?.public || (l?.name ? 'tous' : localStorage.bq_public || 'colo');
+}
+
 /* ─── Remplacer une question par une autre du même type ─────────────── */
 const SWAPPABLE = ['N', 'S', 'I', 'M', 'L', 'A', 'T', 'C', 'G', 'P'];
 const canSwap = s => SWAPPABLE.includes(s.type) && !(s.type === 'C' && s.candSource === 'telephones');
 const usedHere = () => new Set(slides.flatMap(s => s.qids || []));
-const serieOf = s => BQ_BANK.all('S').find(q => (s.qids || []).includes(q.id))?.theme || (s.question || '').split(' : ')[0];
+const serieOf = s => BQ_BANK.all('S', true).find(q => (s.qids || []).includes(q.id))?.theme || (s.question || '').split(' : ')[0];
 
 function swapped(s, qs) {
   return { id: s.id, listId: s.listId, order: s.order, type: s.type, ...(s.candSource && { candSource: s.candSource }), ...BQ_BANK.toSlideData(s.type, qs) };
@@ -133,11 +141,12 @@ function drawSwap(s) {
     const block = slides.filter(x => x.type === 'S' && serieOf(x) === theme), qs = BQ_BANK.pickSerie(block.length, [], used);
     return qs.length < block.length ? null : block.map((x, i) => swapped(x, [qs[i]]));
   }
-  const n = BQ_BANK.perSlide(s.type), qs = s.type === 'L' ? BQ_BANK.pickMenus([], used) : BQ_BANK.pick(s.type, n, [], used);
+  const n = BQ_BANK.perSlide(s.type), qs = s.type === 'L' ? BQ_BANK.pickMenus([], used) : BQ_BANK.pick(BQ_BANK.codeOf(s), n, [], used);
   return qs.length < n ? null : [swapped(s, qs)];
 }
 async function swapMany(ids) {
   try { await BQ_BANK.load(); } catch (e) { toast('La banque de questions ne se charge pas : ' + e.message, RED); return []; }
+  usePublic(currentListId);
   const done = new Map(); let failed = 0;
   for (const id of ids) {
     if (done.has(id)) continue;
@@ -208,8 +217,12 @@ async function mediaMissing(name) {
 // Ce qui gênerait la partie : [{ id, text }]
 async function partyProblems() {
   const out = [], add = (s, i, text) => out.push({ id: s.id, text: `${i + 1}. ${TYPES[s.type]?.label || s.type} : ${text}` });
-  const known = new Map();
+  const known = new Map(), party = getQLists().find(l => l.id === currentListId), bdm = loadBDMData().find(l => l.id === (party?.bdmId || getActiveBDMId()));
   for (const [i, s] of slides.entries()) {
+    if (party?.public && !BQ_BANK.suits(s.public || '', party.public) && s.public !== 'colo') add(s, i, `cette question n'est pas prévue pour le mode ${BQ_BANK.PUBLICS[party.public].name}`);
+    if (party?.public && s.type === 'B' && bdm?.questions?.some(q => q.public && q.public !== 'colo' && !BQ_BANK.suits(q.public, party.public))) add(s, i, `des questions du Burger de la mort ne sont pas prévues pour le mode ${BQ_BANK.PUBLICS[party.public].name}`);
+    if (s.type === 'N' && s.variant === 'image' && !s.mediaName) add(s, i, 'il manque l\'image mystère');
+    if (s.type === 'N' && s.variant === 'blind' && !s.mediaName && !s.air) add(s, i, 'il manque le son du blind test');
     if (s.type === 'N') {
       if (!txt(s.question)) add(s, i, 'la question est vide');
       if (['A', 'B', 'C', 'D'].some(l => !txt(s['answer' + l]))) add(s, i, 'il manque une des quatre réponses');

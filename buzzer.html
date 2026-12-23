@@ -48,6 +48,31 @@
   #buzz:active { transform: translateY(8px); box-shadow: 0 6px 0 rgba(0,0,0,.5), inset 0 0 0 10px rgba(255,255,255,.25); }
   #buzz.off { background: #333; color: #999; box-shadow: none; transform: none; }
   #buzz.win { background: #00a843; color: #fff; }
+  /* Réponses A, B, C, D */
+  #rep { flex: 1; display: grid; grid-template-rows: repeat(4, 1fr); gap: 10px; min-height: 0; padding: 12px 0; }
+  #rep button { display: flex; align-items: center; gap: 14px; text-align: left; border: 4px solid transparent; border-radius: 16px; background: #2a2a2a; color: #fff; font: 700 20px/1.2 system-ui, sans-serif; padding: 10px 14px; overflow: hidden; overflow-wrap: anywhere; }
+  #rep button b { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #EDD400; color: #111; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+  #rep button.choix { border-color: #EDD400; background: #4a4200; }
+  #rep button.juste { background: #00803a; border-color: #fff; } #rep button.faux { background: #a31212; }
+  #rep button.juste b, #rep button.faux b { background: #fff; }
+  #rep button:disabled:not(.choix):not(.juste) { opacity: .5; }
+  #rep.envoi .choix { border-style: dashed; }
+  #cd { display: block; text-align: center; font: 900 34px system-ui, sans-serif; color: #EDD400; min-height: 42px; }
+  /* Juste ou faux : couleur, mot, signe et vibration */
+  #verdict { position: fixed; inset: 0; z-index: 5; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 24px; font-size: 24px; color: #fff; }
+  #verdict.oui { display: flex; background: #00803a; } #verdict.non { display: flex; background: #a31212; }
+  #verdict b { font-size: 110px; line-height: 1; } #verdict strong { font-size: 38px; }
+  #titre { text-align: center; color: #ccc; font-size: 15px; margin: 8px 0 0; } #titre b { color: #EDD400; }
+  #chat-btn { position: relative; }
+  #chat-btn.new::after { content: ''; position: absolute; right: -3px; top: -3px; width: 14px; height: 14px; border-radius: 50%; background: #ff3b3b; }
+  #chat { position: fixed; inset: auto 0 0; z-index: 4; max-height: 70%; display: flex; flex-direction: column; background: #1c1c1c; border-radius: 18px 18px 0 0; padding: 14px 14px max(14px, env(safe-area-inset-bottom)); box-shadow: 0 -8px 40px #000; }
+  #chat header { display: flex; justify-content: space-between; align-items: center; font-weight: 700; } #chat small { color: #bbb; }
+  #chat button { border: 0; border-radius: 10px; background: #333; color: #fff; font-size: 17px; padding: 12px 14px; }
+  #msgs { overflow-y: auto; min-height: 120px; display: flex; flex-direction: column; gap: 6px; padding: 10px 0; user-select: text; -webkit-user-select: text; }
+  #msgs p { margin: 0; background: #2c2c2c; border-radius: 12px; padding: 8px 12px; font-size: 17px; overflow-wrap: anywhere; align-self: flex-start; max-width: 85%; } #msgs p.moi { align-self: flex-end; background: #4a4200; }
+  #msgs b { display: block; font-size: 13px; color: #bbb; }
+  #vite { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; } #vite button { flex: none; padding: 8px 12px; font-size: 16px; }
+  #chat form { display: grid; grid-template-columns: 1fr auto; gap: 8px; max-width: none; margin: 0; } #chat input { margin: 0; font-size: 17px; padding: 12px; }
   #msg { text-align: center; font-size: 22px; min-height: 60px; margin: 0; }
   #score { text-align: center; font-size: 18px; color: #ccc; margin: 8px 0 0; }
 </style>
@@ -60,7 +85,7 @@
     <div><label for="photo">Votre photo, pour la présentation à l'écran (facultatif)</label><br><button type="button" id="photo-del" hidden>Retirer la photo</button></div>
     <input type="file" id="photo" accept="image/*" hidden></div>
   <label>Votre prénom<input type="text" id="name" maxlength="20" autocomplete="given-name"></label>
-  <label>Votre métier, vrai ou inventé (facultatif)<input type="text" id="job" maxlength="40" autocomplete="off"></label>
+  <label><span id="job-label">Votre métier, vrai ou inventé (facultatif)</span><input type="text" id="job" maxlength="40" autocomplete="off"></label>
   <div><label>Pas de photo ? Choisissez une tête</label><div id="avatars" style="margin-top:6px"></div></div>
   <div><label for="son">Le son de votre buzzer</label><div id="son-line"><select id="son"></select><button type="button" id="son-play">▶ Écouter</button></div></div>
   <label>Choisissez votre équipe pour entrer</label>
@@ -69,11 +94,22 @@
 </form>
 <div id="play" hidden>
   <div id="net" role="alert"><span></span><button type="button" id="retry">Réessayer</button></div>
-  <div id="top"><span id="me"></span><button id="change">Changer</button></div>
+  <div id="top"><span id="me"></span><button id="chat-btn">💬 Équipe</button><button id="change">Changer</button></div>
+  <p id="titre"></p>
+  <b id="cd" hidden></b>
+  <div id="rep" hidden></div>
   <div id="zone"><button id="buzz" class="off">BUZZ</button></div>
   <p id="msg" aria-live="polite"></p>
   <div id="score"></div>
 </div>
+<div id="chat" hidden>
+  <header><span>Discussion d'équipe</span><button type="button" id="chat-close">Fermer</button></header>
+  <small>Seule votre équipe lit ces messages. L'animateur peut les voir aussi.</small>
+  <div id="msgs" aria-live="polite"></div>
+  <div id="vite"></div>
+  <form id="chat-form"><input type="text" id="chat-text" maxlength="120" placeholder="Un message à votre équipe" autocomplete="off"><button>Envoyer</button></form>
+</div>
+<div id="verdict" role="status"><b></b><strong></strong><span></span></div>
 <script src="equipes.js"></script>
 <script src="sons.js"></script>
 <script src="config.js"></script>
@@ -81,7 +117,7 @@
 <script src="direct.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-let me = {}, link = null, online = false, st = null, joined = false, linkCode = '', lastSign = 0, openedAt = 0, tested = 0, lost = false;
+let me = {}, link = null, own = null, ownOk = false, greeted = 0, online = false, st = null, joined = false, linkCode = '', lastSign = 0, openedAt = 0, tested = 0, lost = false;
 try { me = JSON.parse(localStorage.bq_buzzer || '{}'); } catch (_) {}
 me.id ||= BQ_LIVE.newSecret();
 const fromUrl = () => location.hash.slice(1).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5);
@@ -130,42 +166,145 @@ function showJoin() {
   $('code-line').hidden = !!fromUrl();
   if (/^[A-Z]{5}$/.test(me.code || '')) open(me.code);
 }
+const ask = () => BQ_LIVE.knock(BQ_LIVE.door(me.code || linkCode), 'hi', { ask: 1 });
+/* Ligne directe avec l'écran : elle porte le nom secret de ce téléphone */
+function closeOwn() { own?.leave(); own = null; ownOk = false; greeted = 0; }
+function openOwn() {
+  if (own) return;
+  own = BQ_LIVE.join(BQ_LIVE.line(me.id), {
+    hey: () => { alive(); if (joined) own.send('hello', { ...profile(), fresh: true }); },
+    you: p => {
+      alive(); greeted = Date.now();
+      if (BQ_TEAMS.has(p.team) && p.team !== me.team) { me.team = p.team; msgs = []; }
+      me.n = p.n; me.title = String(p.title || ''); save();
+      // Après une coupure : l'écran rappelle ma réponse, ou je renvoie celle qu'il n'a pas reçue
+      if (p.a && (!mine || mine.k !== p.k || mine.sent)) mine = { k: p.k, l: p.a, sent: true };
+      else if (mine && !mine.sent && mine.k === p.k) sendAnswer();
+      if (p.chat) { msgs = p.chat; showMsgs(); }
+      if (joined) { badge(); render(); }
+    },
+    ack: p => { if (mine?.k === p.k) { mine = p.l ? { k: p.k, l: p.l, sent: true } : null; if (p.late) late = p.k; save(); render(); } },
+    tested: () => { tested = Date.now(); navigator.vibrate?.(60); render(); },
+    // L'écran de jeu demande la photo quand il ne l'a pas encore
+    need: () => { if (me.photo) own.send('photo', { key: me.photoKey, photo: me.photo }); },
+    chat: m => { if (msgs.some(x => x.id === m.id)) return; msgs.push(m); if (msgs.length > 40) msgs.shift(); showMsgs(); if ($('chat').hidden && m.n !== me.n) { $('chat-btn').classList.add('new'); navigator.vibrate?.(30); } },
+    chatDel: p => { msgs = msgs.filter(m => m.id !== p.id); showMsgs(); },
+  }, ok => { ownOk = ok; if (ok) knock(); });
+}
+let knockT = 0;
+function knock() {
+  if (!joined) return;
+  openOwn();
+  if (ownOk) { own.send('hello', { ...profile(), fresh: true }); BQ_LIVE.knock(BQ_LIVE.door(me.code), 'hi', { id: me.id }); }
+  clearTimeout(knockT);
+  const at = Date.now(); knockT = setTimeout(() => { if (joined && greeted < at && !document.hidden) knock(); }, 4000 + Math.random() * 2000);
+}
+
+/* Réponses A, B, C, D */
+let mine = me.mine || null, late = '', cd = null, seenRv = '', seenVerdict = 0, verdictT = 0, msgs = [], retry = 0;
+function sendAnswer() {
+  if (!mine || mine.sent) return;
+  own?.send('answer', { k: mine.k, l: mine.l });
+  clearTimeout(retry); retry = setTimeout(() => { if (mine && !mine.sent && st?.q?.k === mine.k && !st.q.rv) sendAnswer(); }, 1200);
+}
+function answer(l) {
+  if (!canAnswer()) return;
+  mine = { k: st.q.k, l, sent: false }; me.mine = mine; save();
+  navigator.vibrate?.(30); sendAnswer(); render();
+}
+const myTurn = () => !st?.q?.team || st.q.team === me.team;
+const canAnswer = () => !!st?.q && st.q.on && !st.q.rv && myTurn() && !(cd && cd.end <= Date.now());
+function renderAnswers() {
+  const q = st?.q, box = $('rep'), on = !!q && !st.lobby;
+  box.hidden = !on; $('zone').hidden = on;
+  if (!on) { $('cd').hidden = true; return; }
+  const m = mine?.k === q.k ? mine : null, can = canAnswer();
+  box.className = m && !m.sent ? 'envoi' : '';
+  box.replaceChildren(...q.a.map((t, i) => {
+    const l = 'ABCD'[i], b = document.createElement('button'), n = document.createElement('b');
+    b.type = 'button'; n.textContent = q.rv === l ? '✓' : q.rv && m?.l === l ? '✗' : l; b.append(n, t); b.disabled = !can;
+    b.className = q.rv === l ? 'juste' : q.rv && m?.l === l ? 'faux' : m?.l === l ? 'choix' : '';
+    b.setAttribute('aria-pressed', m?.l === l); b.onclick = () => answer(l); return b;
+  }));
+}
+function tickCd() {
+  const e = $('cd'), left = cd ? Math.ceil((cd.end - Date.now()) / 1000) : 0;
+  e.hidden = !st?.q || !cd || !!st.q.rv; if (!e.hidden) e.textContent = left > 0 ? left : 'Terminé';
+  if (cd && !cd.over && left <= 0) { cd.over = true; render(); }
+}
+setInterval(tickCd, 200);
+// Juste ou faux : vibration courte et joyeuse, ou longue et triste
+function flash(good, big, small) {
+  const v = $('verdict'); v.className = good ? 'oui' : 'non';
+  v.children[0].textContent = good ? '✓' : '✗'; v.children[1].textContent = big; v.children[2].textContent = small;
+  navigator.vibrate?.(good ? [60, 50, 60, 50, 160] : [420]);
+  clearTimeout(verdictT); verdictT = setTimeout(() => { v.className = ''; }, 2600);
+}
+$('verdict').onclick = () => { $('verdict').className = ''; };
+function judge() {
+  const q = st.q;
+  if (q?.cd ? cd?.id !== q.cd.id : cd) cd = q?.cd ? { id: q.cd.id, end: Date.now() + q.cd.secs * 1000 } : null;
+  const key = q?.rv ? q.k + q.rv : '';
+  if (key && key !== seenRv) {
+    seenRv = key;
+    const m = mine?.k === q.k ? mine : null, team = q.won.includes(me.team);
+    if (m && myTurn()) { const ok = m.l === q.rv; flash(ok, ok ? 'Bonne réponse !' : 'Raté…', team ? (ok ? 'Votre équipe marque.' : 'Mais votre équipe a trouvé, bravo à elle !') : ok ? 'Mais votre équipe a choisi autre chose.' : 'La bonne réponse était ' + q.rv + '.'); }
+  } else if (!key) seenRv = '';
+  const vd = st.verdict;
+  if (vd && vd.id !== seenVerdict) { const first = !seenVerdict; seenVerdict = vd.id; if (vd.n === me.n && !(first && Date.now() - openedPage < 3000)) flash(vd.ok, vd.ok ? 'C\'est juste !' : 'C\'est faux…', vd.ok ? 'Votre équipe marque.' : 'Ce sera pour la prochaine.'); }
+}
+const openedPage = Date.now();
+
+/* Discussion entre coéquipiers */
+function showMsgs() {
+  $('msgs').replaceChildren(...(msgs.length ? msgs.map(m => { const p = document.createElement('p'), b = document.createElement('b'); b.textContent = m.n === me.n ? 'Moi' : m.name; p.className = m.n === me.n ? 'moi' : ''; p.append(b, m.text); return p; }) : ['Aucun message pour le moment.']));
+  $('msgs').scrollTop = 1e6;
+}
+const say = t => { t = t.trim(); if (t) own?.send('chat', { text: t }); };
+$('chat-btn').onclick = () => { $('chat').hidden = false; $('chat-btn').classList.remove('new'); showMsgs(); };
+$('chat-close').onclick = () => { $('chat').hidden = true; };
+$('chat-form').onsubmit = e => { e.preventDefault(); say($('chat-text').value); $('chat-text').value = ''; };
+$('vite').append(...['A', 'B', 'C', 'D', '👍', '👎', '😂', 'Je suis sûr de moi', 'Aucune idée'].map(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => say(t); return b; }));
+
 // Le canal s'ouvre dès que le code est connu : l'écran annonce les équipes de la partie.
 function open(code, force) {
-  if (link && linkCode === code && !force) { link.send('ask'); return; }
+  if (link && linkCode === code && !force) { ask(); return; }
   link?.leave(); st = null; online = false; linkCode = code;
   link = BQ_LIVE.join(BQ_LIVE.players(code), {
     state: s => {
       alive();
-      const old = st, won = s.winner?.id === me.id && old?.winner?.id !== me.id;
-      st = s;
+      const old = st, won = s.winner && s.winner.n === me.n && old?.winner?.n !== me.n;
+      st = s; showOptions();
       if (s.open && !old?.open) openedAt = performance.now();
       if (!joined) { if (JSON.stringify(old?.teams?.map(t => t[0])) !== JSON.stringify(s.teams.map(t => t[0]))) showTeams(); return; }
       if (won) navigator.vibrate?.([80, 40, 160]);
-      const mine = l => l?.teams.find(t => t[0] === me.team)?.[1];
-      if (old && !s.lobby && mine(s) > mine(old)) rain(mine(s) - mine(old));
+      const pts = l => l?.teams.find(t => t[0] === me.team)?.[1];
+      if (old && !s.lobby && pts(s) > pts(old)) rain(pts(s) - pts(old));
+      judge();
       render();
     },
-    ping: p => { alive(); if (joined && !document.hidden) link.send('hello', { ...profile(), re: p.t }); },
-    assign: p => { if (p.id === me.id && BQ_TEAMS.has(p.team)) { me.team = p.team; save(); if (joined) { badge(); render(); } } },
-    tested: p => { if (p.id === me.id) { tested = Date.now(); navigator.vibrate?.(60); render(); } },
-    // L'écran de jeu demande la photo quand il ne l'a pas encore
-    need: p => { if (p.id === me.id && me.photo) link.send('photo', { id: me.id, key: me.photoKey, photo: me.photo }); },
-    who: () => { if (joined) setTimeout(() => link?.send('hello', profile()), Math.random() * 800); },
-    forget: () => { localStorage.removeItem('bq_buzzer'); me = { id: BQ_LIVE.newSecret(), code: me.code, sound: me.sound }; showJoin(); $('err').textContent = 'Le meneur a effacé les données de tous les candidats.'; },
+    // Réponses étalées sur quelques secondes, pour ne pas toutes arriver en même temps
+    ping: p => { alive(); if (!joined || document.hidden) return; const held = Math.random() * 4000, at = Date.now(); setTimeout(() => { if (joined) own?.send('hello', { ...profile(), re: p.t, held: Date.now() - at }); }, held); },
+    who: () => { if (joined) setTimeout(knock, Math.random() * 1500); },
+    forget: () => { localStorage.removeItem('bq_buzzer'); me = { id: BQ_LIVE.newSecret(), code: me.code, sound: me.sound }; closeOwn(); showJoin(); $('err').textContent = 'Le meneur a effacé les données de tous les candidats.'; },
   }, ok => {
     online = ok;
-    if (ok) { alive(); link?.send(joined ? 'hello' : 'ask', joined ? { ...profile(), fresh: true } : {}); }
+    if (ok) { alive(); if (joined) knock(); else ask(); }
     if (joined) { watch(); render(); }
   });
 }
-function badge() { $('me').textContent = `${BQ_TEAMS.get(me.team)?.mark || ''} ${me.name}`; $('me').className = 'sauce-bg ' + me.team; }
+function showOptions() {
+  $('photo-line').hidden = st?.photos === false;
+  $('job-label').textContent = st?.colo ? 'Le métier de vos rêves, même impossible (facultatif)' : 'Votre métier, vrai ou inventé (facultatif)';
+  $('chat-btn').hidden = !st?.chat; if (!st?.chat) $('chat').hidden = true;
+}
+function badge() { $('titre').replaceChildren(...(me.title ? ['Votre titre secret : ', Object.assign(document.createElement('b'), { textContent: me.title })] : [])); $('me').textContent = `${BQ_TEAMS.get(me.team)?.mark || ''} ${me.name}`; $('me').className = 'sauce-bg ' + me.team; }
 function connect() {
   joined = true; tested = 0;
   $('join').hidden = true; $('play').hidden = false;
   badge(); alive();
   open(me.code);
-  if (online) link.send('hello', { ...profile(), fresh: true });
+  knock();
   BQ_LIVE.stayAwake();
   render();
 }
@@ -199,15 +338,19 @@ function render() {
   if (!online) msg = 'Connexion en cours…';
   else if (!st) msg = 'En attente de l\'écran de jeu. Vérifiez le code : ' + me.code;
   else if (st.lobby) { cls = me.team; msg = Date.now() - tested < 3000 ? '✓ Votre buzzer marche !' : tested ? 'Tout est prêt. La partie va commencer.' : 'Essayez votre buzzer avant la partie.'; }
-  else if (st.winner?.id === me.id) { cls = 'win'; text = 'À VOUS !'; msg = `Vous avez buzzé${secs(st.winner.ms)}. Donnez votre réponse.`; }
+  else if (st.q) msg = st.q.rv ? 'Attendez la prochaine question.' : !myTurn() ? `C'est au tour de l'équipe ${BQ_TEAMS.name(st.q.team)}.` : late === st.q.k && !mine ? 'Trop tard pour cette question.' : mine?.k === st.q.k ? (mine.sent ? '✓ Réponse reçue.' + (canAnswer() ? ' Vous pouvez encore changer.' : '') : 'Envoi de votre réponse…') : canAnswer() ? 'Choisissez votre réponse.' : 'Les réponses sont fermées.';
+  else if (st.winner && st.winner.n === me.n) { cls = 'win'; text = 'À VOUS !'; msg = `Vous avez buzzé${secs(st.winner.ms)}. Donnez votre réponse.`; }
   else if (st.winner) msg = `${st.winner.name} a buzzé en premier${secs(st.winner.ms)}.`;
   else if (st.muted) msg = 'Les buzzers sont coupés pour le moment.';
   else if (st.blocked.includes(me.team)) msg = 'C\'est aux autres de tenter leur chance.';
   else if (st.open) { cls = me.team; msg = 'Le premier qui buzze a la main.'; }
   else msg = 'Attendez la prochaine question.';
+  renderAnswers();
   b.className = cls + (cls !== 'off' && cls !== 'win' ? ' sauce-bg' : ''); b.textContent = text; $('msg').textContent = msg;
-  $('score').replaceChildren(...(st && !st.lobby ? st.teams.map(([t, n]) => { const x = document.createElement('span'); x.className = `sauce-bg ${t}${t === me.team ? ' moi' : ''}`; x.textContent = `${BQ_TEAMS.name(t)} ${n}${t === me.team ? ' / ' + st.goal : ''}`; return x; }) : []));
+  $('score').replaceChildren(...(st && !st.lobby ? ranked().map(([t, n]) => { const x = document.createElement('span'); x.className = `sauce-bg ${t}${t === me.team ? ' moi' : ''}`; x.textContent = `${BQ_TEAMS.name(t)} ${n}${t === me.team ? ' / ' + st.goal : ''}`; return x; }) : []));
 }
+// Beaucoup d'équipes : la mienne et les trois premières suffisent
+const ranked = () => { const l = [...st.teams].sort((a, b) => b[1] - a[1]); return l.length <= 6 ? st.teams : l.filter((t, i) => i < 3 || t[0] === me.team); };
 function enter(team) {
   const code = fromUrl() || $('code').value.toUpperCase().trim(), name = $('name').value.trim();
   if (!/^[A-Z]{5}$/.test(code)) { $('err').textContent = 'Le code compte 5 lettres.'; return; }
@@ -229,11 +372,11 @@ $('photo').onchange = async e => {
 };
 $('photo-del').onclick = () => { me.photo = me.photoKey = ''; showPhoto(); };
 $('join').onsubmit = e => e.preventDefault();
-$('change').onclick = () => { link?.send('bye', { id: me.id }); showJoin(); };
+$('change').onclick = () => { own?.send('bye'); showJoin(); };
 const press = () => {
-  if (st?.lobby) { link?.send('buzz', who()); return true; }
+  if (st?.lobby) { own?.send('buzz', who()); return true; }
   if (!st?.open || st.winner || st.blocked.includes(me.team)) return false;
-  link.send('buzz', { ...who(), ms: Math.round(performance.now() - openedAt) });
+  own?.send('buzz', { ...who(), ms: Math.round(performance.now() - openedAt) });
   return true;
 };
 // pointerdown : on n'attend pas que le doigt se relève
@@ -243,8 +386,8 @@ $('buzz').addEventListener('pointerdown', () => {
 $('buzz').addEventListener('keydown', e => { if (!e.repeat && (e.key === 'Enter' || e.key === ' ')) press(); });
 document.addEventListener('contextmenu', e => e.preventDefault());
 // L'écran interroge les téléphones toutes les dix secondes ; sans nouvelles de lui, on se signale
-setInterval(() => { if (joined && Date.now() - lastSign > 14000) link?.send('hello', profile()); }, 10000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && joined) { link?.send('hello', { ...profile(), fresh: true }); BQ_LIVE.stayAwake(); } });
+setInterval(() => { if (joined && Date.now() - lastSign > 14000) knock(); }, 10000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && joined) { knock(); BQ_LIVE.stayAwake(); } });
 if (!BQ_LIVE.enabled) { $('join').hidden = false; $('err').textContent = 'Les buzzers ne sont pas disponibles ici.'; }
 else if (me.code && me.name && me.team) connect(); else showJoin();
 </script>

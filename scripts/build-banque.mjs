@@ -18,10 +18,12 @@ const UNIVERS = {
   'Télé et pop culture': ['Télé et pop culture', 'Culture', 'Fausses pubs', 'Personnages en réunion parents-profs', 'Télé, zapette et plateau-repas'],
   'Sciences': ['Sciences', 'Sciences et nature', 'Corps médical, corps du délit', 'Objets et inventions', 'Le Burger des chiffres', 'Sciences et techniques'],
   'Langue et contes': ['Langue', 'Langue et littérature', 'Langue et absurde', 'Langue au chat', 'Expressions', 'Littérature et contes', 'Emojis : expression française', 'Contes et légendes', 'Paroles et bluff', 'Langue et expressions', 'Expressions traduites par un robot', 'Proverbes en panne', 'Contes en version courte', 'Contes du matin', 'Petites annonces louches', 'Mots interdits'],
+  'Colo': ['Vie de colo', 'Spécial colo', 'À la colo', 'L\'animateur en pleine forme', 'Le Burger de la colo', 'Le Burger des pyjamas', 'Défis de colo'],
+  'Entre adultes': [],
 };
 // Un titre de section peut imposer son univers : « ## Thème @ Univers ».
 const forced = {};
-const universOf = theme => forced[theme] || Object.keys(UNIVERS).find(u => UNIVERS[u].includes(theme)) || 'Humour et divers';
+const universOf = (theme, pub) => pub === 'adulte' ? 'Entre adultes' : forced[theme] || Object.keys(UNIVERS).find(u => UNIVERS[u].includes(theme)) || 'Humour et divers';
 
 function hash(s) {
   let h = 2166136261;
@@ -30,11 +32,19 @@ function hash(s) {
   return h >>> 0;
 }
 
+// Trois publics. Sans indication, une question convient à tout le monde.
+//   banque/colo/…           seulement en mode Colo
+//   banque/adultes/…        seulement en mode Adultes
+//   « (grands) » en tête    jamais en mode Colo
 function read(file, fields, make, key = c => c[0]) {
+  return [['', ''], ['colo/', 'colo'], ['adultes/', 'adulte']].filter(([dir]) => fs.existsSync(path.join(root, 'banque', dir + file)))
+    .flatMap(([dir, pub]) => readFile(dir + file, pub, fields, make, key));
+}
+function readFile(file, pub, fields, make, key) {
   let theme = '';
   const out = [];
   fs.readFileSync(path.join(root, 'banque', file), 'utf8').split('\n').forEach((raw, i) => {
-    const line = raw.trim();
+    const big = raw.startsWith('(grands) '), line = (big ? raw.slice(9) : raw).trim();
     if (line.startsWith('## ')) {
       const [name, u] = line.slice(3).split(' @ ').map(x => x.trim());
       theme = name;
@@ -44,7 +54,7 @@ function read(file, fields, make, key = c => c[0]) {
     if (!line || line.startsWith('#')) return;
     const c = line.split('|').map(x => x.trim());
     if (c.length !== fields || c.some(x => !x)) { errors.push(`${file}:${i + 1} : ${fields} champs attendus`); return; }
-    out.push({ theme, key: key(c, theme), data: make(c, out.length, theme, `${file}:${i + 1}`) });
+    out.push({ theme, pub: big ? 'grand' : pub, key: key(c, theme), data: make(c, out.length, theme, `${file}:${i + 1}`) });
   });
   return out;
 }
@@ -54,15 +64,30 @@ const mid = s => (s === 'Le Caire' ? s : s.replace(/^(Un|Une|Le|La|Mon|Ma) /, x 
 const num = i => String(i + 1).padStart(3, '0');
 const imageData = (kind, question) => (c, i) => ({ title: 'IMAGE', question, mediaName: `banque/${kind}-${num(i)}.svg`, hostNote: c[1] });
 
+// Quatre réponses mélangées, toujours dans le même ordre d'une construction à l'autre
+function four(question, answers, seed, where) {
+  if (new Set(answers.map(a => a.toLowerCase())).size !== 4) errors.push(`${where} : réponses en double`);
+  const d = { question };
+  answers.map((a, k) => ({ a, k, h: hash(seed + k) })).sort((x, y) => x.h - y.h)
+    .forEach((o, n) => { d['answer' + 'ABCD'[n]] = o.a; if (o.k === 0) d.correctAnswer = 'ABCD'[n]; });
+  return d;
+}
+// Image dévoilée petit à petit : les trois mauvaises réponses viennent de la même liste
+function mystery(file, kind, question) {
+  const list = read(file, 2, c => c[1], c => c[1]).map(x => x.data);
+  return list.map((name, i) => {
+    const traps = list.filter(x => x !== name).sort((a, b) => hash(name + a) - hash(name + b)).slice(0, 3);
+    return { theme: 'Images mystères', key: 'mystere' + kind + name, data: { variant: 'image', ...four(question, [name, ...traps], kind + name, file), mediaName: `banque/${kind}-${num(i)}.svg` } };
+  });
+}
+
 const banks = {
-  N: read('nuggets.txt', 5, (c, i, t, where) => {
-    const answers = c.slice(1);
-    if (new Set(answers.map(a => a.toLowerCase())).size !== 4) errors.push(`${where} : réponses en double`);
-    const order = answers.map((a, k) => ({ a, k, h: hash(c[0] + k) })).sort((x, y) => x.h - y.h);
-    const d = { question: c[0] };
-    order.forEach((o, n) => { d['answer' + 'ABCD'[n]] = o.a; if (o.k === 0) d.correctAnswer = 'ABCD'[n]; });
-    return d;
-  }),
+  N: [
+    ...read('nuggets.txt', 5, (c, i, t, where) => four(c[0], c.slice(1), c[0], where)),
+    ...read('intrus.txt', 5, (c, i, t, where) => ({ variant: 'intrus', ...four('Trouvez l\'intrus', c.slice(0, 4), c.join(), where), hostNote: c[4] }), c => 'intrus' + c.slice(0, 4).join()),
+    ...mystery('images-pays.txt', 'drapeau', 'À quel pays appartient ce drapeau ?'),
+    ...mystery('images-silhouettes.txt', 'silhouette', 'Quel est ce pays ?'),
+  ],
   S: read('sel-ou-poivre.txt', 3, (c, i, t, where) => {
     const [a, b] = t.split(' / ');
     if (!b || !['1', '2', 'D'].includes(c[1])) errors.push(`${where} : série « Choix 1 / Choix 2 » et réponse 1, 2 ou D attendues`);
@@ -91,18 +116,22 @@ const banks = {
   T: read('toss.txt', 2, c => ({ gameName: c[0], gameType: 'personnalise', instructions: c[1] })),
 };
 
+const PUBLICS = { colo: p => !p || p === 'colo', tous: p => !p || p === 'grand', adulte: p => !p || p === 'grand' || p === 'adulte' };
 const items = [];
 const ids = new Map();
 for (const [type, list] of Object.entries(banks)) {
-  if (list.length < MIN) errors.push(`${type} : ${list.length} exemples, il en faut ${MIN}`);
-  for (const { theme, key, data } of list) {
+  for (const [mode, ok] of Object.entries(PUBLICS)) {
+    const n = list.filter(x => ok(x.pub) && !x.data.variant).length;
+    if (n < MIN) errors.push(`${type} : ${n} exemples en mode ${mode}, il en faut ${MIN}`);
+  }
+  for (const { theme, pub, key, data } of list) {
     const id = `${type}-${hash(key.toLowerCase()).toString(36)}`;
     if (ids.has(id)) errors.push(`${type} : doublon « ${key} »`);
     ids.set(id, key);
     if (data.mediaName && !fs.existsSync(path.join(root, 'img', data.mediaName))) errors.push('Image absente : ' + data.mediaName);
-    items.push({ id, type, theme, univers: universOf(theme), data });
+    items.push({ id, type, theme, univers: universOf(theme, pub), ...(pub && { public: pub }), data });
   }
 }
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 fs.writeFileSync(path.join(root, 'data/banque.json'), JSON.stringify({ univers: [...Object.keys(UNIVERS), 'Humour et divers'], items }));
-for (const [t, l] of Object.entries(banks)) console.log(t, l.length);
+for (const [t, l] of Object.entries(banks)) console.log(t, l.length, Object.entries(PUBLICS).map(([m, ok]) => `${m} ${l.filter(x => ok(x.pub)).length}`).join(', '));

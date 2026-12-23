@@ -5,7 +5,8 @@ Animation de quiz sur ordinateur ou télévision, inspirée de l'émission Burge
 - `index.html` : accueil, `burgerquizz.html` + `fonctions.js` : le jeu
 - `admin.html` + `admin-plus.js` : préparation des parties
 - `buzzer.html` : buzzer des candidats, `regie.html` : télécommande du meneur, `telephones.js` + `direct.js` : liaison avec l'écran (Supabase Realtime, rien n'est stocké)
-- `equipes.js` : équipes (deux à six, noms de sauces), `sons.js` : sons fabriqués par le navigateur, `ecran.js` : habillage de l'écran, `pubs.js` : fausses publicités
+- `equipes.js` : équipes (deux à seize, noms de sauces), `sons.js` : sons fabriqués par le navigateur, `ecran.js` : habillage de l'écran, `pubs.js` : fausses publicités
+- `scores.html` : classement sur un second écran. `nuggets.js` : images mystères et blind tests, `airs.js` : airs du domaine public joués par le navigateur, `extras.js` : titres secrets et filtre de la discussion
 - `admin-outils.js` et `invites.js` : annulation, corbeille, vérifications, sauvegarde automatique, questions sur les invités
 - `carnet.html` : répétition et idées de questions sur le téléphone du meneur, reliées à l'administration ouverte
 - `imprimer.html` : cartes et décorations
@@ -16,7 +17,13 @@ Animation de quiz sur ordinateur ou télévision, inspirée de l'émission Burge
 
 ## Modifier la banque
 
+Une ligne de `banque/*.txt` commence par `(grands) ` quand elle ne convient pas en colo. `banque/colo/` n'apparaît qu'en mode Colo, `banque/adultes/` qu'en mode Adultes.
+
 Éditez les fichiers de `banque/`, puis lancez `node scripts/build-banque.mjs`. Le script refuse les lignes mal formées, les doublons et les catégories de moins de 200 exemples. Pour refaire les images : `npm i flag-icons @twemoji/svg world-atlas topojson-client d3-geo`, puis `node scripts/build-images.mjs`.
+
+## Liaison avec les téléphones
+
+L'écran parle à tous les téléphones sur un canal, et à chacun sur une ligne privée. L'offre gratuite de Supabase accepte 200 connexions et 100 messages par seconde, reçus compris : l'état du jeu est donc espacé, et une partie est limitée à 90 téléphones.
 
 ## Essayer en local
 

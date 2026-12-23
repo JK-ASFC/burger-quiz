@@ -181,7 +181,7 @@
     <ol class="etapes">
       <li>
         <div><span class="num" aria-hidden="true">1</span><h3>Composez la partie</h3>
-          <p>Dans l'administration, cliquez sur « Composer ». Choisissez un modèle, des thèmes si vous en voulez, et la partie se remplit de questions prêtes. « Changer » remplace celles qui ne vous plaisent pas. Finissez avec « Créer la partie ».</p>
+          <p>Dans l'administration, cliquez sur « Composer ». Dites d'abord pour qui : Colo, Tous publics ou Adultes. Choisissez ensuite un modèle, des thèmes si vous en voulez, et la partie se remplit de questions prêtes. « Changer » remplace celles qui ne vous plaisent pas. Finissez avec « Créer la partie ».</p>
           <a class="btn jaune" href="admin.html">Ouvrir l'administration</a></div>
         <img class="ecran" src="img/guide/composer.webp" width="1200" height="675" loading="lazy" alt="La fenêtre Composer : les modèles à gauche, les questions tirées à droite">
       </li>
@@ -219,10 +219,11 @@
   <div class="cadre">
     <h2>Combien êtes-vous à jouer ?</h2>
     <p class="chapo">Le jeu ouvre des équipes et ajuste l'objectif selon le nombre de candidats.</p>
-    <label class="curseur"><span id="nb">4 candidats</span><input type="range" id="joueurs" min="2" max="16" value="4"></label>
+    <label class="curseur"><span id="nb">4 candidats</span><input type="range" id="joueurs" min="2" max="60" value="4"></label>
     <div class="sauces" id="sauces"></div>
     <p id="bilan" aria-live="polite"></p>
     <p style="margin-top:26px">Vous gardez la main : changez le nombre d'équipes avec − et + sur l'écran d'attente. Depuis votre téléphone, vous pouvez aussi changer une sauce, répartir les joueurs ou régler l'objectif.</p>
+    <p>Le jeu va jusqu'à 16 équipes. Au-delà de six, le tableau devient un classement qui bouge à chaque miam. Quand tout le monde répond sur son téléphone, les miams vont vite : l'objectif est alors de 15 au moins.</p>
     <p>Une équipe ajoutée en pleine partie commence au score le plus bas.</p>
   </div>
 </section>
@@ -238,7 +239,8 @@
             <li>Il lit la question et la réponse, que lui seul voit.</li>
             <li>Il choisit de 1 à 5 miams, puis + ou − sous une équipe. Le score change aussitôt à l'écran.</li>
             <li>Il a des sons, le volume, une pause, un écran noir, des gages et des messages à afficher en grand.</li>
-            <li>Il peut annuler le dernier point donné.</li>
+            <li>Il choisit si les équipes répondent à l'oral ou sur leur téléphone.</li>
+            <li>Il peut annuler le dernier point, ou en corriger un ancien.</li>
             <li>Il peut inviter un second meneur.</li>
           </ul></div>
       </div>
@@ -248,7 +250,10 @@
           <ul>
             <li>Ils donnent leur prénom et, s'ils veulent, une photo et un métier, vrai ou inventé.</li>
             <li>Ils choisissent leur équipe et le son de leur buzzer.</li>
-            <li>Le premier buzz reçu prend la main.</li>
+            <li>Ils reçoivent un titre secret, à révéler ou non.</li>
+            <li>Ils touchent A, B, C ou D, puis leur écran devient vert ou rouge.</li>
+            <li>Le plus rapide à buzzer prend la main, même avec une connexion lente.</li>
+            <li>Ils discutent en privé avec leur équipe.</li>
             <li>Ils suivent les scores et peuvent changer d'équipe avec « Changer ».</li>
           </ul></div>
       </div>
@@ -285,6 +290,26 @@
       <details><summary>Répéter depuis mon canapé</summary><div><p>Menu « Plus », « Répéter sur mon téléphone ». Vous y relisez la partie, notez vos vannes et remplacez des questions. L'onglet « Mes idées » garde les questions qui vous viennent, même sans internet. Elles rejoignent la banque quand l'administration est ouverte sur l'ordinateur.</p></div></details>
     </div>
 
+    <div class="theme"><h3>Colo, famille ou adultes</h3>
+      <details><summary>Jouer en colo</summary><div><p>Choisissez « Colo » dans « Composer ». Les questions sur l'alcool, le sexe ou la drogue n'apparaissent ni dans le tirage ni dans la banque, et les gages sont adaptés. Vos propres questions ne sont pas triées : relisez-les.</p></div></details>
+      <details><summary>Jouer entre adultes</summary><div><p>Le mode « Adultes » ajoute aux questions tous publics des sujets qui fâchent : drogue, sexe, alcool, argent, dictateurs. C'est moqueur, jamais cru.</p></div></details>
+      <details><summary>Changer le public d'une partie déjà créée</summary><div><p>Menu « Plus », « Colo, tous publics ou adultes ». Les questions qui ne conviennent plus peuvent être remplacées d'un coup.</p></div></details>
+      <details><summary>Afficher ou non la photo des enfants</summary><div><p>En mode Colo, les photos sont coupées et chacun choisit un avatar. Le meneur peut les activer dans « Réponses et réglages », s'il a l'autorisation des familles.</p></div></details>
+      <details><summary>Surveiller la discussion des équipes</summary><div><p>Chaque équipe ne voit que ses messages, et le meneur les lit tous dans « Discussions des équipes ». Il peut en effacer un, ou couper la discussion. Liens, numéros et, en colo, gros mots courants sont remplacés, mais aucun filtre ne voit tout.</p></div></details>
+    </div>
+
+    <div class="theme"><h3>Répondre sur les téléphones</h3>
+      <details><summary>Choisir entre l'oral et le téléphone</summary><div><p>Sur le téléphone du meneur, « Réponses et réglages » : « À l'oral » ou « Sur les téléphones ». Vous pouvez changer à chaque question. Cela concerne les Nuggets, les images mystères, les intrus et les blind tests.</p></div></details>
+      <details><summary>Comment les miams sont donnés</summary><div><p>Dans une équipe, la réponse la plus choisie compte, et à égalité la première donnée. « Montrer à l'écran » donne le miam à toutes les équipes qui ont juste. Pour les distribuer vous-même, décochez cette option dans « Réponses et réglages ».</p></div></details>
+      <details><summary>Limiter le temps de réponse</summary><div><p>Touchez 10, 20 ou 30 secondes. À zéro, les réponses se ferment. Celles qui arrivent juste après, à cause du réseau, comptent encore.</p></div></details>
+      <details><summary>Ajouter un joueur en cours de partie</summary><div><p>Il scanne le petit QR code en bas de l'écran et rejoint une équipe, sans arrêter le jeu.</p></div></details>
+    </div>
+
+    <div class="theme"><h3>Images mystères et blind tests</h3>
+      <details><summary>Dévoiler une image mystère</summary><div><p>Les cases s'en vont une à une. Le meneur peut faire une pause, en retirer d'autres ou tout montrer.</p></div></details>
+      <details><summary>Faire un blind test avec mes sons</summary><div><p>Menu « Plus », « Blind test avec vos sons ». Chaque fichier devient une question, à relire et à compléter. La banque contient aussi 22 airs connus. Pendant le jeu, P lance ou arrête le son.</p></div></details>
+    </div>
+
     <div class="theme"><h3>Présenter les candidats</h3>
       <details><summary>Choisir entre fiches préparées et téléphones</summary><div><p>Sur le slide Candidats, prenez les fiches pour écrire vous-même qui ils sont, ou les téléphones pour que chacun donne sa photo, son prénom et son métier.</p></div></details>
       <details><summary>Faire apparaître chaque candidat à l'écran</summary><div><p>Sur votre téléphone, touchez « Présenter » à côté d'un prénom, ou « Tous ensemble ». Au clavier, Espace passe au suivant.</p></div></details>
@@ -294,6 +319,7 @@
     <div class="theme"><h3>Sons, vidéos et décor</h3>
       <details><summary>Mettre mes propres vidéos entre les épreuves</summary><div><p>Menu « Plus », « Paramètres », « Vidéos des épreuves ». Sans vidéo, le jeu affiche une animation avec un son.</p></div></details>
       <details><summary>Changer les musiques et les sons</summary><div><p>Tout se passe dans « Paramètres » : musique du Burger de la mort, musique de victoire, générique de fin et clavier de sons.</p></div></details>
+      <details><summary>Afficher les scores sur un second écran</summary><div><p>Sur l'écran d'attente, « Second écran pour les scores » ouvre une fenêtre à glisser sur l'autre écran. Elle montre le classement, sans les réponses.</p></div></details>
       <details><summary>Imprimer des cartes et des décorations</summary><div><p>Menu « Plus », « Cartes et décorations » : panneaux d'équipe, badges, cartes A à D, jetons et banderole.</p></div></details>
       <details><summary>Imprimer toutes les réponses</summary><div><p>Menu « Plus », « Fiche animateur ». C'est votre filet de sécurité si votre téléphone vous lâche.</p></div></details>
     </div>
@@ -314,8 +340,11 @@
     <div class="theme"><h3>Ça ne marche pas</h3>
       <details><summary>Un téléphone ne se connecte pas</summary><div><p>Vérifiez qu'il a internet, puis rechargez sa page. Sans appareil photo, ouvrez « Candidat ? Ouvrir mon buzzer » sur l'accueil du site et tapez le code affiché à l'écran. La touche T réaffiche les codes à tout moment.</p></div></details>
       <details><summary>Les buzzers ne réagissent pas</summary><div><p>Ils s'ouvrent seuls pour Sel ou Poivre, l'Addition et le toss au buzzer. Pour le reste, ouvrez-les depuis votre téléphone. Vérifiez aussi que vous ne les avez pas coupés.</p></div></details>
+      <details><summary>Un téléphone a coupé pendant une question</summary><div><p>Il retrouve sa place tout seul, et sa réponse part dès que le réseau revient.</p></div></details>
+      <details><summary>Les téléphones se mettent en veille</summary><div><p>L'écran reste allumé pendant la partie sur les navigateurs récents. L'économie d'énergie peut l'empêcher : désactivez-la.</p></div></details>
+      <details><summary>Le téléphone ne vibre pas</summary><div><p>Les iPhone ne le permettent pas depuis un site. La couleur de l'écran donne la même information.</p></div></details>
       <details><summary>Il n'y a pas de son</summary><div><p>Lancez « Vérifier avant la soirée » et touchez « Essayer ». Si rien ne sort, choisissez la télé comme sortie audio de l'ordinateur. Regardez aussi le volume sur votre téléphone de meneur.</p></div></details>
-      <details><summary>J'ai fermé ou rechargé le jeu par erreur</summary><div><p>Rouvrez la même partie. L'écran propose de reprendre à la question et aux scores où vous en étiez.</p></div></details>
+      <details><summary>J'ai fermé ou rechargé le jeu par erreur</summary><div><p>Rouvrez le site sur le même ordinateur, avec le même navigateur, et touchez « Reprendre ». La question, les scores, les équipes et les réponses reviennent, même après une panne. Les téléphones se reconnectent seuls.</p></div></details>
       <details><summary>L'administration ne s'ouvre pas sur mon téléphone</summary><div><p>Elle demande un écran d'ordinateur. Sur téléphone, « Répéter sur mon téléphone » permet de relire, modifier et noter des idées.</p></div></details>
       <details><summary>Le jeu ne passe pas en plein écran</summary><div><p>Le navigateur attend un clic ou une touche sur l'ordinateur. Votre téléphone ne peut pas le faire à votre place.</p></div></details>
       <details><summary>D'anciens téléphones sont encore connectés</summary><div><p>Sur l'écran des codes, « Nouveaux codes » déconnecte tout le monde. Pratique entre deux soirées.</p></div></details>
@@ -339,7 +368,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const EPREUVES = [
   { nom: 'TOSS', regle: "Un petit duel idiot entre deux candidats pour savoir qui commence. Vous lisez le défi, ils s'exécutent, vous désignez le gagnant.", miam: 'Le gagnant prend la main',
     q: 'Commandez un verre d\'eau comme dans un western. Le plus crédible commence.', choix: ['Mayo était meilleure', 'Ketchup était meilleur'], libre: "C'est vous qui décidez, sans justification. Bienvenue dans le métier." },
-  { nom: 'NUGGETS', regle: "Quatre propositions : la bonne, une drôle et deux pièges. Pas de rapidité ici, les équipes répondent chacune leur tour.", miam: '1 miam par bonne réponse',
+  { nom: 'NUGGETS', regle: "Quatre propositions : la bonne, une drôle et deux pièges. Pas de rapidité ici : les équipes répondent chacune leur tour, ou toutes ensemble sur leur téléphone. En variantes, l'image mystère, l'intrus et le blind test.", miam: '1 miam par bonne réponse',
     q: 'Dans « Titanic », qu\'est-ce qui coule le bateau ?', choix: ['Une tempête', 'Le poids des valises de Céline Dion', 'Un iceberg', 'Une torpille'], bon: 2, oui: 'Oui ! Un miam pour vous.', non: "Raté, c'était l'iceberg. Il n'a même pas laissé de mot." },
   { nom: 'SEL OU POIVRE', regle: "Deux choses, et une question : est-ce la première, la seconde ou les deux ? La même paire sert à toute une série. Tout le monde buzze.", miam: '1 miam au plus rapide qui a juste',
     q: 'Napoléon, un camembert ou les deux : vient de Normandie ?', choix: ['Napoléon', 'Un camembert', 'Les deux'], trois: true, bon: 1, oui: 'Exact. Napoléon, lui, vient de Corse.', non: 'Non, juste le camembert. Napoléon vient de Corse.' },
@@ -412,7 +441,7 @@ PLUS.forEach((k, i) => { POINTS[k] = `Un miam de plus pour la ${RANG[i]} équipe
 POINTS.Z = 'Annule le dernier point donné.';
 const MODES = {
   'Pendant le jeu': { ...POINTS, '→': 'Passe à la suite.', '←': 'Revient en arrière.', 'Espace': 'Montre la bonne réponse, ou le candidat suivant.', '1': 'Choisit la réponse A.', '2': 'Choisit la réponse B.', '3': 'Choisit la réponse C.', '4': 'Choisit la réponse D.', '0': 'Cache la réponse.',
-    T: 'Affiche les codes pour les téléphones.', V: 'Montre les vainqueurs.', P: 'Relance la vidéo depuis le début.', A: "Ouvre l'administration dans un nouvel onglet.", W: "Revient à l'accueil du site, après confirmation.", R: 'Remet les scores et la partie à zéro, après confirmation.' },
+    T: 'Affiche les codes pour les téléphones.', V: 'Montre les vainqueurs.', P: 'Relance la vidéo depuis le début, ou lance et arrête un blind test.', A: "Ouvre l'administration dans un nouvel onglet.", W: "Revient à l'accueil du site, après confirmation.", R: 'Remet les scores et la partie à zéro, après confirmation.' },
   'Dans un menu': { ...POINTS, '1': 'Ouvre le premier menu.', '2': 'Ouvre le deuxième menu.', '3': 'Ouvre le troisième menu.', '→': 'Question suivante du menu.', '←': 'Question précédente du menu.', 'Espace': 'Montre la réponse.', '0': 'Cache la réponse.', 'Échap': 'Referme le menu et revient au choix.' },
   'Burger de la mort': { ...POINTS, '→': 'Lance les questions après la vidéo, puis passe à la suivante.', '←': 'Question précédente.', E: 'Quitte le Burger de la mort.', 'Échap': 'Quitte le Burger de la mort.' },
 };

@@ -140,6 +140,7 @@
   </nav>
 
   <div class="pied">
+    <button class="pilule" id="reprise" hidden></button>
     <a class="pilule" href="buzzer.html">Candidat ? Ouvrir mon buzzer</a>
     <button class="pilule claire" id="install" hidden>Installer sur cet appareil</button>
   </div>
@@ -188,6 +189,15 @@
       if (l && l.bdmId) localStorage.bq_active_bdm = l.bdmId;
       window.location.href = 'burgerquizz.html?list=' + encodeURIComponent(id);
     }
+
+    // Partie interrompue (panne, onglet fermé) : on propose de la reprendre dès l'accueil
+    (function () {
+      let s = {}; try { s = JSON.parse(localStorage.bq_state || '{}'); } catch (_) {}
+      const l = getLists().find(x => x.id === localStorage.bq_state_list), age = Date.now() - (+localStorage.bq_live_at || 0);
+      if (!l?.name || age > 6 * 3600e3 || !(s.idx > 0 || (s.teams || []).some(t => s[t]))) return;
+      const b = document.getElementById('reprise');
+      b.textContent = `▶ Reprendre « ${l.name} » à la question ${s.idx + 1}`; b.hidden = false; b.onclick = () => play(l.id);
+    })();
 
     async function chooseList() {
       const lists   = getLists().filter(l => l.name && l.name.trim());

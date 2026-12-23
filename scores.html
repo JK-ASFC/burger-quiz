@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a090a">
+<title>Classement, Burger Quiz</title>
+<style>
+  @font-face { font-family: 'BQ'; src: url('horse.woff2') format('woff2'); }
+  @font-face { font-family: 'AV'; src: url('Avenir-Black.ttf') format('truetype'); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0a090a; color: #fff; font-family: 'AV', sans-serif; overflow: hidden; }
+  body { display: grid; grid-template-rows: auto 1fr auto; gap: 1.4vh; padding: 2vh 2vw; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 2vw; }
+  h1 { margin: 0; font: 7vh/1 'BQ'; color: #EDD400; }
+  #info { font-size: 2.8vh; color: #ccc; text-align: right; }
+  #liste { min-height: 0; display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--l), minmax(0, 1fr)); grid-auto-columns: 1fr; gap: 1vh 1.4vw; }
+  .t { position: relative; border-radius: 1.6vh; overflow: hidden; container-type: size; background: var(--c); color: var(--on); }
+  .t > * { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; font-size: min(52cqh, 5.4cqw); line-height: 1; font-style: normal; }
+  .t i { left: 2.5cqw; width: 8cqw; justify-content: center; opacity: .8; }
+  .t s { left: 11cqw; width: 6cqw; justify-content: center; text-decoration: none; font-family: sans-serif; }
+  .t span { left: 19cqw; }
+  .t b { right: 3cqw; font-size: min(76cqh, 9cqw); }
+  .t em { left: 0; top: auto; height: 9%; background: currentColor; opacity: .7; transition: width .7s; }
+  .t.main { box-shadow: 0 0 0 .8vh #fff; z-index: 1; }
+  footer { min-height: 7vh; display: flex; align-items: center; justify-content: center; font-size: 4.4vh; text-align: center; }
+  footer b { border-radius: 4vh; padding: .8vh 3vw; background: var(--c); color: var(--on); }
+  @media (max-aspect-ratio: 1/1) { #liste { grid-auto-flow: row; grid-template-rows: none; grid-auto-rows: minmax(0, 1fr); } h1 { font-size: 5vh; } }
+</style>
+</head>
+<body>
+<header><h1>CLASSEMENT</h1><div id="info"></div></header>
+<main id="liste"></main>
+<footer id="bas" role="status">Connexion à l'écran de jeu…</footer>
+<script src="equipes.js"></script>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="direct.js"></script>
+<script>
+// Second écran : le classement en grand. Il ne reçoit que ce que voient les candidats, jamais les réponses.
+const $ = id => document.getElementById(id);
+const code = location.hash.slice(1).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5);
+const rows = new Map(), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last = 0;
+function render(s) {
+  last = Date.now();
+  const teams = s.teams.filter(t => BQ_TEAMS.has(t[0])), order = teams.map((t, i) => [...t, i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]);
+  for (const [id, r] of rows) if (!teams.some(t => t[0] === id)) { r.remove(); rows.delete(id); }
+  const from = new Map([...rows].map(([id, r]) => [id, r.getBoundingClientRect()]));
+  const cols = order.length > 8 ? 2 : 1;
+  $('liste').style.setProperty('--l', Math.max(3, Math.ceil(order.length / cols)));
+  order.forEach(([id, n], i) => {
+    let r = rows.get(id);
+    if (!r) {
+      r = document.createElement('div'); r.className = 't ' + id;
+      r.append(...['i', 's', 'span', 'b', 'em'].map(x => document.createElement(x)));
+      r.children[1].textContent = BQ_TEAMS.get(id).mark; r.children[2].textContent = BQ_TEAMS.name(id);
+      rows.set(id, r);
+    }
+    r.children[0].textContent = 1 + order.filter(o => o[1] > n).length; r.children[3].textContent = n; r.children[4].style.width = 100 * n / s.goal + '%';
+    r.classList.toggle('main', s.winner?.team === id);
+    if ($('liste').children[i] !== r) $('liste').insertBefore(r, $('liste').children[i] || null);
+  });
+  if (!calm) for (const [id, r] of rows) {
+    const a = from.get(id); if (!a) continue;
+    const b = r.getBoundingClientRect(), x = a.left - b.left, y = a.top - b.top;
+    if (x || y) r.animate([{ transform: `translate(${x}px, ${y}px)`, zIndex: 3 }, { transform: 'none', zIndex: 3 }], { duration: 900, easing: 'cubic-bezier(.5,0,.2,1)' });
+  }
+  $('info').textContent = (s.ep ? s.ep + ', ' : '') + 'objectif ' + s.goal + ' miams';
+  const bas = $('bas');
+  if (s.winner) { const b = document.createElement('b'); b.className = s.winner.team; b.textContent = s.winner.name + ' a buzzé !'; bas.replaceChildren(b); }
+  else bas.textContent = s.lobby ? 'La partie va commencer. Code : ' + code : s.q?.rv ? 'Bonne réponse : ' + s.q.a['ABCD'.indexOf(s.q.rv)] : s.q?.on ? 'Répondez sur vos téléphones !' : '';
+}
+if (!BQ_LIVE.enabled || code.length !== 5) $('bas').textContent = 'Ouvrez cette page depuis l\'écran de jeu, bouton « Second écran ».';
+else {
+  const ask = () => BQ_LIVE.knock(BQ_LIVE.door(code), 'hi', { ask: 1 });
+  BQ_LIVE.join(BQ_LIVE.players(code), { state: render, ping: () => { if (!last) ask(); last = Date.now(); } }, ok => { if (ok) ask(); });
+  setInterval(() => { if (Date.now() - last > 25000) { $('bas').textContent = 'L\'écran de jeu ne répond plus. On attend…'; ask(); } }, 5000);
+  BQ_LIVE.stayAwake();
+}
+document.addEventListener('dblclick', () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.());
+</script>
+</body>
+</html>

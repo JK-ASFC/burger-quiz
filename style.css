@@ -897,3 +897,45 @@ html { background: #0a090a; }
   #reponse   { margin: 32px 80px; font-size: 40px; }
   .answer-row { padding: 6px 20px; margin-bottom: 6px; }
 }
+
+/* ─── Plus de six équipes : une ligne par équipe, la première en haut ── */
+#scores.many { display: flex; flex-direction: column; }
+#scores.many #logo { width: 84px; margin: 40px auto 8px; flex: none; }
+#scores.many #commandes { display: none; }
+#scores.many #slide-counter { flex: none; margin: 4px 0 8px; color: #999; }
+#teams.many { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr; grid-template-rows: repeat(var(--n), minmax(0, 76px)); gap: 4px; padding: 0 8px; justify-items: stretch; align-content: start; }
+.team.ligne { position: relative; container-type: size; overflow: hidden; border-radius: 8px; font-family: 'AV', sans-serif; }
+.team.ligne > * { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; font-size: min(58cqh, 30px); font-style: normal; text-decoration: none; line-height: 1; }
+.team.ligne u { left: 6px; width: 28px; justify-content: center; opacity: .8; font-size: min(48cqh, 22px); }
+.team.ligne i { left: 38px; width: 24px; justify-content: center; font-family: sans-serif; }
+.team.ligne span { left: 70px; }
+.team.ligne b { right: 10px; font-size: min(74cqh, 40px); }
+.team.ligne em { left: 0; top: auto; height: 5px; background: currentColor; opacity: .75; transition: width .6s; }
+.team.harissa:not(.ligne) .sauce-name, .team.harissa:not(.ligne) .txt { color: #E8578C; }
+.team.algerienne:not(.ligne) .sauce-name, .team.algerienne:not(.ligne) .txt { color: #B98AE8; }
+.team.moutarde:not(.ligne) .sauce-name, .team.moutarde:not(.ligne) .txt { color: #8496FF; }
+.team.poivre:not(.ligne) .sauce-name, .team.poivre:not(.ligne) .txt { color: #A8A8A8; }
+.team.curry:not(.ligne) .sauce-name, .team.curry:not(.ligne) .txt { color: #C9A21A; }
+
+/* ─── Image mystère et blind test ────────────────────────────────────── */
+/* L'image ou le disque prend la hauteur : les réponses passent sur deux colonnes */
+#info.has-media:has(#media-extra :is(.mystere, .blind)) #reponses[style*="block"] { display: grid !important; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 30px; line-height: 1.35; }
+.mystere { position: relative; display: block; width: min(100%, calc(40vh / var(--k, 1) * 4 / 3)); aspect-ratio: 4 / 3; margin: 0 auto; border-radius: 16px; overflow: hidden; background: #FFF6C2; }
+#info.has-media #media-extra .mystere img { width: 100%; height: 100%; max-height: none; object-fit: contain; border-radius: 0; }
+.mystere-grille { position: absolute; inset: 0; display: grid; grid-template: repeat(4, 1fr) / repeat(6, 1fr); }
+.mystere-grille i { display: flex; align-items: center; justify-content: center; margin: -0.5px; font: normal 34px 'BQ'; transition: transform .5s cubic-bezier(.5,0,.9,.4), opacity .5s; }
+.mystere-grille .j { background: #EDD400; color: #CC0000; } .mystere-grille .r { background: #CC0000; color: #EDD400; }
+.mystere-grille .parti { transform: scale(0) rotate(90deg); opacity: 0; }
+.blind { display: flex; align-items: center; justify-content: center; gap: 40px; height: calc(22vh / var(--k, 1)); position: relative; }
+.vinyle { height: 100%; aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: repeating-radial-gradient(circle, #111 0 5px, #2b2b2b 6px 8px); }
+.vinyle b { width: 38%; aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #CC0000; color: #EDD400; font: 60px 'BQ'; }
+.barres { display: flex; align-items: center; gap: 8px; height: 60%; }
+.barres i { width: 12px; height: 12%; border-radius: 6px; background: #EDD400; border: 1px solid #b39f00; }
+.blind.joue .vinyle { animation: tourne 2.4s linear infinite; }
+.blind.joue .barres i { animation: barre .7s ease-in-out infinite alternate; }
+.barres i:nth-child(3n) { animation-delay: -.3s !important; } .barres i:nth-child(3n+1) { animation-delay: -.5s !important; } .barres i:nth-child(4n) { animation-duration: .45s !important; }
+.blind-aide { position: absolute; bottom: -4px; right: 0; color: #767676; font: 14px sans-serif; }
+@keyframes tourne { to { transform: rotate(360deg); } }
+@keyframes barre { to { height: 100%; } }
+@media (prefers-reduced-motion: reduce) { .blind.joue .vinyle, .blind.joue .barres i { animation: none; } .blind.joue .barres i { height: 60%; } .mystere-grille i { transition: none; } }
+.choix-equipe { display: inline-flex; align-items: center; justify-content: center; width: 1.25em; height: 1.25em; border-radius: 50%; margin-left: 8px; font: 24px sans-serif; vertical-align: middle; box-shadow: 0 0 0 2px #fff; }
