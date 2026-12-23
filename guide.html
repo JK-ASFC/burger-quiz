@@ -3,784 +3,471 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Guide d'utilisation — Burger Quiz</title>
+  <meta name="theme-color" content="#EDD400">
+  <link rel="icon" href="img/icone-192.png">
+  <link rel="preload" href="horse.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Guide du Burger Quiz</title>
   <style>
-    @font-face { font-family:"BQ"; src:url("horse.woff2") format("woff2"),url("horse.woff") format("woff"); }
-    @font-face { font-family:"AV"; src:url("Avenir-Black.ttf") format("truetype"); }
+    @font-face { font-family: "BQ"; src: url("horse.woff2") format("woff2"); }
+    @font-face { font-family: "AV"; src: url("Avenir-Black.ttf") format("truetype"); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --mayo: #EDD400; --ketchup: #CC0000; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; background: #0b0b0b; }
+    body { color: #111; font: 18px/1.6 Arial, sans-serif; }
+    h1, h2, h3, summary, nav, button, .gros { font-family: 'AV', Arial, sans-serif; font-weight: 400; }
+    h2 { font-size: clamp(32px, 5vw, 54px); line-height: 1.08; text-wrap: balance; }
+    h3 { font-size: 24px; line-height: 1.2; }
+    p { max-width: 65ch; }
+    a { color: inherit; }
+    section { padding: clamp(64px, 9vw, 110px) 0; }
+    .cadre { width: min(1160px, 100% - 40px); margin: 0 auto; }
+    .chapo { margin-top: 14px; font-size: 20px; }
+    :focus-visible { outline: 3px solid #1769ff; outline-offset: 3px; }
 
-    *{ box-sizing:border-box; margin:0; padding:0; }
-    body{
-      background:#0d0d0d;
-      color:#ddd;
-      font-family: 'AV', Arial, sans-serif;
-      line-height:1.7;
-    }
+    /* Barre */
+    #barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 6px; padding: 8px 20px; background: #000; color: #fff; overflow-x: auto; scrollbar-width: none; font-size: 16px; }
+    #barre::-webkit-scrollbar { display: none; }
+    #barre a { flex: none; padding: 10px 14px; border-radius: 99px; text-decoration: none; }
+    #barre a:hover { background: #2a2a2a; }
+    #barre a.ici { background: var(--mayo); color: #111; }
+    #barre .maison { padding: 0; margin-right: 10px; line-height: 0; border-radius: 6px; background: none; }
+    #barre .maison img { height: 44px; width: auto; }
 
-    /* ─── Header ─── */
-    header{
-      position:sticky; top:0; z-index:100;
-      background:#000;
-      border-bottom:3px solid #EDD400;
-      display:flex; align-items:center; gap:16px;
-      padding:12px 32px;
-    }
-    header img{ height:40px; }
-    header h1{
-      font-family:'AV', Arial, sans-serif;
-      font-size:22px;
-      color:#EDD400;
-      letter-spacing:4px;
-      text-transform:uppercase;
-      flex:1;
-    }
-    header h1 span{ color:#CC0000; }
-    .credit{
-      font-family:'AV',sans-serif;
-      font-size:11px;
-      color:#444;
-      letter-spacing:3px;
-      text-transform:uppercase;
-    }
+    /* Ouverture */
+    #haut { background: var(--mayo); padding: clamp(56px, 8vw, 96px) 0 60px; text-align: center; }
+    #haut h1 { font: 400 clamp(62px, 14vw, 168px)/1 'BQ'; }
+    #haut p { margin: 26px auto 0; font: 22px/1.4 'AV', Arial, sans-serif; }
+    .coule { display: block; width: 100%; height: 110px; margin-bottom: -110px; position: relative; z-index: 1; pointer-events: none; fill: var(--mayo); }
 
-    /* ─── Layout ─── */
-    .container{
-      display:flex;
-      max-width:1200px;
-      margin:0 auto;
-      padding:0 24px 80px;
-    }
+    /* Départ */
+    #depart { background: var(--ketchup); color: #fff; padding-top: 170px; }
+    .etapes { list-style: none; margin-top: 56px; display: grid; gap: 64px; }
+    .etapes li { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; }
+    .etapes li:nth-child(even) > div { order: 2; }
+    .etapes li:nth-child(even) { grid-template-columns: 7fr 5fr; }
+    .etapes h3 { font-size: 30px; }
+    .etapes .num { display: block; margin-bottom: 12px; font: 58px/1 'BQ'; color: #fff; }
+    .etapes p { margin-top: 12px; }
+    .ecran { display: block; width: 100%; height: auto; border: 8px solid #000; border-radius: 18px; }
+    .btn { display: inline-block; border: 0; border-radius: 99px; padding: 14px 26px; background: #111; color: #fff; font: 17px/1.3 'AV', Arial, sans-serif; text-decoration: none; cursor: pointer; }
+    .btn:hover { background: #fff; color: #111; }
+    .btn.jaune { background: var(--mayo); color: #111; }
+    .etapes .btn { margin-top: 20px; }
 
-    /* ─── Sidebar nav ─── */
-    nav{
-      width:230px;
-      flex-shrink:0;
-      padding:32px 16px 32px 0;
-      position:sticky;
-      top:72px;
-      align-self:flex-start;
-      max-height:calc(100vh - 80px);
-      overflow-y:auto;
-    }
-    nav a{
-      display:block;
-      padding:6px 12px;
-      margin-bottom:3px;
-      color:#666;
-      text-decoration:none;
-      font-size:12px;
-      letter-spacing:1px;
-      text-transform:uppercase;
-      border-left:2px solid transparent;
-      transition:all .15s;
-    }
-    nav a:hover{ color:#EDD400; border-color:#EDD400; }
-    nav .nav-section{
-      color:#333;
-      font-size:10px;
-      letter-spacing:2px;
-      text-transform:uppercase;
-      margin:16px 0 6px 12px;
-    }
+    /* Épreuves : le plateau du jeu */
+    #epreuves { background: #000; color: #fff; }
+    .plateau { display: grid; grid-template-columns: 330px 1fr; margin-top: 44px; }
+    .liste { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-right: 20px; }
+    .liste button { width: 100%; border: 0; border-radius: 14px; background: none; color: #fff; padding: 13px 14px; text-align: left; font: 32px/1.15 'BQ'; cursor: pointer; }
+    .liste button:hover { background: #222; }
+    .liste button[aria-selected=true] { background: var(--mayo); color: #111; }
+    .tableau { background: #fff; color: #111; border-radius: 30px; padding: clamp(24px, 4vw, 48px); min-height: 560px; display: flex; flex-direction: column; }
+    .tableau .regle { font-size: 19px; }
+    .tableau .miam { display: inline-block; margin-top: 14px; padding: 6px 14px; border-radius: 99px; background: #111; color: #fff; font: 15px/1.4 'AV', Arial, sans-serif; align-self: flex-start; }
+    .essai { margin-top: 30px; }
+    .essai .q { font: clamp(21px, 2.6vw, 29px)/1.3 'AV', Arial, sans-serif; text-wrap: balance; }
+    .choix { display: grid; gap: 8px; margin-top: 20px; }
+    .choix.trois { grid-template-columns: repeat(3, 1fr); }
+    .choix button { border: 0; border-radius: 14px; padding: 14px 18px; background: #f0f0f0; color: #111; font-size: 18px; line-height: 1.3; text-align: left; cursor: pointer; }
+    .choix.trois button { text-align: center; }
+    .choix button:hover:enabled { background: var(--mayo); }
+    .choix button.bon { background: #0c50a0; color: #fff; }
+    .choix button.faux { background: #c94f00; color: #fff; }
+    .retour { min-height: 58px; margin-top: 18px; font: 18px/1.5 'AV', Arial, sans-serif; }
+    .essai .btn:hover { background: var(--ketchup); color: #fff; }
 
-    /* ─── Content ─── */
-    .content{
-      flex:1;
-      min-width:0;
-      padding:40px 0 0 40px;
-      border-left:1px solid #1e1e1e;
-    }
+    /* Équipes */
+    #equipes { background: #fff; }
+    .curseur { display: flex; align-items: center; gap: 22px; margin-top: 40px; font: 24px/1.2 'AV', Arial, sans-serif; }
+    .curseur input { flex: 1; max-width: 520px; height: 36px; accent-color: var(--ketchup); }
+    .sauces { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; min-height: 90px; align-items: flex-start; }
+    .sauces span { padding: 20px 24px; border-radius: 18px; border: 3px solid #111; font: 34px/1.1 'BQ'; animation: saute .3s cubic-bezier(.3,1.5,.5,1); }
+    @keyframes saute { from { transform: scale(.4) rotate(-8deg); } }
+    #bilan { margin-top: 24px; font: 28px/1.3 'AV', Arial, sans-serif; }
+    #equipes p + p { margin-top: 14px; }
 
-    /* ─── Sections ─── */
-    section{ margin-bottom:60px; }
-    section:target > h2{ color:#EDD400; }
+    /* Téléphones */
+    #telephones { background: var(--mayo); }
+    .tels { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 48px; }
+    .tel { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 28px; align-items: start; }
+    .tel img { width: 100%; height: auto; border: 7px solid #000; border-radius: 30px; }
+    .tel h3 { font-size: 30px; }
+    .tel ul { margin: 14px 0 0 1.1em; }
+    .tel li + li { margin-top: 9px; }
+    .alerte { margin-top: 48px; padding: 22px 26px; border-radius: 18px; background: #111; color: #fff; max-width: none; }
 
-    h2{
-      font-family:'AV', Arial, sans-serif;
-      font-size:32px;
-      color:#fff;
-      letter-spacing:3px;
-      text-transform:uppercase;
-      border-bottom:2px solid #1e1e1e;
-      padding-bottom:12px;
-      margin-bottom:24px;
-      transition:color .2s;
-    }
-    h3{
-      font-family:'AV', Arial, sans-serif;
-      font-size:18px;
-      color:#EDD400;
-      letter-spacing:2px;
-      text-transform:uppercase;
-      margin:28px 0 12px;
-    }
-    h4{
-      font-size:14px;
-      color:#aaa;
-      letter-spacing:2px;
-      text-transform:uppercase;
-      margin:20px 0 8px;
-    }
+    /* Clavier */
+    #clavier { background: #151515; color: #fff; }
+    .modes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 34px; }
+    .modes button { border: 0; border-radius: 99px; padding: 12px 20px; background: #333; color: #fff; font-size: 16px; cursor: pointer; }
+    .modes button[aria-pressed=true] { background: #fff; color: #111; }
+    .touches { display: grid; gap: 8px; margin-top: 26px; max-width: 860px; }
+    .rang { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+    .touches button { border: 0; border-radius: 10px; min-height: 58px; background: #262626; color: #a5a5a5; font-size: 20px; cursor: default; }
+    .touches button.sert { background: #e9e9e9; color: #111; cursor: pointer; box-shadow: 0 4px 0 #8d8d8d; }
+    .touches button.sert.sauce-bg { background: var(--c); color: var(--on); box-shadow: 0 4px 0 rgba(255,255,255,.35); }
+    .touches button.sert:hover { filter: brightness(1.12); }
+    .touches button.active { transform: translateY(4px); box-shadow: none !important; outline: 4px solid #fff; outline-offset: 2px; }
+    #effet { margin-top: 26px; min-height: 2.7em; font: clamp(20px, 2.6vw, 28px)/1.35 'AV', Arial, sans-serif; }
 
-    p{ margin-bottom:12px; color:#bbb; font-size:15px; }
-    ul, ol{ margin:0 0 12px 24px; }
-    li{ color:#bbb; font-size:15px; margin-bottom:5px; }
-    strong{ color:#eee; }
+    /* Réponses */
+    #reponses { background: #fff; }
+    #cherche { width: 100%; margin-top: 34px; padding: 18px 22px; border: 3px solid #111; border-radius: 18px; background: #fff; color: #111; font: 20px/1.3 Arial, sans-serif; }
+    #cherche::placeholder { color: #595959; }
+    .theme { margin-top: 44px; }
+    details { border-bottom: 2px solid #ddd; }
+    summary { padding: 18px 40px 18px 0; font-size: 20px; line-height: 1.35; cursor: pointer; list-style: none; position: relative; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; position: absolute; right: 6px; top: 12px; font-size: 28px; }
+    details[open] summary::after { content: '−'; }
+    summary:hover { color: var(--ketchup); }
+    details > div { padding: 0 0 24px; }
+    details p + p, details ul { margin-top: 10px; }
+    details ul { margin-left: 1.2em; max-width: 65ch; }
+    #rien { margin-top: 30px; }
 
-    /* ─── Callout boxes ─── */
-    .callout{
-      border-radius:10px;
-      padding:16px 20px;
-      margin:16px 0;
-      font-size:14px;
-      display:flex; gap:14px; align-items:flex-start;
-    }
-    .callout-icon{ font-size:22px; flex-shrink:0; line-height:1.3; }
-    .callout-body{ flex:1; }
-    .callout-body strong{ display:block; margin-bottom:4px; }
-    .callout.warn{ background:#1a1200; border-left:3px solid #EDD400; }
-    .callout.info{ background:#001020; border-left:3px solid #0891b2; }
-    .callout.tip { background:#001a00; border-left:3px solid #059669; }
-    .callout.danger{ background:#1a0000; border-left:3px solid #CC0000; }
+    footer { background: var(--ketchup); color: #fff; text-align: center; padding: 70px 20px 60px; }
+    footer .gros { font: clamp(40px, 8vw, 84px)/1.1 'BQ'; }
+    footer .btn { margin: 28px 5px 0; }
+    footer p { margin: 40px auto 0; font-size: 15px; }
+    [hidden] { display: none !important; }
 
-    /* ─── Code blocks ─── */
-    code{
-      background:#1a1a1a;
-      border:1px solid #2a2a2a;
-      border-radius:4px;
-      padding:2px 7px;
-      font-family:'Courier New',monospace;
-      font-size:13px;
-      color:#EDD400;
+    @media (max-width: 900px) {
+      .etapes li, .etapes li:nth-child(even) { grid-template-columns: 1fr; gap: 24px; }
+      .etapes li:nth-child(even) > div { order: 0; }
+      .plateau { grid-template-columns: 1fr; gap: 18px; }
+      .liste { flex-direction: row; flex-wrap: wrap; padding: 0; }
+      .liste button { width: auto; font-size: 23px; padding: 11px 12px; background: #222; }
+      .tableau { min-height: 0; }
+      .tels { grid-template-columns: 1fr; }
     }
-    pre{
-      background:#111;
-      border:1px solid #222;
-      border-radius:8px;
-      padding:16px 20px;
-      overflow-x:auto;
-      margin:12px 0;
+    @media (max-width: 600px) {
+      body { font-size: 17px; }
+      .choix.trois { grid-template-columns: 1fr; }
+      .tel { grid-template-columns: 1fr; }
+      .tel img { max-width: 230px; }
+      .rang, .touches { gap: 5px; }
+      .touches button { min-height: 46px; font-size: 16px; padding: 0; border-radius: 7px; }
+      .curseur { flex-direction: column; align-items: stretch; gap: 10px; }
+      .curseur input { flex: none; }
+      .sauces span { font-size: 26px; padding: 16px 18px; }
     }
-    pre code{
-      background:none;
-      border:none;
-      padding:0;
-      font-size:13px;
-      color:#EDD400;
-    }
-
-    /* ─── Keyboard keys ─── */
-    kbd{
-      display:inline-flex; align-items:center; justify-content:center;
-      min-width:32px; height:28px;
-      padding:0 8px;
-      background:#1e1e1e;
-      border:1px solid #444;
-      border-bottom:3px solid #333;
-      border-radius:5px;
-      font-family:'Courier New',monospace;
-      font-size:12px;
-      font-weight:bold;
-      color:#eee;
-      white-space:nowrap;
-    }
-
-    /* ─── Key table ─── */
-    .key-table{ width:100%; border-collapse:collapse; margin:12px 0; }
-    .key-table th{
-      text-align:left;
-      font-size:11px;
-      color:#555;
-      letter-spacing:2px;
-      text-transform:uppercase;
-      padding:6px 12px;
-      border-bottom:1px solid #1e1e1e;
-    }
-    .key-table td{
-      padding:9px 12px;
-      border-bottom:1px solid #111;
-      font-size:14px;
-      color:#bbb;
-      vertical-align:middle;
-    }
-    .key-table td:first-child{ white-space:nowrap; }
-    .key-table tr:hover td{ background:#111; }
-
-    /* ─── Type badges ─── */
-    .badge{
-      display:inline-flex; align-items:center; gap:6px;
-      padding:4px 10px;
-      border-radius:6px;
-      font-size:12px;
-      font-weight:bold;
-      color:#fff;
-      vertical-align:middle;
-    }
-    .tV{background:#7c3aed}.tN{background:#d97706}.tS{background:#0891b2}
-    .tI{background:#059669}.tM{background:#2563eb}.tL{background:#4f46e5}
-    .tA{background:#db2777}.tB{background:#dc2626}
-    .tC{background:#0d9488}.tG{background:#b45309}.tT{background:#9333ea}
-
-    /* ─── Flow diagram ─── */
-    .flow{
-      display:flex; flex-wrap:wrap; gap:0;
-      align-items:center;
-      margin:16px 0;
-    }
-    .flow-step{
-      background:#1a1a1a;
-      border:1px solid #2a2a2a;
-      border-radius:8px;
-      padding:10px 16px;
-      font-size:13px;
-      color:#ccc;
-      text-align:center;
-    }
-    .flow-arrow{
-      color:#555;
-      font-size:20px;
-      padding:0 8px;
-    }
-
-    /* ─── Score bar visual ─── */
-    .score-example{
-      display:flex; gap:16px; margin:12px 0;
-      font-family:'BQ',sans-serif;
-    }
-    .score-box{
-      padding:8px 20px;
-      border-radius:6px;
-      font-size:28px;
-    }
-    .score-mayo{ background:#222200; color:#EDD400; border:1px solid #EDD400; }
-    .score-ketchup{ background:#1a0000; color:#CC0000; border:1px solid #CC0000; }
-
-    /* ─── Separator ─── */
-    hr{ border:none; border-top:1px solid #1e1e1e; margin:32px 0; }
-
-    /* ─── Scrollbar ─── */
-    ::-webkit-scrollbar{ width:4px; }
-    ::-webkit-scrollbar-track{ background:#111; }
-    ::-webkit-scrollbar-thumb{ background:#333; border-radius:3px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
   </style>
 </head>
 <body>
 
-<header>
-  <img src="img/logo.png" onerror="this.style.display='none'">
-  <h1>BURGER QUIZ <span>— GUIDE</span></h1>
-  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:#1e1e1e;border:1px solid #333;border-radius:7px;color:#aaa;text-decoration:none;font-family:Arial,sans-serif;font-size:13px;letter-spacing:1px;transition:all .15s" onmouseover="this.style.borderColor='#EDD400';this.style.color='#EDD400'" onmouseout="this.style.borderColor='#333';this.style.color='#aaa'">&#8592; Accueil</a>
-  <span class="credit">Créé par JK</span>
-</header>
-
-<div class="container">
-
-  <!-- Nav sidebar -->
-  <nav>
-    <div class="nav-section">Démarrage</div>
-    <a href="#prerequis">Prérequis</a>
-    <a href="#lancement">Lancement</a>
-
-    <div class="nav-section">Administration</div>
-    <a href="#admin-composer">Composer et banque</a>
-    <a href="#admin-outils">Outils de préparation</a>
-    <a href="#admin-listes">Listes de slides</a>
-    <a href="#admin-types">Types de slides</a>
-    <a href="#admin-bdm">Burger de la Mort</a>
-    <a href="#admin-parametres">Paramètres</a>
-    <a href="#admin-export">Export / Import</a>
-    <a href="#admin-ligne">Parties en ligne</a>
-
-    <div class="nav-section">Jeu</div>
-    <a href="#jeu-equipes">Équipes et sauces</a>
-    <a href="#jeu-telephones">Buzzers et régie</a>
-    <a href="#jeu-clavier">Touches clavier</a>
-    <a href="#jeu-modes">Modes de jeu</a>
-    <a href="#jeu-bdm">Déroulement BDM</a>
-    <a href="#jeu-fin">Fin de soirée</a>
-
-    <div class="nav-section">Infos</div>
-    <a href="#stockage">Stockage</a>
-    <a href="#credits">Crédits</a>
-  </nav>
-
-  <!-- Main content -->
-  <div class="content">
-
-    <!-- ═══ PRÉREQUIS ═══ -->
-    <section id="prerequis">
-      <h2>PRÉREQUIS</h2>
-      <p>Un ordinateur relié à une télévision ou à un vidéoprojecteur, avec un navigateur récent (Chrome, Edge, Firefox ou Safari). Rien à installer.</p>
-      <p>Formats acceptés : vidéo MP4 ou WebM, audio MP3, OGG, WAV ou M4A, image JPG, PNG, GIF, WebP ou SVG, document PDF.</p>
-    </section>
-
-    <!-- ═══ LANCEMENT ═══ -->
-    <section id="lancement">
-      <h2>LANCEMENT</h2>
-      <p>La page d'accueil propose trois destinations : <strong>Admin</strong> pour préparer, <strong>Jouer</strong> pour choisir une partie, et ce <strong>Guide</strong>.</p>
-      <p><strong>Jouer</strong> affiche les parties de ce navigateur, puis celles publiées en ligne. Une partie en ligne est copiée dans le navigateur au premier lancement.</p>
-    </section>
-
-    <hr>
-
-    <!-- ═══ ADMIN — LISTES ═══ -->
-    <section id="admin-composer">
-      <h2>ADMIN — COMPOSER ET BANQUE</h2>
-      <p><strong>🪄 Composer</strong> crée une partie entière : choisissez un modèle, des thèmes et le nombre de slides par épreuve. L'aperçu montre les questions tirées, et « Changer » en remplace une seule.</p>
-      <p><strong>📚 Banque</strong> contient au moins 200 exemples par épreuve, avec recherche et filtre par thème. Cochez, puis ajoutez à la partie ouverte. Sur un slide ouvert, « Choisir un exemple » ou « Au hasard » remplit le formulaire.</p>
-      <p><strong>Ajouter à ma banque</strong>, en bas d'un slide, garde votre propre question pour les prochaines parties. Elle porte l'étiquette PERSO.</p>
-      <p><strong>Plus, Garder comme modèle</strong> retient les épreuves et leur ordre. Le modèle apparaît ensuite dans « Composer ».</p>
-      <p><strong>Plus, Fiche animateur</strong> ouvre toutes les réponses dans l'ordre du jeu, à imprimer. Les réponses des images, menus, additions et du Burger de la Mort ne sont données que là.</p>
-    </section>
-
-    <section id="admin-outils">
-      <h2>ADMIN — OUTILS DE PRÉPARATION</h2>
-      <p><strong>Questions déjà jouées</strong> : cet ordinateur retient ce qui a été affiché en jeu, et « Composer » l'évite. Vous pouvez tout oublier depuis la même fenêtre.</p>
-      <p><strong>↻</strong> à droite d'un slide le remplace par un autre du même type. <strong>↶ Annuler</strong> (<kbd>Ctrl</kbd> + <kbd>Z</kbd>) revient en arrière. <strong>Sélectionner</strong> permet de remplacer, déplacer, copier ou supprimer plusieurs slides à la fois.</p>
-      <p><strong>Dossiers et corbeille</strong> : cliquez sur le nom de la partie, en haut. Une partie supprimée reste 30 jours dans la corbeille.</p>
-      <p><strong>Répéter sur mon téléphone</strong> (menu Plus) : scannez le code pour lire toute la partie, noter vos vannes et remplacer des questions. L'onglet « Mes idées » garde vos questions, même hors connexion ; elles rejoignent la banque dès que l'administration est ouverte.</p>
-      <p><strong>Questions sur vos invités</strong> (menu Plus) : donnez quelques infos par personne, les questions s'écrivent toutes seules.</p>
-      <p><strong>Vérifier avant la soirée</strong> (menu Plus) : questions incomplètes, vidéos, internet, régie et son. Un contrôle rapide se fait aussi quand vous cliquez sur « Jouer ».</p>
-      <p><strong>Cartes et décorations</strong> (menu Plus) : panneaux d'équipe, badges, cartes A à D, jetons et banderole à imprimer.</p>
-    </section>
-
-    <section id="admin-listes">
-      <h2>ADMIN — LISTES</h2>
-
-      <p>L'interface d'administration est accessible via le bouton <strong>Admin</strong> de l'accueil ou en appuyant sur <kbd>A</kbd> pendant le jeu.</p>
-
-      <h3>Gestion des listes</h3>
-      <p>Le bouton <strong>Liste</strong> en haut permet de gérer plusieurs listes de questions indépendantes (ex : "Saison 1", "Spécial Noël"). Chaque liste a son propre ensemble de slides.</p>
-      <ul>
-        <li>Cliquer sur le widget <em>Liste ▾</em> pour ouvrir le panneau de gestion</li>
-        <li><strong>+ Liste</strong> — créer une nouvelle liste vide</li>
-        <li>« Ouvrir » pour travailler sur une autre liste</li>
-        <li>« Renommer » pour changer son nom</li>
-        <li>Supprimer une liste avec le bouton 🗑 (ses slides sont supprimés aussi)</li>
-      </ul>
-
-      <h3>Gestion des slides</h3>
-      <ul>
-        <li><strong>+ Nouveau slide</strong> — ajoute un slide à la liste active</li>
-        <li>Cliquer sur un slide dans la liste de gauche pour l'éditer</li>
-        <li>Glisser-déposer pour réordonner les slides</li>
-        <li>Bouton ✕ rouge sur chaque slide pour le supprimer</li>
-        <li>Cliquez sur Enregistrer après chaque modification</li>
-      </ul>
-
-      <h3>Bibliothèque de médias</h3>
-      <p>Le bouton <strong>🖼 Médias</strong> ouvre la galerie de tous les fichiers stockés (images, vidéos, audio). Vous pouvez y supprimer des médias inutilisés.</p>
-    </section>
-
-    <!-- ═══ ADMIN — TYPES ═══ -->
-    <section id="admin-types">
-      <h2>ADMIN — TYPES DE SLIDES</h2>
-
-      <p>Chaque slide a un type qui détermine son affichage et son comportement pendant le jeu.</p>
-
-      <table class="key-table">
-        <thead>
-          <tr>
-            <th>Type</th>
-            <th>Nom</th>
-            <th>Description</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="badge tV">🎬 V</span></td>
-            <td><strong>Vidéo</strong></td>
-            <td>Lecture d'une vidéo en plein écran. Utile pour le générique d'intro ou des extraits.</td>
-          </tr>
-          <tr>
-            <td><span class="badge tN">🍟 N</span></td>
-            <td><strong>Nuggets</strong></td>
-            <td>Quatre propositions (A/B/C/D) : la bonne, une drôle et deux pièges. Ce n'est pas une épreuve de rapidité, les équipes répondent chacune leur tour. La bonne réponse est révélée avec <kbd>Espace</kbd>.</td>
-          </tr>
-          <tr>
-            <td><span class="badge tS">🧂 S</span></td>
-            <td><strong>Sel ou Poivre</strong></td>
-            <td>« Un cerf, Le Caire ou les deux ? » Une série de questions sur les deux mêmes choix. La réponse (le premier, le second ou les deux) est révélée avec <kbd>Espace</kbd>.</td>
-          </tr>
-          <tr>
-            <td><span class="badge tI">🖼️ I</span></td>
-            <td><strong>Image</strong></td>
-            <td>Affiche une image avec titre et question optionnels.</td>
-          </tr>
-          <tr>
-            <td><span class="badge tM">🍔 M</span></td>
-            <td><strong>Menu</strong></td>
-            <td>Question avec sous-questions (sous-menu déroulant). Navigation dans les sous-questions avec ← →.</td>
-          </tr>
-          <tr>
-            <td><span class="badge tL">📋 L</span></td>
-            <td><strong>Liste menus</strong></td>
-            <td>Trois menus au choix : deux menus à thème de 5 ou 6 questions, et un troisième au titre à rallonge que personne ne comprend.</td>
-          </tr>
-          <tr>
-            <td><span class="badge tA">➕ A</span></td>
-            <td><strong>Addition</strong></td>
-            <td>L'animateur fait n'importe quoi (bruitages, mimes, films mal racontés), les équipes buzzent, et c'est lui qui donne les miams. Réponses et barème sur la fiche animateur.</td>
-          </tr>
-          <tr>
-            <td><span class="badge tB">💀 B</span></td>
-            <td><strong>Burger Mort</strong></td>
-            <td>Dix questions simples ou loufoques à la suite. Le candidat retient tout et donne ses dix réponses à la fin, dans l'ordre. Contient la vidéo d'intro BDM.</td>
-          </tr>
-          <tr>
-            <td><span class="badge tC">👥 C</span></td>
-            <td><strong>Candidats</strong></td>
-            <td>Présentation des deux candidats (nom, photo, description). Révélation en deux temps avec <kbd>Espace</kbd>.</td>
-          </tr>
-          <tr>
-            <td><span class="badge tG">🎁 G</span></td>
-            <td><strong>Cadeau</strong></td>
-            <td>Slide de révélation du cadeau BDM. Affiché automatiquement si l'équipe réussit le BDM.</td>
-          </tr>
-          <tr>
-            <td><span class="badge tT">🎲 T</span></td>
-            <td><strong>Toss</strong></td>
-            <td>Tirage au sort / duel entre deux candidats. <kbd>Espace</kbd> révèle le gagnant.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h4>Attacher un média à un slide</h4>
-      <p>La plupart des types acceptent un média (image, vidéo, audio, PDF). Glissez-déposez le fichier dans la zone pointillée ou cliquez pour parcourir. Le fichier est <strong>stocké dans le navigateur</strong> (IndexedDB) — aucun serveur de fichiers nécessaire.</p>
-    </section>
-
-    <!-- ═══ ADMIN — BDM ═══ -->
-    <section id="admin-bdm">
-      <h2>ADMIN — BURGER DE LA MORT</h2>
-
-      <p>Le <strong>Burger de la Mort</strong> est un défi optionnel en fin d'émission. Le bouton <strong>💀 Listes BDM</strong> ouvre le gestionnaire.</p>
-
-      <h3>Créer une liste BDM</h3>
-      <ul>
-        <li>Cliquer <strong>+ Nouvelle liste</strong></li>
-        <li>Nommer la liste (ex : "Liste A", "Spéciale")</li>
-        <li>Saisir jusqu'à 10 questions dans les champs numérotés</li>
-        <li>Cliquer <strong>★ Définir active</strong> pour choisir la liste qui sera utilisée au prochain BDM</li>
-      </ul>
-
-      <div class="callout tip">
-        <div class="callout-icon">💡</div>
-        <div class="callout-body">
-          <strong>Conseil</strong>
-          Préparez 2–3 listes à l'avance. Si une équipe échoue, vous pouvez basculer sur une autre liste pour l'équipe adverse sans rejouer les mêmes questions.
-        </div>
-      </div>
-
-      <h3>Slide déclencheur</h3>
-      <p>Créez un slide de type <span class="badge tB">💀 B</span> dans votre liste principale. Il contient la vidéo d'intro du BDM. Quand ce slide apparaît pendant le jeu, l'animateur appuie sur <kbd>→</kbd> pour lancer la vidéo, puis <kbd>→</kbd> à nouveau pour entrer dans les questions.</p>
-    </section>
-
-    <!-- ═══ ADMIN — PARAMÈTRES ═══ -->
-    <section id="admin-parametres">
-      <h2>ADMIN — PARAMÈTRES</h2>
-
-      <p>Le bouton <strong>⚙ Paramètres</strong> permet de configurer les médias globaux de l'émission.</p>
-
-      <table class="key-table">
-        <thead><tr><th>Paramètre</th><th>Rôle</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><strong>Musique BDM</strong></td>
-            <td>Musique jouée en boucle pendant les questions du Burger de la Mort.</td>
-          </tr>
-          <tr>
-            <td><strong>Musique de victoire</strong></td>
-            <td>Musique déclenchée quand une équipe atteint l'objectif de miams.</td>
-          </tr>
-          <tr>
-            <td><strong>Générique de fin</strong></td>
-            <td>Vidéo diffusée après le BDM réussi (générique façon émission TV).</td>
-          </tr>
-          <tr>
-            <td><strong>Retour au calme</strong></td>
-            <td>Titre et message affichés après le générique sur l'écran de retour au calme (avec sonomètre).</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p>Pour chaque média, glissez-déposez le fichier ou cliquez pour sélectionner. Le fichier est stocké dans la base de données du navigateur.</p>
-    </section>
-
-    <!-- ═══ ADMIN — EXPORT ═══ -->
-    <section id="admin-export">
-      <h2>ADMIN — EXPORT / IMPORT</h2>
-
-      <h3>Exporter</h3>
-      <p>Le bouton <strong>⬇ Exporter</strong> génère un fichier <code>.json</code> contenant :</p>
-      <ul>
-        <li>Tous les slides de toutes les listes</li>
-        <li>Toutes les listes (noms, IDs)</li>
-        <li>Toutes les listes BDM et leurs questions</li>
-        <li>Tous les médias (images, vidéos, sons) encodés en base64</li>
-        <li>Les paramètres (musiques, générique, retour au calme)</li>
-      </ul>
-
-      <div class="callout warn">
-        <div class="callout-icon">⚠️</div>
-        <div class="callout-body">
-          <strong>Sauvegardez régulièrement !</strong>
-          Le stockage navigateur peut être effacé si vous videz le cache ou réinitialisez le navigateur. Exportez en JSON, ou enregistrez la partie en ligne.
-        </div>
-      </div>
-
-      <h3>Importer</h3>
-      <p>Le bouton <strong>⬆ Importer</strong> restaure un fichier JSON précédemment exporté. Tous les slides, listes et médias sont rechargés. Les données existantes sont <strong>remplacées</strong>.</p>
-
-      <div class="callout danger">
-        <div class="callout-icon">🔴</div>
-        <div class="callout-body">
-          <strong>Attention</strong>
-          L'import écrase les données actuelles. Exportez d'abord si vous souhaitez conserver la session en cours.
-        </div>
-      </div>
-
-      <h3>Import CSV</h3>
-      <p>Il est également possible d'importer une liste de questions au format CSV pour créer rapidement des slides Nuggets en masse.</p>
-    </section>
-
-    <hr>
-
-    <!-- ═══ JEU — CLAVIER ═══ -->
-    <section id="admin-ligne">
-      <h2>ADMIN — PARTIES EN LIGNE</h2>
-      <p><strong>☁ En ligne</strong> demande un compte. À la première connexion, entrez le code d'administration : il ne sert qu'une fois.</p>
-      <p>« Enregistrer en ligne » envoie la partie ouverte, ses médias (50 Mo par fichier au plus) et ses listes Burger de la Mort. Elle reste privée tant que vous ne cliquez pas sur « Publier ».</p>
-      <p>Une partie publiée est jouable par toute personne qui ouvre le site, et ses photos sont visibles. Dépubliez-la après la soirée si elle contient des informations personnelles.</p>
-    </section>
-
-    <section id="jeu-equipes">
-      <h2>JEU — ÉQUIPES ET SAUCES</h2>
-      <p>De deux à six équipes : Mayo, Ketchup, Barbecue, Roquefort, Pesto, Samouraï, Andalouse et Blanche. Par défaut, une équipe s'ouvre dès que les autres comptent deux joueurs. Avec − et + sur l'écran d'accueil, ou depuis la régie, vous choisissez vous-même.</p>
-      <p>Le nombre de miams à atteindre s'adapte : 25 à deux équipes, 20 à trois, 16 à quatre, 14 à cinq et 12 à six. La régie permet de le changer, d'ajouter une équipe en cours de partie (elle part au niveau de la dernière), de changer une sauce et de répartir les joueurs.</p>
-      <p>À partir de trois équipes, une erreur en Sel ou Poivre laisse les autres buzzer. Vous pouvez aussi donner le miam à toutes les autres.</p>
-    </section>
-
-    <section id="jeu-telephones">
-      <h2>JEU — BUZZERS ET RÉGIE SUR TÉLÉPHONE</h2>
-      <p>À l'ouverture d'une partie, les QR codes s'affichent en premier. Le jeu commence quand vous cliquez sur « Lancer le Burger Quiz », à l'écran ou sur votre téléphone. Si la partie était déjà entamée, vous pouvez aussi la reprendre. Ensuite, la touche <kbd>T</kbd> réaffiche les QR codes. Tous les appareils doivent avoir internet.</p>
-      <p><strong>Le meneur</strong> scanne son QR code en premier, car il donne accès aux réponses. Son téléphone affiche la question, la réponse, la suite et les commandes du jeu. Il choisit un nombre de miams (1 à 5), puis les donne ou les retire : ils s'affichent aussitôt à l'écran.</p>
-      <p><strong>Les candidats</strong> scannent l'autre QR code, entrent leur prénom et choisissent leur équipe. Les buzzers s'ouvrent seuls pour Sel ou Poivre, l'Addition et le toss au buzzer. Pour les autres épreuves, le meneur les ouvre depuis son téléphone. Le premier buzz reçu par l'écran gagne.</p>
-      <p><strong>Présentation des candidats</strong> : dans l'administration, le slide Candidats propose les fiches préparées ou les téléphones. Avec les téléphones, chacun donne sa photo, son prénom et son métier. Depuis la régie, touchez « Présenter » pour montrer quelqu'un, ✕ pour l'écarter, ou « Tous ensemble ». Sans régie, <kbd>Espace</kbd> passe au suivant.</p>
-      <p><strong>Outils de la régie</strong> : clavier de sons, volume, message en grand, pause, écran noir, gages, vainqueurs, coupure de tous les buzzers et annulation du dernier point. « Second meneur » affiche un code pour animer à deux. La batterie des téléphones ne s'affiche que sur Android.</p>
-      <p>« Nouveaux codes » déconnecte tous les téléphones, utile entre deux soirées.</p>
-    </section>
-
-    <section id="jeu-clavier">
-      <h2>JEU — TOUCHES CLAVIER</h2>
-
-      <p>Le jeu est entièrement contrôlé au clavier. Voici toutes les touches disponibles selon le contexte.</p>
-
-      <h3>Navigation générale</h3>
-      <table class="key-table">
-        <thead><tr><th>Touche</th><th>Action</th></tr></thead>
-        <tbody>
-          <tr><td><kbd>→</kbd></td><td>Slide suivant</td></tr>
-          <tr><td><kbd>←</kbd></td><td>Slide précédent</td></tr>
-          <tr><td><kbd>P</kbd></td><td>Rejouer la vidéo du slide courant depuis le début</td></tr>
-          <tr><td><kbd>R</kbd></td><td>Réinitialiser complètement (scores + position)</td></tr>
-          <tr><td><kbd>W</kbd></td><td>Retourner à l'accueil</td></tr>
-          <tr><td><kbd>A</kbd></td><td>Ouvrir l'administration (nouvel onglet)</td></tr>
-        </tbody>
-      </table>
-
-      <h3>Scores</h3>
-      <div class="score-example">
-        <div class="score-box score-mayo">MAYO</div>
-        <div class="score-box score-ketchup">KETCHUP</div>
-      </div>
-      <table class="key-table">
-        <thead><tr><th>Touche</th><th>Action</th></tr></thead>
-        <tbody>
-          <tr><td><kbd>M</kbd></td><td>+1 point à la première équipe (Mayo)</td></tr>
-          <tr><td><kbd>L</kbd></td><td>−1 point à la première équipe</td></tr>
-          <tr><td><kbd>I</kbd> <kbd>U</kbd> · <kbd>H</kbd> <kbd>G</kbd> · <kbd>F</kbd> <kbd>D</kbd> · <kbd>C</kbd> <kbd>X</kbd></td><td>+1 et −1 pour la 3e, 4e, 5e et 6e équipe</td></tr>
-          <tr><td><kbd>Z</kbd></td><td>Annuler le dernier point donné</td></tr>
-          <tr><td><kbd>V</kbd></td><td>Montrer les vainqueurs</td></tr>
-          <tr><td><kbd>K</kbd></td><td>+1 point à l'équipe Ketchup</td></tr>
-          <tr><td><kbd>J</kbd></td><td>−1 point à l'équipe Ketchup</td></tr>
-        </tbody>
-      </table>
-      <p>Quand une équipe atteint l'objectif (<strong>25 points</strong> à deux équipes), des confettis se déclenchent et la musique de victoire joue automatiquement pendant 11 secondes.</p>
-
-      <h3>Réponses (slides Nuggets / Sel ou Poivre)</h3>
-      <table class="key-table">
-        <thead><tr><th>Touche</th><th>Action</th></tr></thead>
-        <tbody>
-          <tr><td><kbd>1</kbd></td><td>Sélectionner / valider la réponse A</td></tr>
-          <tr><td><kbd>2</kbd></td><td>Sélectionner / valider la réponse B</td></tr>
-          <tr><td><kbd>3</kbd></td><td>Sélectionner / valider la réponse C</td></tr>
-          <tr><td><kbd>4</kbd></td><td>Sélectionner / valider la réponse D</td></tr>
-          <tr><td><kbd>Espace</kbd></td><td>Révéler la bonne réponse</td></tr>
-          <tr><td><kbd>0</kbd></td><td>Effacer la sélection / masquer la réponse</td></tr>
-        </tbody>
-      </table>
-
-      <h3>Mode Menu (slide type Menu)</h3>
-      <table class="key-table">
-        <thead><tr><th>Touche</th><th>Action</th></tr></thead>
-        <tbody>
-          <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>Entrer dans le sous-menu 1, 2 ou 3</td></tr>
-          <tr><td><kbd>→</kbd> <kbd>←</kbd></td><td>Naviguer entre les questions du menu</td></tr>
-          <tr><td><kbd>Espace</kbd></td><td>Révéler la réponse de la question</td></tr>
-          <tr><td><kbd>0</kbd></td><td>Masquer la réponse</td></tr>
-          <tr><td><kbd>Échap</kbd></td><td>Quitter le sous-menu, retour au hub</td></tr>
-        </tbody>
-      </table>
-
-      <h3>Burger de la Mort</h3>
-      <table class="key-table">
-        <thead><tr><th>Touche</th><th>Action</th></tr></thead>
-        <tbody>
-          <tr><td><kbd>→</kbd></td><td>Question suivante (ou lancer les questions après la vidéo)</td></tr>
-          <tr><td><kbd>←</kbd></td><td>Question précédente (ou retour aux questions depuis le récap)</td></tr>
-          <tr><td><kbd>E</kbd> / <kbd>Échap</kbd></td><td>Quitter le BDM</td></tr>
-          <tr><td><kbd>M</kbd> <kbd>L</kbd> <kbd>K</kbd> <kbd>J</kbd></td><td>Modifier les scores même pendant le BDM</td></tr>
-        </tbody>
-      </table>
-
-      <h3>Générique de fin / Retour au calme</h3>
-      <table class="key-table">
-        <thead><tr><th>Touche</th><th>Action</th></tr></thead>
-        <tbody>
-          <tr><td><kbd>→</kbd> / <kbd>Espace</kbd></td><td>Avancer : afficher le retour au calme puis terminer</td></tr>
-          <tr><td><kbd>E</kbd> / <kbd>Échap</kbd></td><td>Quitter directement</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- ═══ JEU — MODES ═══ -->
-    <section id="jeu-modes">
-      <h2>JEU — MODES SPÉCIAUX</h2>
-
-      <h3>Mode Candidats</h3>
-      <p>Le slide <span class="badge tC">👥 C</span> affiche les deux candidats en deux temps :</p>
-      <ol>
-        <li>Premier appui <kbd>Espace</kbd> — révèle le premier candidat seul</li>
-        <li>Second appui <kbd>Espace</kbd> — révèle le second candidat</li>
-      </ol>
-
-      <h3>Mode Toss</h3>
-      <p>Le slide <span class="badge tT">🎲 T</span> gère le duel d'entrée. <kbd>Espace</kbd> révèle le résultat du tirage au sort.</p>
-
-      <h3>Mode Victoire</h3>
-      <p>Automatique dès qu'un score atteint l'objectif. Confettis aux couleurs de l'équipe + musique de victoire (11 secondes). Une confirmation apparaît ensuite pour officialiser la victoire.</p>
-    </section>
-
-    <!-- ═══ JEU — BDM ═══ -->
-    <section id="jeu-bdm">
-      <h2>JEU — BURGER DE LA MORT</h2>
-
-      <p>Le Burger de la Mort est le grand défi final. Voici le déroulement complet :</p>
-
-      <div class="flow" style="flex-direction:column;align-items:flex-start;gap:12px;margin:16px 0">
-        <div style="display:flex;align-items:center;gap:12px">
-          <div class="flow-step" style="min-width:160px">Slide 💀 affiché</div>
-          <div class="flow-arrow">→</div>
-          <span style="color:#888;font-size:13px">Appuyer <kbd>→</kbd> pour lancer la vidéo d'intro BDM</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px">
-          <div class="flow-step" style="min-width:160px">Vidéo intro BDM</div>
-          <div class="flow-arrow">→</div>
-          <span style="color:#888;font-size:13px">Appuyer <kbd>→</kbd> quand la vidéo est terminée</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px">
-          <div class="flow-step" style="min-width:160px">10 questions BDM</div>
-          <div class="flow-arrow">→</div>
-          <span style="color:#888;font-size:13px">Navigation ← → entre les questions</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px">
-          <div class="flow-step" style="min-width:160px">Récapitulatif</div>
-          <div class="flow-arrow">→</div>
-          <span style="color:#888;font-size:13px">Après la dernière question, récap s'affiche automatiquement</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px">
-          <div class="flow-step" style="min-width:160px">RÉUSSI / ÉCHOUÉ</div>
-          <div class="flow-arrow">→</div>
-          <span style="color:#888;font-size:13px">L'animateur décide du résultat</span>
-        </div>
-      </div>
-
-      <h3>Si RÉUSSI ✅</h3>
-      <ul>
-        <li>Confettis + musique de joie</li>
-        <li>Affichage du slide Cadeau (🎁)</li>
-        <li>Bouton <strong>Autre équipe</strong> : relancer un BDM avec une autre liste pour l'équipe adverse</li>
-        <li>Bouton <strong>Générique de fin</strong> : lancer la vidéo de générique</li>
-        <li>Bouton <strong>Terminer</strong> : fermer la fenêtre BDM</li>
-      </ul>
-
-      <h3>Si ÉCHOUÉ ❌</h3>
-      <ul>
-        <li>Un sélecteur de liste apparaît</li>
-        <li>Choisir une autre liste BDM pour l'équipe adverse</li>
-        <li>Le BDM repart depuis le début avec les nouvelles questions</li>
-      </ul>
-
-      <h3>Générique de fin</h3>
-      <p>La vidéo configurée en paramètres se lance en plein écran. Appuyer <kbd>→</kbd> ou <kbd>Espace</kbd> pour passer en mode <strong>Retour au calme</strong>.</p>
-
-      <h3>Retour au calme (sonomètre)</h3>
-      <p>Écran minimaliste avec un <strong>sonomètre en temps réel</strong> utilisant le micro de l'ordinateur :</p>
-      <ul>
-        <li><span style="color:#00cc50">Vert</span> — niveau correct (≤ 40 dB) : les invités sont calmes</li>
-        <li><span style="color:#EDD400">Orange</span> — légèrement fort (41–60 dB)</li>
-        <li><span style="color:#CC0000">Rouge</span> — trop fort (> 60 dB)</li>
-      </ul>
-      <p>Cliquer sur <strong>Activer le micro</strong> pour démarrer la mesure. Le navigateur demandera l'autorisation d'accès au microphone.</p>
-    </section>
-
-    <!-- ═══ JEU — FIN ═══ -->
-    <section id="jeu-fin">
-      <h2>JEU — FIN DE SOIRÉE</h2>
-
-      <p>Après le générique et le retour au calme, cliquer <strong>Terminer</strong> affiche l'écran de fin :</p>
-
-      <div style="background:#000;border:1px solid #222;border-radius:12px;padding:40px;text-align:center;margin:16px 0">
-        <div style="font-family:'AV',Arial,sans-serif;font-size:36px;color:#EDD400;letter-spacing:4px;text-transform:uppercase">MERCI À TOUS</div>
-        <div style="font-family:'AV',Arial,sans-serif;font-size:16px;color:#666;margin:8px 0;letter-spacing:3px;text-transform:uppercase">pour votre participation</div>
-        <div style="font-family:'AV',Arial,sans-serif;font-size:26px;color:#fff;letter-spacing:4px;text-transform:uppercase">BONNE NUIT !</div>
-      </div>
-
-      <p>Un clic ou n'importe quelle touche ferme cet écran et vous ramène au jeu.</p>
-    </section>
-
-    <hr>
-
-    <!-- ═══ STOCKAGE ═══ -->
-    <section id="stockage">
-      <h2>STOCKAGE</h2>
-      <p>Tout ce que vous créez est gardé dans ce navigateur, et marche donc sans compte. Vider les données du site efface tout.</p>
-      <p>Pour changer d'ordinateur ou garder une copie, enregistrez la partie en ligne ou utilisez Plus, Exporter.</p>
-    </section>
-
-    <!-- ═══ CRÉDITS ═══ -->
-    <section id="credits">
-      <h2>CRÉDITS</h2>
-
-      <div style="margin:32px 0;text-align:center">
-        <div style="font-family:'AV',Arial,sans-serif;font-size:80px;color:#EDD400;letter-spacing:16px">JK</div>
-        <div style="font-family:'AV',sans-serif;font-size:14px;color:#555;letter-spacing:4px;text-transform:uppercase;margin-top:8px">Conception &amp; Développement</div>
-      </div>
-
-      <div class="callout info" style="max-width:480px;margin:24px auto">
-        <div class="callout-icon">🍔</div>
-        <div class="callout-body">
-          <strong>Burger Quiz</strong>
-          Inspiré de l'émission <em>Burger Quiz</em> d'Alain Chabat. Cette application est un outil d'animation privé, non commercial.
-        </div>
-      </div>
-
-      <p style="text-align:center;color:#333;font-size:13px;margin-top:32px">
-        Version 2 · 2025 · Tous droits réservés JK
-      </p>
-    </section>
-
+<nav id="barre" aria-label="Guide">
+  <a class="maison" href="index.html" aria-label="Retour à l'accueil"><img src="img/logo.png" width="75" height="44" alt=""></a>
+  <a href="#depart">Démarrer</a>
+  <a href="#epreuves">Épreuves</a>
+  <a href="#equipes">Équipes</a>
+  <a href="#telephones">Téléphones</a>
+  <a href="#clavier">Clavier</a>
+  <a href="#reponses">Questions</a>
+</nav>
+
+<header id="haut">
+  <div class="cadre">
+    <h1>LE GUIDE</h1>
+    <p>Un ordinateur, une télé, des amis et de la mauvaise foi. Voilà comment animer votre Burger Quiz.</p>
   </div>
-</div>
+</header>
+<svg class="coule" viewBox="0 0 1600 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1600V22C1560 22 1566 74 1536 74S1512 26 1470 26 1444 128 1408 128 1382 34 1336 34 1304 62 1276 62 1250 20 1206 20 1180 150 1142 150 1112 30 1060 30 1024 92 992 92 966 24 916 24 884 54 852 54 826 24 780 24 752 116 716 116 690 28 640 28 606 70 576 70 548 22 500 22 470 160 432 160 404 32 356 32 322 82 292 82 264 22 214 22 186 108 150 108 124 28 82 28 52 58 28 58 8 22 0 22Z"/></svg>
 
+<section id="depart">
+  <div class="cadre">
+    <h2>Votre première partie, en quatre étapes</h2>
+    <ol class="etapes">
+      <li>
+        <div><span class="num" aria-hidden="true">1</span><h3>Composez la partie</h3>
+          <p>Dans l'administration, cliquez sur « Composer ». Choisissez un modèle, des thèmes si vous en voulez, et la partie se remplit de questions prêtes. « Changer » remplace celles qui ne vous plaisent pas. Finissez avec « Créer la partie ».</p>
+          <a class="btn jaune" href="admin.html">Ouvrir l'administration</a></div>
+        <img class="ecran" src="img/guide/composer.webp" width="1200" height="675" loading="lazy" alt="La fenêtre Composer : les modèles à gauche, les questions tirées à droite">
+      </li>
+      <li>
+        <div><span class="num" aria-hidden="true">2</span><h3>Vérifiez avant la soirée</h3>
+          <p>Branchez l'ordinateur à la télé ou au projecteur. Dans le menu « Plus », « Vérifier avant la soirée » contrôle les questions, les vidéos, internet et le son.</p></div>
+        <img class="ecran" src="img/guide/check.webp" width="1000" height="870" loading="lazy" alt="La liste des vérifications, avec une coche devant chaque point prêt">
+      </li>
+      <li>
+        <div><span class="num" aria-hidden="true">3</span><h3>Faites scanner les codes</h3>
+          <p>Cliquez sur « Jouer ». Affichez d'abord votre code de meneur et scannez-le seul, car il donne les réponses. Les candidats scannent ensuite le leur et choisissent leur équipe.</p></div>
+        <img class="ecran" src="img/guide/accueil.webp" width="1000" height="877" loading="lazy" alt="L'écran d'attente : le code des candidats, les équipes et le bouton Lancer le Burger Quiz">
+      </li>
+      <li>
+        <div><span class="num" aria-hidden="true">4</span><h3>Lancez, et animez</h3>
+          <p>« Lancer le Burger Quiz » démarre la partie. Depuis votre téléphone ou le clavier, vous passez les questions, montrez les réponses et donnez les miams, les points du jeu.</p></div>
+        <img class="ecran" src="img/guide/nuggets.webp" width="1200" height="675" loading="lazy" alt="Une question de Nuggets à l'écran, avec les scores Mayo et Ketchup à gauche">
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="epreuves">
+  <div class="cadre">
+    <h2>Les épreuves, dans l'ordre de l'émission</h2>
+    <p class="chapo">Choisissez une épreuve et essayez-la.</p>
+    <div class="plateau">
+      <div class="liste" role="tablist" aria-label="Épreuves"></div>
+      <div class="tableau" id="tableau" role="tabpanel" tabindex="0"></div>
+    </div>
+  </div>
+</section>
+
+<section id="equipes">
+  <div class="cadre">
+    <h2>Combien êtes-vous à jouer ?</h2>
+    <p class="chapo">Le jeu ouvre des équipes et ajuste l'objectif selon le nombre de candidats.</p>
+    <label class="curseur"><span id="nb">4 candidats</span><input type="range" id="joueurs" min="2" max="16" value="4"></label>
+    <div class="sauces" id="sauces"></div>
+    <p id="bilan" aria-live="polite"></p>
+    <p style="margin-top:26px">Vous gardez la main : changez le nombre d'équipes avec − et + sur l'écran d'attente. Depuis votre téléphone, vous pouvez aussi changer une sauce, répartir les joueurs ou régler l'objectif.</p>
+    <p>Une équipe ajoutée en pleine partie commence au score le plus bas.</p>
+  </div>
+</section>
+
+<section id="telephones">
+  <div class="cadre">
+    <h2>Chacun son téléphone</h2>
+    <div class="tels">
+      <div class="tel">
+        <img src="img/guide/regie.webp" width="585" height="1140" loading="lazy" alt="Le téléphone du meneur : scores, question, bonne réponse en vert et bouton Suivant">
+        <div><h3>Le meneur</h3>
+          <ul>
+            <li>Il lit la question et la réponse, que lui seul voit.</li>
+            <li>Il choisit de 1 à 5 miams, puis + ou − sous une équipe. Le score change aussitôt à l'écran.</li>
+            <li>Il a des sons, le volume, une pause, un écran noir, des gages et des messages à afficher en grand.</li>
+            <li>Il peut annuler le dernier point donné.</li>
+            <li>Il peut inviter un second meneur.</li>
+          </ul></div>
+      </div>
+      <div class="tel">
+        <img src="img/guide/buzzer.webp" width="585" height="1140" loading="lazy" alt="Le téléphone d'une candidate : un gros buzzer jaune et les scores">
+        <div><h3>Les candidats</h3>
+          <ul>
+            <li>Ils donnent leur prénom et, s'ils veulent, une photo et un métier, vrai ou inventé.</li>
+            <li>Ils choisissent leur équipe et le son de leur buzzer.</li>
+            <li>Le premier buzz reçu prend la main.</li>
+            <li>Ils suivent les scores et peuvent changer d'équipe avec « Changer ».</li>
+          </ul></div>
+      </div>
+    </div>
+    <p class="alerte">Tous les téléphones et l'ordinateur ont besoin d'internet. Pas forcément le même wifi : la 4G suffit. Sans internet, le jeu se joue au clavier.</p>
+  </div>
+</section>
+
+<section id="clavier">
+  <div class="cadre">
+    <h2>Tout animer au clavier</h2>
+    <p class="chapo">Les touches claires servent dans le jeu. Appuyez dessus, ici ou sur votre vrai clavier.</p>
+    <div class="modes" id="modes"></div>
+    <div class="touches" id="touches"></div>
+    <p id="effet" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="reponses">
+  <div class="cadre">
+    <h2>Une question ?</h2>
+    <input type="search" id="cherche" placeholder="Cherchez un mot : image, corbeille, son…" aria-label="Chercher dans le guide">
+    <p id="rien" hidden>Rien trouvé avec ces mots. Essayez-en un autre, plus court.</p>
+
+    <div class="theme"><h3>Préparer les questions</h3>
+      <details><summary>Écrire ma propre question</summary><div><p>Cliquez sur « ＋ Slide », choisissez le type d'épreuve, remplissez, puis « Enregistrer ». « Ajouter à ma banque » la garde pour vos prochaines parties.</p></div></details>
+      <details><summary>Changer une question qui ne me plaît pas</summary><div><p>Dans la liste de gauche, ↻ la remplace par une autre du même type. Vous pouvez aussi cliquer dessus et la modifier. « Annuler », ou Ctrl + Z, revient en arrière.</p></div></details>
+      <details><summary>Changer l'ordre, ou modifier plusieurs questions à la fois</summary><div><p>Glissez une question dans la liste pour la déplacer. « Sélectionner » permet d'en cocher plusieurs pour les remplacer, déplacer, copier vers une autre partie ou supprimer.</p></div></details>
+      <details><summary>Chercher dans la banque de questions</summary><div><p>« Banque » contient au moins 200 exemples par épreuve, avec recherche et thèmes. Cochez, puis ajoutez à la partie ouverte.</p></div></details>
+      <details><summary>Faire des questions sur mes invités</summary><div><p>Menu « Plus », « Questions sur vos invités ». Donnez quelques infos sur chacun, les questions s'écrivent toutes seules. Relisez, décochez, ajoutez.</p></div></details>
+      <details><summary>Ajouter une image, une vidéo ou un son</summary><div><p>Ouvrez la question et déposez le fichier dans la zone en pointillés. Formats acceptés :</p><ul><li>vidéo MP4 ou WebM ;</li><li>son MP3, OGG, WAV ou M4A ;</li><li>image JPG, PNG, GIF, WebP ou SVG ;</li><li>document PDF.</li></ul></div></details>
+      <details><summary>Ne pas retomber sur les mêmes questions</summary><div><p>L'ordinateur retient ce qui a été joué, et « Composer » l'évite. Vous pouvez tout remettre à zéro dans cette même fenêtre.</p></div></details>
+      <details><summary>Préparer le Burger de la mort</summary><div><p>« Listes BDM » garde vos séries de dix questions. « Définir active » choisit celle qui servira. Préparez-en deux ou trois : si une équipe échoue, l'autre peut tenter sa chance avec une nouvelle série.</p></div></details>
+      <details><summary>Répéter depuis mon canapé</summary><div><p>Menu « Plus », « Répéter sur mon téléphone ». Vous y relisez la partie, notez vos vannes et remplacez des questions. L'onglet « Mes idées » garde les questions qui vous viennent, même sans internet. Elles rejoignent la banque quand l'administration est ouverte sur l'ordinateur.</p></div></details>
+    </div>
+
+    <div class="theme"><h3>Présenter les candidats</h3>
+      <details><summary>Choisir entre fiches préparées et téléphones</summary><div><p>Sur le slide Candidats, prenez les fiches pour écrire vous-même qui ils sont, ou les téléphones pour que chacun donne sa photo, son prénom et son métier.</p></div></details>
+      <details><summary>Faire apparaître chaque candidat à l'écran</summary><div><p>Sur votre téléphone, touchez « Présenter » à côté d'un prénom, ou « Tous ensemble ». Au clavier, Espace passe au suivant.</p></div></details>
+      <details><summary>Effacer les photos et les prénoms après la soirée</summary><div><p>Menu « Plus », « Effacer les candidats ». Les parties déjà enregistrées en ligne ne changent pas : enregistrez-les de nouveau ensuite. Les photos prises avec les téléphones ne sont jamais gardées en ligne.</p></div></details>
+    </div>
+
+    <div class="theme"><h3>Sons, vidéos et décor</h3>
+      <details><summary>Mettre mes propres vidéos entre les épreuves</summary><div><p>Menu « Plus », « Paramètres », « Vidéos des épreuves ». Sans vidéo, le jeu affiche une animation avec un son.</p></div></details>
+      <details><summary>Changer les musiques et les sons</summary><div><p>Tout se passe dans « Paramètres » : musique du Burger de la mort, musique de victoire, générique de fin et clavier de sons.</p></div></details>
+      <details><summary>Imprimer des cartes et des décorations</summary><div><p>Menu « Plus », « Cartes et décorations » : panneaux d'équipe, badges, cartes A à D, jetons et banderole.</p></div></details>
+      <details><summary>Imprimer toutes les réponses</summary><div><p>Menu « Plus », « Fiche animateur ». C'est votre filet de sécurité si votre téléphone vous lâche.</p></div></details>
+    </div>
+
+    <div class="theme"><h3>Garder et partager mes parties</h3>
+      <details><summary>Où sont gardées mes parties ?</summary><div><p>Dans le navigateur de cet ordinateur. Si vous videz ses données, elles disparaissent. Pour une copie sûre, enregistrez-les en ligne, ou utilisez « Exporter » dans le menu « Plus ».</p></div></details>
+      <details><summary>Jouer sur un autre ordinateur</summary><div><p>Avec « En ligne », connectez-vous, puis « Enregistrer en ligne ». Sur l'autre ordinateur, connectez-vous et ouvrez la partie. Sans compte, exportez le fichier et importez-le là-bas. L'import remplace ce qui s'y trouve.</p></div></details>
+      <details><summary>Que veut dire « Publier » ?</summary><div><p>Une partie publiée apparaît pour toute personne qui ouvre le site et clique sur « Jouer », avec ses photos. Tant que vous ne publiez pas, elle reste privée.</p></div></details>
+      <details><summary>Ranger ou récupérer une partie</summary><div><p>Cliquez sur le nom de la partie, en haut de l'administration. Vous pouvez y créer des dossiers. Une partie supprimée reste 30 jours dans la corbeille.</p></div></details>
+    </div>
+
+    <div class="theme"><h3>La fin de la soirée</h3>
+      <details><summary>Montrer les vainqueurs</summary><div><p>Touche V, bouton sur votre téléphone, ou → après la dernière question.</p></div></details>
+      <details><summary>Que se passe-t-il après le Burger de la mort ?</summary><div><p>Vous dites si c'est réussi ou raté. Réussi, le cadeau s'affiche, puis le générique si vous en avez mis un. Raté, une autre équipe peut essayer avec une autre série.</p></div></details>
+      <details><summary>Le retour au calme</summary><div><p>Après le générique, un écran mesure le bruit de la pièce avec le micro : vert, tout va bien ; orange, ça monte ; rouge, pensez aux voisins. Le navigateur demande l'accès au micro.</p></div></details>
+    </div>
+
+    <div class="theme"><h3>Ça ne marche pas</h3>
+      <details><summary>Un téléphone ne se connecte pas</summary><div><p>Vérifiez qu'il a internet, puis rechargez sa page. Sans appareil photo, ouvrez « Candidat ? Ouvrir mon buzzer » sur l'accueil du site et tapez le code affiché à l'écran. La touche T réaffiche les codes à tout moment.</p></div></details>
+      <details><summary>Les buzzers ne réagissent pas</summary><div><p>Ils s'ouvrent seuls pour Sel ou Poivre, l'Addition et le toss au buzzer. Pour le reste, ouvrez-les depuis votre téléphone. Vérifiez aussi que vous ne les avez pas coupés.</p></div></details>
+      <details><summary>Il n'y a pas de son</summary><div><p>Lancez « Vérifier avant la soirée » et touchez « Essayer ». Si rien ne sort, choisissez la télé comme sortie audio de l'ordinateur. Regardez aussi le volume sur votre téléphone de meneur.</p></div></details>
+      <details><summary>J'ai fermé ou rechargé le jeu par erreur</summary><div><p>Rouvrez la même partie. L'écran propose de reprendre à la question et aux scores où vous en étiez.</p></div></details>
+      <details><summary>L'administration ne s'ouvre pas sur mon téléphone</summary><div><p>Elle demande un écran d'ordinateur. Sur téléphone, « Répéter sur mon téléphone » permet de relire, modifier et noter des idées.</p></div></details>
+      <details><summary>Le jeu ne passe pas en plein écran</summary><div><p>Le navigateur attend un clic ou une touche sur l'ordinateur. Votre téléphone ne peut pas le faire à votre place.</p></div></details>
+      <details><summary>D'anciens téléphones sont encore connectés</summary><div><p>Sur l'écran des codes, « Nouveaux codes » déconnecte tout le monde. Pratique entre deux soirées.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="gros">BON APPETIT</div>
+  <a class="btn jaune" href="admin.html">Préparer une partie</a>
+  <a class="btn" href="index.html">Retour à l'accueil</a>
+  <p>Fait par JK. Inspiré de l'émission Burger Quiz d'Alain Chabat, pour un usage privé et non commercial.</p>
+</footer>
+
+<script src="equipes.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+/* ── Épreuves à essayer ── */
+const EPREUVES = [
+  { nom: 'TOSS', regle: "Un petit duel idiot entre deux candidats pour savoir qui commence. Vous lisez le défi, ils s'exécutent, vous désignez le gagnant.", miam: 'Le gagnant prend la main',
+    q: 'Commandez un verre d\'eau comme dans un western. Le plus crédible commence.', choix: ['Mayo était meilleure', 'Ketchup était meilleur'], libre: "C'est vous qui décidez, sans justification. Bienvenue dans le métier." },
+  { nom: 'NUGGETS', regle: "Quatre propositions : la bonne, une drôle et deux pièges. Pas de rapidité ici, les équipes répondent chacune leur tour.", miam: '1 miam par bonne réponse',
+    q: 'Dans « Titanic », qu\'est-ce qui coule le bateau ?', choix: ['Une tempête', 'Le poids des valises de Céline Dion', 'Un iceberg', 'Une torpille'], bon: 2, oui: 'Oui ! Un miam pour vous.', non: "Raté, c'était l'iceberg. Il n'a même pas laissé de mot." },
+  { nom: 'SEL OU POIVRE', regle: "Deux choses, et une question : est-ce la première, la seconde ou les deux ? La même paire sert à toute une série. Tout le monde buzze.", miam: '1 miam au plus rapide qui a juste',
+    q: 'Napoléon, un camembert ou les deux : vient de Normandie ?', choix: ['Napoléon', 'Un camembert', 'Les deux'], trois: true, bon: 1, oui: 'Exact. Napoléon, lui, vient de Corse.', non: 'Non, juste le camembert. Napoléon vient de Corse.' },
+  { nom: 'MENUS', regle: "Une équipe choisit un menu parmi trois et répond à toutes ses questions. Les deux premiers ont un thème. Le troisième a un titre que personne ne comprend.", miam: '1 miam par bonne réponse',
+    q: 'Quel menu prenez-vous ?', choix: ['Barbe à papa et drakkar', 'Personne au comptoir', "Le menu de la dernière chance, juste avant la toute dernière, elle-même suivie d'un pot"], libre: "Très bon choix. Il est trop tard pour en changer, de toute façon." },
+  { nom: 'ADDITION', regle: "Vous faites n'importe quoi : bruitages, mimes, films mal racontés. Les équipes buzzent pour deviner, et c'est vous qui distribuez les miams, avec toute la mauvaise foi nécessaire.", miam: 'Autant de miams que vous voulez',
+    q: '« Un monsieur dessine une dame sur un canapé, puis il fait très froid. » Quel est ce film ?', choix: ['Titanic', 'La Reine des neiges', 'Un mauvais rendez-vous'], libre: "C'était Titanic, mais si la réponse vous a fait rire, donnez le miam quand même." },
+  { nom: 'BURGER DE LA MORT', regle: "Un seul candidat de l'équipe gagnante écoute dix questions sans répondre. À la fin, il donne les dix réponses, dans l'ordre. Une erreur et c'est perdu.", miam: 'Le cadeau, ou la honte', mort: true },
+];
+const MORT = [['De quelle couleur est une tomate mûre ?', 'Rouge'], ['Combien de pattes a un chat ?', 'Quatre'], ['Que met-on sur un hot-dog, à part ses doigts ?', 'De la moutarde']];
+
+function montrer(i, focus) {
+  const e = EPREUVES[i], t = $('tableau');
+  [...document.querySelectorAll('.liste button')].forEach((b, n) => { b.setAttribute('aria-selected', n === i); b.tabIndex = n === i ? 0 : -1; if (n === i && focus) b.focus(); });
+  t.setAttribute('aria-labelledby', 'ep-' + i);
+  const essai = el('div', 'essai'), retour = el('p', 'retour');
+  retour.setAttribute('aria-live', 'polite');
+  t.replaceChildren(el('p', 'regle', e.regle), el('span', 'miam', e.miam), essai);
+  if (e.mort) return mort(essai);
+  const choix = el('div', 'choix' + (e.trois ? ' trois' : ''));
+  e.choix.forEach((c, n) => {
+    const b = el('button', '', c);
+    b.onclick = () => {
+      if (e.libre) { [...choix.children].forEach(x => x.classList.toggle('bon', x === b)); retour.textContent = e.libre; return; }
+      [...choix.children].forEach((x, k) => { x.disabled = true; x.classList.toggle('bon', k === e.bon); });
+      if (n !== e.bon) b.classList.add('faux');
+      retour.textContent = n === e.bon ? e.oui : e.non;
+    };
+    choix.append(b);
+  });
+  essai.append(el('p', 'q', e.q), choix, retour);
+}
+function mort(essai) {
+  let n = -1;
+  const q = el('p', 'q', 'Version courte : trois questions. Ne répondez pas, retenez.'), r = el('p', 'retour'), b = el('button', 'btn', 'Commencer');
+  r.setAttribute('aria-live', 'polite'); b.style.marginTop = '20px';
+  b.onclick = () => {
+    n++;
+    if (n < MORT.length) { q.textContent = `${n + 1}. ${MORT[n][0]}`; r.textContent = ''; b.textContent = 'Question suivante'; if (n === MORT.length - 1) b.textContent = "J'ai tout retenu"; }
+    else if (n === MORT.length) { q.textContent = 'À vous : les trois réponses, dans l\'ordre et à voix haute.'; b.textContent = 'Vérifier'; }
+    else { q.textContent = MORT.map(m => m[1]).join(', '); r.textContent = 'Imaginez avec dix.'; b.textContent = 'Recommencer'; n = -1; }
+  };
+  essai.append(q, b, r);
+}
+EPREUVES.forEach((e, i) => {
+  const b = el('button', '', e.nom); b.id = 'ep-' + i;
+  b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'tableau');
+  b.onclick = () => montrer(i);
+  b.onkeydown = k => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[k.key]; if (d) { k.preventDefault(); montrer((i + d + EPREUVES.length) % EPREUVES.length, true); } };
+  document.querySelector('.liste').append(b);
+});
+montrer(1);
+
+/* ── Équipes ── */
+let affichees = 0;
+function equipes() {
+  const p = +$('joueurs').value, n = BQ_TEAMS.countFor(p);
+  $('nb').textContent = p + ' candidats';
+  const box = $('sauces');
+  while (affichees > n) { box.lastChild.remove(); affichees--; }
+  while (affichees < n) { const t = BQ_TEAMS.LIST[affichees++]; box.append(el('span', t.id + ' sauce-bg', BQ_TEAMS.caps(t.id))); }
+  $('bilan').textContent = `${n} équipes, premier arrivé à ${BQ_TEAMS.goalFor(n)} miams.`;
+}
+$('joueurs').oninput = equipes; equipes();
+
+/* ── Clavier ── */
+const PLUS = ['M', 'K', 'I', 'H', 'F', 'C'], MOINS = ['L', 'J', 'U', 'G', 'D', 'X'], RANG = ['première', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième'];
+const POINTS = {};
+PLUS.forEach((k, i) => { POINTS[k] = `Un miam de plus pour la ${RANG[i]} équipe.`; POINTS[MOINS[i]] = `Un miam de moins pour la ${RANG[i]} équipe.`; });
+POINTS.Z = 'Annule le dernier point donné.';
+const MODES = {
+  'Pendant le jeu': { ...POINTS, '→': 'Passe à la suite.', '←': 'Revient en arrière.', 'Espace': 'Montre la bonne réponse, ou le candidat suivant.', '1': 'Choisit la réponse A.', '2': 'Choisit la réponse B.', '3': 'Choisit la réponse C.', '4': 'Choisit la réponse D.', '0': 'Cache la réponse.',
+    T: 'Affiche les codes pour les téléphones.', V: 'Montre les vainqueurs.', P: 'Relance la vidéo depuis le début.', A: "Ouvre l'administration dans un nouvel onglet.", W: "Revient à l'accueil du site, après confirmation.", R: 'Remet les scores et la partie à zéro, après confirmation.' },
+  'Dans un menu': { ...POINTS, '1': 'Ouvre le premier menu.', '2': 'Ouvre le deuxième menu.', '3': 'Ouvre le troisième menu.', '→': 'Question suivante du menu.', '←': 'Question précédente du menu.', 'Espace': 'Montre la réponse.', '0': 'Cache la réponse.', 'Échap': 'Referme le menu et revient au choix.' },
+  'Burger de la mort': { ...POINTS, '→': 'Lance les questions après la vidéo, puis passe à la suivante.', '←': 'Question précédente.', E: 'Quitte le Burger de la mort.', 'Échap': 'Quitte le Burger de la mort.' },
+};
+const RANGS = ['1234567890', 'AZERTYUIOP', 'QSDFGHJKLM', 'WXCVBN'].map(r => [...r]);
+RANGS[3].push('Échap', '←', '→'); RANGS.push(['Espace']);
+let mode = 'Pendant le jeu';
+function clavier() {
+  $('modes').replaceChildren(...Object.keys(MODES).map(m => { const b = el('button', '', m); b.setAttribute('aria-pressed', m === mode); b.onclick = () => { mode = m; clavier(); [...$('modes').children].find(x => x.textContent === m).focus(); }; return b; }));
+  $('touches').replaceChildren(...RANGS.map(r => {
+    const d = el('div', 'rang');
+    r.forEach(k => {
+      const b = el('button', '', k), i = Math.max(PLUS.indexOf(k), MOINS.indexOf(k));
+      b.dataset.k = k;
+      if (k === 'Échap') b.style.gridColumn = 'span 2';
+      if (k === 'Espace') b.style.gridColumn = '3 / span 6';
+      if (MODES[mode][k]) { b.className = 'sert' + (i >= 0 ? ` ${BQ_TEAMS.LIST[i].id} sauce-bg` : ''); b.onclick = () => appuyer(k); } else b.disabled = true;
+      d.append(b);
+    });
+    return d;
+  }));
+  $('effet').textContent = 'Les touches de couleur donnent et retirent des miams.';
+}
+function appuyer(k) {
+  if (!MODES[mode][k]) return;
+  document.querySelectorAll('#touches button').forEach(b => b.classList.toggle('active', b.dataset.k === k));
+  $('effet').textContent = `${k} : ${MODES[mode][k]}`;
+}
+clavier();
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'INPUT') return;
+  const r = $('clavier').getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  appuyer(/^Digit\d$/.test(e.code) ? e.code[5] : e.key.length === 1 ? e.key.toUpperCase() : e.key === 'Escape' ? 'Échap' : '');
+});
+
+/* ── Recherche ── */
+const plat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const fiches = [...document.querySelectorAll('details')].map(d => ({ d, t: plat(d.textContent + ' ' + d.closest('.theme').querySelector('h3').textContent) }));
+$('cherche').oninput = () => {
+  const mots = plat($('cherche').value).split(/\s+/).filter(Boolean);
+  let n = 0;
+  fiches.forEach(f => { const ok = mots.every(m => f.t.includes(m)); f.d.hidden = !ok; n += ok; f.d.open = false; });
+  if (mots.length && n && n <= 3) fiches.forEach(f => { if (!f.d.hidden) f.d.open = true; });
+  document.querySelectorAll('.theme').forEach(t => { t.hidden = !t.querySelector('details:not([hidden])'); });
+  $('rien').hidden = n > 0;
+};
+
+/* ── Partie du guide en cours de lecture ── */
+const liens = [...document.querySelectorAll('#barre a[href^="#"]')];
+const veille = new IntersectionObserver(es => es.forEach(e => {
+  const a = liens.find(l => l.hash === '#' + e.target.id);
+  a.classList.toggle('ici', e.isIntersecting);
+  if (e.isIntersecting) { const b = $('barre'); b.scrollTo({ left: a.offsetLeft - b.clientWidth / 2 + a.offsetWidth / 2 }); }
+}), { rootMargin: '-45% 0px -54% 0px' });
+document.querySelectorAll('body > section').forEach(s => veille.observe(s));
+</script>
 </body>
 </html>

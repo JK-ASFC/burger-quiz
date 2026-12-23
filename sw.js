@@ -3,7 +3,7 @@ const CACHE = 'bq-v1';
 const CORE = ['./', 'index.html', 'admin.html', 'burgerquizz.html', 'guide.html', 'fiche.html', 'imprimer.html', 'style.css', 'ecran.css', 'telephones.css', 'admin-plus.css',
   'equipes.js', 'sons.js', 'pubs.js', 'config.js', 'db.js', 'banque.js', 'cloud.js', 'direct.js', 'ecran.js', 'fonctions.js', 'telephones.js', 'invites.js', 'admin-outils.js', 'admin-plus.js',
   'vendor/supabase.js', 'vendor/qrcode.js', 'data/banque.json', 'manifest.webmanifest', 'horse.woff2', 'Avenir-Black.ttf', 'videos/addition.mp4', 'videos/burger-mort.mp4', 'videos/fin.mp3',
-  'img/logo.png', 'img/mayo.png', 'img/ketchup.png', 'img/icone-192.png', ...Array.from({ length: 26 }, (_, i) => `img/score-${String(i).padStart(2, '0')}.jpg`)];
+  'img/logo.png', 'img/mayo.png', 'img/ketchup.png', 'img/icone-192.png', ...['composer', 'check', 'accueil', 'nuggets', 'regie', 'buzzer'].map(n => `img/guide/${n}.webp`), ...Array.from({ length: 26 }, (_, i) => `img/score-${String(i).padStart(2, '0')}.jpg`)];
 
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(CACHE);
