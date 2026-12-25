@@ -36,6 +36,9 @@ state.goal  = Math.max(1, Math.min(25, parseInt(state.goal) || 25));
 
 function saveState() {
   localStorage.bq_state = JSON.stringify(state);
+  // Le score de chaque partie reste, pour le reprendre à la veillée suivante
+  const id = new URLSearchParams(window.location.search).get('list');
+  if (id && partySlide) BQ_SUITE.keep(id, state);
 }
 
 /* ─── Démarrage ─────────────────────────────────────────────────────── */

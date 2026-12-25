@@ -827,8 +827,11 @@
     if (!BQ_LIVE.enabled || sessionStorage.bq_started === 'liste:' + listId) return done(BQ_LIVE.enabled ? loadLive() : false);
     const same = localStorage.bq_state_list === listId;
     const played = same && state.idx < slides.length && (state.idx || state.teams.some(t => state[t]));
-    const planned = party.teams || 0;
-    const teams = BQ_TEAMS.grow(['mayo', 'ketchup'], Math.min(BQ_TEAMS.MAX, planned || 2));
+    // Deuxième veillée : les mêmes équipes reviennent, avec leur total d'avant affiché
+    const before = BQ_SUITE.before(listId), again = before && BQ_TEAMS.clean(Object.keys(before.scores));
+    const planned = again?.length || party.teams || 0;
+    const teams = again || BQ_TEAMS.grow(['mayo', 'ketchup'], Math.min(BQ_TEAMS.MAX, planned || 2));
+    $('tel-suite').textContent = before ? 'Avant ce soir : ' + [...teams].sort((a, b) => (before.scores[b] || 0) - (before.scores[a] || 0)).map(t => `${BQ_TEAMS.name(t)} ${before.scores[t] || 0}`).join(', ') + '. Ces miams s\'ajoutent au classement final.' : '';
     lobby = {
       teams, auto: !planned, goal: goalOf(teams.length), goalSet: false,
       resume: played ? `Reprendre à la question ${state.idx + 1} (${[...state.teams].sort((a, b) => state[b] - state[a]).slice(0, 4).map(t => BQ_TEAMS.name(t) + ' ' + state[t]).join(', ')}${state.teams.length > 4 ? '…' : ''})` : '',

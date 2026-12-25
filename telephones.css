@@ -128,3 +128,5 @@
 #tel-panel #tel-sans a { color: #EDD400; }
 #tel-panel.lobby.sans-tel #tel-sans { display: block; }
 #tel-panel.lobby.sans-tel .cols section:last-child, #tel-panel.lobby.sans-tel #tel-players { display: none; }
+#tel-suite { color: #EDD400; font: 18px 'AV', sans-serif; margin: 0; }
+#tel-suite:empty { display: none; }

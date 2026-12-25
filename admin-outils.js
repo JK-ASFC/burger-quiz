@@ -449,3 +449,37 @@ async function pickAnswerPhoto(field, file) {
   try { const name = `reponse-${BQ_DB.uuid().slice(0, 8)}.jpg`; await BQ_DB.putMedia(name, await shrink(file)); byId('f-' + field).value = name; toast('Photo prête, pensez à enregistrer', GREEN); }
   catch (_) { toast('Cette image ne se lit pas.', RED); }
 }
+
+/* ─── Plusieurs veillées ─────────────────────────────────────────────── */
+// Coupe à un changement d'épreuve, le plus près possible de la moitié du temps
+function halfway() {
+  const secs = slides.map(s => SECONDS[s.type] || 40), total = secs.reduce((a, b) => a + b, 0); let sum = 0, best = 0, gap = Infinity;
+  slides.forEach((s, i) => { const kind = x => x?.type === 'V' ? 'V' : x?.type; if (i > 1 && kind(slides[i - 1]) !== 'V' && kind(s) !== kind(slides[i - 1]) && Math.abs(sum - total / 2) < gap) { gap = Math.abs(sum - total / 2); best = i; } sum += secs[i]; });
+  return best || Math.floor(slides.length / 2);
+}
+async function splitParty() {
+  const lists = getQLists(), l = lists.find(x => x.id === currentListId), at = halfway(), id = BQ_DB.uuid(), name = l.name || 'Partie';
+  for (const [i, s] of slides.slice(at).entries()) await BQ_DB.putSlide({ ...s, listId: id, order: i });
+  const { cloudAt, ...copy } = l;
+  l.name = name + ', première veillée';
+  lists.push({ ...copy, id, name: name + ', deuxième veillée', after: l.id });
+  saveQLists(lists);
+  localStorage.bq_bdm_lists = JSON.stringify(loadBDMData().map(b => b.partyId === l.id && !slides.slice(0, at).some(s => s.type === 'B') ? { ...b, partyId: id } : b));
+  undo.list = null; byId('tool-modal').classList.remove('open'); updateListHeader(); await loadAll();
+  toast('La partie est coupée en deux. Les miams de la première veillée comptent à la deuxième.', GREEN);
+}
+function openSeries() {
+  const lists = getQLists(), l = lists.find(x => x.id === currentListId), others = lists.filter(x => x.id !== currentListId && x.name && x.after !== currentListId), prev = lists.find(x => x.id === l?.after);
+  const at = halfway(), sel = mk('select', { style: 'width:100%', onchange: e => {
+    const all = getQLists(), me = all.find(x => x.id === currentListId); me.after = e.target.value; saveQLists(all); openSeries(); toast(e.target.value ? 'Les scores s\'additionneront' : 'Partie indépendante', GREEN);
+  } }, mk('option', { value: '', textContent: 'Aucune, c\'est une partie indépendante' }), ...others.map(x => mk('option', { value: x.id, textContent: x.name, selected: x.id === l?.after })));
+  sel.setAttribute('aria-label', 'Partie de la veillée précédente');
+  const s = prev && BQ_SUITE.score(prev.id);
+  openTool('Jouer en deux veillées', [
+    mk('p', { className: 'bqp-note', textContent: 'Les mêmes équipes reviennent le lendemain, leurs miams de la veille s\'ajoutent au classement final. Jouez les deux soirs sur le même ordinateur.' }),
+    mk('span', { className: 'bqp-label', textContent: 'Couper la partie ouverte en deux' }),
+    slides.length > 5 ? mk('p', { className: 'bqp-note', textContent: `Première veillée : ${at} slides, ${duration(slides.slice(0, at).map(x => x.type))}. Deuxième : ${slides.length - at} slides, ${duration(slides.slice(at).map(x => x.type))}. La coupure tombe entre deux épreuves.` }) : mk('p', { className: 'bqp-note', textContent: 'Cette partie est trop courte pour être coupée.' }),
+    mk('button', { className: 'btn btn-yellow', style: 'margin-top:8px', textContent: 'Couper en deux', disabled: slides.length < 6, onclick: splitParty }),
+    mk('span', { className: 'bqp-label', textContent: 'Ou : la partie ouverte est la suite de' }), sel,
+    s ? mk('p', { className: 'bqp-note', style: 'margin-top:8px', textContent: 'Scores gardés : ' + Object.entries(s).map(([t, n]) => `${BQ_TEAMS.name(t)} ${n}`).join(', ') }) : prev ? mk('p', { className: 'bqp-note', style: 'margin-top:8px', textContent: 'Cette partie n\'a pas encore été jouée ici.' }) : null].filter(Boolean));
+}

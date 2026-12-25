@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Test de lisibilité, Burger Quiz</title>
+<style>
+@font-face{font-family:'AV';src:url('Avenir-Black.ttf')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:18px/1.45 Arial,sans-serif;background:#fff;color:#111;min-height:100vh;display:flex;flex-direction:column}
+header{background:#111;color:#eee;padding:12px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+h1{font-size:20px;color:#EDD400;margin-right:auto}
+button,a.b{min-height:46px;padding:10px 18px;border:0;border-radius:8px;background:#EDD400;color:#111;font:bold 16px Arial,sans-serif;cursor:pointer;text-decoration:none}
+button.g,a.b{background:#333;color:#eee}button:focus-visible,a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;text-align:center}
+#letters{font-family:var(--f);letter-spacing:.35em;margin-right:-.35em;line-height:1.2;white-space:nowrap}
+#what{font-size:20px}
+#say{max-width:900px}
+#res{font-size:22px;max-width:900px;background:#fff6c9;border-left:8px solid #EDD400;padding:14px 20px;text-align:left}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+label{display:flex;gap:10px;align-items:center;cursor:pointer}input{width:20px;height:20px}
+</style>
+</head>
+<body>
+<header><h1>Test de lisibilité depuis le fond</h1><label><input type="checkbox" id="font"> Police plus lisible</label><label><input type="checkbox" id="big"> Texte plus gros</label><button class="g" id="full">Plein écran</button><a class="b" href="admin.html">Retour</a></header>
+<main>
+  <p id="say">Affichez cette page sur l'écran du jeu, dans la salle et avec la lumière de la soirée. Une personne va s'asseoir tout au fond et lit les lettres à voix haute.</p>
+  <p id="what"></p>
+  <div id="letters" aria-live="polite"></div>
+  <div class="acts"><button id="yes">Tout est juste</button><button class="g" id="no">Une erreur, ou c'est flou</button><button class="g" id="restart" hidden>Recommencer</button></div>
+  <div id="res" hidden></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+// Les vraies tailles de l'écran de jeu, de la plus grande à la plus petite
+const SIZES = [['Le titre d\'une question', 50], ['Les réponses A, B, C, D', 40], ['Les réponses avec une image', 30], ['« Le savais-tu ? »', 24], ['Les scores à plus de six équipes', 20]];
+let step = 0, results = [];
+const zoom = () => Math.max(1, Math.min(innerWidth / 1920, innerHeight / 1080));
+const letters = () => Array.from({ length: 6 }, () => 'CDEFHKLNOPRSTVZ'[Math.floor(Math.random() * 15)]).join('');
+function show() {
+  const done = step >= SIZES.length;
+  $('yes').hidden = $('no').hidden = done; $('restart').hidden = !done && !step; $('letters').hidden = done; $('res').hidden = !done;
+  document.documentElement.style.setProperty('--f', $('font').checked ? "Verdana, 'DejaVu Sans', sans-serif" : "'AV', sans-serif");
+  if (done) { $('what').textContent = ''; return finish(); }
+  $('what').textContent = `${step + 1} sur ${SIZES.length} : ${SIZES[step][0]}`;
+  $('letters').style.fontSize = SIZES[step][1] * zoom() * ($('big').checked && step < 3 ? 1.2 : 1) + 'px';
+  $('letters').textContent = letters();
+}
+function finish() {
+  const bad = SIZES.filter((_, i) => results[i] === false).map(s => s[0]);
+  const tips = [];
+  if (bad.length) {
+    if (!$('font').checked) tips.push('cochez « Police plus lisible »');
+    if (!$('big').checked) tips.push('cochez « Texte plus gros »');
+    tips.push('reculez le vidéoprojecteur pour agrandir l\'image', 'rapprochez les derniers rangs', 'éteignez la lampe la plus proche de l\'écran');
+    if (results[0] === false) tips.push('faites lire chaque question à voix haute par le meneur, ou passez les réponses sur les téléphones');
+  }
+  $('res').textContent = !bad.length ? '✅ Tout se lit depuis le fond. Vous pouvez jouer dans ce réglage.' : `⚠️ Pas lisible depuis le fond : ${bad.join(', ')}. À essayer : ${tips.join(' ; ')}. Puis recommencez le test.`;
+}
+$('yes').onclick = () => { results[step++] = true; show(); };
+// Ce qui est illisible en grand l'est aussi en plus petit
+$('no').onclick = () => { while (step < SIZES.length) results[step++] = false; show(); };
+$('restart').onclick = () => { step = 0; results = []; show(); };
+$('font').checked = localStorage.bq_lisible === '1'; $('big').checked = localStorage.bq_gros === '1';
+$('font').onchange = e => { localStorage.bq_lisible = e.target.checked ? '1' : '0'; show(); };
+$('big').onchange = e => { localStorage.bq_gros = e.target.checked ? '1' : '0'; show(); };
+$('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+addEventListener('resize', show); show();
+</script>
+</body>
+</html>

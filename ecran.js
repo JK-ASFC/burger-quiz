@@ -81,7 +81,7 @@ const BQ_ECRAN = (() => {
     const list = BQ_GAGES.courage.filter(x => x !== lastCheer);
     lastCheer = list[Math.floor(Math.random() * list.length)];
     const box = $('courage');
-    box.className = 'on ' + low + ' sauce-bg'; box.textContent = lastCheer.replace('{e}', 'Les ' + BQ_TEAMS.name(low));
+    box.className = 'on ' + low + ' sauce-bg'; box.textContent = lastCheer.replace('{e}', 'Équipe ' + BQ_TEAMS.name(low));
     clearTimeout(courage.t); courage.t = setTimeout(() => { box.className = low + ' sauce-bg'; }, 6000);
   }
 
@@ -118,8 +118,10 @@ const BQ_ECRAN = (() => {
     const box = $('podium');
     box.className = on ? 'on' : '';
     if (!on) { arreterParticules(); stopVictoryMusic(); return; }
-    const rank = [...state.teams].sort((a, b) => state[b] - state[a]), best = state[rank[0]];
-    const first = rank.filter(t => state[t] === best);
+    // En plusieurs veillées, le classement final additionne tout
+    const before = BQ_SUITE.before(new URLSearchParams(location.search).get('list')), sum = t => state[t] + (before?.scores[t] || 0);
+    const rank = [...state.teams].sort((a, b) => sum(b) - sum(a)), best = sum(rank[0]);
+    const first = rank.filter(t => sum(t) === best);
     const win = el('div', 'podium-win');
     first.forEach(t => {
       const c = el('div', 'podium-equipe ' + t);
@@ -128,10 +130,10 @@ const BQ_ECRAN = (() => {
       win.append(c);
     });
     const rest = el('div', 'podium-reste');
-    rank.filter(t => !first.includes(t)).forEach((t, i) => rest.append(el('span', 'sauce-bg ' + t, `${first.length + i + 1}. ${BQ_TEAMS.name(t)}, ${state[t]}`)));
+    rank.filter(t => !first.includes(t)).forEach((t, i) => rest.append(el('span', 'sauce-bg ' + t, `${first.length + i + 1}. ${BQ_TEAMS.name(t)}, ${sum(t)}`)));
     const all = first.length === state.teams.length;
     box.replaceChildren(el('div', 'podium-titre', all ? 'ÉGALITÉ PARFAITE' : first.length > 1 ? 'VAINQUEURS EX ÆQUO' : 'LES VAINQUEURS'), win,
-      el('div', 'podium-score', best + (best > 1 ? ' miams' : ' miam')), rest, el('div', 'podium-aide', 'Échap : revenir au jeu'));
+      el('div', 'podium-score', best + (best > 1 ? ' miams' : ' miam')), rest, before ? el('div', 'podium-aide', `Total de ${before.count + 1} veillées`) : '', el('div', 'podium-aide', 'Échap : revenir au jeu'));
     lancerParticules([...first.map(t => BQ_TEAMS.get(t).color), '#FFFFFF', '#EDD400']);
     startVictoryMusic();
   }
@@ -223,6 +225,7 @@ const BQ_ECRAN = (() => {
   }
   addEventListener('resize', fit); fit();
   if (localStorage.bq_lisible === '1') document.documentElement.classList.add('lisible');
+  if (localStorage.bq_gros === '1') document.documentElement.classList.add('gros');
 
   return { volume: () => vol, setVolume, sound, enter, opening, podium, pub, played, shown, savais, courage, preload, fullSoon, setVeil,
            get veil() { return veil; }, get jingle() { return jingle?.name || ''; }, get busy() { return !!pending || $('epreuve').className === 'anime'; }, get podiumOn() { return podiumOn; }, endJingle };

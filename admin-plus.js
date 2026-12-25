@@ -568,6 +568,7 @@ async function renderCloud() {
   }));
 }
 
+function openOther() { window.open('autrement.html?list=' + encodeURIComponent(currentListId)); }
 function openSheet() { window.open('fiche.html?list=' + encodeURIComponent(currentListId)); }
 
 BQ_BANK.load().catch(() => {});
