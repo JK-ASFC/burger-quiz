@@ -33,6 +33,7 @@
   #head { display: flex; justify-content: space-between; gap: 10px; color: #EDD400; font-weight: 700; }
   #rule { color: #aaa; font-size: 15px; margin: 6px 0 0; }
   #question { font-size: 23px; font-weight: 700; line-height: 1.3; margin: 12px 0 0; white-space: pre-line; }
+  .warn { font-size: 14px; line-height: 1.4; margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: #4a2c00; color: #ffd48a; }
   #plus { font-size: 16px; line-height: 1.4; margin: 10px 0 0; padding: 9px 12px; border-radius: 10px; background: #2a2508; color: #ffe98a; white-space: pre-line; }
   #answer { font-size: 20px; line-height: 1.35; margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #0d3b1f; color: #b9ffd2; }
   #extra { display: grid; gap: 8px; margin-top: 12px; }
@@ -102,7 +103,7 @@
     <p id="rule"></p><p id="question"></p><p id="answer"></p><p id="plus"></p><div id="room" hidden><p id="material"></p><div class="grid3"><button data-room="">Normal</button><button data-room="petite">Petite salle</button><button data-room="calme">Calme</button></div></div><p id="note"></p><div id="extra"></div>
     <div id="media" class="grid3" style="margin-top:12px" hidden></div>
     <button id="note-btn" style="margin-top:12px;width:100%;min-height:44px;font-size:15px">✎ Ma note</button>
-    <div id="note-edit" hidden style="display:grid;gap:8px;margin-top:12px"><textarea id="note-text" rows="3" maxlength="600" placeholder="Une vanne, un rappel… Vous seul la voyez."></textarea><div class="grid"><button id="note-no">Annuler</button><button id="note-ok" class="good">Garder</button></div></div>
+    <div id="note-edit" hidden style="display:grid;gap:8px;margin-top:12px"><textarea id="note-text" rows="3" maxlength="600" placeholder="Une vanne, un rappel… Vous seul la voyez."></textarea><p id="note-warn" class="warn" role="alert" hidden></p><div class="grid"><button id="note-no">Annuler</button><button id="note-ok" class="good">Garder</button></div></div>
   </div>
   <div class="card" id="ans-card" hidden><p id="ans-info"></p><div id="ans-btns" class="grid3"></div><div id="ans-teams"></div></div>
   <div id="actions"></div>
@@ -123,11 +124,13 @@
     <details><summary>📺 Écran : message, pause, vainqueurs</summary><div>
       <div class="grid"><button id="t-pause">Pause</button><button id="t-noir">Écran noir</button></div>
       <textarea id="msg-text" rows="2" maxlength="300" placeholder="Un message à afficher en grand"></textarea>
-      <div class="grid"><button id="msg-send" class="good">Afficher</button><button id="msg-off">Enlever</button></div>
+      <div class="grid"><button id="msg-send" class="good">Afficher</button><button id="msg-off">Enlever</button></div><p id="msg-warn" class="warn" role="alert" hidden></p>
       <button id="t-podium">🏆 Montrer les vainqueurs</button></div></details>
-    <details><summary>😈 Gages</summary><div><select id="gage-team" aria-label="Équipe"></select>
+    <details><summary>😈 Gages</summary><div><select id="gage-team" aria-label="Équipe"></select><select id="gage-cat" aria-label="Genre de gage"></select>
       <textarea id="gage-text" rows="2" maxlength="300" placeholder="Écrivez un gage, ou piochez"></textarea>
-      <div class="grid"><button id="gage-random">🎲 Piocher</button><button id="gage-send" class="good">Afficher</button></div></div></details>
+      <div class="grid"><button id="gage-random">🎲 Piocher</button><button id="gage-send" class="good">Afficher</button></div><p id="gage-warn" class="warn" role="alert" hidden></p></div></details>
+    <details><summary>💪 Encourager</summary><div><p class="hint" style="margin:0 0 8px">Un mot à l'écran pour l'équipe qui a le moins de miams. Son score ne change pas, et l'écran ne dit pas qu'elle est dernière.</p>
+      <div class="grid"><button id="cheer" class="good">Encourager maintenant</button><button id="cheer-auto"></button></div></div></details>
     <details id="d-teams"><summary>👥 Équipes et buzzers</summary><div>
       <button id="t-mute"></button><div id="team-list" style="display:grid;gap:8px"></div>
       <div class="grid"><button id="team-add">+ Une équipe</button><button id="team-spread">🎲 Répartir</button></div>
@@ -145,6 +148,9 @@
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
 <script src="direct.js"></script>
+<script src="extras.js"></script>
+<script src="controle.js"></script>
+<script src="gages.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 if (location.hash.length > 1) localStorage.bq_regie = location.hash.slice(1);
@@ -294,12 +300,18 @@ function renderAnswers() {
 
 /* ── Outils ── */
 let editing = '', noteFor = '', volumeTouched = 0;
-const GAGES_PUBLIC = { colo: ['Imitez l\'animateur le plus bruyant de la colo.', 'Rangez une tente imaginaire en dix secondes.', 'Chantez une chanson à gestes, avec seulement les gestes.', 'Faites le moustique jusqu\'à la prochaine question.', 'Présentez le menu de la cantine comme un grand chef.', 'Faites la chenille tout seul autour de votre chaise.'],
-  adulte: ['Donnez votre pire phrase de drague à une plante verte.', 'Défendez votre dernier achat inutile devant un juge.', 'Faites un discours de dictateur, dans une langue inventée.', 'Expliquez votre découvert à un banquier très déçu.', 'Racontez un premier rendez-vous raté en trois mots.', 'Portez un toast, à l\'eau, à l\'équipe adverse.'] };
-const GAGES = ['Chantez le générique d\'un dessin animé, sans les paroles.', 'Parlez comme un robot jusqu\'à la prochaine bonne réponse.', 'Faites la poule pendant dix secondes.', 'Donnez un surnom glorieux à l\'équipe adverse.',
-  'Dansez un slow avec une chaise.', 'Vendez-nous une cuillère comme au téléachat.', 'Imitez le meneur de jeu.', 'Répondez à la prochaine question en chantant.', 'Racontez votre matinée avec un accent inventé.',
-  'Tenez sur un pied jusqu\'à la fin de la question suivante.', 'Faites une déclaration d\'amour à un cornichon.', 'Commentez la pièce comme un match de foot.', 'Annoncez la météo avec beaucoup trop d\'émotion.',
-  'Faites deviner un animal sans bruit et sans les mains.', 'Applaudissez l\'équipe adverse pendant quinze secondes.', 'Terminez chaque phrase par « à la moutarde » pendant deux questions.', 'Mimez une pizza qui cuit.', 'Faites un discours de remerciement comme aux Oscars.'];
+// Gages validés pour la colo, rangés par genre ; ceux des autres publics dans une seule liste
+const gagePool = () => v?.public === 'colo' ? ($('gage-cat').value ? BQ_GAGES.colo[$('gage-cat').value] : Object.values(BQ_GAGES.colo).flat()) : [...BQ_GAGES.tous, ...(v?.public === 'adulte' ? BQ_GAGES.adulte : [])];
+$('gage-cat').append(new Option('Tous les gages validés colo', ''), ...Object.keys(BQ_GAGES.colo).map(k => new Option(k, k)));
+// Vanne ou gage qui risque de viser quelqu'un : on prévient, et un second appui envoie quand même
+const warned = {};
+function careful(box, text, check) {
+  const bad = v?.public === 'colo' ? check(text, v.players.map(p => p.name)) : BQ_CONTROLE.kind(text, v.players.map(p => p.name));
+  const go = !bad.length || warned[box] === text;
+  $(box).hidden = !bad.length; $(box).textContent = bad.length ? `⚠️ ${bad.join('. ')}. Appuyez encore pour garder quand même.` : '';
+  warned[box] = text; if (go) { $(box).hidden = true; warned[box] = ''; }
+  return go;
+}
 function renderTools() {
   const quiet = v.muted || v.veil;
   $('alert').hidden = !quiet;
@@ -314,6 +326,7 @@ function renderTools() {
   const sig = JSON.stringify([v.teams.map(t => t.id), v.goal, v.mode === 'lobby']);
   if (sig === renderTools.sig) return;
   renderTools.sig = sig;
+  $('gage-cat').hidden = v.public !== 'colo'; $('cheer-auto').textContent = v.opts.courage ? 'Automatique : oui' : 'Automatique : non'; $('cheer-auto').className = v.opts.courage ? 'on-air' : '';
   const g = $('gage-team').value;
   $('gage-team').replaceChildren(new Option('Pour tout le monde', ''), ...v.teams.map(t => new Option('Pour ' + BQ_TEAMS.name(t.id), t.id))); $('gage-team').value = v.teams.some(t => t.id === g) ? g : '';
   const free = BQ_TEAMS.LIST.filter(t => !v.teams.some(x => x.id === t.id));
@@ -359,21 +372,22 @@ $('sounds').append(...Object.entries(BQ_SONS.JINGLES).map(([id, j]) => cmd(j.lab
 $('volume').oninput = () => { volumeTouched = Date.now(); };
 $('volume').onchange = () => { volumeTouched = Date.now(); send('volume', { v: +$('volume').value }); };
 $('t-pause').onclick = () => send('pause'); $('t-noir').onclick = () => send('noir'); $('t-podium').onclick = () => send('podium'); $('t-mute').onclick = () => send('mute');
-$('msg-send').onclick = () => { if ($('msg-text').value.trim()) send('message', { text: $('msg-text').value }); }; $('msg-off').onclick = () => send('unveil');
-$('gage-random').onclick = () => { const l = [...GAGES, ...(GAGES_PUBLIC[v?.public] || [])].filter(g => g !== $('gage-text').value); $('gage-text').value = l[Math.floor(Math.random() * l.length)]; };
-$('gage-send').onclick = () => { if (!$('gage-text').value.trim()) $('gage-random').click(); send('gage', { text: $('gage-text').value, team: $('gage-team').value }); };
+$('msg-send').onclick = () => { if ($('msg-text').value.trim() && careful('msg-warn', $('msg-text').value.trim(), BQ_CONTROLE.kind)) send('message', { text: $('msg-text').value }); }; $('msg-off').onclick = () => send('unveil');
+$('gage-random').onclick = () => { const l = gagePool().filter(g => g !== $('gage-text').value); $('gage-text').value = l[Math.floor(Math.random() * l.length)]; };
+$('gage-send').onclick = () => { if (!$('gage-text').value.trim()) $('gage-random').click(); if (careful('gage-warn', $('gage-text').value, BQ_CONTROLE.forfeit)) send('gage', { text: $('gage-text').value, team: $('gage-team').value }); };
 $('team-add').onclick = () => send('teamAdd'); $('team-spread').onclick = () => send('spread'); $('goal').onchange = () => send('goal', { n: +$('goal').value });
 $('undo').onclick = () => send('undo');
+$('cheer').onclick = () => send('cheer'); $('cheer-auto').onclick = () => send('opt', { id: 'courage', v: !v.opts.courage });
 $('t-forget').onclick = () => { if (confirm('Effacer photos, prénoms et métiers des candidats, sur l\'écran et sur tous les téléphones connectés ? Ils devront se réinscrire.')) send('forget'); };
 $('qr2-btn').onclick = () => {
   const box = $('qr2'); if (box.firstChild) { box.replaceChildren(); $('qr2-btn').textContent = 'Montrer le code du second meneur'; return; }
   const q = qrcode(0, 'M'); q.addData(location.href.split('#')[0] + '#' + secret); q.make();
   const i = new Image(); i.src = q.createDataURL(8, 16); i.alt = 'QR code du second meneur'; box.append(i); $('qr2-btn').textContent = 'Cacher le code';
 };
-function closeNote() { noteFor = ''; $('note-edit').hidden = true; if (v) $('note-btn').hidden = !!v.mode; }
+function closeNote() { noteFor = ''; $('note-edit').hidden = true; $('note-warn').hidden = true; if (v) $('note-btn').hidden = !!v.mode; }
 $('note-btn').onclick = () => { noteFor = v.slideId; $('note-text').value = v.note || ''; $('note-edit').hidden = false; $('note-btn').hidden = true; $('note-text').focus(); };
 $('note-no').onclick = closeNote;
-$('note-ok').onclick = () => { send('note', { id: noteFor, text: $('note-text').value.trim() }); closeNote(); };
+$('note-ok').onclick = () => { if (!careful('note-warn', $('note-text').value.trim(), BQ_CONTROLE.kind)) return; send('note', { id: noteFor, text: $('note-text').value.trim() }); closeNote(); };
 
 $('b-prev').onclick = () => send('prev');
 $('b-next').onclick = () => send('next');

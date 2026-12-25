@@ -244,6 +244,7 @@ async function partyProblems() {
       const id = getQLists().find(l => l.id === currentListId)?.bdmId || getActiveBDMId(), l = loadBDMData().find(x => x.id === id), n = (l?.questions || []).filter(q => txt(q.text)).length;
       if (!l) add(s, i, 'aucune liste de questions n\'est active'); else if (n < 10) add(s, i, `la liste « ${l.name} » n'a que ${n} question${n > 1 ? 's' : ''} sur 10`);
     }
+    if (party?.public === 'colo' && s.note) BQ_CONTROLE.kind(s.note, slides.flatMap(x => [x.cand1Name, x.cand2Name])).forEach(t => add(s, i, 'votre note : ' + t));
     BQ_CONTROLE.question(s, s.type, party?.public).forEach(t => add(s, i, t));
     if (s.type === 'B') (bdm?.questions || []).flatMap(q => BQ_CONTROLE.question(q, 'B', party?.public)).forEach(t => add(s, i, t));
     for (const m of [s.mediaName, s.cand1Photo, s.cand2Photo].filter(Boolean)) {

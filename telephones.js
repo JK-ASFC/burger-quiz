@@ -22,7 +22,7 @@
   const colo = party.public === 'colo';
   const PUBLIC_NAMES = { colo: '🏕️ Mode Colo', tous: '👨‍👩‍👧 Tous publics', adulte: '🔞 Mode Adultes' };
   // En colo, pas de photo d'enfant à l'écran sans que l'animateur l'ait décidé
-  const opts = { photos: !colo, chat: true, qr: true, auto: true, solo: party.answers === 'equipe' };
+  const opts = { photos: !colo, chat: true, qr: true, auto: true, solo: party.answers === 'equipe', courage: true };
   // Réponses sur les téléphones : celles de la question en cours, par joueur
   const MODES = ['tel', 'cartons'];
   const ans = { mode: party.answers === 'equipe' ? 'tel' : MODES.includes(party.answers) ? party.answers : '', ok: new Set(), okPaid: false, open: false, team: '', by: new Map(), cd: null, closedAt: 0, paid: new Set(), right: null, key: null };
@@ -281,7 +281,7 @@
     });
     return box;
   }
-  window.BQ_PHONE = { challenge: s => challenge(s), closing, revealed, hidden, open: () => { stage = 'wait'; renderStage(); }, next: nextCandidate, faces };
+  window.BQ_PHONE = { get courage() { return opts.courage; }, challenge: s => challenge(s), closing, revealed, hidden, open: () => { stage = 'wait'; renderStage(); }, next: nextCandidate, faces };
 
   /* ── Buzzers : l'écran de jeu tranche, le premier message reçu gagne ── */
   const canBuzz = () => round.open && !BQ_ECRAN.busy && !muted && !BQ_ECRAN.veil && !BQ_ECRAN.jingle && !BQ_ECRAN.podiumOn;
@@ -477,6 +477,7 @@
       case 'pause': case 'noir': return BQ_ECRAN.setVeil(BQ_ECRAN.veil?.kind === c ? null : { kind: c });
       case 'message': text = String(text || '').trim().slice(0, 300); return BQ_ECRAN.setVeil(text ? { kind: 'message', text } : null);
       case 'gage':    text = String(text || '').trim().slice(0, 300); return void (text && BQ_ECRAN.setVeil({ kind: 'gage', text, team: active().includes(team) ? team : '' }));
+      case 'cheer':   return void (lobby || BQ_ECRAN.courage(true));
       case 'unveil':  return BQ_ECRAN.setVeil(null);
       case 'teamCount': return setCount(n);
       case 'teamSwap':  return swapTeam(team, to);

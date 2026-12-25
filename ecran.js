@@ -66,12 +66,25 @@ const BQ_ECRAN = (() => {
     const box = $('epreuve');
     $('epreuve-nom').textContent = NAMES[t];
     box.className = ''; void box.offsetWidth; box.className = 'anime';
-    clearTimeout(enter.t); enter.t = setTimeout(() => { if (!jingle) box.className = ''; }, 1700);
+    clearTimeout(enter.t); enter.t = setTimeout(() => { if (!jingle) box.className = ''; courage(); }, 1700);
   }
   async function opening() {
     const rec = await BQ_DB.getMedia('__jingle_debut__').catch(() => null);
     if (rec?.blob) await playJingle(rec, 'GÉNÉRIQUE');
   }
+  /* ── Un mot d'encouragement pour l'équipe à la traîne, sans toucher aux points ni dire qu'elle est dernière ── */
+  let lastCheer = '';
+  function courage(asked) {
+    const rank = [...state.teams].sort((a, b) => state[a] - state[b]), low = rank[0];
+    // Tout seul : seulement si une équipe est vraiment à la traîne
+    if (!asked && (window.BQ_PHONE?.courage === false || state[rank[1]] === state[low] || state[rank.at(-1)] - state[low] < 4)) return;
+    const list = BQ_GAGES.courage.filter(x => x !== lastCheer);
+    lastCheer = list[Math.floor(Math.random() * list.length)];
+    const box = $('courage');
+    box.className = 'on ' + low + ' sauce-bg'; box.textContent = lastCheer.replace('{e}', 'Les ' + BQ_TEAMS.name(low));
+    clearTimeout(courage.t); courage.t = setTimeout(() => { box.className = low + ' sauce-bg'; }, 6000);
+  }
+
   // Pendant la vidéo d'une épreuve, « suivant » la passe sans changer de question
   window.addEventListener('keyup', e => {
     if (!jingle) return;
@@ -211,6 +224,6 @@ const BQ_ECRAN = (() => {
   addEventListener('resize', fit); fit();
   if (localStorage.bq_lisible === '1') document.documentElement.classList.add('lisible');
 
-  return { volume: () => vol, setVolume, sound, enter, opening, podium, pub, played, shown, savais, preload, fullSoon, setVeil,
+  return { volume: () => vol, setVolume, sound, enter, opening, podium, pub, played, shown, savais, courage, preload, fullSoon, setVeil,
            get veil() { return veil; }, get jingle() { return jingle?.name || ''; }, get busy() { return !!pending || $('epreuve').className === 'anime'; }, get podiumOn() { return podiumOn; }, endJingle };
 })();
