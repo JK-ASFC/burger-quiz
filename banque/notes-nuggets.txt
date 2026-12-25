@@ -1,0 +1,243 @@
+# Une ligne par question : « âge | début de la question | le savais-tu ? »
+# Âge : 6, 9, 12 ou 15, l'âge à partir duquel la question convient en Colo. Sans ligne ici : 9 ans, ou 6 ans pour banque/colo.
+# « ! » après l'âge : la réponse peut changer avec le temps (record, loi, chiffre du moment).
+9 | Dans « Titanic », qu'est-ce qui coule le bateau | Le vrai Titanic a coulé en 1912, pendant son tout premier voyage.
+12 | Dans « Les Dents de la mer », de quoi | On ne voit presque pas le requin dans le film : la machine tombait sans arrêt en panne.
+9 | Dans « E.T. », que veut faire | Le film est sorti en 1982, bien avant les téléphones portables.
+6 | Dans « Le Roi Lion », que veut dire | C'est une vraie phrase en swahili, une langue parlée en Afrique de l'Est.
+12 | Dans « Le Grand Bleu », quel métier | En apnée, le cœur ralentit tout seul dès que le visage est dans l'eau.
+12 | Dans « Retour vers le futur », à quelle vitesse | 88 miles à l'heure, cela fait environ 142 km/h.
+9 | Dans « Jurassic Park », où trouve-t-on | En vrai, l'ADN s'abîme bien trop vite pour tenir des millions d'années.
+12 | Dans « Forrest Gump », à quoi | Parce qu'on ne sait jamais sur quoi on va tomber.
+9 | Combien d'estomacs, ou plutôt | Elle mâche deux fois : elle avale l'herbe, la fait remonter, puis la remâche. C'est ruminer.
+6 | Que fait un poulpe quand il a très peur | Le nuage d'encre cache le poulpe pendant qu'il s'enfuit.
+9 | De quelle forme sont les crottes du wombat | Leur forme les empêche de rouler : le wombat s'en sert pour marquer son territoire.
+9 | Combien de cœurs a une pieuvre | Son sang est bleu, parce qu'il contient du cuivre et pas du fer.
+6 | Que fait le hérisson quand on l'embête | Un hérisson adulte porte plusieurs milliers de piquants.
+12 | Combien de temps environ dure la gestation | C'est la plus longue de tous les mammifères. Le petit pèse déjà une centaine de kilos.
+6 | De quoi se nourrit surtout le panda géant | Il y passe plus de dix heures par jour, car le bambou nourrit très peu.
+6 | Quel animal dort la tête en bas | Ses pattes se bloquent toutes seules : elle tient sans faire d'effort.
+6 | Comment appelle-t-on un groupe de loups | Une meute est le plus souvent une famille : les parents et leurs petits.
+12 | Quel est le cri du chameau | Et l'hirondelle trisse, la girafe meugle, le crocodile vagit.
+9 | Quel oiseau est réputé pondre | Le petit coucou pousse souvent les autres œufs hors du nid.
+9 | Que perd le cerf chaque année | Ils repoussent en quelques mois. Les cornes d'une vache, elles, ne tombent pas.
+12 | Quel ingrédient n'a rien à faire dans la vraie recette | À Rome : œufs, fromage, joue de porc et poivre, c'est tout.
+9 | Avec quoi fait-on le guacamole | L'avocat est un fruit, avec un très gros noyau.
+12 | Qu'est-ce qu'une andouillette | Les tripes, ce sont les intestins et l'estomac de l'animal.
+15 | De quel animal vient le lait de la vraie mozzarella | La bufflonne est la femelle du buffle.
+12 | Que signifie AOP | Le fromage doit être fait dans sa région, avec la recette prévue.
+9 | Que met-on dans une mayonnaise | L'huile et l'eau ne se mélangent pas : c'est le jaune d'œuf qui les fait tenir ensemble.
+12 | Comment appelle-t-on un steak à peine cuit | L'ordre de cuisson : bleu, saignant, à point, bien cuit.
+9 | Quel plat commande-t-on si on veut manger des escargots | La réponse était dans la question. Il fallait oser.
+12 | Qu'est-ce que le tofu | On le fabrique un peu comme un fromage, mais avec une plante.
+9 | Quelle est la durée classique de cuisson d'un œuf à la coque | Environ six minutes pour un œuf mollet, dix pour un œuf dur.
+15 | Quel ingrédient donne sa couleur noire | La seiche s'en sert pour se cacher. Autrefois, on écrivait avec.
+9 | Dans un croque-madame | L'œuf est posé dessus : on dit qu'il ressemble à un chapeau.
+9 | Comment Louis XIV était-il surnommé | Il avait choisi le Soleil comme emblème, et l'a fait mettre partout à Versailles.
+12 | Que cherchait Christophe Colomb | Il a cru jusqu'au bout avoir trouvé l'Asie. C'est pour cela qu'il a parlé d'« Indiens ».
+9 | Qu'aurait crié Archimède | « Eurêka » veut dire « j'ai trouvé » en grec ancien.
+9 | Quel empereur a fini ses jours | L'île est perdue dans l'Atlantique, à près de 2 000 km de l'Afrique.
+12 | Avec quel animal Hannibal | Il est parti avec 37 éléphants. Presque aucun n'a survécu au voyage.
+15 | Qu'est-ce que la gabelle | Les contrebandiers du sel s'appelaient les faux sauniers.
+6 | Que portait-on beaucoup sur la tête | Louis XIV avait commencé à perdre ses cheveux très jeune.
+12 | Qu'a-t-on détruit en Allemagne | Le mur a coupé la ville en deux pendant 28 ans.
+9 | Quel vase célèbre Clovis | « Souviens-toi du vase de Soissons », aurait dit Clovis au soldat, un an plus tard.
+12 | Dans quoi Diogène vivait-il | On parle souvent d'un tonneau, mais les Grecs rangeaient leur vin dans des jarres.
+12 | Qui a dit « L'État, c'est moi » | Les historiens pensent qu'il ne l'a jamais dit.
+9 | Que transportait le cheval de Troie | Aujourd'hui, un « cheval de Troie » est un programme qui se cache dans un autre.
+12 | Quelle est la capitale de l'Australie | Sydney et Melbourne voulaient toutes les deux le titre. On a bâti une ville entre les deux.
+6 | Quel pays a la forme d'une botte | On dirait qu'elle tape dans un ballon : la Sicile.
+9 | Quelle ville est surnommée la Ville rose | À cause de ses murs en brique de terre cuite.
+12 | Dans quel pays se trouve la ville de Batman | Rien à voir avec le héros : c'est aussi le nom d'une rivière.
+12 | Comment s'appellent les habitants de Saint-Étienne | Étienne vient du grec Stephanos, comme Stéphane et Stéphanie.
+9 | Quel océan borde la Bretagne | Au nord de la Bretagne, c'est la Manche, et c'est une mer.
+9 | Quel est le plus petit État du monde | Il est entouré par une seule ville : Rome.
+12 | Quelle île se trouve juste au sud de la Corse | Une douzaine de kilomètres de mer seulement les séparent.
+12 | Quel est le numéro du département de la Creuse | Les numéros suivaient l'ordre alphabétique : la Creuse vient après la Corse et les Côtes-d'Armor, qui s'appelaient alors Côtes-du-Nord.
+12 | Quel est le nom du détroit entre la France | Par temps clair, on voit les falaises anglaises depuis la plage.
+12 | De quelle couleur est l'étoile du drapeau vietnamien | Elle a cinq branches, sur un fond rouge.
+15 | Quel désert se trouve au nord du Chili | C'est l'un des endroits les plus secs de la planète.
+12 | Combien de touches a un piano classique | 52 blanches et 36 noires.
+6 | Dans la chanson, qu'a perdu la mère Michel | C'est le père Lustucru qui l'a retrouvé.
+9 | Quel instrument joue-t-on en soufflant dans un sac | Il n'y en a pas qu'en Écosse : la Bretagne a la sienne, le biniou.
+6 | Combien de musiciens compte un quatuor | À trois, c'est un trio. À cinq, un quintette.
+12 | Qui chante « Les Lacs du Connemara » | Le Connemara est une région de l'ouest de l'Irlande.
+9 | De quelle bestiole parle « La Cucaracha » | Dans la chanson, la pauvre bête n'arrive plus à marcher.
+12 | Quel groupe suédois a chanté | Avec cette chanson, le groupe a gagné l'Eurovision en 1974.
+9 | Quel compositeur est devenu sourd | Il n'entendait plus rien quand sa neuvième symphonie a été jouée.
+12 | Comment appelle-t-on un chanteur d'opéra | De la plus aiguë à la plus grave chez les hommes : ténor, baryton, basse.
+12 | Qui ne croit pas « qu'il y ait | L'acteur Édouard Baer raconte ce monologue très vite, comme s'il l'inventait.
+12 | Quel objet Claude François | « Si j'avais un marteau » vient d'une chanson américaine, « If I Had a Hammer ».
+12 | Dans quel pays est né le reggae | Le reggae de Jamaïque est inscrit au patrimoine de l'Unesco depuis 2018.
+6 | Que fait-on à la mi-temps | Et les équipes changent de côté.
+6 | Que s'envoie-t-on à la figure | Les balles étaient blanches autrefois. Le jaune se voit mieux à la télé.
+12 | Quelle est la distance d'un marathon | Cette distance a été fixée grâce au parcours des Jeux de Londres, en 1908.
+9 | Que porte le meilleur grimpeur | Le vert est pour le classement par points, le blanc pour le meilleur jeune.
+12 | Combien de joueurs compte une équipe de curling | On appelle ce sport « les échecs sur glace ».
+9 | Avec quoi frotte-t-on la glace | Frotter fait légèrement fondre la glace : la pierre va plus loin et plus droit.
+12 | Quel sport se pratique avec un cheval | Les joueurs changent plusieurs fois de cheval pendant un match.
+15 | Que crie-t-on au golf | Une balle de golf peut dépasser 250 km/h.
+12 | Quelle surface est utilisée à Roland-Garros | C'est de la brique pilée, étalée en couche très fine.
+9 | Quel geste met fin à un combat de sumo | On perd aussi si on touche le sol avec autre chose que la plante des pieds.
+6 | Au football, combien de joueurs par équipe | Le gardien compte dans les onze.
+12 | Dans quel sport peut-on faire un « ippon » | C'est la victoire immédiate, par exemple quand l'adversaire tombe bien à plat sur le dos.
+12 | Combien de temps environ met la lumière du Soleil | Elle parcourt 300 000 km par seconde, et il y a 150 millions de kilomètres à faire.
+9 | À quelle température l'eau bout-elle | En haut de l'Everest, elle bout vers 70 °C : les pâtes y cuisent très mal.
+9 | Quel est le plus grand organe du corps humain | Chez un adulte, elle couvre presque deux mètres carrés.
+12 | Que mesure un sismographe | La Terre tremble tous les jours. La plupart du temps, personne ne le sent.
+15 | De quelle planète Phobos | L'autre lune de Mars s'appelle Déimos. Leurs noms veulent dire Peur et Terreur.
+9 | Quel gaz fait parler | Il ne faut jamais le respirer à la bouteille : c'est très dangereux.
+9 | Combien de dents a un adulte | Les enfants en ont 20 : les dents de lait.
+15 | Que signifie « ADN » | Déroulé, l'ADN d'une seule de vos cellules mesure environ deux mètres.
+12 | Quel animal a été envoyé dans l'espace par la France | Elle est revenue vivante. C'est la seule chatte à être allée dans l'espace.
+12 | Que transforme une plante avec la lumière | Et elle rejette de l'oxygène : merci les plantes.
+15 | Quel est le symbole chimique de l'or | Il vient du latin « aurum ».
+12 | Comment appelle-t-on un scientifique qui étudie les insectes | On connaît plus d'un million d'espèces d'insectes.
+9 | Dans « Fort Boyard », comment s'appelle le vieux | Le fort existe vraiment, en mer, entre l'île d'Aix et l'île d'Oléron.
+12 | Dans « Kaamelott », que répond Perceval | C'est Karadoc et Perceval qui ont mis au point cette technique, imparable.
+15 | Dans « Friends », comment s'appelle le café | Le nom fait un jeu de mots avec Central Park, le grand parc de New York.
+9 | Dans « Les Simpson », quel aliment Homer | La famille est jaune pour qu'on la reconnaisse tout de suite en zappant.
+9 | Que faut-il retrouver dans « Dragon Ball » | Réunies, elles font apparaître un dragon qui réalise un vœu.
+6 | Combien de Télétubbies | Tinky Winky, Dipsy, Laa-Laa et Po.
+9 | Dans « Star Wars », qui est le père de Luke | Dans le film, il ne dit pas « Luke, je suis ton père », mais « Non, je suis ton père ».
+15 | Que livre Bender | La série est du même créateur que « Les Simpson ».
+9 | Quel métier fait Homer Simpson | C'est aussi lui qui s'endort devant les boutons.
+6 | Que tient toujours le Schtroumpf coquet | Et il porte une fleur à son bonnet.
+9 | Dans « Koh-Lanta », que fait Denis Brogniart | Le vrai Koh Lanta est une île de Thaïlande.
+6 | Dans Mario Kart, que fait la peau de banane | Dans le tout premier jeu, sorti en 1992, elle faisait déjà déraper.
+9 | Que fait-on si on « pose un lapin » | Aucun lapin n'a été blessé.
+9 | Que veut dire « avoir le cafard » | On peut aussi « broyer du noir ».
+9 | Qui a « un poil dans la main » | À force de ne pas servir, sa main aurait eu le temps de se couvrir de poils.
+9 | Que fait-on quand on « tombe dans les pommes » | L'expression viendrait de « pâmes » : se pâmer voulait dire s'évanouir.
+15 | Que veut dire « sucrer les fraises » | C'est le geste de quelqu'un qui saupoudre du sucre.
+12 | Qu'est-ce qu'un « quidam » | C'est un mot latin qui veut dire « un certain ».
+6 | Quel est le pluriel de « cheval » | Mais on dit des bals, des carnavals, des festivals et des chacals.
+12 | Que signifie « procrastiner » | Le mot contient « cras », qui veut dire « demain » en latin.
+12 | Que veut dire « peigner la girafe » | La girafe a pourtant une petite crinière.
+9 | Quel mot peut se lire dans les deux sens | Cela s'appelle un palindrome, comme « radar », « été » et « ressasser ».
+15 | Qu'est-ce qu'un « oxymore » | Par exemple : un silence assourdissant.
+9 | Que fait-on quand on « met les voiles » | L'expression vient des marins : on hisse les voiles pour partir.
+9 | Qui a donné son nom à la poubelle | Eugène Poubelle, en 1883. Il voulait déjà trois bacs, pour trier.
+12 | Que fabrique un luthier | Et des guitares, des violoncelles… Le mot vient du luth.
+12 | À quoi sert un pèse-lettre | Le prix du timbre dépend du poids de la lettre.
+12 | Quel objet Percy Spencer | C'était en 1945, et le premier four était plus haut qu'un adulte.
+15 | Qui a inventé la chasse d'eau | C'était en 1596. La reine trouvait l'engin trop bruyant.
+15 | Dans quel pays la fermeture éclair | Elle a d'abord servi à fermer des bottes.
+12 | Quel est le nom du petit bout en plastique | Sans lui, le lacet s'effiloche et n'entre plus dans les trous.
+12 | À quoi servait à l'origine le papier bulle | C'était en 1957. Personne n'en a voulu sur ses murs.
+9 | Quel objet doit son nom à un comte anglais | Il aurait demandé sa viande entre deux tranches de pain, pour ne pas quitter la table.
+12 | À quoi sert un sonotone | Sonotone était une marque. Le vrai nom est « appareil auditif ».
+15 | Quelle machine Joseph Marie Jacquard | Ses cartes perforées ont inspiré les premiers ordinateurs.
+15 | À quoi sert un hygromètre | On en a longtemps fait avec un cheveu : il s'allonge quand l'air est humide.
+6 | Quel est l'ennemi naturel du petit orteil | La nuit, il ne rate jamais sa cible.
+6 | Que signifie la lettre P sur un panneau bleu | Un panneau rond et rouge interdit. Un panneau carré et bleu renseigne.
+6 | Quel numéro compose-t-on pour les pompiers | Le 112 marche dans toute l'Europe, et le 114 pour qui ne peut pas parler.
+9 | Que risque-t-on si on met du fer | Et le four peut prendre feu : à ne pas essayer.
+12 | Que veut dire « SAV » | On l'appelle quand le cadeau de Noël ne s'allume pas.
+9 | Sur une étiquette de vêtement | La petite bassine, elle, donne la température de lavage.
+9! | À quel âge peut-on voter en France | Avant 1974, il fallait attendre 21 ans.
+9 | Que met-on dans le bac jaune | Le verre, lui, a son propre conteneur, et il se recycle à l'infini.
+9 | Combien de temps faut-il, dit-on, pour digérer | C'est surtout une légende : le vrai danger est d'entrer trop vite dans une eau froide.
+9 | Quel papier faut-il pour conduire une voiture | A pour la moto, B pour la voiture, C pour le camion, D pour le car.
+15! | Quelle est la durée légale du travail | Elle est à 35 heures depuis la loi votée en 2000. Avant, c'était 39.
+12 | Que veut dire le « Q » de FAQ | En français, on dit « foire aux questions », et les initiales marchent encore.
+6 | Que perd Cendrillon dans l'escalier | Verre ou vair, qui est une fourrure ? Chez Perrault, c'est bien écrit « verre ».
+6 | En quoi se transforme son carrosse | Le cocher était un rat, et les laquais, des lézards.
+6 | Qui souffle la maison | Il réussit pour la paille et le bois, et cale devant la brique.
+6 | Que portait le Petit Chaperon rouge | Un chaperon est un petit capuchon.
+6 | Que fait le nez de Pinocchio | Son nom vient de l'italien « pinolo », le pignon de pin.
+9 | Quelle est la faiblesse des vampires | Il existe une vraie chauve-souris vampire, en Amérique. Elle est plus petite que votre main.
+6 | Que doit-on faire à une grenouille | Dans la version des frères Grimm, la princesse la jette contre un mur.
+6 | Quel animal chausse des bottes | Son maître se fait passer pour le marquis de Carabas.
+12 | Que garde Cerbère | Il laisse entrer tout le monde, et ne laisse sortir personne.
+12 | Combien de têtes a Cerbère | C'est un chien : trois fois plus de croquettes.
+6 | Que jetait le Petit Poucet | La deuxième fois, il a pris du pain, et les oiseaux ont tout mangé.
+12 | Que raconte Shéhérazade | Elle s'arrête toujours au meilleur moment, pour rester en vie un jour de plus.
+9 | Que pèse le plus lourd | Un kilo, c'est un kilo. Mais les plumes prennent beaucoup plus de place.
+12 | Combien de côtés a un cercle | Certains matheux répondent : une infinité.
+9 | Quel mois a 28 jours | Février est juste le seul à s'arrêter là.
+6 | De quelle couleur était le cheval blanc | La réponse est souvent dans la question.
+9 | Dans le dictionnaire, qui arrive en premier | Coq commence par un C, et œuf ou poule arrivent après.
+6 | Combien de pattes a un canard | Elles sont palmées : de vraies pagaies.
+9 | Quel jour serons-nous dans sept jours | Sept jours font une semaine : on retombe toujours sur le même jour.
+12 | Combien de fois peut-on soustraire | Après, ce n'est plus de 10 qu'on soustrait.
+9 | Que trouve-t-on au milieu de Paris | P, A, R, I, S : la lettre du milieu est bien le R.
+6 | Qu'est-ce qui a quatre pieds | La chaise et le lit marchent aussi. Enfin, façon de parler.
+9 | Quel est le comble pour un électricien | Et celui du jardinier, c'est de raconter des salades.
+6 | Que faut-il casser avant de s'en servir | La coquille est solide si on appuie sur les deux bouts.
+9 | Que fait un ramoneur | Croiser un ramoneur porterait bonheur.
+12 | Que vend un crémier | D'où l'expression « changer de crémerie » : aller voir ailleurs.
+9 | Que fait un trappeur | Le mot vient de l'anglais « trap », qui veut dire « piège ».
+9 | Que répare un cordonnier | On dit que les cordonniers sont les plus mal chaussés.
+12 | Que cultive un trufficulteur | On cherche les truffes avec un chien, ou un cochon qui n'a pas le droit de goûter.
+6 | Que dirige un chef de gare | C'était dans la question, et beaucoup hésitent quand même.
+12 | Que mesure un géomètre | « Géométrie » veut dire « mesure de la Terre » en grec.
+12 | Que soigne un orthophoniste | On va aussi voir l'orthophoniste pour la lecture et l'écriture.
+12 | Que fait un taxidermiste | Le mot vient du grec : « arranger la peau ».
+12 | Qui porte une toque | La toque est haute pour laisser l'air circuler : il fait chaud en cuisine.
+12 | Que fait un clown blanc | L'auguste est celui au nez rouge, qui fait toutes les bêtises.
+6 | Que laisse-t-on au pied du sapin | Dans certains pays, on accroche plutôt une grande chaussette.
+6 | Quel gâteau cache une fève | Au début, c'était une vraie fève, donc un légume sec.
+6 | Que fait-on le 1er avril | Aux enfants français, on accroche un poisson dans le dos.
+6 | Que mange-t-on à la Chandeleur | Sa forme ronde et dorée rappelle le soleil. C'est le 2 février.
+9 | Combien de rennes tirent le traîneau | Les rennes mâles perdent leurs bois avant Noël : ce sont donc peut-être des femelles.
+6 | Que crie-t-on à Halloween | La citrouille a remplacé le navet, qu'on creusait en Irlande.
+6 | Que plante-t-on dans le sable | Parasol veut dire « contre le soleil ». Et parapluie…
+9 | Quel nœud porte-t-on à un mariage | Il en existe des tout faits, avec un élastique. Personne ne juge.
+6 | Que déplie-t-on dans une tente | Le plus dur reste de le faire rentrer dans sa housse.
+9 | Que fête-t-on le 21 juin | La première fête de la Musique a eu lieu en 1982. C'est aussi le jour le plus long, ou presque.
+6 | Que danse-t-on en file indienne | Elle finit toujours par passer dans la cuisine.
+9 | Que lance-t-on traditionnellement | Le riz est un signe d'abondance : on souhaite de ne jamais manquer.
+15 | Que veut dire « ASAP » | « As soon as possible », en anglais.
+12 | Que veut dire « CC » dans un mail | Avant les ordinateurs, on glissait un papier carbone entre deux feuilles.
+12 | Quel animal a donné son nom à un langage | En vrai, le nom vient des Monty Python, une troupe comique anglaise.
+12 | Que signifie « GPS » | Il faut capter au moins quatre satellites pour trouver sa place.
+15 | Qu'est-ce qu'un « burn-out » | En anglais, le mot veut dire « se consumer jusqu'au bout ».
+12 | Qu'est-ce qu'un spam | Dans un sketch des Monty Python, le mot revient tout le temps, comme les messages dont on ne veut pas.
+15 | Combien d'octets compte un kilo-octet | Pour 1 024, le vrai nom est « kibioctet ».
+9 | Quel est le mot de passe à ne jamais choisir | Il est essayé en premier par les pirates, avec « azerty ».
+6 | Que fait-on en premier quand l'ordinateur plante | Et le pire, c'est que cela marche.
+9 | Que veut dire « Wi-Fi » pour une mamie | Le vrai nom ne veut rien dire : il a été inventé pour sonner comme « hi-fi ».
+12 | Que mange un cookie d'internet | Le site le dépose chez vous pour vous reconnaître la fois suivante.
+15 | Qu'est-ce qu'un « brainstorming » | Mot à mot : « tempête de cerveaux ».
+# Colo
+6 | Que faut-il mettre dans sa valise | Duvet vient des petites plumes toutes douces du canard ou de l'oie.
+6 | Quel objet perd-on toujours par deux | Écrire son prénom dedans marche mieux que de la chercher.
+6 | Quel aliment fait-on griller | Au départ, on le faisait avec la racine d'une plante : la guimauve.
+6 | Que fait-on quand l'animateur dit | En rang, on se compte plus vite.
+9 | À quoi sert une boussole | Les marins chinois s'en servaient il y a déjà près de mille ans.
+9 | Vers où pointe l'aiguille rouge | L'intérieur de la Terre agit comme un énorme aimant.
+6 | Combien de personnes faut-il pour monter une tente | En vrai : deux qui montent, et cinq qui donnent des conseils.
+6 | Que fait-on contre les moustiques | Seules les femelles piquent : elles en ont besoin pour faire leurs œufs.
+6 | Quel repas prend-on vers 16 heures | Dans certaines régions, on dit « faire les quatre-heures ».
+6 | Que doit-on faire avant d'aller à la baignade | On entre dans l'eau petit à petit, en se mouillant la nuque.
+9 | Quelle carte montre les chemins | Sur ces cartes, un centimètre vaut 250 mètres.
+6 | Dans une chasse au trésor, qu'indique | Les vrais pirates dépensaient leur butin : les cartes au trésor viennent surtout des romans.
+6 | Que crie le marin | Il guette depuis la hune, tout en haut du mât.
+9 | Quel jeu consiste à attraper le foulard | Le jeu existe dans beaucoup de pays, avec un dragon à la place du loup.
+6 | Quel jeu fait courir au centre | Si on traîne trop avec l'objet, on se fait toucher.
+6 | Quel animal porte sa maison | Il a une langue couverte de milliers de dents minuscules.
+6 | Quel insecte produit le miel | Dans toute sa vie, une abeille en fait moins d'une petite cuillère.
+6 | Combien de pattes a une araignée | C'est pour cela que ce n'est pas un insecte : les insectes en ont six.
+6 | Comment appelle-t-on le bébé de la grenouille | Il respire sous l'eau avec des branchies, comme un poisson.
+9 | Quel animal hulule la nuit | La chouette n'est pas la femelle du hibou : ce sont deux oiseaux différents.
+9 | Comment sait-on l'âge d'un arbre | Un cerne par an : large si l'année a été bonne, fin si elle a été sèche.
+6 | Quel fruit donne le chêne | L'écureuil et le geai en cachent, en oublient, et plantent ainsi des chênes.
+6 | Quel animal construit des barrages | Ses dents sont orange, car elles contiennent du fer.
+9 | Quelle étoile indique le nord | Ce n'est pas la plus brillante du ciel, mais elle ne bouge presque pas.
+6 | De quelle couleur est le sang des humains | Grâce au fer. Les veines paraissent bleues, mais le sang y est rouge aussi.
+9 | Comment s'appelle la maison du lapin | Le lièvre, lui, n'en creuse pas : il dort dans un simple creux, le gîte.
+9 | Quel oiseau pond dans le nid des autres | Le petit coucou pousse souvent les autres œufs hors du nid.
+6 | De quelle couleur est Bob | Il habite dans un ananas, sous la mer.
+9 | Quel est le numéro de Pikachu | Le tout premier dessiné n'était pas lui, mais Rhinoféros.
+6 | Dans « La Reine des neiges », comment | Son plus grand rêve est de voir l'été.
+6 | Quel héros de jeu vidéo est plombier | Dans son premier jeu, il était charpentier et s'appelait Jumpman.
+6 | Dans quel jeu casse-t-on des blocs | Le Creeper vient d'une erreur : son créateur voulait dessiner un cochon.
+6 | Quel poisson-clown est perdu | Le vrai poisson-clown vit dans une anémone qui pique les autres poissons.
+6 | Quel ogre vert | Au départ, c'était un livre pour enfants, sorti en 1990.
+9 | Dans « Harry Potter », quel sport | Des gens y jouent pour de vrai, en courant avec un manche entre les jambes.
+6 | Quel est le meilleur ami de Bob | Patrick est une étoile de mer. Il habite sous un rocher.
+6 | Quel héros a été mordu | Il est apparu dans une bande dessinée en 1962.
+6 | Dans « Toy Story », quel est le métier | Ce film de 1995 est le premier long-métrage entièrement fait par ordinateur.
+6 | Quel dragon noir | Sa race s'appelle Furie nocturne.
+9 | Dans « One Piece », de quoi | Le chapeau lui a été confié par le pirate Shanks.

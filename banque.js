@@ -26,6 +26,17 @@ const BQ_BANK = (() => {
   const tag = q => q.public || q.data?.public || '';
   const suits = (t, mode = pub) => !t || (mode === 'colo' ? t === 'colo' : mode === 'tous' ? t === 'grand' : t !== 'colo');
 
+  /* ── Tranche d'âge, en mode Colo seulement : 0 pour tous les âges ── */
+  const AGES = { 6: '6 à 8 ans', 9: '9 à 11 ans', 12: '12 à 14 ans', 15: '15 à 17 ans' };
+  let age = 0;
+  const ageOk = q => !age || pub !== 'colo' || !q.age || q.age <= age;
+  // S'il manque des questions pour les petits, on complète avec la tranche d'âge suivante
+  function widen(n, draw) {
+    const asked = age; let out = draw();
+    try { while (out.length < n && age && age < 15) { age += 3; out = draw(); } } finally { age = asked; }
+    return out;
+  }
+
   // Nuggets particuliers : ils ne sortent au hasard que si on les demande
   const VARIANTS = { NI: 'image', NT: 'intrus', NB: 'blind' };
   const realType = code => code[0];
@@ -34,7 +45,7 @@ const BQ_BANK = (() => {
 
   // Une question personnelle de même identifiant remplace celle d'origine ; « hidden » la masque.
   function all(type, anyPublic = false) {
-    const c = customs(), ok = q => isCode(q, type) && (anyPublic || suits(tag(q)));
+    const c = customs(), ok = q => isCode(q, type) && (anyPublic || (suits(tag(q)) && ageOk(q)));
     const base = builtin.filter(q => !c[q.id] && ok(q));
     const mine = Object.values(c).filter(q => !q.hidden && ok(q))
       .map(q => ({ ...q, univers: builtin.find(b => b.id === q.id)?.univers || 'Mes questions', mine: true }));
@@ -72,7 +83,13 @@ const BQ_BANK = (() => {
   }
 
   // Questions déjà affichées en jeu dans ce navigateur : { id: date }. On ne les reprend que s'il n'y a rien d'autre.
-  const played = () => { try { return JSON.parse(localStorage.bq_played || '{}'); } catch (_) { return {}; } };
+  const playedHere = () => { try { return JSON.parse(localStorage.bq_played || '{}'); } catch (_) { return {}; } };
+  /* ── Groupes d'enfants : chacun a sa propre mémoire. { id, name, age, from, played: { id: date } } ── */
+  const groups = () => { try { return JSON.parse(localStorage.bq_groups || '[]'); } catch (_) { return []; } };
+  const saveGroups = l => { localStorage.bq_groups = JSON.stringify(l); };
+  let group = '';
+  // Avec un groupe choisi, seules comptent les questions que ce groupe a déjà eues
+  const played = () => groups().find(g => g.id === group)?.played || (group ? {} : playedHere());
   let avoidPlayed = true;
   function freshFirst(pool) {
     if (!avoidPlayed) return pool;
@@ -89,26 +106,28 @@ const BQ_BANK = (() => {
     return out;
   }
 
+  // Avec une tranche d'âge, les questions faites pour cet âge passent un peu plus souvent que celles des plus petits
+  const nearAge = pool => !age || pub !== 'colo' ? pool
+    : pool.map(q => ({ q, k: Math.random() + (age - (q.age || age)) / 3 * 0.3 })).sort((x, y) => x.k - y.k).map(x => x.q);
+
   // Tire n exemples d'un type, d'abord dans les univers choisis, sans reprendre ceux déjà utilisés.
-  function pick(type, n, wanted = [], used = new Set()) {
-    const pool = mixed(shuffle(all(type).filter(q => !used.has(q.id))));
+  const pick = (type, n, wanted = [], used = new Set()) => { const qs = widen(n, () => draw(type, n, wanted, used)); qs.forEach(q => used.add(q.id)); return qs; };
+  function draw(type, n, wanted, used) {
+    const pool = mixed(nearAge(shuffle(all(type).filter(q => !used.has(q.id)))));
     const inside = wanted.length ? pool.filter(q => wanted.includes(q.univers)) : pool;
-    const chosen = freshFirst([...inside, ...(wanted.length ? pool.filter(q => !wanted.includes(q.univers)) : [])]).slice(0, n);
-    chosen.forEach(q => used.add(q.id));
-    return chosen;
+    return freshFirst([...inside, ...(wanted.length ? pool.filter(q => !wanted.includes(q.univers)) : [])]).slice(0, n);
   }
 
   // Sel ou Poivre : la suite d'une même série (même couple de choix), ou une nouvelle série.
-  function pickSerie(n, wanted = [], used = new Set(), theme = '') {
+  const pickSerie = (n, wanted = [], used = new Set(), theme = '') => { const qs = widen(Math.min(n, 8), () => drawSerie(n, wanted, used, theme)); qs.forEach(q => used.add(q.id)); return qs; };
+  function drawSerie(n, wanted, used, theme) {
     const free = all('S').filter(q => !used.has(q.id));
     let serie = theme ? free.filter(q => q.theme === theme) : [];
     if (!serie.length) {
       const first = pick('S', 1, wanted, new Set(used))[0];
       serie = first ? free.filter(q => q.theme === first.theme) : [];
     }
-    serie = freshFirst(serie).slice(0, n);
-    serie.forEach(q => used.add(q.id));
-    return serie;
+    return freshFirst(serie).slice(0, n);
   }
 
   // Comme dans l'émission : deux menus à thème, et un troisième au titre à rallonge.
@@ -124,7 +143,7 @@ const BQ_BANK = (() => {
   // Convertit des exemples en données de slide. Un slide « L » prend 3 menus, un slide « C » 2 candidats.
   function toSlideData(type, qs) {
     const tags = qs.map(tag), t = ['adulte', 'grand', 'colo'].find(x => tags.includes(x));
-    return { ...slideData(type, qs), ...(t && { public: t }), qids: qs.map(q => q.id) };
+    return { ...slideData(type, qs), ...(t && { public: t }), ...(qs.some(q => q.change || q.data.change) && { change: 1 }), qids: qs.map(q => q.id) };
   }
   function slideData(type, qs) {
     if (type === 'L') {
@@ -173,7 +192,8 @@ const BQ_BANK = (() => {
   }
 
   return { load, all, put, drop, customs, markSynced, mergeRemote, hiddenCount, isBuiltin, pick, pickSerie, pickMenus, shuffle, clone,
-           toSlideData, perSlide, bdmThemes, toBdmQuestions, label, played, PUBLICS, suits, tag, VARIANTS, realType, codeOf,
+           toSlideData, perSlide, bdmThemes, toBdmQuestions, label, played, playedHere, groups, saveGroups, AGES, PUBLICS, suits, tag, VARIANTS, realType, codeOf,
            get public() { return pub; }, set public(v) { if (PUBLICS[v]) pub = v; },
+           get age() { return age; }, set age(v) { age = AGES[v] ? +v : 0; }, get group() { return group; }, set group(v) { group = v || ''; },
            get avoidPlayed() { return avoidPlayed; }, set avoidPlayed(v) { avoidPlayed = v; }, get univers() { return univers; } };
 })();

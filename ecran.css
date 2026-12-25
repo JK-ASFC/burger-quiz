@@ -76,3 +76,10 @@
 @keyframes essai { 40% { transform: scale(1.35); } }
 @media (max-height: 820px) { #tel-panel.lobby { gap: 10px; padding: 12px; } #tel-panel.lobby #tel-title { font-size: 32px; } #tel-panel.lobby section { padding: 14px 20px; } #tel-panel.lobby #tel-qr-play img, #tel-panel.lobby #tel-qr-host img { max-width: 210px; } #tel-panel #tel-code { font-size: 36px; } #tel-panel #tel-go { padding: 12px 30px; } }
 @media (max-height: 980px) { #epreuve-nom { font-size: 80px; } .podium-nom { font-size: 70px; } .podium-titre { font-size: 42px; } .podium-score { font-size: 46px; } .face .rond { width: 96px; height: 96px; font-size: 50px; } .face { width: 120px; font-size: 20px; } .pub-marque { font-size: 64px; } .pub-slogan { font-size: 34px; } .pub-emoji { font-size: 110px; } .voile-carte { font-size: 48px; } .voile-titre { font-size: 80px; } }
+
+/* « Le savais-tu ? » sous la bonne réponse */
+#savais { position: fixed; left: calc(50% + 150px); bottom: 20px; transform: translate(-50%, 30px); z-index: 540; max-width: min(1100px, calc(100vw - 340px)); box-sizing: border-box; padding: 12px 24px; border-radius: 18px; background: #EDD400; color: #111; font: 24px/1.3 Verdana, 'DejaVu Sans', sans-serif; text-align: center; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; }
+#savais b { display: block; color: #CC0000; font-size: 17px; margin-bottom: 2px; }
+#savais.on { opacity: 1; transform: translate(-50%, 0); }
+#tel-cartons.on ~ #savais { bottom: 96px; }
+@media (prefers-reduced-motion: reduce) { #savais { transition: none; } }

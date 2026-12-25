@@ -1,6 +1,7 @@
 // Construit data/banque.json à partir des fichiers banque/*.txt et contrôle leur contenu.
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -116,6 +117,34 @@ const banks = {
   T: read('toss.txt', 2, c => ({ gameName: c[0], gameType: 'personnalise', instructions: c[1] })),
 };
 
+/* ── Âges et explications : banque/ages.txt et banque/notes-nuggets.txt ── */
+const AGES = ['6', '9', '12', '15'];
+const lines = f => fs.readFileSync(path.join(root, 'banque', f), 'utf8').split('\n').map((l, i) => [l.trim(), `${f}:${i + 1}`]).filter(([l]) => l && !l.startsWith('#'));
+const ageOf = (raw, where) => { const a = raw.replace('!', '').trim(); if (!AGES.includes(a)) errors.push(`${where} : âge 6, 9, 12 ou 15 attendu`); return { age: +a, change: raw.includes('!') }; };
+const shortKey = (type, x) => type === 'M' ? x.data.question.replace(/^Menu /, '') : type === 'L' ? x.data.name : x.key;
+const rank = new Map(); // question → précision de la règle : 1 catégorie, 2 section, 3 nom
+function annotate(x, level, note) { if ((rank.get(x) || 0) <= level) { rank.set(x, level); Object.assign(x, note); } }
+for (const [line, where] of lines('ages.txt')) {
+  const [type, a, names] = line.split('|').map(s => s.trim()), note = ageOf(a, where);
+  for (const name of names.split(';').map(s => s.trim())) {
+    const list = banks[type].filter(x => name === '*' || x.theme === name);
+    list.forEach(x => annotate(x, name === '*' ? 1 : 2, note));
+    if (list.length) continue;
+    const exact = banks[type].filter(x => shortKey(type, x) === name), some = exact.length ? exact : banks[type].filter(x => shortKey(type, x).startsWith(name));
+    if (!exact.length && some.length !== 1) errors.push(`${where} : « ${name} » désigne ${some.length} question(s)`);
+    some.forEach(x => annotate(x, 3, note));
+  }
+}
+const starts = (x, s) => x.key.toLowerCase().startsWith(s.toLowerCase());
+const taken = new Set();
+for (const [line, where] of lines('notes-nuggets.txt')) {
+  const [a, start, plus] = line.split('|').map(s => s.trim()), hit = banks.N.filter(x => !x.data.variant && !taken.has(x) && starts(x, start));
+  if (!plus || hit.length !== 1) { errors.push(`${where} : « ${start} » désigne ${hit.length} question(s)`); continue; }
+  taken.add(hit[0]);
+  annotate(hit[0], 3, ageOf(a, where));
+  hit[0].data.plus = plus;
+}
+
 const PUBLICS = { colo: p => !p || p === 'colo', tous: p => !p || p === 'grand', adulte: p => !p || p === 'grand' || p === 'adulte' };
 const items = [];
 const ids = new Map();
@@ -124,14 +153,19 @@ for (const [type, list] of Object.entries(banks)) {
     const n = list.filter(x => ok(x.pub) && !x.data.variant).length;
     if (n < MIN) errors.push(`${type} : ${n} exemples en mode ${mode}, il en faut ${MIN}`);
   }
-  for (const { theme, pub, key, data } of list) {
+  for (const { theme, pub, key, data, age, change } of list) {
     const id = `${type}-${hash(key.toLowerCase()).toString(36)}`;
     if (ids.has(id)) errors.push(`${type} : doublon « ${key} »`);
     ids.set(id, key);
     if (data.mediaName && !fs.existsSync(path.join(root, 'img', data.mediaName))) errors.push('Image absente : ' + data.mediaName);
-    items.push({ id, type, theme, univers: universOf(theme, pub), ...(pub && { public: pub }), data });
+    items.push({ id, type, theme, univers: universOf(theme, pub), ...(pub && { public: pub }), ...(age && !['grand', 'adulte'].includes(pub) && { age }), ...(change && { change: 1 }), data });
   }
 }
+// Les contrôles de l'administration s'appliquent aussi à la banque : aucun sujet adulte ne doit pouvoir sortir en Colo
+const box = {}; vm.createContext(box);
+vm.runInContext(['extras.js', 'controle.js'].map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('\n') + '\nthis.check = BQ_CONTROLE.question;', box);
+for (const q of items) for (const p of box.check(q.data, q.type, PUBLICS.colo(q.public) ? 'colo' : 'tous')) errors.push(`${q.type} « ${q.data.question || q.data.name || q.data.title} » : ${p}`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 fs.writeFileSync(path.join(root, 'data/banque.json'), JSON.stringify({ univers: [...Object.keys(UNIVERS), 'Humour et divers'], items }));
 for (const [t, l] of Object.entries(banks)) console.log(t, l.length, Object.entries(PUBLICS).map(([m, ok]) => `${m} ${l.filter(x => ok(x.pub)).length}`).join(', '));
+for (const a of AGES) console.log(`à partir de ${a} ans :`, Object.entries(banks).map(([t, l]) => `${t} ${l.filter(x => PUBLICS.colo(x.pub) && x.age === +a).length}`).join(', '));

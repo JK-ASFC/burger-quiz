@@ -150,8 +150,23 @@ const BQ_ECRAN = (() => {
     let p = {}; try { p = JSON.parse(localStorage.bq_played || '{}'); } catch (_) {}
     ids.forEach(id => { p[id] = Date.now(); });
     localStorage.bq_played = JSON.stringify(p);
+    // Et dans la mémoire du groupe pour qui la partie a été préparée
+    try {
+      const id = JSON.parse(localStorage.bq_qlists || '[]').find(l => l.id === new URLSearchParams(location.search).get('list'))?.group, all = JSON.parse(localStorage.bq_groups || '[]'), g = id && all.find(x => x.id === id);
+      if (g) { g.played ||= {}; ids.forEach(q => { g.played[q] = Date.now(); }); localStorage.bq_groups = JSON.stringify(all); }
+    } catch (_) {}
   }
   function shown(s) { if (s?.type !== 'B') played(s?.qids); preloadNext(); }
+
+  /* ── « Le savais-tu ? », une phrase sous la bonne réponse ── */
+  let savaisTimer = 0;
+  function savais(text) {
+    const box = $('savais');
+    clearTimeout(savaisTimer); box.className = '';
+    if (!text || localStorage.bq_savais === '0') return;
+    box.replaceChildren(el('b', '', 'Le savais-tu ?'), el('span', '', text));
+    savaisTimer = setTimeout(() => { box.className = 'on'; }, 900);
+  }
 
   /* ── Chargement en avance ── */
   const loaded = new Map();
@@ -196,6 +211,6 @@ const BQ_ECRAN = (() => {
   addEventListener('resize', fit); fit();
   if (localStorage.bq_lisible === '1') document.documentElement.classList.add('lisible');
 
-  return { volume: () => vol, setVolume, sound, enter, opening, podium, pub, played, shown, preload, fullSoon, setVeil,
+  return { volume: () => vol, setVolume, sound, enter, opening, podium, pub, played, shown, savais, preload, fullSoon, setVeil,
            get veil() { return veil; }, get jingle() { return jingle?.name || ''; }, get busy() { return !!pending || $('epreuve').className === 'anime'; }, get podiumOn() { return podiumOn; }, endJingle };
 })();

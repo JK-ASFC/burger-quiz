@@ -120,6 +120,8 @@ function usePublic(id) {
   const l = getQLists().find(x => x.id === id);
   // Les parties d'avant les modes Colo et Adultes étaient tous publics
   BQ_BANK.public = l?.public || (l?.name ? 'tous' : localStorage.bq_public || 'colo');
+  BQ_BANK.age = l?.age || 0;
+  BQ_BANK.group = l?.group && BQ_BANK.groups().some(g => g.id === l.group) ? l.group : '';
 }
 
 /* ─── Remplacer une question par une autre du même type ─────────────── */
@@ -241,6 +243,8 @@ async function partyProblems() {
       const id = getQLists().find(l => l.id === currentListId)?.bdmId || getActiveBDMId(), l = loadBDMData().find(x => x.id === id), n = (l?.questions || []).filter(q => txt(q.text)).length;
       if (!l) add(s, i, 'aucune liste de questions n\'est active'); else if (n < 10) add(s, i, `la liste « ${l.name} » n'a que ${n} question${n > 1 ? 's' : ''} sur 10`);
     }
+    BQ_CONTROLE.question(s, s.type, party?.public).forEach(t => add(s, i, t));
+    if (s.type === 'B') (bdm?.questions || []).flatMap(q => BQ_CONTROLE.question(q, 'B', party?.public)).forEach(t => add(s, i, t));
     for (const m of [s.mediaName, s.cand1Photo, s.cand2Photo].filter(Boolean)) {
       if (!known.has(m)) known.set(m, await mediaMissing(m));
       if (known.get(m)) add(s, i, `le fichier « ${m} » est introuvable`);

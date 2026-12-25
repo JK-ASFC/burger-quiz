@@ -393,6 +393,12 @@ main{display:flex;flex:1;overflow:hidden}
       <div class="cmp-left">
         <span class="bqp-label">Pour qui ?</span>
         <div class="cmp-publics" id="cmp-publics"></div>
+        <div id="cmp-colo">
+          <label class="bqp-label" for="cmp-group">Quel groupe ?</label>
+          <div style="display:flex;gap:8px"><select id="cmp-group" style="flex:1;min-width:0"></select><button class="btn btn-gray btn-small" id="cmp-groups">Mes groupes</button></div>
+          <span class="bqp-label">Âge</span>
+          <div class="chips" id="cmp-age"></div>
+        </div>
         <label class="bqp-label" for="cmp-name">Nom de la partie</label>
         <input type="text" id="cmp-name" placeholder="Ex : Anniversaire de Léa" style="width:100%">
         <span class="bqp-label">Modèle</span>
@@ -463,6 +469,8 @@ main{display:flex;flex:1;overflow:hidden}
 <script src="equipes.js"></script>
 <script src="sons.js"></script>
 <script src="airs.js"></script>
+<script src="extras.js"></script>
+<script src="controle.js"></script>
 <script src="pubs.js"></script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
@@ -473,6 +481,7 @@ main{display:flex;flex:1;overflow:hidden}
 <script src="cloud.js"></script>
 <script src="invites.js"></script>
 <script src="admin-outils.js"></script>
+<script src="admin-colo.js"></script>
 <script>
 /* ─── Config des types ─────────────────────────────────────────────── */
 const TYPES = {
@@ -506,7 +515,9 @@ const FIELDS = {
     { id:'answerD',       label:'Réponse D' },
     { id:'correctAnswer', label:'Bonne réponse', type:'select',
       options:['','A','B','C','D'], labels:['— choisir —','A','B','C','D'] },
+    { id:'plus',          label:'Le savais-tu ? Une phrase affichée après la réponse (facultatif)' },
     { id:'hostNote',      label:'Explication, visible seulement par le meneur (facultatif)' },
+    { id:'change',        label:'La réponse peut changer avec le temps (record, loi, titre en jeu…)', type:'checkbox' },
     { id:'clipStart',     label:'Blind test : commencer à (secondes)' },
     { id:'clipLength',    label:'Blind test : durée de l\'extrait (secondes)' },
   ],

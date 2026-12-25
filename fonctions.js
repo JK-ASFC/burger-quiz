@@ -416,6 +416,7 @@ function revealAnswer(again) {
     });
     BQ_NUGGETS.reveal();
     window.BQ_PHONE?.revealed(again === true);
+    BQ_ECRAN.savais(slides[state.idx]?.plus);
   }
 
   if (type === 'S') {
@@ -1123,6 +1124,7 @@ async function showSlide() {
   }
 
   const s = slides[state.idx] || slides[0];
+  BQ_ECRAN.savais('');
   BQ_ECRAN.shown(s);
 
   switch (s.type) {
@@ -1378,6 +1380,7 @@ document.body.addEventListener('keyup', e => {
       clearAnswerHighlight();
       if (answerState?.type === 'S') document.getElementById('reponse').style.display = 'none';
       if (answerState) { answerState.revealed = false; answerState.selected = null; }
+      BQ_ECRAN.savais('');
       window.BQ_PHONE?.hidden();
       break;
   }

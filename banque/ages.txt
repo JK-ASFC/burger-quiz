@@ -1,0 +1,33 @@
+# Âge à partir duquel une question convient en Colo : 6, 9, 12 ou 15. Une ligne : « catégorie | âge | sections ou noms séparés par ; ».
+# « * » est l'âge de toute la catégorie. Un nom précis passe devant sa section. « ! » : la réponse peut changer avec le temps.
+# Les Nuggets sont rangés dans notes-nuggets.txt.
+N | 9 | *
+N | 9 | Trouvez l'intrus
+N | 6 | intrusLa tomate ; intrusLa chauve-souris ; intrusL'araignée ; intrusMercredi ; intrusLe bleu ; intrusLe tambour ; intrusLa trompette ; intrusLe vélo ; intrusLe sous-marin ; intrusSonic ; intrusLe zèbre ; intrusLe triangle ; intrusLe nombril ; intrusLe perroquet ; intrusLa baguette ; intrusLe chocolat noir ; intrusLa cerise
+N | 12 | intrusDonatello ; intrusVictor Hugo ; intrusMozart ; intrusLe Brésil ; intrusLe roquefort ; intrusLe ketchup ; intrusLe brocoli ; intrusLe Rhin ; intrusSydney ; intrusLyon ; intrusLa Russie ; intrusPluton ; intrusNapoléon
+N | 9 | Images mystères
+S | 9 | *
+S | 6 | Le Père Noël / Un livreur ; Un animateur / Un réveil ; Une tente / Un sandwich ; Un moustique / Un copain de chambre ; Un dentiste / Un pirate ; Un accordéon / Un chat ; Un astronaute / Un bébé ; Un parapluie / Un ami breton
+S | 12 | Un cerf / Le Caire ; Raymond / Un aspirateur ; La Joconde / Une photo d'identité ; Un GPS / Un copilote ; Napoléon / Un camembert ; Un opossum / Un adolescent ; Un ventilateur / Un politicien ; Dark Vador / Mon plombier ; Un pot de moutarde / Une star de cinéma ; Un sumo / Un matelas
+S | 15 | Un slip / Un parlement ; Une licorne / Un CDI
+I | 9 | *
+I | 6 | emojiLe Roi Lion ; emojiLe Monde de Nemo
+M | 9 | *
+M | 6 | Arche de Noé ; Rayures ; Tartines ; Plage ; Piscine ; Mystère à moustache ; Mystère sans repos ; Mystère des mers ; Mystère qui pique ; Mystère à étages ; Mystère feuilles ; Mystère d'ombre ; Mystère d'écho ; Mystère de nom ; Mystère d'hiver ; Mystère en ville ; Mystère qui fond ; Tout rouge ; Sept ; Tout rond ; Queues ; Glaces ; Feuilles ; Famille nombreuse ; Coq ; Pommes volées ; Froid ; Dix doigts ; Sac ; Proverbe à moustaches ; Proverbe familial
+M | 12 | Élysée ; Agent double ; Bleus ; Molière ; Hugo ; Boîte à musique ; Barbe ; Chauves ; États ; Zodiaque ; Panoplie ; Mystère à la craie ; Mystère coloré ; Mystère au bicorne ; Mystère en armure ; Mystère au four ; Mystère d'œil ; Grilles ; Avocats ; Étoiles ; Vers ; Présidents américains ; Tortues ; Palais ; Mines ; Belges ; Tiroir-caisse ; Moïse ; Escargot ; Médecin ; Veuve ; Dictionnaire ; Deux pères ; Nénuphar ; Cinq machines ; Neuf ; Interrupteurs ; Verres ; Âge ; Heure ; Verlan ; Verlan bis ; Proverbe à l'eau ; Rime en « ou » ; Sans E ; Anglais de cuisine ; Latin de cuisine ; Allemand de poche ; Expression suisse ; Expression du Nord ; Expression lyonnaise ; Mot savant ; Mot rare ; Mot à piège ; Mot de marin ; Acronyme piège
+M | 6 | À la colo
+L | 12 | *
+L | 9 | Poule position ; Chat alors ! ; Savane pas la peine de courir ; Banquise au soleil ; Bzzz, le menu qui pique ; Les dents de l'amer ; Ferme ta porte ; Des poissons et des hommes ; Laisse pas traîner ton bec ; Koala lumpur ; Petites bêtes, gros problèmes ; À dada sur mon menu ; Les vieux d'la vieille ; Au fond du bois, à gauche ; La nuit, tous les menus sont gris ; Plus grand, plus haut, plus poilu ; Je suis ton menu ; Abracadabrantesque ; Mickey l'a mis là ? ; Vers l'infini et le menu ; Slip par-dessus le collant ; Tapé dans tes mains ? ; Pasta la vista ; Tombé dans les pommes ; Momie, je t'appelle ; Barbe à papa et drakkar ; Vingt-deux types en short ; Génération goûter ; Souffle dans la cartouche ; Attrapez-les tous, sauf Magicarpe ; Bip bip ; Mille millions de mille menus ; Il ne chantera pas ; Mauvais perdant ; Hulahup ; T'es où sur la carte ? ; Haut en couleur ; Et le sens de l'humour ? ; Dans deux minutes j'arrive ; Il est pas né, le divin menu ; Oh, oh, oh ; Meuh ou presque
+L | 9 | Spécial colo
+L | 6 | Duvet qui gratte ; Perdu dans la forêt ; Bataille de polochons ; Pouvoirs magiques ; Mickey l'a mis là ? ; Hulahup ; Au fond du bois, à gauche ; Haut en couleur ; Le menu de l'enfant qui a juré
+A | 9 | *
+A | 6 | L'animateur fait le bruit ; L'animateur mime très mal ; L'animateur en pleine forme ; Contes en version courte ; Animaux au téléphone
+A | 12 | Expressions traduites par un robot ; Avis une étoile ; Petites annonces louches ; Chansons lues par un huissier ; Proverbes en panne ; Vrais métiers mal expliqués ; L'histoire de France en sursis ; Le dessert du chef ; Films racontés par quelqu'un qui n'a rien suivi
+B | 9 | *
+B | 6 | Petit zoo de nuit ; Le Burger de la colo ; Le Burger des pyjamas ; Contes du matin
+B | 12 | Spécial mauvaise foi ; Au bureau, en forme ; Cinéma du dimanche soir ; Musique et casseroles ; Le Burger du voisin ; Sport en pantoufles ; Le Burger qui se mord la queue ; Télé, zapette et plateau-repas ; Histoire très ancienne ; Le Burger de l'amour
+C | 6 | *
+G | 6 | *
+T | 9 | *
+T | 6 | Imitations ; Adresse ; Hasard et duel ; Fous rires sages ; Défis de colo ; Danse et musique
+T | 12 | Annonce de gare ; Discours de ministre ; Slam du frigo ; Rappeur du terroir ; Mime du créneau ; Mime de la visio ; Dernier SMS ; Batterie la plus basse ; Prix juste ; Fromages en ping-pong ; Marques de voiture ; Main au nez ; Discours d'Oscar

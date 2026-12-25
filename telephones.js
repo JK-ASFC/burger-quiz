@@ -632,7 +632,7 @@
     }
     switch (s.type) {
       case 'N':
-        return { ...v, name: s.variant ? { image: 'Image mystère', intrus: 'Trouvez l\'intrus', blind: 'Blind test' }[s.variant] || v.name : v.name, question: s.question, answer: s.hostNote || '', choices: ['A', 'B', 'C', 'D'].map(l => ({ l, t: s['answer' + l] || '', ok: l === s.correctAnswer })),
+        return { ...v, name: s.variant ? { image: 'Image mystère', intrus: 'Trouvez l\'intrus', blind: 'Blind test' }[s.variant] || v.name : v.name, question: s.question, answer: s.hostNote || '', plus: s.plus || '', change: !!s.change, choices: ['A', 'B', 'C', 'D'].map(l => ({ l, t: s['answer' + l] || '', ok: l === s.correctAnswer })),
                  selected: answerState?.selected || '', revealed: !!answerState?.revealed, can: ['prev', 'next', 'reveal', 'hide'] };
       case 'S': return { ...v, question: s.question, answer: s.answer, revealed: !!answerState?.revealed, can: ['prev', 'next', 'reveal', 'hide'] };
       case 'M': return { ...v, question: [s.question, s.answer].filter(Boolean).join('\n'), answer: s.hostNote };

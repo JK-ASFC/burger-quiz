@@ -32,5 +32,8 @@ const BQ_EXTRAS = (() => {
     }
     return t;
   }
-  return { title, clean };
+  // Mots normaux dans une question, à ne filtrer que dans les messages
+  const MILD = ['grosse', 'moche', 'chatte', 'bouffon', 'creve', 'cul'];
+  const rude = text => (String(text || '').match(/[\p{L}\p{N}@$!-]+/gu) || []).filter(w => BAD.includes(flat(w)) && !MILD.includes(flat(w)));
+  return { title, clean, rude };
 })();

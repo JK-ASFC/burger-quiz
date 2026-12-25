@@ -62,7 +62,7 @@ const BQ_CLOUD = (() => {
     const row = {
       id: list.id, name: list.name, published, is_template: false, slides,
       bdm_lists: bdm.filter(l => l.id === active || !l.partyId || l.partyId === list.id),
-      settings: { media, activeBdm: active, retourCalme: read('bq_retour_calme', {}), teams: list.teams || 0, public: list.public || '', answers: list.answers || '' },
+      settings: { media, activeBdm: active, retourCalme: read('bq_retour_calme', {}), teams: list.teams || 0, public: list.public || '', answers: list.answers || '', age: list.age || 0 },
     };
     const old = must(await sb.storage.from(BUCKET).list(list.id, { limit: 1000 }));
     const keep = new Set();
@@ -118,7 +118,7 @@ const BQ_CLOUD = (() => {
     if (st.retourCalme?.titre || st.retourCalme?.message) localStorage.bq_retour_calme = JSON.stringify(st.retourCalme);
 
     const lists = read('bq_qlists', []).filter(l => l.id !== id);
-    lists.push({ id, name: p.name, bdmId: st.activeBdm || '', teams: st.teams || 0, public: st.public || '', answers: st.answers || '', cloudAt: p.updated_at });
+    lists.push({ id, name: p.name, bdmId: st.activeBdm || '', teams: st.teams || 0, public: st.public || '', answers: st.answers || '', age: st.age || 0, cloudAt: p.updated_at });
     localStorage.bq_qlists = JSON.stringify(lists);
     return p;
   }

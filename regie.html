@@ -33,6 +33,7 @@
   #head { display: flex; justify-content: space-between; gap: 10px; color: #EDD400; font-weight: 700; }
   #rule { color: #aaa; font-size: 15px; margin: 6px 0 0; }
   #question { font-size: 23px; font-weight: 700; line-height: 1.3; margin: 12px 0 0; white-space: pre-line; }
+  #plus { font-size: 16px; line-height: 1.4; margin: 10px 0 0; padding: 9px 12px; border-radius: 10px; background: #2a2508; color: #ffe98a; white-space: pre-line; }
   #answer { font-size: 20px; line-height: 1.35; margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #0d3b1f; color: #b9ffd2; }
   #extra { display: grid; gap: 8px; margin-top: 12px; }
   #extra button { text-align: left; }
@@ -98,7 +99,7 @@
   <div class="card" id="buzz-card"><div id="buzz-name"></div><p id="times"></p><div id="buzz-actions"></div></div>
   <div class="card">
     <div id="head"><span id="name"></span><span id="pos"></span></div>
-    <p id="rule"></p><p id="question"></p><p id="answer"></p><p id="note"></p><div id="extra"></div>
+    <p id="rule"></p><p id="question"></p><p id="answer"></p><p id="plus"></p><p id="note"></p><div id="extra"></div>
     <div id="media" class="grid3" style="margin-top:12px" hidden></div>
     <button id="note-btn" style="margin-top:12px;width:100%;min-height:44px;font-size:15px">✎ Ma note</button>
     <div id="note-edit" hidden style="display:grid;gap:8px;margin-top:12px"><textarea id="note-text" rows="3" maxlength="600" placeholder="Une vanne, un rappel… Vous seul la voyez."></textarea><div class="grid"><button id="note-no">Annuler</button><button id="note-ok" class="good">Garder</button></div></div>
@@ -195,6 +196,7 @@ function render() {
   $('name').textContent = v.name; $('pos').textContent = v.total ? `${v.idx} / ${v.total}` : '';
   $('rule').textContent = v.rule || ''; $('question').textContent = v.question || '';
   $('answer').textContent = v.answer || ''; $('answer').hidden = !v.answer;
+  $('plus').textContent = [v.change ? '🕐 À revérifier : cette réponse peut changer avec le temps.' : '', v.plus ? 'Le savais-tu ? ' + v.plus : ''].filter(Boolean).join('\n'); $('plus').hidden = !$('plus').textContent;
   $('note').textContent = v.note || ''; $('note').hidden = !v.note;
   $('note-btn').hidden = !!v.mode || !v.slideId || !$('note-edit').hidden; $('note-btn').textContent = v.note ? '✎ Modifier ma note' : '✎ Ajouter une note';
   if (noteFor && noteFor !== v.slideId) closeNote();

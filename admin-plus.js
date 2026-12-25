@@ -52,6 +52,8 @@ async function openComposer() {
   BQ_BANK.public = localStorage.bq_public || 'colo';
   $('cmp-teams').value = '';
   comp.answers = null;
+  BQ_BANK.group = BQ_BANK.groups().some(g => g.id === localStorage.bq_group) ? localStorage.bq_group : '';
+  BQ_BANK.age = BQ_BANK.groups().find(g => g.id === BQ_BANK.group)?.age || localStorage.bq_age || 0;
   $('cmp-avoid').checked = true; BQ_BANK.avoidPlayed = true; showPlayed();
   applyTemplate(templates()[0]);
   openModal('composer-modal');
@@ -65,6 +67,15 @@ $('cmp-publics').onclick = e => {
   setPublic(p); comp.bdmTheme = ''; comp.answers = null;
   applyTemplate(templates()[0]);
 };
+function useGroup(id) {
+  BQ_BANK.group = id; localStorage.bq_group = id;
+  const g = BQ_BANK.groups().find(x => x.id === id);
+  if (g?.age) BQ_BANK.age = g.age;
+  showPlayed(); redraw();
+}
+$('cmp-group').onchange = e => useGroup(e.target.value);
+$('cmp-groups').onclick = () => openGroups(() => useGroup(BQ_BANK.groups().some(g => g.id === BQ_BANK.group) ? BQ_BANK.group : ''));
+$('cmp-age').onclick = e => { const b = e.target.closest('[data-age]'); if (!b) return; BQ_BANK.age = b.dataset.age; localStorage.bq_age = b.dataset.age; redraw(); };
 $('cmp-answers').onchange = e => { comp.answers = e.target.value; if (comp.answers === 'cartons') $('cmp-cand').value = ''; };
 
 function drawOne(type) {
@@ -129,6 +140,9 @@ function changeCount(type, delta) {
 function renderComposer() {
   const mine = myTemplates();
   $('cmp-publics').innerHTML = PUBLIC_HTML();
+  $('cmp-colo').style.display = BQ_BANK.public === 'colo' ? '' : 'none';
+  $('cmp-group').innerHTML = groupOptions();
+  $('cmp-age').innerHTML = [['', 'Tous les âges'], ...Object.entries(BQ_BANK.AGES)].map(([v, t]) => `<button class="chip ${String(BQ_BANK.age || '') === v ? 'on' : ''}" data-age="${v}" aria-pressed="${String(BQ_BANK.age || '') === v}">${t}</button>`).join('');
   $('cmp-tpls').innerHTML = [...templates(), ...mine.map(t => ({ ...t, desc: 'Mon modèle', seq: t.sequence, own: true }))]
     .map(t => `<button class="cmp-tpl ${comp.tpl === t.id ? 'on' : ''}" data-tpl="${esc(t.id)}"><b>${esc(t.name)}</b><span>${esc(t.desc)}, ${t.seq.length} slides</span></button>`).join('');
   $('cmp-del-tpl').style.display = mine.some(t => t.id === comp.tpl) ? '' : 'none';
@@ -153,6 +167,7 @@ function renderComposer() {
       sub = d.type === 'C' ? d.qs.map(q => q.data.job).join('  /  ') : d.qs.map(q => q.data.questions.length + ' questions').join('  /  ');
     } else {
       const l = BQ_BANK.label(d.qs[0]); main = l.main; sub = l.sub;
+      if (d.qs[0]?.change || d.qs[0]?.data.change) sub += '  ·  🕐 à revérifier, la réponse peut changer';
       if (l.image) img = `<img src="img/${esc(l.image)}" alt="">`;
     }
     return `<div class="row"><span class="type-badge ${TYPES[d.type].cls}" title="${esc(TYPES[d.type].label)}">${TYPES[d.type].icon}</span>${img}
@@ -202,12 +217,12 @@ $('cmp-teams').onchange = e => {
   if (count('L')) while (count('L') * 3 < n) { const b = count('L'); changeCount('L', 1); if (count('L') === b) break; }
 };
 function showPlayed() {
-  const n = Object.keys(BQ_BANK.played()).length;
-  $('cmp-played').textContent = n ? `${n} question${n > 1 ? 's' : ''} déjà jouée${n > 1 ? 's' : ''} sur cet ordinateur.` : 'Aucune question jouée pour le moment sur cet ordinateur.';
+  const n = Object.keys(BQ_BANK.played()).length, where = BQ_BANK.group ? 'par ce groupe' : 'sur cet ordinateur';
+  $('cmp-played').textContent = n ? `${n} question${n > 1 ? 's' : ''} déjà jouée${n > 1 ? 's' : ''} ${where}.` : `Aucune question jouée pour le moment ${where}.`;
   $('cmp-forget').style.display = n ? '' : 'none';
 }
 $('cmp-avoid').onchange = e => { BQ_BANK.avoidPlayed = e.target.checked; redraw(); };
-$('cmp-forget').onclick = () => { if (confirm('Oublier les questions déjà jouées ? Elles pourront revenir.')) { delete localStorage.bq_played; showPlayed(); redraw(); } };
+$('cmp-forget').onclick = () => { if (confirm('Oublier les questions déjà jouées ? Elles pourront revenir.')) { if (BQ_BANK.group) patchGroup(BQ_BANK.group, { played: {} }); else delete localStorage.bq_played; showPlayed(); redraw(); } };
 function deleteTemplate() {
   if (!confirm('Supprimer ce modèle ?')) return;
   const id = comp.tpl;
@@ -239,7 +254,7 @@ async function createParty() {
   // La liste vide et sans nom créée au premier lancement ne sert plus à rien.
   const all = await BQ_DB.getSlides();
   const lists = getQLists().filter(l => l.name || all.some(s => s.listId === l.id));
-  lists.push({ id, name, bdmId, teams: +$('cmp-teams').value || 0, public: BQ_BANK.public, answers: $('cmp-answers').value });
+  lists.push({ id, name, bdmId, teams: +$('cmp-teams').value || 0, public: BQ_BANK.public, answers: $('cmp-answers').value, ...(BQ_BANK.public === 'colo' && { group: BQ_BANK.group, age: BQ_BANK.age }) });
   saveQLists(lists);
   closeModal('composer-modal');
   currentListId = id;
@@ -267,6 +282,7 @@ const BANK_NAMES = { L: 'Menus à 5 questions', M: 'Menus express', B: 'Burger d
 async function openBank(type = 'N', onPick = null) {
   usePublic(currentListId);
   if (!await bankReady()) return;
+  BQ_BANK.age = getQLists().find(l => l.id === currentListId)?.age || 0;
   Object.assign(bank, { type, onPick, sel: new Set() });
   $('bank-title').textContent = onPick ? 'Choisir un exemple' : 'Banque de questions';
   $('bank-tabs').style.display = onPick ? 'none' : '';
@@ -432,6 +448,7 @@ async function slideToBank() {
     add.push(data);
   }
   if (!add.some(d => Object.values(d).some(v => typeof v === 'string' && v.trim()))) { toast('Remplissez d\'abord ce slide.', ERR); return; }
+  if (!okToKeep(add, s.type)) return;
   for (const data of add) await storeQuestion({ id: `P-${BQ_DB.uuid()}`, type: s.type, theme: 'Mes questions', data });
   toast('Ajouté à votre banque, pour : ' + { colo: 'tout le monde', tous: 'Tous publics et Adultes', adulte: 'Adultes seulement' }[BQ_BANK.public] + (s.mediaName && !s.mediaName.startsWith('banque/') ? ' (sans le média)' : ''), OK);
 }
