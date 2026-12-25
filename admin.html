@@ -157,9 +157,12 @@ main{display:flex;flex:1;overflow:hidden}
     <input type="file" id="blind-files" accept="audio/*,.mp3,.wav,.ogg,.m4a" multiple hidden>
     <div class="more-menu" id="more-menu">
       <button onclick="$('blind-files').click()">🎵 Blind test avec vos sons</button>
-      <button onclick="openPublic()">🏕️ Colo, tous publics ou adultes</button>
+      <button onclick="openPublic()">👨‍👩‍👧 Colo, tous publics ou adultes</button>
       <button onclick="openCheck()">✅ Vérifier avant la soirée</button>
       <button onclick="openNotebook()">📱 Répéter sur mon téléphone</button>
+      <button onclick="openStay()">🏕️ Questions sur notre séjour</button>
+      <button onclick="openPlacePhotos()">📷 Images mystères du centre</button>
+      <button onclick="openGroups()">👥 Mes groupes</button>
       <button onclick="openGuests()">🎂 Questions sur vos invités</button>
       <button onclick="openSheet()">🖨 Fiche animateur</button>
       <button onclick="window.open('imprimer.html')">✂ Cartes et décorations</button>
@@ -415,6 +418,8 @@ main{display:flex;flex:1;overflow:hidden}
         <select id="cmp-answers" style="width:100%"><option value="">À l'oral, chacun son tour</option><option value="tel">Un téléphone par joueur, toutes les équipes en même temps</option><option value="equipe">Un seul téléphone par équipe</option><option value="cartons">Sans téléphone : cartons A, B, C, D à lever</option></select>
         <label class="bqp-label" for="cmp-cand">Présentation des candidats</label>
         <select id="cmp-cand" style="width:100%"><option value="">Fiches préparées (banque)</option><option value="telephones">Téléphones des candidats</option></select>
+        <div id="cmp-room-line"><label class="bqp-label" for="cmp-room">Défis physiques</label>
+        <select id="cmp-room" style="width:100%"><option value="">Version normale, il y a de la place</option><option value="petite">Version petite salle</option><option value="calme">Version calme, avant le coucher</option></select></div>
         <label class="bqp-label" for="cmp-bdm">Burger de la mort</label>
         <select id="cmp-bdm" style="width:100%"></select>
         <label class="bqp-note" style="display:flex;gap:8px;align-items:center;margin-top:16px;cursor:pointer">
@@ -481,6 +486,7 @@ main{display:flex;flex:1;overflow:hidden}
 <script src="cloud.js"></script>
 <script src="invites.js"></script>
 <script src="admin-outils.js"></script>
+<script src="sejour.js"></script>
 <script src="admin-colo.js"></script>
 <script>
 /* ─── Config des types ─────────────────────────────────────────────── */
@@ -501,18 +507,21 @@ const TYPES = {
   NI: { label: 'Images mystères', icon: '🔍', cls: 'tN' },
   NT: { label: 'Intrus',          icon: '🕵️', cls: 'tN' },
   NB: { label: 'Blind test',      icon: '🎵', cls: 'tN' },
+  NP: { label: 'Quatre images',   icon: '🏞️', cls: 'tN' },
+  AD: { label: 'Défi physique',   icon: '🏃', cls: 'tA' },
 };
 
 const FIELDS = {
   V: [{ id:'mediaName', label:'Nom du fichier vidéo (ex: intro.mp4)',  hint:'Uploadez ci-dessous ou tapez le nom d\'un fichier dans le dossier videos/' }],
   N: [
-    { id:'variant',       label:'Présentation', type:'select', options:['','image','intrus','blind'], labels:['Nuggets classique','Image mystère, dévoilée petit à petit','Trouvez l\'intrus','Blind test'],
+    { id:'variant',       label:'Présentation', type:'select', options:['','image','photos','intrus','blind'], labels:['Nuggets classique','Image mystère, dévoilée petit à petit','Quatre images au choix','Trouvez l\'intrus','Blind test'],
       hint:'Image mystère : ajoutez une image ci-dessous. Blind test : ajoutez un son. Il se lance depuis l\'écran ou la régie.' },
     { id:'question',      label:'Question', textarea:true },
     { id:'answerA',       label:'Réponse A' },
     { id:'answerB',       label:'Réponse B' },
     { id:'answerC',       label:'Réponse C' },
     { id:'answerD',       label:'Réponse D' },
+    ...['A', 'B', 'C', 'D'].map(l => ({ id:'pic' + l, label:'Image ' + l + ', pour « Quatre images » : un emoji ou une photo', pic: true })),
     { id:'correctAnswer', label:'Bonne réponse', type:'select',
       options:['','A','B','C','D'], labels:['— choisir —','A','B','C','D'] },
     { id:'plus',          label:'Le savais-tu ? Une phrase affichée après la réponse (facultatif)' },
@@ -537,8 +546,12 @@ const FIELDS = {
   ],
   L: [], // rendered by renderMenuListFields
   A: [
+    { id:'variant', label:'Genre d\'addition', type:'select', options:['','defi'], labels:['Devinette, mime ou improvisation','Défi physique'] },
     { id:'title',  label:'Nom de l\'addition' },
     { id:'answer', label:'Consigne (affichée tout de suite)', hint:'L\'animateur fait n\'importe quoi, les équipes buzzent, et c\'est lui qui donne les miams.' },
+    { id:'calm',     label:'Version calme (facultatif)' },
+    { id:'small',    label:'Version petite salle (facultatif)' },
+    { id:'material', label:'Matériel (facultatif)' },
     { id:'hostNote', label:'Réponse pour l\'animateur (fiche imprimable, jamais affichée en jeu)' },
   ],
   B: [{ id:'question', label:'Question', textarea:true }],
@@ -885,13 +898,17 @@ function renderFields(s) {
         </label>
       </div>`;
     } else {
-      input = `<input type="text" id="f-${f.id}" value="${escAttr(s[f.id] || '')}">`;
+      input = `<input type="text" id="f-${f.id}" value="${escAttr(s[f.id] || '')}">` + (f.pic ? `<label class="btn btn-gray btn-small" style="display:inline-block;margin-top:6px;cursor:pointer">📷 Choisir une photo<input type="file" accept="image/*" style="display:none" onchange="pickAnswerPhoto('${f.id}', this.files[0])"></label>` : '');
     }
     return `<div class="form-group">
       <label>${escHtml(f.label)}</label>${input}
       ${f.hint ? `<div class="form-hint">${f.hint}</div>` : ''}
     </div>`;
   }).join('');
+
+  // Les quatre images ne servent qu'à cette présentation
+  const pics = () => ['A', 'B', 'C', 'D'].forEach(l => { const e = document.getElementById('f-pic' + l); if (e) e.closest('.form-group').style.display = document.getElementById('f-variant').value === 'photos' ? '' : 'none'; });
+  if (s.type === 'N') { pics(); document.getElementById('f-variant').addEventListener('change', pics); }
 
   document.getElementById('media-section').style.display = 'block';
   const mediaLabel = document.querySelector('#media-section label');

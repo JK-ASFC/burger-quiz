@@ -1,14 +1,16 @@
 /* Outils de création de l'administration. S'appuie sur les fonctions de admin.html. */
 const $ = id => document.getElementById(id);
-const ORDER = ['C', 'T', 'N', 'NI', 'NT', 'NB', 'S', 'I', 'M', 'L', 'A', 'B', 'G', 'P'];
-const COUNT_LABELS = { C: 'Candidats (2 par slide)', T: 'Toss', N: 'Nuggets', NI: 'Images mystères, dévoilées petit à petit', NT: 'Trouvez l\'intrus', NB: 'Blind test, airs connus', S: 'Sel ou Poivre', I: 'Images', M: 'Menus express (une question)',
-                       L: 'Choix de 3 menus', A: 'Additions', B: 'Burger de la mort', G: 'Cadeau', P: 'Fausses pubs, entre deux épreuves' };
+const ORDER = ['C', 'T', 'N', 'NI', 'NP', 'NT', 'NB', 'S', 'I', 'M', 'L', 'A', 'AD', 'B', 'G', 'P'];
+const COUNT_LABELS = { C: 'Candidats (2 par slide)', T: 'Toss', N: 'Nuggets', NI: 'Images mystères, dévoilées petit à petit', NP: 'Nuggets illustrés, quatre images', NT: 'Trouvez l\'intrus', NB: 'Blind test, airs connus', S: 'Sel ou Poivre', I: 'Images', M: 'Menus express (une question)',
+                       L: 'Choix de 3 menus', A: 'Additions', AD: 'Défis physiques de l\'Addition', B: 'Burger de la mort', G: 'Cadeau', P: 'Fausses pubs, entre deux épreuves' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ERR = '#CC0000', OK = '#059669';
 
 const expand = o => ORDER.flatMap(t => Array(o[t] || 0).fill(t));
 const TEMPLATES = [
   { id: 'veillee', name: 'Veillée de colo',   desc: 'Images mystères, intrus et airs connus', seq: expand({ C: 1, T: 1, N: 6, NI: 3, NT: 3, NB: 3, S: 8, L: 2, A: 6, B: 1 }), publics: ['colo'], answers: 'tel' },
+  { id: 'simple',  name: 'En mots simples',   desc: 'Phrases courtes et images, pour les petits ou pour qui apprend le français', seq: expand({ T: 1, N: 10, NP: 10, NB: 3, A: 3, AD: 2 }), publics: ['colo'], univers: ['Mots simples'], age: 6, answers: 'tel' },
+  { id: 'bouge',   name: 'On bouge !',        desc: 'Des défis physiques entre les questions', seq: expand({ T: 1, N: 6, NP: 4, S: 8, AD: 8, B: 1 }), publics: ['colo'] },
   { id: 'tournoi', name: 'Grand tournoi',     desc: 'Beaucoup d\'équipes, tout le monde répond', seq: expand({ T: 1, N: 10, NI: 5, NT: 5, NB: 4, S: 8, A: 6, B: 1, G: 1 }), answers: 'tel' },
   { id: 'grands',  name: 'Soirée sans enfants', desc: 'Les sujets qui fâchent, avec le sourire', seq: expand({ T: 1, N: 10, NT: 2, S: 8, L: 2, A: 8, B: 1, G: 1 }), publics: ['adulte'], univers: ['Entre adultes'] },
   { id: 'full',    name: 'Émission complète', desc: 'Toutes les épreuves, dans l\'ordre de l\'émission', seq: expand({ C: 1, T: 1, N: 8, S: 8, L: 2, A: 10, B: 1, G: 1 }) },
@@ -104,6 +106,7 @@ function drawBdm() {
 function applyTemplate(t) {
   comp.tpl = t.id;
   comp.univers = [...(t.univers || [])];
+  if (t.age) BQ_BANK.age = t.age;
   if (comp.answers == null) $('cmp-answers').value = t.answers || '';
   $('cmp-cand').value = t.answers === 'tel' ? 'telephones' : '';
   redraw(t.seq);
@@ -111,7 +114,7 @@ function applyTemplate(t) {
 function redraw(seq = comp.draft.map(d => d.type)) {
   comp.used = new Set();
   comp.serie = '';
-  comp.draft = seq.filter(t => ORDER.includes(t)).map(t => t === 'B' ? { type: 'B', qs: [] } : drawOne(t));
+  comp.draft = seq.filter(t => ORDER.includes(t) && !(t === 'AD' && BQ_BANK.public !== 'colo')).map(t => t === 'B' ? { type: 'B', qs: [] } : drawOne(t));
   drawBdm();
   renderComposer();
 }
@@ -147,12 +150,13 @@ function renderComposer() {
     .map(t => `<button class="cmp-tpl ${comp.tpl === t.id ? 'on' : ''}" data-tpl="${esc(t.id)}"><b>${esc(t.name)}</b><span>${esc(t.desc)}, ${t.seq.length} slides</span></button>`).join('');
   $('cmp-del-tpl').style.display = mine.some(t => t.id === comp.tpl) ? '' : 'none';
   $('cmp-univers').innerHTML = `<button class="chip ${comp.univers.length ? '' : 'on'}" data-u="">Tous</button>` +
-    BQ_BANK.univers.filter(u => u === 'Colo' ? BQ_BANK.public === 'colo' : u === 'Entre adultes' ? BQ_BANK.public === 'adulte' : true).map(u => `<button class="chip ${comp.univers.includes(u) ? 'on' : ''}" data-u="${esc(u)}">${esc(u)}</button>`).join('');
+    BQ_BANK.univers.filter(u => u === 'Colo' || u === 'Mots simples' ? BQ_BANK.public === 'colo' : u === 'Entre adultes' ? BQ_BANK.public === 'adulte' : true).map(u => `<button class="chip ${comp.univers.includes(u) ? 'on' : ''}" data-u="${esc(u)}">${esc(u)}</button>`).join('');
   const n = {}; comp.draft.forEach(d => n[d.type] = (n[d.type] || 0) + 1);
-  $('cmp-counts').innerHTML = ORDER.map(t => `<div class="cmp-count"><span class="type-badge ${TYPES[t].cls}">${TYPES[t].icon}</span>
+  $('cmp-counts').innerHTML = ORDER.filter(t => t !== 'AD' || BQ_BANK.public === 'colo').map(t => `<div class="cmp-count"><span class="type-badge ${TYPES[t].cls}">${TYPES[t].icon}</span>
     <span class="name">${COUNT_LABELS[t]}</span>
     <button data-c="${t}" data-d="-1" aria-label="Moins de ${COUNT_LABELS[t]}">−</button><span class="n">${n[t] || 0}</span>
     <button data-c="${t}" data-d="1" aria-label="Plus de ${COUNT_LABELS[t]}" ${['B', 'G'].includes(t) && n[t] ? 'disabled' : ''}>+</button></div>`).join('');
+  $('cmp-room-line').style.display = n.AD ? '' : 'none';
   const sel = $('cmp-bdm');
   sel.innerHTML = '<option value="">Mélange de 10 questions</option>' + [...BQ_BANK.bdmThemes()].filter(([, q]) => q.length >= 10)
     .map(([t]) => `<option ${t === comp.bdmTheme ? 'selected' : ''}>${esc(t)}</option>`).join('');
@@ -254,7 +258,7 @@ async function createParty() {
   // La liste vide et sans nom créée au premier lancement ne sert plus à rien.
   const all = await BQ_DB.getSlides();
   const lists = getQLists().filter(l => l.name || all.some(s => s.listId === l.id));
-  lists.push({ id, name, bdmId, teams: +$('cmp-teams').value || 0, public: BQ_BANK.public, answers: $('cmp-answers').value, ...(BQ_BANK.public === 'colo' && { group: BQ_BANK.group, age: BQ_BANK.age }) });
+  lists.push({ id, name, bdmId, teams: +$('cmp-teams').value || 0, public: BQ_BANK.public, answers: $('cmp-answers').value, room: $('cmp-room').value, ...(BQ_BANK.public === 'colo' && { group: BQ_BANK.group, age: BQ_BANK.age }) });
   saveQLists(lists);
   closeModal('composer-modal');
   currentListId = id;
@@ -276,7 +280,7 @@ async function saveAsTemplate() {
 
 /* ─── Banque ────────────────────────────────────────────────────────── */
 const bank = { type: 'N', mode: 'add', sel: new Set(), onPick: null };
-const BANK_TYPES = ['N', 'NI', 'NT', 'NB', 'S', 'I', 'M', 'L', 'A', 'B', 'T', 'C', 'G', 'P'];
+const BANK_TYPES = ['N', 'NI', 'NP', 'NT', 'NB', 'S', 'I', 'M', 'L', 'A', 'AD', 'B', 'T', 'C', 'G', 'P'];
 const BANK_NAMES = { L: 'Menus à 5 questions', M: 'Menus express', B: 'Burger de la mort', I: 'Images' };
 
 async function openBank(type = 'N', onPick = null) {

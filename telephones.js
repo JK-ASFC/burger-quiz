@@ -281,7 +281,7 @@
     });
     return box;
   }
-  window.BQ_PHONE = { closing, revealed, hidden, open: () => { stage = 'wait'; renderStage(); }, next: nextCandidate, faces };
+  window.BQ_PHONE = { challenge: s => challenge(s), closing, revealed, hidden, open: () => { stage = 'wait'; renderStage(); }, next: nextCandidate, faces };
 
   /* ── Buzzers : l'écran de jeu tranche, le premier message reçu gagne ── */
   const canBuzz = () => round.open && !BQ_ECRAN.busy && !muted && !BQ_ECRAN.veil && !BQ_ECRAN.jingle && !BQ_ECRAN.podiumOn;
@@ -507,6 +507,7 @@
     }
     const w = round.winner;
     switch (c) {
+      case 'room':     room = ['calme', 'petite'].includes(v) ? v : ''; if (slides[state.idx]?.type === 'A' && !inBDMMode) $('reponse').textContent = challenge(slides[state.idx]); return;
       case 'cardOk':   return cardOk(team);
       case 'ansOpen':  if (asking() && !answerState?.revealed) { ans.open = true; ans.cd = null; } return;
       case 'ansClose': return closeAnswers();
@@ -598,6 +599,12 @@
     return { open: ans.open, team: ans.team, left: ans.cd ? Math.max(0, Math.ceil((ans.cd.end - Date.now()) / 1000)) : null, n: who.filter(p => ans.by.has(p.id)).length, total: who.length,
              teams: state.teams.filter(t => !ans.team || t === ans.team).map(t => [t, teams.get(t) || '']) };
   }
+  // Sur le téléphone : l'emoji avec le nom, ou rien que la lettre quand le nom donnerait la réponse
+  const phoneAnswer = (q, l) => q.hideNames && !answerState?.revealed ? 'Image ' + l : [q['pic' + l] && !/\.\w{2,4}$/.test(q['pic' + l]) ? q['pic' + l] : '', q['answer' + l] || ''].filter(Boolean).join(' ');
+
+  // Défis physiques : version normale, calme ou petite salle, au choix du meneur
+  let room = ['calme', 'petite'].includes(party.room) ? party.room : '';
+  const challenge = s => { const other = room === 'calme' ? s.calm : room === 'petite' ? s.small : ''; return s.answer + (other ? `\n${room === 'calme' ? 'Version calme' : 'Version petite salle'} : ${other}` : ''); };
   function view() {
     const s = slides[state.idx] || slides[0];
     const v = { type: s?.type || '', name: NAMES[s?.type] || 'Aucune question', idx: Math.min(state.idx, slides.length - 1) + 1, total: slides.length,
@@ -637,7 +644,7 @@
       case 'S': return { ...v, question: s.question, answer: s.answer, revealed: !!answerState?.revealed, can: ['prev', 'next', 'reveal', 'hide'] };
       case 'M': return { ...v, question: [s.question, s.answer].filter(Boolean).join('\n'), answer: s.hostNote };
       case 'I': return { ...v, question: s.question || s.title, answer: s.hostNote };
-      case 'A': return { ...v, question: [s.title, s.answer].filter(Boolean).join('\n'), answer: s.hostNote };
+      case 'A': return { ...v, question: [s.title, challenge(s)].filter(Boolean).join('\n'), answer: s.hostNote, ...(s.calm || s.small ? { room, material: s.material || '' } : {}) };
       case 'C': if (phoneSlide()) {
         const now = cands.get(stage);
         return { ...v, mode: 'cands', stage, cands: [...cands.values()].map(({ id, name, team, job, out, avatar }) => ({ id, name, team, job, out, avatar })),
@@ -677,7 +684,7 @@
     if (!link) return;
     const q = asking(), w = round.winner;
     const st = JSON.stringify({ lobby: !!lobby, open: canBuzz(), muted, winner: w && { n: w.n, name: w.name, team: w.team, ms: w.ms }, blocked: round.blocked, verdict, chat: opts.chat && !opts.solo, photos: opts.photos, solo: opts.solo, taken: opts.solo ? present().map(p => p.team) : [], colo,
-      q: q && { k: ans.key, a: ['A', 'B', 'C', 'D'].map(l => q['answer' + l] || ''), on: canAnswer(), team: ans.team, cd: ans.cd && { id: ans.cd.id, secs: ans.cd.secs }, rv: answerState?.revealed ? q.correctAnswer : '', won: ans.right || [] },
+      q: q && { k: ans.key, a: ['A', 'B', 'C', 'D'].map(l => phoneAnswer(q, l)), on: canAnswer(), team: ans.team, cd: ans.cd && { id: ans.cd.id, secs: ans.cd.secs }, rv: answerState?.revealed ? q.correctAnswer : '', won: ans.right || [] },
       ep: lobby ? '' : NAMES[slides[state.idx]?.type] || '', teams: active().map(t => [t, lobby ? 0 : state[t]]), goal: lobby ? lobby.goal : state.goal });
     // Jamais plus de quatre envois par seconde : chaque envoi part vers tous les téléphones
     if (st !== lastState && Date.now() - (tick.sent || 0) > 240 && link.send('state', JSON.parse(st))) { lastState = st; tick.sent = Date.now(); }

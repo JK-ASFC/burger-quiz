@@ -1,6 +1,6 @@
 /* Nuggets particuliers : image dévoilée petit à petit, trouvez l'intrus, blind test. */
 const BQ_NUGGETS = (() => {
-  const TITLES = { image: 'IMAGE MYSTERE', intrus: 'TROUVEZ L\'INTRUS', blind: 'BLIND TEST' };
+  const TITLES = { image: 'IMAGE MYSTERE', photos: 'NUGGETS', intrus: 'TROUVEZ L\'INTRUS', blind: 'BLIND TEST' };
   const COLS = 6, ROWS = 4, STEP = 1300;
   let cur = null; // { kind, tiles, timer, audio, playing, paused }
   const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; if (text) e.textContent = text; return e; };
@@ -64,11 +64,23 @@ const BQ_NUGGETS = (() => {
     const len = parseFloat(String(c.s.clipLength || '').replace(',', '.'));
     if (len > 0) c.clip = setTimeout(end, len * 1000);
   }
+  // Quatre images au lieu de quatre phrases : un emoji ou un fichier par réponse
+  async function pictures(s) {
+    const box = document.getElementById('reponses'), on = s.variant === 'photos';
+    box.classList.toggle('images', on); box.classList.toggle('sans-nom', on && !!s.hideNames);
+    box.querySelectorAll('.pic').forEach(p => p.remove());
+    if (!on) return;
+    for (const l of 'ABCD') {
+      const name = s['pic' + l] || '', pic = el('span', 'pic');
+      if (/\.\w{2,4}$/.test(name)) { const i = new Image(); i.alt = ''; i.src = await BQ_DB.mediaURL(name); pic.append(i); } else pic.textContent = name;
+      document.getElementById('reponse' + l).before(pic);
+    }
+  }
   function reveal() {
     if (cur?.kind === 'image') more(Infinity);
     if (cur?.kind === 'blind') cur.disc.classList.add('trouve');
   }
-  return { title: s => TITLES[s.variant] || 'NUGGETS', show, stop, more, clip, reveal,
+  return { title: s => TITLES[s.variant] || 'NUGGETS', show, stop, pictures, more, clip, reveal,
            pause: () => { if (cur?.kind === 'image') cur.paused = !cur.paused; },
            volume: v => { if (cur?.audio) cur.audio.volume = v; },
            get state() { return cur && { kind: cur.kind, left: cur.tiles?.length || 0, playing: !!cur.playing, paused: !!cur.paused }; } };

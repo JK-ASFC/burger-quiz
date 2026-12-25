@@ -14,12 +14,13 @@ const UNIVERS = {
   'Musique': ['Musique', 'Danse et musique', 'Arts et spectacles', 'Chansons lues par un huissier', 'Musique et casseroles'],
   'Cuisine': ['Cuisine', 'Recettes dictées de travers', 'Dans la cuisine de mamie', 'Cadeaux de gourmand', 'Métiers de bouche'],
   'Histoire': ['Histoire', 'L\'histoire de France en sursis', 'Histoire très ancienne'],
-  'Géographie': ['Géographie', 'Avis une étoile', 'Géographie en chaussettes', 'Vacances à la mer', 'Drapeaux : à quel pays est-ce ?', 'Silhouettes : quel est ce pays ?', 'Transports et voyages', 'Sorties et transports'],
+  'Géographie': ['Géographie', 'Avis une étoile', 'Géographie en chaussettes', 'Vacances à la mer', 'Drapeaux : à quel pays est-ce ?', 'Drapeaux en images', 'Silhouettes : quel est ce pays ?', 'Transports et voyages', 'Sorties et transports'],
   'Sport': ['Sport', 'Sport en pantoufles', 'Sport et plein air', 'Adresse'],
   'Télé et pop culture': ['Télé et pop culture', 'Culture', 'Fausses pubs', 'Personnages en réunion parents-profs', 'Télé, zapette et plateau-repas'],
   'Sciences': ['Sciences', 'Sciences et nature', 'Corps médical, corps du délit', 'Objets et inventions', 'Le Burger des chiffres', 'Sciences et techniques'],
   'Langue et contes': ['Langue', 'Langue et littérature', 'Langue et absurde', 'Langue au chat', 'Expressions', 'Littérature et contes', 'Emojis : expression française', 'Contes et légendes', 'Paroles et bluff', 'Langue et expressions', 'Expressions traduites par un robot', 'Proverbes en panne', 'Contes en version courte', 'Contes du matin', 'Petites annonces louches', 'Mots interdits'],
-  'Colo': ['Vie de colo', 'Spécial colo', 'À la colo', 'L\'animateur en pleine forme', 'Le Burger de la colo', 'Le Burger des pyjamas', 'Défis de colo'],
+  'Colo': ['Vie de colo', 'Défis avec trois fois rien', 'Grands jeux en modèle réduit', 'Adresse et équilibre', 'Mimes et imitations qui dépensent', 'Spécial colo', 'À la colo', 'L\'animateur en pleine forme', 'Le Burger de la colo', 'Le Burger des pyjamas', 'Défis de colo'],
+  'Mots simples': ['En mots simples', 'Quatre images'],
   'Entre adultes': [],
 };
 // Un titre de section peut imposer son univers : « ## Thème @ Univers ».
@@ -82,10 +83,28 @@ function mystery(file, kind, question) {
   });
 }
 
+// Quatre images au choix : chaque réponse a son nom et son image, un emoji ou un fichier
+function pictures(question, answers, where) {
+  const d = { ...four(question, answers.map(a => a.name), 'quatre' + question + answers[0].name, where) };
+  for (const l of 'ABCD') d['pic' + l] = answers.find(a => a.name === d['answer' + l]).pic;
+  return d;
+}
+function flags() {
+  const list = read('images-pays.txt', 2, (c, i) => ({ name: c[1], pic: `banque/drapeau-${num(i)}.svg` }), c => c[1]).map(x => x.data);
+  return list.map(x => {
+    const traps = list.filter(y => y !== x).sort((a, b) => hash('d' + x.name + a.name) - hash('d' + x.name + b.name)).slice(0, 3);
+    const d = pictures(`Quel est ce drapeau : ${x.name} ?`, [x, ...traps], 'images-pays.txt');
+    return { theme: 'Drapeaux en images', key: 'drapeaux' + x.name, data: { variant: 'photos', ...d, question: `Où est le drapeau de ce pays : ${x.name} ?`, hideNames: 1 } };
+  });
+}
+
 const banks = {
   N: [
     ...read('nuggets.txt', 5, (c, i, t, where) => four(c[0], c.slice(1), c[0], where)),
     ...read('intrus.txt', 5, (c, i, t, where) => ({ variant: 'intrus', ...four('Trouvez l\'intrus', c.slice(0, 4), c.join(), where), hostNote: c[4] }), c => 'intrus' + c.slice(0, 4).join()),
+    ...read('simples.txt', 6, (c, i, t, where) => ({ ...four(c[0], c.slice(1, 5), c[0], where), plus: c[5] })),
+    ...read('images-quatre.txt', 6, (c, i, t, where) => ({ variant: 'photos', ...pictures(c[0], c.slice(1, 5).map(x => { const [, pic, name] = /^(\S+) (.+)$/.exec(x) || []; return { pic, name }; }), where), plus: c[5] }), c => 'quatre' + c[0]),
+    ...flags(),
     ...mystery('images-pays.txt', 'drapeau', 'À quel pays appartient ce drapeau ?'),
     ...mystery('images-silhouettes.txt', 'silhouette', 'Quel est ce pays ?'),
   ],
@@ -110,7 +129,10 @@ const banks = {
       return { q: p[0], a: p[1] };
     }),
   })),
-  A: read('additions.txt', 3, c => ({ title: c[0], answer: c[1], hostNote: c[2] }), c => c[0] + c[1]),
+  A: [
+    ...read('additions.txt', 3, c => ({ title: c[0], answer: c[1], hostNote: c[2] }), c => c[0] + c[1]),
+    ...read('defis.txt', 6, c => ({ variant: 'defi', title: c[0], answer: c[1], hostNote: c[2], material: c[3], calm: c[4], small: c[5] }), c => 'defi' + c[0]),
+  ],
   B: read('burger-de-la-mort.txt', 2, c => ({ question: c[0], hostNote: c[1] })),
   C: read('candidats.txt', 3, c => ({ name: c[0], age: c[1], job: c[2] })),
   G: read('cadeaux.txt', 2, c => ({ title: c[0], description: c[1], enabled: true })),

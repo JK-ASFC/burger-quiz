@@ -1,0 +1,44 @@
+# Nuggets illustrés : quatre images au lieu de quatre phrases. Format : question | bonne réponse | piège | piège | piège | le savais-tu ?
+# Chaque réponse commence par son image, un emoji.
+## Quatre images
+Qui a le plus long cou ?|🦒 La girafe|🐘 L'éléphant|🐧 Le manchot|🐢 La tortue|Elle a sept vertèbres dans le cou, comme vous. Elles sont juste beaucoup plus longues.
+Lequel pond des œufs ?|🐊 Le crocodile|🐬 Le dauphin|🦇 La chauve-souris|🐨 Le koala|La mère porte ses petits dans sa gueule, tout doucement.
+Lequel n'est pas un insecte ?|🕷️ L'araignée|🐝 L'abeille|🐜 La fourmi|🦋 Le papillon|Les insectes ont six pattes. L'araignée en a huit.
+Lequel est un fruit qui pousse sous des feuilles, au ras du sol ?|🍓 La fraise|🍒 La cerise|🍎 La pomme|🍌 La banane|Les petits grains sur la fraise sont les vrais fruits de la plante.
+Lequel pousse sous la terre ?|🥕 La carotte|🍆 L'aubergine|🥒 Le concombre|🌽 Le maïs|C'est une racine. La plante y garde ses réserves.
+Avec quoi mesure-t-on la fièvre ?|🌡️ Le thermomètre|🧭 La boussole|⏰ Le réveil|🔬 Le microscope|Un corps en forme est à environ 37 degrés.
+Que prend-on pour trouver le nord ?|🧭 La boussole|🔦 La lampe|⏱️ Le chronomètre|🧲 L'aimant|L'aiguille est elle-même un petit aimant.
+Quel véhicule vole sans moteur, avec de l'air chaud ?|🎈 La montgolfière|🚁 L'hélicoptère|✈️ L'avion|🚀 La fusée|En 1783, les premiers passagers ont été un mouton, un canard et un coq.
+Quel instrument a des cordes ?|🎻 Le violon|🎺 La trompette|🥁 Le tambour|🎹 Le clavier|L'archet était fait avec du crin de cheval, et l'est encore souvent.
+Dans quel instrument souffle-t-on ?|🎷 Le saxophone|🎸 La guitare|🥁 Le tambour|🎻 Le violon|Il a été inventé par un Belge, Adolphe Sax.
+Quel animal dort l'hiver ?|🦔 Le hérisson|🐇 Le lapin|🐿️ L'écureuil|🐔 La poule|L'écureuil, lui, se réveille pour manger ses réserves.
+Lequel vit au pôle Sud ?|🐧 Le manchot|🐻‍❄️ L'ours blanc|🦊 Le renard|🐺 Le loup|L'ours blanc vit au pôle Nord : ils ne se croisent jamais.
+Qui est le roi de la jungle, alors qu'il n'y habite pas ?|🦁 Le lion|🐯 Le tigre|🐵 Le singe|🐍 Le serpent|Le lion vit surtout dans la savane, une grande plaine d'herbe.
+Lequel a une poche pour son petit ?|🦘 Le kangourou|🦛 L'hippopotame|🦝 Le raton laveur|🦌 Le cerf|À la naissance, le bébé est aussi petit qu'un haricot.
+Que faut-il pour faire du pain ?|🌾 Du blé|🌵 Un cactus|🍄 Un champignon géant|🌻 Un tournesol|On écrase les grains pour faire de la farine.
+D'où vient le miel ?|🐝 De l'abeille|🐻 De l'ours|🌻 Du tournesol|🐄 De la vache|Pour un pot, les abeilles visitent des millions de fleurs.
+Quelle planète a de grands anneaux ?|🪐 Saturne|🌍 La Terre|🌙 La Lune|☀️ Le Soleil|Ils sont faits de morceaux de glace et de roche.
+Que voit-on après la pluie, quand le soleil revient ?|🌈 Un arc-en-ciel|🌪️ Une tornade|❄️ De la neige|🌋 Un volcan|La lumière du Soleil est coupée en couleurs par les gouttes d'eau.
+Sur quoi peut-on dormir en randonnée ?|⛺ Sous une tente|🎡 Sur une grande roue|🛗 Dans un ascenseur|🛒 Dans un chariot|Le bon endroit est plat, au sec, et jamais au fond d'un creux.
+Que met-on sur un vélo pour se protéger ?|⛑️ Un casque|👑 Une couronne|🎩 Un chapeau|🧢 Une casquette|En France, il est obligatoire jusqu'à 12 ans.
+Quel sport se joue avec un filet et les mains ?|🏐 Le volley|⚽ Le foot|🎳 Le bowling|⛳ Le golf|À la plage, on joue à deux contre deux.
+Quel sport se joue sur la glace ?|🏒 Le hockey|🎾 Le tennis|🏓 Le ping-pong|🏹 Le tir à l'arc|Le palet peut dépasser 150 kilomètres à l'heure.
+Quel bonhomme fond au soleil ?|⛄ Le bonhomme de neige|🤖 Le robot|🤡 Le clown|🧙 Le magicien|Son nez est une carotte, surtout dans les dessins.
+Qui livre les cadeaux une nuit par an ?|🎅 Le père Noël|🧛 Le vampire|🧟 Le zombie|🧜 La sirène|On lui écrit chaque année plus d'un million de lettres, rien qu'en France.
+Quel animal a des piquants ?|🦔 Le hérisson|🐹 Le hamster|🐰 Le lapin|🐭 La souris|En boule, il cache son ventre, qui est tout doux.
+Quel animal change de couleur ?|🦎 Le caméléon|🐸 La grenouille|🐢 La tortue|🐍 Le serpent|Il change surtout selon son humeur, pas pour se cacher.
+Quel animal a une trompe ?|🐘 L'éléphant|🦏 Le rhinocéros|🦛 L'hippopotame|🐪 Le dromadaire|Il s'en sert pour boire, se doucher et dire bonjour.
+Quel animal n'a qu'une bosse ?|🐪 Le dromadaire|🐫 Le chameau|🦙 Le lama|🐴 Le cheval|La bosse contient de la graisse, pas de l'eau.
+Lequel avance de côté ?|🦀 Le crabe|🦐 La crevette|🐠 Le poisson|🐙 Le poulpe|Ses genoux ne se plient que sur le côté.
+Lequel a huit bras ?|🐙 Le poulpe|🦑 Le calamar|🦞 Le homard|🐡 Le poisson-globe|Le calamar en a dix, dont deux très longs.
+Que trouve-t-on dans une trousse ?|✏️ Un crayon|🍴 Une fourchette|🔨 Un marteau|🧦 Une chaussette|Avec un seul crayon, on peut tracer un trait de plusieurs kilomètres.
+Quel objet dit l'heure ?|⏰ Le réveil|📻 La radio|💡 L'ampoule|🔑 La clé|Autrefois, on lisait l'heure avec l'ombre du Soleil.
+Avec quoi éteint-on un petit feu ?|🧯 Un extincteur|🪭 Un éventail|🎈 Un ballon|📦 Un carton|Et on appelle le 18 ou le 112, toujours.
+Quel panneau veut dire « stop » ?|🛑 L'octogone rouge|⚠️ Le triangle jaune|♿ Le carré bleu|🔵 Le rond bleu|C'est le seul panneau à huit côtés : on le reconnaît même de dos.
+Quel aliment est fait avec du lait ?|🧀 Le fromage|🥖 Le pain|🍯 Le miel|🥚 L'œuf|Il existe plus de mille fromages en France.
+Quel dessert tremble quand on le secoue ?|🍮 Le flan|🍪 Le biscuit|🍫 Le chocolat|🍿 Le pop-corn|Ce sont les œufs qui le font tenir en cuisant.
+Dans quoi met-on le verre à recycler ?|🟢 Le conteneur vert|🧺 Le panier à linge|🎒 Le sac à dos|📮 La boîte aux lettres|Le verre se recycle à l'infini, sans jamais s'user.
+Quel animal est un mammifère, même s'il vit dans la mer ?|🐳 La baleine|🦈 Le requin|🐟 La sardine|🐙 Le poulpe|Elle respire de l'air et nourrit son petit avec du lait.
+Quel oiseau ne vole pas ?|🐧 Le manchot|🦅 L'aigle|🦉 Le hibou|🦆 Le canard|Sous l'eau, il nage si bien qu'on dirait qu'il vole.
+Lequel hulule la nuit ?|🦉 Le hibou|🐓 Le coq|🦜 Le perroquet|🦆 Le canard|Il peut tourner la tête presque jusque dans son dos.
+Quel dinosaure a de tout petits bras ?|🦖 Le tyrannosaure|🦕 Le diplodocus|🐊 Le crocodile|🐉 Le dragon|Ses dents étaient grandes comme des bananes.

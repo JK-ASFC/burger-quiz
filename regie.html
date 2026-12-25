@@ -99,7 +99,7 @@
   <div class="card" id="buzz-card"><div id="buzz-name"></div><p id="times"></p><div id="buzz-actions"></div></div>
   <div class="card">
     <div id="head"><span id="name"></span><span id="pos"></span></div>
-    <p id="rule"></p><p id="question"></p><p id="answer"></p><p id="plus"></p><p id="note"></p><div id="extra"></div>
+    <p id="rule"></p><p id="question"></p><p id="answer"></p><p id="plus"></p><div id="room" hidden><p id="material"></p><div class="grid3"><button data-room="">Normal</button><button data-room="petite">Petite salle</button><button data-room="calme">Calme</button></div></div><p id="note"></p><div id="extra"></div>
     <div id="media" class="grid3" style="margin-top:12px" hidden></div>
     <button id="note-btn" style="margin-top:12px;width:100%;min-height:44px;font-size:15px">✎ Ma note</button>
     <div id="note-edit" hidden style="display:grid;gap:8px;margin-top:12px"><textarea id="note-text" rows="3" maxlength="600" placeholder="Une vanne, un rappel… Vous seul la voyez."></textarea><div class="grid"><button id="note-no">Annuler</button><button id="note-ok" class="good">Garder</button></div></div>
@@ -197,6 +197,7 @@ function render() {
   $('rule').textContent = v.rule || ''; $('question').textContent = v.question || '';
   $('answer').textContent = v.answer || ''; $('answer').hidden = !v.answer;
   $('plus').textContent = [v.change ? '🕐 À revérifier : cette réponse peut changer avec le temps.' : '', v.plus ? 'Le savais-tu ? ' + v.plus : ''].filter(Boolean).join('\n'); $('plus').hidden = !$('plus').textContent;
+  $('room').hidden = v.room == null; $('material').textContent = v.material ? 'Matériel : ' + v.material : ''; $('room').querySelectorAll('button').forEach(b => { b.className = b.dataset.room === v.room ? 'on-air' : ''; });
   $('note').textContent = v.note || ''; $('note').hidden = !v.note;
   $('note-btn').hidden = !!v.mode || !v.slideId || !$('note-edit').hidden; $('note-btn').textContent = v.note ? '✎ Modifier ma note' : '✎ Ajouter une note';
   if (noteFor && noteFor !== v.slideId) closeNote();
@@ -327,6 +328,7 @@ function renderTools() {
   $('team-add').disabled = v.teams.length >= BQ_TEAMS.MAX;
   $('goal').replaceChildren(...Array.from({ length: 21 }, (_, i) => new Option(i + 5, i + 5))); $('goal').value = v.goal;
 }
+$('room').onclick = e => { const b = e.target.closest('[data-room]'); if (b) send('room', { v: b.dataset.room }); };
 $('m-oral').onclick = () => send('answers', { v: '' }); $('m-tel').onclick = () => send('answers', { v: 'tel' }); $('m-cart').onclick = () => send('answers', { v: 'cartons' });
 document.querySelectorAll('[data-opt]').forEach(i => { i.onchange = () => {
   if (i.dataset.opt === 'photos' && i.checked && v.public === 'colo' && !confirm('Mode Colo : avez-vous l\'autorisation des familles pour montrer des photos d\'enfants ?')) { i.checked = false; return; }

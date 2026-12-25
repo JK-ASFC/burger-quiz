@@ -1145,6 +1145,7 @@ async function showSlide() {
       document.getElementById('question').innerHTML = s.question || '';
       ['A','B','C','D'].forEach(l =>
         document.getElementById('reponse' + l).innerHTML = s['answer' + l] || '');
+      await BQ_NUGGETS.pictures(s);
       document.getElementById('reponses').style.display = 'block';
       initAnswerState(s);
       break;
@@ -1179,9 +1180,9 @@ async function showSlide() {
       break;
 
     case 'A':
-      document.getElementById('title').innerHTML    = 'ADDITION';
+      document.getElementById('title').innerHTML    = s.variant === 'defi' ? 'DEFI' : 'ADDITION';
       document.getElementById('question').innerHTML = s.title  || '';
-      document.getElementById('reponse').innerHTML  = s.answer || '';
+      document.getElementById('reponse').innerHTML  = window.BQ_PHONE?.challenge(s) || s.answer || '';
       document.getElementById('reponse').style.display = 'block';
       break;
 

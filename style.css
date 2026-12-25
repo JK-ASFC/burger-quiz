@@ -939,3 +939,13 @@ html { background: #0a090a; }
 @keyframes barre { to { height: 100%; } }
 @media (prefers-reduced-motion: reduce) { .blind.joue .vinyle, .blind.joue .barres i { animation: none; } .blind.joue .barres i { height: 60%; } .mystere-grille i { transition: none; } }
 .choix-equipe { display: inline-flex; align-items: center; justify-content: center; width: 1.25em; height: 1.25em; border-radius: 50%; margin-left: 8px; font: 24px sans-serif; vertical-align: middle; box-shadow: 0 0 0 2px #fff; }
+
+/* Nuggets illustrés : quatre images */
+#reponses.images[style*="block"] { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px 24px; margin: 12px 80px; font-size: 28px; line-height: 1.25; }
+#reponses.images .answer-row { display: flex; align-items: center; gap: 18px; margin: 0; padding: 8px 18px; background: #f4f4f4; }
+#reponses.images .pic { flex: 0 0 180px; height: 150px; display: flex; align-items: center; justify-content: center; font: 110px/1 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; }
+#reponses.images .pic img { max-width: 100%; max-height: 100%; border-radius: 8px; box-shadow: 0 0 0 1px #bbb; }
+#reponses.sans-nom [id^="reponse"] { visibility: hidden; }
+#reponses.sans-nom .answer-correct [id^="reponse"], #reponses.sans-nom .answer-wrong [id^="reponse"] { visibility: visible; }
+#reponses.images .answer-correct { background: rgba(0, 200, 80, .2); }
+#reponse { white-space: pre-line; }

@@ -1,0 +1,33 @@
+# En mots simples : phrases courtes, un seul verbe, mots de tous les jours. Pour les petits, ou pour qui apprend le français.
+# Format : question | bonne réponse | piège | piège | réponse drôle | l'explication, en une phrase
+## En mots simples
+Combien de jours a une semaine ?|7|5|10|Trop, surtout le lundi|Lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.
+Quelle couleur fait le jaune avec le bleu ?|Le vert|Le rouge|Le marron|Un gros gribouillage|On peut essayer avec de la peinture : le mélange devient vert.
+Quel animal donne le lait ?|La vache|Le cochon|Le coq|Le frigo|La chèvre et la brebis aussi donnent du lait.
+Où dorment les oiseaux ?|Dans un arbre|Dans un lit|Sous l'eau|À l'hôtel|Le nid sert surtout pour les œufs et les petits.
+Que fait la neige au soleil ?|Elle fond|Elle brûle|Elle vole|Elle bronze|La neige est de l'eau gelée : au chaud, elle redevient de l'eau.
+Combien de doigts a une main ?|5|4|10|Ça dépend du gant|Le pouce, l'index, le majeur, l'annulaire et le petit doigt.
+Quel animal dit « miaou » ?|Le chat|Le chien|Le canard|L'animateur, le matin|Les chats miaulent surtout pour parler aux humains.
+Avec quoi coupe-t-on le papier ?|Des ciseaux|Une cuillère|Une règle|Les dents|On tient les ciseaux fermés dans la main quand on marche.
+Où vit le poisson ?|Dans l'eau|Dans un arbre|Dans la terre|Dans une boîte|Il respire dans l'eau, avec des branchies.
+Que met-on aux pieds pour marcher ?|Des chaussures|Des gants|Un chapeau|Deux baguettes de pain|Pour la forêt, on prend des chaussures fermées.
+Que boit-on quand il fait très chaud ?|De l'eau|De la soupe|De l'huile|Un nuage|Il faut boire souvent, même sans avoir soif.
+Quel est le contraire de « grand » ?|Petit|Gros|Rouge|Pas trop grand|Deux mots contraires veulent dire l'inverse.
+Quel animal est le plus lourd ?|L'éléphant|Le chien|La souris|Le chat après le repas|Un éléphant pèse aussi lourd que quatre ou cinq voitures.
+Que voit-on dans le ciel la nuit ?|La Lune|Le Soleil|Un arc-en-ciel|La lampe du voisin|La Lune ne fait pas de lumière : elle renvoie celle du Soleil.
+Quand se brosse-t-on les dents ?|Après le repas|Avant de naître|Une fois par an|Pendant la chanson|Deux minutes, matin et soir : c'est le bon temps.
+De quelle couleur est la banane mûre ?|Jaune|Bleue|Violette|Rayée|Quand on la cueille, elle est encore verte.
+Quel animal fait des toiles ?|L'araignée|La fourmi|Le papillon|Le peintre|Son fil est très fin, mais très solide.
+Que fait-on avec un livre ?|On le lit|On le mange|On le lave|On cale une table|On peut aussi demander à quelqu'un de nous le lire.
+Combien de roues a un vélo ?|2|3|4|2, et une dans le fossé|Un tricycle, lui, a trois roues.
+Quel fruit est rouge avec des petits grains ?|La fraise|La banane|La poire|Le ketchup|Une fraise porte environ deux cents petits grains.
+Où met-on ses déchets ?|À la poubelle|Dans la poche du voisin|Par terre|Sous le lit|Un déchet jeté dans la nature peut y rester des centaines d'années.
+Quelle saison vient après l'hiver ?|Le printemps|L'été|L'automne|Encore l'hiver|Les quatre saisons sont le printemps, l'été, l'automne et l'hiver.
+Que dit-on quand on reçoit un cadeau ?|Merci|Pardon|Au revoir|C'est tout ?|On peut dire merci dans toutes les langues : « thank you », « gracias », « choukran ».
+Quel animal saute et a de longues oreilles ?|Le lapin|La poule|Le mouton|Le facteur|Ses oreilles l'aident à entendre le danger.
+Que faut-il pour allumer une lampe de poche ?|Des piles|De l'eau|Du sable|Une bougie|On peut aussi trouver des lampes qui se rechargent avec une manivelle.
+Que mange la vache ?|De l'herbe|De la viande|Du poisson|Des frites|Elle mâche son herbe deux fois.
+Combien font deux et trois ?|5|4|6|23|On peut compter sur ses doigts, cela marche très bien.
+Avec quoi écrit-on au tableau ?|Une craie|Une fourchette|Une éponge|Son coude|La craie est une roche très tendre.
+Que fait-on quand on tombe ?|On appelle un adulte|On se cache|On crie sur le sol|On demande une note sur dix|Même un petit bobo se nettoie avec de l'eau.
+Quel animal vit dans une ruche ?|L'abeille|La guêpe|L'ours|Le roi du miel|Une ruche peut contenir des dizaines de milliers d'abeilles.

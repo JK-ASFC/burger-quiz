@@ -81,14 +81,7 @@ function openGuests() {
   let made = [];
   const add = mk('button', { className: 'btn btn-yellow', textContent: 'Ajouter à la partie', disabled: true, onclick: async () => {
     const keep = made.filter((_, i) => res.querySelectorAll('input')[i].checked);
-    const at = slides.length;
-    for (const [i, q] of keep.entries()) await BQ_DB.putSlide({ id: BQ_DB.uuid(), listId: currentListId, order: at + i, type: q.type, ...q.data });
-    // Chaque question rejoint les autres de son épreuve, juste après la dernière
-    const all = await readList(currentListId), old = all.slice(0, at), fresh = all.slice(at);
-    for (const t of ['N', 'S', 'A']) { const f = fresh.filter(s => s.type === t); if (!f.length) continue; const last = old.map(s => s.type).lastIndexOf(t); old.splice(last < 0 ? old.length : last + 1, 0, ...f); }
-    await reorder(old);
-    byId('tool-modal').classList.remove('open'); await loadAll();
-    toast(`${keep.length} question${keep.length > 1 ? 's' : ''} sur vos invités ajoutée${keep.length > 1 ? 's' : ''}`, GREEN);
+    await addQuestions(keep, 'sur vos invités');
   } });
   const count = () => { const n = [...res.querySelectorAll('input')].filter(i => i.checked).length; add.disabled = !n; add.textContent = n ? `Ajouter ${n} question${n > 1 ? 's' : ''} à la partie` : 'Ajouter à la partie'; };
   openTool('Questions sur vos invités', [

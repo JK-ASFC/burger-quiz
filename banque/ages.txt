@@ -5,7 +5,8 @@ N | 9 | *
 N | 9 | Trouvez l'intrus
 N | 6 | intrusLa tomate ; intrusLa chauve-souris ; intrusL'araignée ; intrusMercredi ; intrusLe bleu ; intrusLe tambour ; intrusLa trompette ; intrusLe vélo ; intrusLe sous-marin ; intrusSonic ; intrusLe zèbre ; intrusLe triangle ; intrusLe nombril ; intrusLe perroquet ; intrusLa baguette ; intrusLe chocolat noir ; intrusLa cerise
 N | 12 | intrusDonatello ; intrusVictor Hugo ; intrusMozart ; intrusLe Brésil ; intrusLe roquefort ; intrusLe ketchup ; intrusLe brocoli ; intrusLe Rhin ; intrusSydney ; intrusLyon ; intrusLa Russie ; intrusPluton ; intrusNapoléon
-N | 9 | Images mystères
+N | 9 | Images mystères ; Drapeaux en images
+N | 6 | Quatre images ; En mots simples
 S | 9 | *
 S | 6 | Le Père Noël / Un livreur ; Un animateur / Un réveil ; Une tente / Un sandwich ; Un moustique / Un copain de chambre ; Un dentiste / Un pirate ; Un accordéon / Un chat ; Un astronaute / Un bébé ; Un parapluie / Un ami breton
 S | 12 | Un cerf / Le Caire ; Raymond / Un aspirateur ; La Joconde / Une photo d'identité ; Un GPS / Un copilote ; Napoléon / Un camembert ; Un opossum / Un adolescent ; Un ventilateur / Un politicien ; Dark Vador / Mon plombier ; Un pot de moutarde / Une star de cinéma ; Un sumo / Un matelas
@@ -21,7 +22,7 @@ L | 9 | Poule position ; Chat alors ! ; Savane pas la peine de courir ; Banquise
 L | 9 | Spécial colo
 L | 6 | Duvet qui gratte ; Perdu dans la forêt ; Bataille de polochons ; Pouvoirs magiques ; Mickey l'a mis là ? ; Hulahup ; Au fond du bois, à gauche ; Haut en couleur ; Le menu de l'enfant qui a juré
 A | 9 | *
-A | 6 | L'animateur fait le bruit ; L'animateur mime très mal ; L'animateur en pleine forme ; Contes en version courte ; Animaux au téléphone
+A | 6 | Défis avec trois fois rien ; Grands jeux en modèle réduit ; Adresse et équilibre ; Mimes et imitations qui dépensent ; L'animateur fait le bruit ; L'animateur mime très mal ; L'animateur en pleine forme ; Contes en version courte ; Animaux au téléphone
 A | 12 | Expressions traduites par un robot ; Avis une étoile ; Petites annonces louches ; Chansons lues par un huissier ; Proverbes en panne ; Vrais métiers mal expliqués ; L'histoire de France en sursis ; Le dessert du chef ; Films racontés par quelqu'un qui n'a rien suivi
 B | 9 | *
 B | 6 | Petit zoo de nuit ; Le Burger de la colo ; Le Burger des pyjamas ; Contes du matin

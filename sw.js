@@ -1,7 +1,7 @@
 /* Jeu disponible sans internet. Les pages viennent du réseau quand il répond, sinon de la copie ; images et vidéos, de la copie d'abord. */
 const CACHE = 'bq-v2';
 const CORE = ['./', 'index.html', 'admin.html', 'burgerquizz.html', 'guide.html', 'fiche.html', 'imprimer.html', 'style.css', 'ecran.css', 'telephones.css', 'admin-plus.css',
-  'buzzer.html', 'regie.html', 'scores.html', 'equipes.js', 'sons.js', 'airs.js', 'extras.js', 'controle.js', 'admin-colo.js', 'nuggets.js', 'pubs.js', 'config.js', 'db.js', 'banque.js', 'cloud.js', 'direct.js', 'ecran.js', 'fonctions.js', 'telephones.js', 'invites.js', 'admin-outils.js', 'admin-plus.js',
+  'buzzer.html', 'regie.html', 'scores.html', 'equipes.js', 'sons.js', 'airs.js', 'extras.js', 'controle.js', 'admin-colo.js', 'sejour.js', 'nuggets.js', 'pubs.js', 'config.js', 'db.js', 'banque.js', 'cloud.js', 'direct.js', 'ecran.js', 'fonctions.js', 'telephones.js', 'invites.js', 'admin-outils.js', 'admin-plus.js',
   'vendor/supabase.js', 'vendor/qrcode.js', 'data/banque.json', 'manifest.webmanifest', 'horse.woff2', 'Avenir-Black.ttf', 'videos/addition.mp4', 'videos/burger-mort.mp4', 'videos/fin.mp3',
   'img/logo.png', 'img/mayo.png', 'img/ketchup.png', 'img/icone-192.png', ...['composer', 'check', 'accueil', 'nuggets', 'regie', 'buzzer'].map(n => `img/guide/${n}.webp`), ...Array.from({ length: 26 }, (_, i) => `img/score-${String(i).padStart(2, '0')}.jpg`)];
 

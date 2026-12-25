@@ -38,10 +38,11 @@ const BQ_BANK = (() => {
   }
 
   // Nuggets particuliers : ils ne sortent au hasard que si on les demande
-  const VARIANTS = { NI: 'image', NT: 'intrus', NB: 'blind' };
+  const VARIANTS = { NI: 'image', NP: 'photos', NT: 'intrus', NB: 'blind', AD: 'defi' };
+  const variantOf = (type, v) => Object.keys(VARIANTS).find(k => k[0] === type && VARIANTS[k] === v);
   const realType = code => code[0];
-  const codeOf = s => Object.keys(VARIANTS).find(k => s.type === 'N' && VARIANTS[k] === s.variant) || s.type;
-  const isCode = (q, code) => q.type === code[0] && (code[0] !== 'N' || (q.data.variant || '') === (VARIANTS[code] || '') || (code === 'N' && !Object.values(VARIANTS).includes(q.data.variant)));
+  const codeOf = s => variantOf(s.type, s.variant) || s.type;
+  const isCode = (q, code) => q.type === code[0] && (variantOf(q.type, q.data.variant) || q.type) === code;
 
   // Une question personnelle de même identifiant remplace celle d'origine ; « hidden » la masque.
   function all(type, anyPublic = false) {
@@ -176,12 +177,12 @@ const BQ_BANK = (() => {
   function label(q) {
     const d = q.data;
     switch (q.type) {
-      case 'N': return { main: d.question + (d.variant === 'intrus' ? ' : ' + d['answer' + d.correctAnswer] : ''), image: d.mediaName?.startsWith('banque/') ? d.mediaName : '', sub: ['A', 'B', 'C', 'D'].map(l => (l === d.correctAnswer ? '✓ ' : '') + (d['answer' + l] || '')).join('  ·  ') };
+      case 'N': return { main: d.question + (d.variant === 'intrus' ? ' : ' + d['answer' + d.correctAnswer] : ''), image: d.mediaName?.startsWith('banque/') ? d.mediaName : '', sub: ['A', 'B', 'C', 'D'].map(l => (l === d.correctAnswer ? '✓ ' : '') + (d['pic' + l] && !d['pic' + l].includes('.') ? d['pic' + l] + ' ' : '') + (d['answer' + l] || '')).join('  ·  ') };
       case 'S': return { main: d.question, sub: d.answer };
       case 'I': return { main: d.question || d.title, sub: d.hostNote ? 'Réponse : ' + d.hostNote : '', image: d.mediaName };
       case 'M': return { main: `${d.question} : ${d.answer}`, sub: d.hostNote ? 'Réponse : ' + d.hostNote : '' };
       case 'L': return { main: d.name, sub: (d.questions || []).map(x => `${x.q} → ${x.a}`).join('  ·  ') };
-      case 'A': return { main: `${d.title} : ${d.answer}`, sub: d.hostNote ? 'Réponse : ' + d.hostNote : '' };
+      case 'A': return { main: `${d.title} : ${d.answer}`, sub: d.material ? `Matériel : ${d.material}  ·  Calme : ${d.calm}  ·  Petite salle : ${d.small}` : d.hostNote ? 'Réponse : ' + d.hostNote : '' };
       case 'B': return { main: d.question, sub: d.hostNote ? 'Réponse : ' + d.hostNote : '' };
       case 'C': return { main: `${d.name}, ${d.age} ans`, sub: d.job };
       case 'G': return { main: d.title, sub: d.description };

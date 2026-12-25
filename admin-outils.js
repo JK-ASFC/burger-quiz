@@ -5,7 +5,7 @@ const mk = (tag, attrs = {}, ...kids) => { const e = Object.assign(document.crea
 const RED = '#CC0000', GREEN = '#059669', BLUE = '#2563eb';
 
 // Durée moyenne d'un slide, en secondes, animation comprise
-const SECONDS = { NI: 50, NT: 40, NB: 50, V: 30, C: 90, T: 120, N: 45, S: 30, I: 35, M: 60, L: 270, A: 90, B: 360, G: 60, P: 30 };
+const SECONDS = { NI: 50, NT: 40, NB: 50, NP: 40, AD: 240, V: 30, C: 90, T: 120, N: 45, S: 30, I: 35, M: 60, L: 270, A: 90, B: 360, G: 60, P: 30 };
 function duration(types) {
   const m = Math.round(types.reduce((n, t) => n + (SECONDS[t] || 40), 0) / 60);
   return m < 60 ? `environ ${Math.max(1, m)} min` : `environ ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
@@ -224,6 +224,7 @@ async function partyProblems() {
     if (party?.public && !BQ_BANK.suits(s.public || '', party.public) && s.public !== 'colo') add(s, i, `cette question n'est pas prévue pour le mode ${BQ_BANK.PUBLICS[party.public].name}`);
     if (party?.public && s.type === 'B' && bdm?.questions?.some(q => q.public && q.public !== 'colo' && !BQ_BANK.suits(q.public, party.public))) add(s, i, `des questions du Burger de la mort ne sont pas prévues pour le mode ${BQ_BANK.PUBLICS[party.public].name}`);
     if (s.type === 'N' && s.variant === 'image' && !s.mediaName) add(s, i, 'il manque l\'image mystère');
+    if (s.type === 'N' && s.variant === 'photos' && ['A', 'B', 'C', 'D'].some(l => !txt(s['pic' + l]))) add(s, i, 'il manque une des quatre images');
     if (s.type === 'N' && s.variant === 'blind' && !s.mediaName && !s.air) add(s, i, 'il manque le son du blind test');
     if (s.type === 'N') {
       if (!txt(s.question)) add(s, i, 'la question est vide');
@@ -440,3 +441,10 @@ window.addEventListener('load', () => {
   if (localStorage.bq_carnet_secret) startBook();
   navigator.serviceWorker?.register('sw.js').catch(() => {});
 });
+
+// Une photo comme réponse, dans « Quatre images »
+async function pickAnswerPhoto(field, file) {
+  if (!file) return;
+  try { const name = `reponse-${BQ_DB.uuid().slice(0, 8)}.jpg`; await BQ_DB.putMedia(name, await shrink(file)); byId('f-' + field).value = name; toast('Photo prête, pensez à enregistrer', GREEN); }
+  catch (_) { toast('Cette image ne se lit pas.', RED); }
+}
