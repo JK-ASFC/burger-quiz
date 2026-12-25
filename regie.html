@@ -61,6 +61,7 @@
   .hist .tag, #chat-list .tag { border-radius: 8px; padding: 2px 8px; font-size: 14px; font-weight: 700; }
   #hist-list, #chat-list { display: grid; gap: 8px; max-height: 420px; overflow-y: auto; }
   #chat-list p { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; overflow-wrap: anywhere; } #chat-list button { padding: 6px 12px; min-height: 40px; }
+  .carton { min-height: 48px; padding: 8px 16px; font-size: 17px; opacity: .6; border: 3px solid transparent; } .carton.ok { opacity: 1; border-color: #fff; }
   /* Plus de six équipes : la question passe avant la grille des scores */
   #main:not([hidden]):has(#teams.many) { display: flex; flex-direction: column; }
   #main:has(#teams.many) > :is(#teams, #amount, #undo) { order: 1; } #main:has(#teams.many) > #teams { margin-top: 14px; } #main:has(#teams.many) > :is(#players-card, #tools) { order: 2; }
@@ -108,9 +109,10 @@
   <div class="card" id="players-card"><div id="players"></div><div id="player-edit"></div></div>
   <div id="tools">
     <details id="d-mode"><summary>📱 Réponses et réglages</summary><div>
-      <div class="grid"><button id="m-oral">🗣️ À l'oral</button><button id="m-tel">📱 Sur les téléphones</button></div>
+      <div class="grid"><button id="m-oral">🗣️ À l'oral</button><button id="m-tel">📱 Sur les téléphones</button><button id="m-cart" style="grid-column:1/-1">🅰️ Cartons A, B, C, D, sans téléphone</button></div>
       <small>Pour les Nuggets, les images mystères, les intrus et les blind tests. Vous pouvez changer à chaque question.</small>
       <label class="opt">Donner le miam tout seul aux équipes qui ont juste<input type="checkbox" data-opt="auto"></label>
+      <label class="opt">Un seul téléphone par équipe<input type="checkbox" data-opt="solo"></label>
       <label class="opt">Petit QR code à l'écran pour les retardataires<input type="checkbox" data-opt="qr"></label>
       <label class="opt">Photos des candidats<input type="checkbox" data-opt="photos"></label>
       <label class="opt">Discussion entre coéquipiers<input type="checkbox" data-opt="chat"></label></div></details>
@@ -267,10 +269,16 @@ function render() {
 /* ── Réponses des téléphones, image et son ── */
 let newsSeen = 0, newsT = 0;
 function renderAnswers() {
-  const a = v.ans, m = v.media;
+  const a = v.ans, m = v.media, k = v.cards;
   $('media').hidden = !m || v.revealed || !!v.mode;
   if (m) $('media').replaceChildren(...(m.kind === 'image' ? [cmd('Dévoiler un peu', 'imgMore'), cmd(m.paused ? '▶ Continuer' : '⏸ Pause', 'imgPause'), cmd('Tout montrer', 'imgAll')] : [cmd(m.playing ? '⏹ Arrêter le son' : '▶ Écouter', 'clip', m.playing ? 'on-air' : 'good')]));
-  $('ans-card').hidden = !a || v.revealed;
+  $('ans-card').hidden = !k && (!a || v.revealed);
+  if (k) {
+    $('ans-info').textContent = (k.backup ? 'Internet est coupé à l\'écran. ' : '') + (k.paid ? 'Miams donnés. Touchez une équipe pour corriger.' : 'Touchez les équipes qui ont levé le bon carton.');
+    $('ans-btns').replaceChildren();
+    $('ans-teams').replaceChildren(...v.teams.map(t => { const on = k.ok.includes(t.id), b = cmd((on ? '✓ ' : '') + BQ_TEAMS.name(t.id), 'cardOk', 'carton sauce-bg ' + t.id + (on ? ' ok' : ''), { team: t.id }); b.setAttribute('aria-pressed', on); return b; }));
+    return;
+  }
   if (!a) return;
   $('ans-info').textContent = (a.left != null ? `⏱ ${a.left} s, ` : '') + `${a.n} réponse${a.n > 1 ? 's' : ''} sur ${a.total}` + (a.open ? '' : ', fermé');
   const right = v.choices?.find(c => c.ok)?.l;
@@ -297,7 +305,7 @@ function renderTools() {
   $('t-pause').className = v.veil === 'pause' ? 'on-air' : ''; $('t-noir').className = v.veil === 'noir' ? 'on-air' : '';
   $('t-podium').textContent = v.podium ? 'Cacher les vainqueurs' : '🏆 Montrer les vainqueurs'; $('t-podium').disabled = v.mode === 'lobby';
   $('t-mute').textContent = v.muted ? 'Rétablir les buzzers' : '🔇 Couper tous les buzzers'; $('t-mute').className = v.muted ? 'good' : 'bad';
-  $('m-oral').className = v.answers === 'tel' ? '' : 'on-air'; $('m-tel').className = v.answers === 'tel' ? 'on-air' : '';
+  $('m-oral').className = v.answers ? '' : 'on-air'; $('m-cart').className = v.answers === 'cartons' ? 'on-air' : ''; $('m-tel').className = v.answers === 'tel' ? 'on-air' : '';
   document.querySelectorAll('[data-opt]').forEach(i => { i.checked = !!v.opts?.[i.dataset.opt]; });
   if (Date.now() - volumeTouched > 1500) $('volume').value = v.volume;
   const sig = JSON.stringify([v.teams.map(t => t.id), v.goal, v.mode === 'lobby']);
@@ -317,7 +325,7 @@ function renderTools() {
   $('team-add').disabled = v.teams.length >= BQ_TEAMS.MAX;
   $('goal').replaceChildren(...Array.from({ length: 21 }, (_, i) => new Option(i + 5, i + 5))); $('goal').value = v.goal;
 }
-$('m-oral').onclick = () => send('answers', { v: '' }); $('m-tel').onclick = () => send('answers', { v: 'tel' });
+$('m-oral').onclick = () => send('answers', { v: '' }); $('m-tel').onclick = () => send('answers', { v: 'tel' }); $('m-cart').onclick = () => send('answers', { v: 'cartons' });
 document.querySelectorAll('[data-opt]').forEach(i => { i.onchange = () => {
   if (i.dataset.opt === 'photos' && i.checked && v.public === 'colo' && !confirm('Mode Colo : avez-vous l\'autorisation des familles pour montrer des photos d\'enfants ?')) { i.checked = false; return; }
   send('opt', { id: i.dataset.opt, v: i.checked });

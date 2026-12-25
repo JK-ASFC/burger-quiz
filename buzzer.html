@@ -84,9 +84,9 @@
   <div id="photo-line"><button type="button" id="photo-btn" aria-label="Prendre ou choisir une photo">📷</button>
     <div><label for="photo">Votre photo, pour la présentation à l'écran (facultatif)</label><br><button type="button" id="photo-del" hidden>Retirer la photo</button></div>
     <input type="file" id="photo" accept="image/*" hidden></div>
-  <label>Votre prénom<input type="text" id="name" maxlength="20" autocomplete="given-name"></label>
-  <label><span id="job-label">Votre métier, vrai ou inventé (facultatif)</span><input type="text" id="job" maxlength="40" autocomplete="off"></label>
-  <div><label>Pas de photo ? Choisissez une tête</label><div id="avatars" style="margin-top:6px"></div></div>
+  <label><span id="name-label">Votre prénom</span><input type="text" id="name" maxlength="20" autocomplete="given-name"></label>
+  <label id="job-line"><span id="job-label">Votre métier, vrai ou inventé (facultatif)</span><input type="text" id="job" maxlength="40" autocomplete="off"></label>
+  <div><label id="tete-label">Pas de photo ? Choisissez une tête</label><div id="avatars" style="margin-top:6px"></div></div>
   <div><label for="son">Le son de votre buzzer</label><div id="son-line"><select id="son"></select><button type="button" id="son-play">▶ Écouter</button></div></div>
   <label>Choisissez votre équipe pour entrer</label>
   <div class="teams" id="teams"></div>
@@ -152,7 +152,7 @@ navigator.getBattery?.().then(b => { const f = () => { battery = Math.round(b.le
 function showTeams() {
   const l = (st?.teams || [['mayo'], ['ketchup']]).map(t => t[0]).filter(BQ_TEAMS.has);
   const btn = (id, text, cls) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.dataset.team = id; b.textContent = text; b.onclick = () => enter(id); return b; };
-  $('teams').replaceChildren(...l.map(t => btn(t, BQ_TEAMS.get(t).mark + ' ' + BQ_TEAMS.name(t).toUpperCase(), 'sauce-bg ' + t)), btn('auto', 'Peu importe, placez-moi', 'auto'));
+  $('teams').replaceChildren(...l.map(t => { const b = btn(t, BQ_TEAMS.get(t).mark + ' ' + BQ_TEAMS.name(t).toUpperCase() + (st?.taken?.includes(t) ? ' (prise)' : ''), 'sauce-bg ' + t); b.disabled = !!st?.taken?.includes(t); return b; }), btn('auto', 'Peu importe, placez-moi', 'auto'));
 }
 function showAvatars() {
   $('avatars').replaceChildren(...BQ_TEAMS.AVATARS.map(a => { const b = document.createElement('button'); b.type = 'button'; b.textContent = a; b.className = me.avatar === a ? 'on' : ''; b.setAttribute('aria-pressed', me.avatar === a);
@@ -276,7 +276,7 @@ function open(code, force) {
       const old = st, won = s.winner && s.winner.n === me.n && old?.winner?.n !== me.n;
       st = s; showOptions();
       if (s.open && !old?.open) openedAt = performance.now();
-      if (!joined) { if (JSON.stringify(old?.teams?.map(t => t[0])) !== JSON.stringify(s.teams.map(t => t[0]))) showTeams(); return; }
+      if (!joined) { if (JSON.stringify([old?.teams?.map(t => t[0]), old?.taken]) !== JSON.stringify([s.teams.map(t => t[0]), s.taken])) showTeams(); return; }
       if (won) navigator.vibrate?.([80, 40, 160]);
       const pts = l => l?.teams.find(t => t[0] === me.team)?.[1];
       if (old && !s.lobby && pts(s) > pts(old)) rain(pts(s) - pts(old));
@@ -294,7 +294,10 @@ function open(code, force) {
   });
 }
 function showOptions() {
-  $('photo-line').hidden = st?.photos === false;
+  $('photo-line').hidden = st?.photos === false || !!st?.solo;
+  $('job-line').hidden = !!st?.solo;
+  $('tete-label').textContent = $('photo-line').hidden ? 'Choisissez une tête' : 'Pas de photo ? Choisissez une tête';
+  $('name-label').textContent = st?.solo ? 'Le nom de votre équipe (un seul téléphone pour vous tous)' : 'Votre prénom';
   $('job-label').textContent = st?.colo ? 'Le métier de vos rêves, même impossible (facultatif)' : 'Votre métier, vrai ou inventé (facultatif)';
   $('chat-btn').hidden = !st?.chat; if (!st?.chat) $('chat').hidden = true;
 }
@@ -354,7 +357,7 @@ const ranked = () => { const l = [...st.teams].sort((a, b) => b[1] - a[1]); retu
 function enter(team) {
   const code = fromUrl() || $('code').value.toUpperCase().trim(), name = $('name').value.trim();
   if (!/^[A-Z]{5}$/.test(code)) { $('err').textContent = 'Le code compte 5 lettres.'; return; }
-  if (!name) { $('err').textContent = 'Écrivez votre prénom.'; $('name').focus(); return; }
+  if (!name) { $('err').textContent = st?.solo ? 'Donnez un nom à votre équipe.' : 'Écrivez votre prénom.'; $('name').focus(); return; }
   $('err').textContent = '';
   Object.assign(me, { code, name, job: $('job').value.trim(), team }); save(); connect();
 }

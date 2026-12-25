@@ -4,7 +4,7 @@
   const PLAYER_TIMEOUT = 35000, HOST_TIMEOUT = 25000, MAX_PLAYERS = 90, FAIR_WAIT = 350, LATE = 1200;
   const RULES = {
     V: 'Vidéo en cours. Suivant pour continuer.',
-    get N() { return ans.mode === 'tel' ? 'Tout le monde répond sur son téléphone. 1 miam par équipe qui a juste.' : 'Chacun son tour, pas de rapidité. 1 miam par bonne réponse.'; },
+    get N() { return mode() === 'cartons' ? 'Toutes les équipes lèvent leur carton A, B, C ou D. Touchez ensuite celles qui ont juste.' : ans.mode === 'tel' ? 'Tout le monde répond sur son téléphone. 1 miam par équipe qui a juste.' : 'Chacun son tour, pas de rapidité. 1 miam par bonne réponse.'; },
     get S() { return 'Rapidité : lisez bien les deux choix. ' + (active().length > 2 ? 'Après une erreur, les autres équipes tentent leur chance.' : 'Une erreur donne le miam à l\'autre équipe.'); },
     I: 'Laissez tout le monde regarder, puis donnez la parole.',
     M: 'L\'équipe répond ensemble. 1 miam par bonne réponse.',
@@ -22,9 +22,13 @@
   const colo = party.public === 'colo';
   const PUBLIC_NAMES = { colo: '🏕️ Mode Colo', tous: '👨‍👩‍👧 Tous publics', adulte: '🔞 Mode Adultes' };
   // En colo, pas de photo d'enfant à l'écran sans que l'animateur l'ait décidé
-  const opts = { photos: !colo, chat: true, qr: true, auto: true };
+  const opts = { photos: !colo, chat: true, qr: true, auto: true, solo: party.answers === 'equipe' };
   // Réponses sur les téléphones : celles de la question en cours, par joueur
-  const ans = { mode: party.answers === 'tel' ? 'tel' : '', open: false, team: '', by: new Map(), cd: null, closedAt: 0, paid: new Set(), right: null, key: null };
+  const MODES = ['tel', 'cartons'];
+  const ans = { mode: party.answers === 'equipe' ? 'tel' : MODES.includes(party.answers) ? party.answers : '', ok: new Set(), okPaid: false, open: false, team: '', by: new Map(), cd: null, closedAt: 0, paid: new Set(), right: null, key: null };
+  // Internet coupé en pleine partie : les réponses passent aux cartons, sans rien perdre, puis reviennent aux téléphones
+  const backup = { on: false, since: 0 };
+  const mode = () => backup.on && ans.mode === 'tel' ? 'cartons' : ans.mode;
   const chats = new Map(); // équipe : derniers messages, jamais enregistrés
   let news = null, verdict = null;
 
@@ -100,7 +104,9 @@
   function onHello(p) {
     const old = players.get(p.id);
     // Une équipe absente de la partie (ou « auto ») : on rejoint la moins nombreuse
-    const team = active().includes(p.team) ? p.team : old && active().includes(old.team) ? old.team : smallest(p.id);
+    let team = active().includes(p.team) ? p.team : old && active().includes(old.team) ? old.team : smallest(p.id);
+    // Un téléphone par équipe : une sauce déjà prise renvoie vers une sauce libre
+    if (opts.solo && present().some(x => x.id !== p.id && x.team === team)) team = smallest(p.id);
     const name = String(p.name || 'Sans nom').slice(0, 20), wasHere = !!old && here(old);
     const w = old || { id: p.id, n: 1 + Math.max(0, ...[...players.values()].map(x => x.n)), sound: freeSound(p.sound), title: BQ_EXTRAS.title(new Set([...players.values()].map(x => x.title))) };
     if (old && Number.isInteger(p.sound) && p.sound !== old.asked) w.sound = freeSound(p.sound, p.id);
@@ -153,7 +159,7 @@
     greet(p, true); saveRoster();
     renderPanel();
   }
-  const goalOf = n => BQ_TEAMS.goalFor(n, ans.mode === 'tel');
+  const goalOf = n => BQ_TEAMS.goalFor(n, !!ans.mode);
   function useTeams(ids) {
     ids = BQ_TEAMS.clean(ids);
     if (lobby) { lobby.teams = ids; if (!lobby.goalSet) lobby.goal = goalOf(ids.length); }
@@ -179,7 +185,7 @@
   // Tant que le meneur n'a rien réglé, une équipe s'ouvre quand les autres se remplissent
   function autoTeams() {
     if (!lobby?.auto) return;
-    const n = BQ_TEAMS.countFor(present().length + 1);
+    const n = opts.solo ? Math.min(BQ_TEAMS.MAX, present().length + 1) : BQ_TEAMS.countFor(present().length + 1);
     if (n > lobby.teams.length) useTeams(BQ_TEAMS.grow(lobby.teams, n));
   }
   function setCount(n) {
@@ -314,7 +320,9 @@
   const autoOpen = s => !!s && (['S', 'A'].includes(s.type) || (s.type === 'T' && s.gameType === 'buzzer'));
 
   /* ── Réponses A, B, C, D sur les téléphones ── */
-  const asking = () => { const s = lobby || BQ_ECRAN.jingle ? null : slides[state.idx]; return ans.mode === 'tel' && s?.type === 'N' && !inBDMMode && !generiqueActive && !goodbyeActive ? s : null; };
+  const nuggets = () => { const s = lobby || BQ_ECRAN.jingle ? null : slides[state.idx]; return s?.type === 'N' && !inBDMMode && !generiqueActive && !goodbyeActive ? s : null; };
+  const asking = () => mode() === 'tel' ? nuggets() : null;
+  const cards = () => mode() === 'cartons' ? nuggets() : null;
   const canAnswer = () => !!asking() && ans.open && !answerState?.revealed && !BQ_ECRAN.busy && !BQ_ECRAN.veil && !BQ_ECRAN.podiumOn;
   const answering = p => state.teams.includes(p.team) && (!ans.team || p.team === ans.team);
   function onAnswer(id, { k, l }) {
@@ -347,7 +355,21 @@
     closingT = setTimeout(() => { if (ans.key === key) then(); }, LATE - 300);
     return true;
   }
+  // Cartons : le meneur touche les équipes qui ont juste, avant ou après la réponse
+  function cardOk(team) {
+    if (!cards() || !state.teams.includes(team)) return;
+    const on = !ans.ok.has(team);
+    on ? ans.ok.add(team) : ans.ok.delete(team);
+    if (ans.okPaid) score(team, on ? 1 : -1);
+    renderCards(); saveLive();
+  }
   function revealed(again) {
+    if (cards()) {
+      if (ans.key === null) tick();
+      if (!again && !ans.okPaid && ans.ok.size) scoreMany([...ans.ok].map(t => [t, 1]));
+      ans.okPaid = true;
+      return renderCards();
+    }
     if (asking() && ans.key === null) tick();
     const s = asking(); if (!s || ans.right) return;
     closeAnswers();
@@ -366,7 +388,8 @@
   function newQuestion(s, k) {
     document.querySelectorAll('.choix-equipe').forEach(x => x.remove());
     const back = saved?.ans?.key === k ? saved.ans : null; saved = null;
-    Object.assign(ans, { key: k, team: '', cd: null, closedAt: 0, right: null, open: !!s && s.type === 'N' && !(back && !back.open), by: new Map(back?.by || []) });
+    if (backup.on && online) backup.on = false;
+    Object.assign(ans, { ok: new Set(back?.ok || []), okPaid: !!back?.okPaid, key: k, team: '', cd: null, closedAt: 0, right: null, open: !!s && s.type === 'N' && !(back && !back.open), by: new Map(back?.by || []) });
   }
 
   /* ── Discussion entre coéquipiers ── */
@@ -395,13 +418,13 @@
   let saved = null, lastLive = '';
   function saveLive() {
     if (lobby || !partySlide) return;
-    const j = JSON.stringify({ list: listId, mode: ans.mode, opts, paid: [...ans.paid], inside: insideState(), ans: { key: ans.key, open: ans.open, by: [...ans.by] } });
+    const j = JSON.stringify({ list: listId, mode: ans.mode, opts, paid: [...ans.paid], inside: insideState(), ans: { key: ans.key, open: ans.open, by: [...ans.by], ok: [...ans.ok], okPaid: ans.okPaid } });
     if (j !== lastLive) { lastLive = j; localStorage.bq_live = j; localStorage.bq_live_at = Date.now(); }
   }
   function loadLive() {
     let l = null; try { l = JSON.parse(localStorage.bq_live || 'null'); } catch (_) {}
     if (l?.list !== listId) return {};
-    ans.mode = l.mode === 'tel' ? 'tel' : ''; Object.assign(opts, l.opts); ans.paid = new Set(l.paid);
+    ans.mode = MODES.includes(l.mode) ? l.mode : ''; Object.assign(opts, l.opts); ans.paid = new Set(l.paid);
     saved = l;
     return l.inside || {};
   }
@@ -467,7 +490,7 @@
         else if (state.teams.every(t => state[t] < n)) { state.goal = n; saveState(); refreshScores(); }
         return;
       case 'forget':    return forget();
-      case 'answers':   setAnswers(v === 'tel' ? 'tel' : ''); return;
+      case 'answers':   setAnswers(MODES.includes(v) ? v : ''); return;
       case 'opt':       if (Object.hasOwn(opts, id)) setOpt(id, !!v); return;
       case 'hush':      { const p = players.get(id); if (p) p.hush = !p.hush; return; }
       case 'chatDel':   for (const l of chats.values()) { const i = l.findIndex(m => m.id === id); if (i >= 0) l.splice(i, 1); } for (const p of players.values()) tell(p.id, 'chatDel', { id }); hostLink.send('chatDel', { id }); return;
@@ -484,6 +507,7 @@
     }
     const w = round.winner;
     switch (c) {
+      case 'cardOk':   return cardOk(team);
       case 'ansOpen':  if (asking() && !answerState?.revealed) { ans.open = true; ans.cd = null; } return;
       case 'ansClose': return closeAnswers();
       case 'ansTeam':  ans.team = state.teams.includes(team) ? team : ''; return;
@@ -523,6 +547,7 @@
   const say = (w, ok) => { verdict = { id: Date.now(), n: w.n, team: w.team, ok }; };
   function setAnswers(mode) {
     ans.mode = mode;
+    if (!mode || mode === 'cartons') backup.on = false;
     if (lobby && !lobby.goalSet) lobby.goal = goalOf(lobby.teams.length);
     if (asking() && !answerState?.revealed) ans.open = true;
     lastState = ''; renderPanel();
@@ -566,6 +591,7 @@
     const e = scoreLog.at(-1);
     return { team: e.team, delta: e.delta, n: e.b ? scoreLog.filter(x => x.b === e.b).length : 1 };
   }
+  const cardsView = () => cards() ? { ok: [...ans.ok], paid: ans.okPaid, backup: backup.on } : null;
   function answersView() {
     if (!asking()) return null;
     const teams = teamAnswers(), who = present().filter(answering);
@@ -577,7 +603,7 @@
     const v = { type: s?.type || '', name: NAMES[s?.type] || 'Aucune question', idx: Math.min(state.idx, slides.length - 1) + 1, total: slides.length,
                 rule: RULES[s?.type] || '', next: headline(slides[state.idx + 1]), teams: active().map(t => ({ id: t, score: lobby ? 0 : state[t] })), goal: lobby ? lobby.goal : state.goal,
                 undo: undoable(),
-                answers: ans.mode, opts, public: party.public || '', publicName: PUBLIC_NAMES[party.public] || '', news, media: BQ_NUGGETS.state, ans: answersView(), note: s?.note || '', slideId: s?.id || '', muted, volume: BQ_ECRAN.volume(), veil: BQ_ECRAN.veil?.kind || '', podium: BQ_ECRAN.podiumOn, hosts: hostCount(),
+                answers: ans.mode, opts, public: party.public || '', publicName: PUBLIC_NAMES[party.public] || '', news, media: BQ_NUGGETS.state, ans: answersView(), cards: cardsView(), note: s?.note || '', slideId: s?.id || '', muted, volume: BQ_ECRAN.volume(), veil: BQ_ECRAN.veil?.kind || '', podium: BQ_ECRAN.podiumOn, hosts: hostCount(),
                 question: '', answer: '', points: s?.type === 'A' ? 3 : 1, can: ['prev', 'next'],
                 buzz: { open: round.open, winner: round.winner, blocked: round.blocked, times: round.winner ? round.times : [] }, players: [...players.values()].map(p => ({ id: p.id, name: p.name, team: p.team, sound: p.sound, tested: !!p.tested, title: p.title, hush: !!p.hush, bat: p.bat ?? null, net: !here(p) ? 0 : p.rtt == null || p.rtt < 400 ? 3 : p.rtt < 1200 ? 2 : 1 })) };
     if (lobby) return { ...v, mode: 'lobby', name: 'Avant la partie', rule: 'Les candidats scannent le QR code affiché à l\'écran.', next: headline(slides[0]), total: 0, can: [], auto: lobby.auto, note: '',
@@ -641,14 +667,16 @@
     if (n !== tick.n) { tick.n = n; renderPanel(); }
     if (link && online && Date.now() - (tick.ping || 0) > 10000) { tick.ping = Date.now(); link.send('ping', { t: tick.ping }); lines.forEach((l, id) => { if (!players.has(id)) l.send('hey'); }); }
     renderWinner();
+    watchNet();
     renderAnswers();
+    renderCards();
     renderMini();
     renderStage();
     saveLive();
     sendHistory();
     if (!link) return;
     const q = asking(), w = round.winner;
-    const st = JSON.stringify({ lobby: !!lobby, open: canBuzz(), muted, winner: w && { n: w.n, name: w.name, team: w.team, ms: w.ms }, blocked: round.blocked, verdict, chat: opts.chat, photos: opts.photos, colo,
+    const st = JSON.stringify({ lobby: !!lobby, open: canBuzz(), muted, winner: w && { n: w.n, name: w.name, team: w.team, ms: w.ms }, blocked: round.blocked, verdict, chat: opts.chat && !opts.solo, photos: opts.photos, solo: opts.solo, taken: opts.solo ? present().map(p => p.team) : [], colo,
       q: q && { k: ans.key, a: ['A', 'B', 'C', 'D'].map(l => q['answer' + l] || ''), on: canAnswer(), team: ans.team, cd: ans.cd && { id: ans.cd.id, secs: ans.cd.secs }, rv: answerState?.revealed ? q.correctAnswer : '', won: ans.right || [] },
       ep: lobby ? '' : NAMES[slides[state.idx]?.type] || '', teams: active().map(t => [t, lobby ? 0 : state[t]]), goal: lobby ? lobby.goal : state.goal });
     // Jamais plus de quatre envois par seconde : chaque envoi part vers tous les téléphones
@@ -677,9 +705,33 @@
     box.dataset.sig = sig;
     box.replaceChildren(...(a.left != null ? [el('b', '', String(a.left))] : []), el('span', '', a.total ? `📱 ${a.n} sur ${a.total} ${a.n > 1 ? 'ont' : 'a'} répondu` : '📱 Répondez sur votre téléphone'));
   }
+  // Coupure d'internet : on prévient, et le jeu continue avec les cartons
+  function watchNet() {
+    const box = $('tel-secours');
+    if (lobby || !link || !players.size) { box.className = ''; return; }
+    const ok = online && navigator.onLine;
+    if (ok) backup.since = 0; else backup.since ||= Date.now();
+    const cut = !ok && Date.now() - backup.since > 5000;
+    if (cut && ans.mode === 'tel' && !backup.on) { closeAnswers(); backup.on = true; lastView = ''; }
+    if (box.classList.contains('on') === cut) return;
+    box.className = cut ? 'on' : '';
+    box.textContent = cut ? 'Internet est coupé : levez la main ou un carton. Les points sont gardés.' : '';
+  }
+  // Après la réponse, les équipes s'affichent en bas : un clic donne le miam, un autre le reprend
+  function renderCards() {
+    const box = $('tel-cartons'), s = cards(), on = !!s && !BQ_ECRAN.busy && !BQ_ECRAN.veil && !BQ_ECRAN.podiumOn, done = !!answerState?.revealed;
+    const sig = on ? JSON.stringify([ans.key, done, [...ans.ok], state.teams, hostHere()]) : '';
+    if (box.dataset.sig === sig) return;
+    box.dataset.sig = sig; box.className = on ? 'on' : '';
+    if (!on) return;
+    box.replaceChildren(el('b', '', done ? 'Qui a juste ?' : 'Levez votre carton A, B, C ou D !'), ...(done ? state.teams.map(t => {
+      const b = el('button', 'sauce-bg ' + t + (ans.ok.has(t) ? ' ok' : ''), (ans.ok.has(t) ? '✓ ' : '') + BQ_TEAMS.get(t).mark + ' ' + BQ_TEAMS.name(t));
+      b.setAttribute('aria-pressed', ans.ok.has(t)); b.onclick = () => { b.blur(); cardOk(t); }; return b;
+    }) : []));
+  }
   // Petit QR code permanent, pour les retardataires
   function renderMini() {
-    const s = slides[state.idx], on = opts.qr && !!link && online && !lobby && present().length > 0 && !['V', 'P'].includes(s?.type) && !phoneSlide() && !inBDMMode && !BQ_ECRAN.jingle && !generiqueActive && !goodbyeActive;
+    const s = slides[state.idx], on = opts.qr && ans.mode !== 'cartons' && !!link && online && !lobby && present().length > 0 && !['V', 'P'].includes(s?.type) && !phoneSlide() && !inBDMMode && !BQ_ECRAN.jingle && !generiqueActive && !goodbyeActive;
     const box = $('tel-mini');
     box.classList.toggle('on', on);
     if (!on || box.dataset.code === session.code) return;
@@ -708,10 +760,11 @@
   function renderPanel() {
     const n = present().length, h = hostCount();
     $('tel-btn').textContent = h || n ? `📱 ${n} buzzer${n > 1 ? 's' : ''}${h ? ' + meneur' : ''}` : '📱 Téléphones (T)';
-    $('tel-answers').textContent = ans.mode === 'tel' ? '📱 Nuggets : réponses sur les téléphones' : '🗣️ Nuggets : réponses à l\'oral';
+    $('tel-answers').textContent = ans.mode === 'cartons' ? '🅰️ Sans téléphone : cartons A, B, C, D' : ans.mode === 'tel' ? (opts.solo ? '📱 Un téléphone par équipe' : '📱 Un téléphone par joueur') : '🗣️ Nuggets : réponses à l\'oral';
     if (!$('tel-panel').classList.contains('on') || !session) return;
     const url = pageUrl;
-    $('tel-status').textContent = online ? '' : 'Connexion en cours. Une connexion internet est nécessaire.';
+    $('tel-title').textContent = lobby && ans.mode === 'cartons' ? 'Préparez vos cartons !' : 'Prenez vos téléphones !';
+    $('tel-status').textContent = online || ans.mode === 'cartons' ? '' : 'Connexion en cours. Une connexion internet est nécessaire.';
     const play = url('buzzer.html') + '#' + session.code;
     $('tel-qr-play').replaceChildren(qr(play));
     $('tel-code').textContent = session.code;
@@ -723,6 +776,7 @@
     $('tel-host-show').textContent = hostQr ? 'Cacher le QR code' : h ? 'Ajouter un second meneur' : 'Afficher mon QR code';
     $('tel-qr-host').replaceChildren(...(hostQr ? [qr(url('regie.html') + '#' + session.secret)] : []));
     $('tel-players').replaceChildren(...present().map(p => { return playerChip(p); }));
+    $('tel-panel').classList.toggle('sans-tel', !!lobby && ans.mode === 'cartons');
     if (lobby) {
       $('tel-public').textContent = PUBLIC_NAMES[party.public] || '';
       $('tel-panel').dataset.foule = n > 24 ? 'grande' : n > 10 ? 'moyenne' : '';
@@ -742,7 +796,11 @@
 
   $('tel-btn').onclick = e => { e.currentTarget.blur(); toggle(); };
   $('tel-close').onclick = () => toggle(false);
-  $('tel-answers').onclick = e => { e.currentTarget.blur(); setAnswers(ans.mode === 'tel' ? '' : 'tel'); };
+  $('tel-answers').onclick = e => { e.currentTarget.blur(); 
+    // Oral, un téléphone chacun, un par équipe, cartons
+    if (ans.mode === 'tel' && !opts.solo) { opts.solo = true; setAnswers('tel'); }
+    else { opts.solo = false; setAnswers({ '': 'tel', tel: 'cartons', cartons: '' }[ans.mode]); }
+  };
   $('tel-scores').onclick = e => { e.currentTarget.blur(); window.open('scores.html#' + session.code, 'bq-scores'); };
   $('tel-host-show').onclick = () => { hostQr = !hostQr; renderPanel(); };
   $('tel-moins').onclick = e => { e.currentTarget.blur(); setCount(active().length - 1); };
@@ -809,5 +867,6 @@
   // Après un rechargement de la page, les téléphones déjà associés se reconnectent seuls.
   if (BQ_LIVE.enabled && localStorage.bq_session) start();
   setInterval(tick, 200);
+  addEventListener('pagehide', saveLive);
   navigator.serviceWorker?.register('sw.js').catch(() => {});
 })();

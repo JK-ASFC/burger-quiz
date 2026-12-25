@@ -65,7 +65,7 @@ $('cmp-publics').onclick = e => {
   setPublic(p); comp.bdmTheme = ''; comp.answers = null;
   applyTemplate(templates()[0]);
 };
-$('cmp-answers').onchange = e => { comp.answers = e.target.value; };
+$('cmp-answers').onchange = e => { comp.answers = e.target.value; if (comp.answers === 'cartons') $('cmp-cand').value = ''; };
 
 function drawOne(type) {
   let qs;
