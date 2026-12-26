@@ -381,7 +381,7 @@ $('cheer').onclick = () => send('cheer'); $('cheer-auto').onclick = () => send('
 $('t-forget').onclick = () => { if (confirm('Effacer photos, prénoms et métiers des candidats, sur l\'écran et sur tous les téléphones connectés ? Ils devront se réinscrire.')) send('forget'); };
 $('qr2-btn').onclick = () => {
   const box = $('qr2'); if (box.firstChild) { box.replaceChildren(); $('qr2-btn').textContent = 'Montrer le code du second meneur'; return; }
-  const q = qrcode(0, 'M'); q.addData(location.href.split('#')[0] + '#' + secret); q.make();
+  const q = qrcode(0, 'M'); q.addData(BQ_LIVE.pageUrl('regie.html') + '#' + secret); q.make();
   const i = new Image(); i.src = q.createDataURL(8, 16); i.alt = 'QR code du second meneur'; box.append(i); $('qr2-btn').textContent = 'Cacher le code';
 };
 function closeNote() { noteFor = ''; $('note-edit').hidden = true; $('note-warn').hidden = true; if (v) $('note-btn').hidden = !!v.mode; }

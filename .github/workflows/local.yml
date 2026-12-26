@@ -1,0 +1,30 @@
+# Fabrique le programme « sans internet » et le met à jour dans la dernière version publiée.
+name: Version sans internet
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: version-locale
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: local/go.mod
+          cache-dependency-path: local/go.sum
+      - run: ./local/construire.sh site
+      - run: go vet ./... && go test ./...
+        working-directory: local
+      - run: ./local/construire.sh
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view sans-internet >/dev/null 2>&1 || gh release create sans-internet --title "Burger Quiz sans internet" --latest --notes "Téléchargez le fichier de votre ordinateur, ouvrez-le, et jouez sur le Wi-Fi local. Le mode d'emploi est dans le guide du site."
+          gh release upload sans-internet local/dist/* --clobber

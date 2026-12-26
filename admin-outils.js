@@ -304,7 +304,7 @@ async function openCheck() {
     })(),
     (async () => {
       const keys = 'caches' in window ? await caches.keys() : [], c = keys.find(k => k.startsWith('bq-')), hit = c && await (await caches.open(c)).match('burgerquizz.html', { ignoreSearch: true });
-      L.off.set(hit ? true : null, hit ? 'Le jeu s\'ouvre même sans connexion. Les téléphones, eux, ont besoin d\'internet.' : 'Laissez cette page ouverte une minute avec internet, puis recommencez.');
+      L.off.set(hit ? true : null, hit ? BQ_LIVE.local ? 'Tout passe par le Wi-Fi local, téléphones compris.' : 'Le jeu s\'ouvre même sans connexion. Pour les téléphones aussi, il faut le programme « Burger Quiz sans internet » (voir le guide).' : 'Laissez cette page ouverte une minute avec internet, puis recommencez.');
     })(),
     (async () => { const e = await navigator.storage?.estimate?.(); if (!e?.quota) return L.space.set(null, 'Information non disponible'); const free = (e.quota - e.usage) / 1e6; await navigator.storage.persist?.(); L.space.set(free > 200, `${Math.round(e.usage / 1e6)} Mo utilisés`); })(),
   ]);
@@ -435,7 +435,7 @@ function bookStatus() { if (book.box) book.box.textContent = Date.now() - book.s
 function openNotebook() {
   if (!BQ_LIVE.enabled) { toast('La base en ligne n\'est pas configurée.', RED); return; }
   startBook();
-  const url = new URL('carnet.html', location.href.split(/[?#]/)[0]).href + '#' + bookSecret(), q = qrcode(0, 'M'); q.addData(url); q.make();
+  const url = BQ_LIVE.pageUrl('carnet.html') + '#' + bookSecret(), q = qrcode(0, 'M'); q.addData(url); q.make();
   book.box = mk('p', { style: 'text-align:center;font-weight:bold;color:#EDD400;margin-top:14px' }); bookStatus();
   openTool('Votre carnet sur téléphone', [
     mk('p', { className: 'bqp-note', textContent: `Scannez ce code pour répéter « ${getListName(currentListId) || 'cette partie'} » : lire les questions, noter vos vannes, remplacer ce qui ne vous plaît pas. Vous pourrez aussi y noter des idées de questions à tout moment, même loin de l'ordinateur.` }),

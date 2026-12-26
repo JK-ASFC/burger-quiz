@@ -255,7 +255,7 @@
         const url = pageUrl('buzzer.html');
         w.append(qr(url + '#' + session.code), el('div', 'cand-wait-text', `Scannez, ou ouvrez ${url.replace(/^https?:\/\//, '')} avec le code ${session.code}`));
       }
-      w.append(names, el('div', 'cand-wait-text', !online ? 'Une connexion internet est nécessaire.' : l.length ? 'ESPACE : présenter les candidats' : (opts.photos ? 'Photo' : 'Avatar') + ', prénom, métier : à vous de jouer !'));
+      w.append(names, el('div', 'cand-wait-text', !online ? (BQ_LIVE.local ? 'Le programme Burger Quiz est fermé.' : 'Une connexion internet est nécessaire.') : l.length ? 'ESPACE : présenter les candidats' : (opts.photos ? 'Photo' : 'Avatar') + ', prénom, métier : à vous de jouer !'));
       disp.replaceChildren(w);
     } else {
       const g = el('div', 'candidats-grid' + (stage === 'all' ? (l.length > 3 ? ' many' : '') : ' single'));
@@ -754,7 +754,7 @@
     img.src = q.createDataURL(8, 16);
     return img;
   }
-  const pageUrl = page => new URL(page, location.href.split(/[?#]/)[0]).href;
+  const pageUrl = BQ_LIVE.pageUrl;
   let hostQr = false;
   function playerChip(p) {
     const s = el('span', 'sauce-bg ' + p.team + (p.tested && lobby ? ' ok' : '')); s.dataset.id = p.id;
@@ -772,7 +772,8 @@
     if (!$('tel-panel').classList.contains('on') || !session) return;
     const url = pageUrl;
     $('tel-title').textContent = lobby && ans.mode === 'cartons' ? 'Préparez vos cartons !' : 'Prenez vos téléphones !';
-    $('tel-status').textContent = online || ans.mode === 'cartons' ? '' : 'Connexion en cours. Une connexion internet est nécessaire.';
+    $('tel-status').textContent = BQ_LIVE.local && !BQ_LIVE.bases.length ? 'Cet ordinateur n\'est relié à aucun réseau. Branchez-le au Wi-Fi des téléphones, puis rechargez la page.' : online || ans.mode === 'cartons' ? '' : BQ_LIVE.local ? 'Le programme Burger Quiz est fermé. Rouvrez-le pour relier les téléphones.' : 'Connexion en cours. Une connexion internet est nécessaire.';
+    $('tel-adresse').hidden = !(BQ_LIVE.local && lobby && BQ_LIVE.bases.length > 1);
     const play = url('buzzer.html') + '#' + session.code;
     $('tel-qr-play').replaceChildren(qr(play));
     $('tel-code').textContent = session.code;
@@ -804,6 +805,7 @@
 
   $('tel-btn').onclick = e => { e.currentTarget.blur(); toggle(); };
   $('tel-close').onclick = () => toggle(false);
+  $('tel-adresse').onclick = e => { e.currentTarget.blur(); BQ_LIVE.nextBase(); renderPanel(); };
   $('tel-answers').onclick = e => { e.currentTarget.blur(); 
     // Oral, un téléphone chacun, un par équipe, cartons
     if (ans.mode === 'tel' && !opts.solo) { opts.solo = true; setAnswers('tel'); }

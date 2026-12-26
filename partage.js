@@ -97,7 +97,8 @@ const BQ_PARTAGE = (() => {
   /* ── Lien : la partie est dans l'adresse elle-même, rien n'est envoyé sur un serveur ── */
   const b64 = u => btoa(Array.from(u, c => String.fromCharCode(c)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   async function through(data, stream) { return new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(stream)).arrayBuffer()); }
-  const page = () => new URL('admin.html', location.href).href;
+  // Depuis le programme sans internet, le lien mène au site public : l'adresse locale n'existe que sur ce Wi-Fi
+  const page = () => BQ_LIVE.local ? 'https://jk-asfc.github.io/burger-quiz/admin.html' : new URL('admin.html', location.href).href;
   async function link(p) { const { media, ...light } = p; return page() + '#partie=' + b64(await through(new TextEncoder().encode(JSON.stringify(light)), new CompressionStream('deflate-raw'))); }
   async function fromLink(hash) {
     const raw = Uint8Array.from(atob(hash.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));

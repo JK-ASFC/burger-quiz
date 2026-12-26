@@ -318,7 +318,7 @@ function watch() {
   if (!joined) return;
   const silent = Date.now() - lastSign > 25000, bad = !online || silent, n = $('net');
   if (bad && !lost && st) { lost = true; navigator.vibrate?.([200, 100, 200]); }
-  if (lost && bad) { n.className = 'on'; n.querySelector('span').textContent = !navigator.onLine ? 'Plus d\'internet sur ce téléphone.' : !online ? 'Connexion perdue. Reconnexion en cours…' : 'L\'écran de jeu ne répond plus.'; }
+  if (lost && bad) { n.className = 'on'; n.querySelector('span').textContent = !navigator.onLine && !BQ_LIVE.local ? 'Plus d\'internet sur ce téléphone.' : !online ? 'Connexion perdue. Reconnexion en cours…' : 'L\'écran de jeu ne répond plus.'; }
   else if (lost) { lost = false; n.className = 'back'; n.querySelector('span').textContent = '✓ Reconnecté'; navigator.vibrate?.(60); setTimeout(() => { if (!lost) n.className = ''; }, 2500); render(); }
 }
 setInterval(watch, 2000);

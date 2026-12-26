@@ -33,7 +33,7 @@ function openReceive() {
   const ask = wide('btn-gray', '📄 Ouvrir un fichier reçu', () => byId('importJSON').click());
   if (!BQ_LIVE.enabled) { openTool('Recevoir une partie', [note('L\'envoi direct demande internet.'), ask]); return; }
   receiving = BQ_PARTAGE.receive(secret, p => { stopReceiving(); offer(p); }, on => { status.textContent = on ? 'Prêt. Scannez ce code avec le téléphone où se trouve la partie.' : 'Connexion en cours, internet est nécessaire.'; }, r => { status.textContent = `Réception : ${Math.round(r * 100)} %`; });
-  openTool('Recevoir une partie', [note('Une partie préparée sur un téléphone arrive ici, avec ses photos.'), qrImage(new URL('admin.html', location.href).href + '#vers=' + secret, 'QR code pour envoyer une partie à cet écran'), status, ask]);
+  openTool('Recevoir une partie', [note('Une partie préparée sur un téléphone arrive ici, avec ses photos.'), qrImage(BQ_LIVE.pageUrl('admin.html') + '#vers=' + secret, 'QR code pour envoyer une partie à cet écran'), status, ask]);
 }
 new MutationObserver(() => { if (!byId('tool-modal').classList.contains('open')) stopReceiving(); }).observe(byId('tool-modal'), { attributes: true, attributeFilter: ['class'] });
 
