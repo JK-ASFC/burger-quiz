@@ -39,11 +39,11 @@ L-11zfsq#1	4.0	Smells Like Teen Spirit	Lors de sa tentative de décodage des par
 L-11zfsq#2	3.33	Filip Nikolic	La chanson 2Be3, présente sur l'album Partir un jour, sert de générique à la série.
 L-11zfsq#3	0.0		
 L-11zfsq#4	0.0		
-L-12emsmr#0	0		
-L-12emsmr#1	0		
+L-12emsmr#0	0.0		
+L-12emsmr#1	0.0		
 L-12emsmr#2	3.0	Anglicismes en français	Des titres d’œuvres de fiction se trouvent « traduits » par des expressions anglophones censées être plus intelligibles que le titre original : le titre du roman Back to Blood de Tom Wolfe est ainsi d
-L-12emsmr#3	0		
-L-12emsmr#4	0		
+L-12emsmr#3	0.0		
+L-12emsmr#4	0.0		
 L-12g9o95#0	0.0		
 L-12g9o95#1	0.0		
 L-12g9o95#2	0.0		
@@ -120,10 +120,10 @@ L-14vcc79#2	0.0
 L-14vcc79#3	0.0		
 L-14vcc79#4	0.0		
 L-151jh4b#0	3.33	Monnaie du Japon	#1942 : La construction d'une usine de frappe dans la préfecture de Hiroshima est décidé dans le but de frapper des pièces de différents pays du Sud-Est asiatique au Japon.
-L-151jh4b#1	0		
+L-151jh4b#1	0.0		
 L-151jh4b#2	3.5	Cryptomonnaie	Le Bitcoin, créé en 2009 par un développeur (ou un groupe de développeurs) utilisant le pseudonyme de Satoshi Nakamoto, exploite l'algorithme SHA-256 comme système de preuve de travail{{,}}{{,}}.
-L-151jh4b#3	0		
-L-151jh4b#4	0		
+L-151jh4b#3	0.0		
+L-151jh4b#4	0.0		
 L-1537msy#0	0.0		
 L-1537msy#1	3.33	Pédiatrie	La pédiatrie est une branche spécialisée de la médecine qui étudie le développement neuro-sensori-moteur et physiologique normal de l'enfant, ainsi que toute la pathologie qui y a trait (maladies infa
 L-1537msy#2	0.0		
@@ -182,8 +182,8 @@ L-17qi9j1#4	0.0
 L-17vqkz#0	2.67	Économie de la Suisse	{{Article détaillé|Système bancaire suisse|Secret bancaire en Suisse}}
 L-17vqkz#1	3.2	Panama Papers	Le nom de Panama Papers est une référence aux Pentagon Papers de la guerre du Viêt Nam, nom donné au dossier secret de 7000 pages révélé au grand public en 1971 par le New York Times et une quinzaine 
 L-17vqkz#2	3.2	Affaire Cahuzac	Le {{date|14 décembre 2012-}}, l'administration des impôts demande à Jérôme Cahuzac de signer un document attestant qu'il n'avait pas de compte caché en Suisse, demande à laquelle il ne donne pas suit
-L-17vqkz#3	0		
-L-17vqkz#4	0		
+L-17vqkz#3	0.0		
+L-17vqkz#4	0.0		
 L-18xsdef#0	0.0		
 L-18xsdef#1	0.0		
 L-18xsdef#2	2.8	Liste d'idiotismes animaliers en français	* donner des noms d'oiseaux : Insulter quelqu'un, beaucoup d'insultes utilisant des noms d'oiseaux (bécasse, buse, faire l'autruche, poule mouillée, grue, vieille chouette, vautour, corbeau…)
@@ -301,9 +301,9 @@ L-1f2z4fz#3	0.0
 L-1f2z4fz#4	0.0		
 L-1f3d3hk#0	3.0	Pénitencier fédéral d'Alcatraz	Le pénitencier des États-Unis de l'île d'Alcatraz ({{En anglais|United States Penitentiary, Alcatraz Island}}), également connu sous le nom de pénitencier fédéral d'Alcatraz ({{En anglais|Alcatraz Fed
 L-1f3d3hk#1	3.71	Jacques Mesrine : profession ennemi public	Le documentaire retrace le parcours de Jacques Mesrine, de son enfance, du parcours criminel de celui qui allait devenir l'« ennemi public n°1 », à sa mort, survenue Porte de Clignancourt, le {{date|2
-L-1f3d3hk#2	0		
+L-1f3d3hk#2	0.0		
 L-1f3d3hk#3	3.5	Le Parrain (film)	L'histoire se déroule à New York sur une période allant de 1945 à 1955, et raconte les luttes de pouvoir au sein de la mafia américaine new-yorkaise, avec pour protagoniste principal la famille Corleo
-L-1f3d3hk#4	0		
+L-1f3d3hk#4	0.0		
 L-1foj99i#0	4.0	Maillot jaune	L'idée originale est attribuée par certains au journaliste Géo Lefèvre{{,}}, par d'autres à Alphonse Baugé, depuis peu collaborateur de l'organisation du Tour, qui aurait suggéré à Henri Desgrange dir
 L-1foj99i#1	3.0	Élection présidentielle française de 2017	À la suite de l'attentat sur l'avenue des Champs-Élysées, le ministère français de l'Intérieur renforce le dispositif chargé d'assurer la sécurité des deux tours de l'élection.
 L-1foj99i#2	4.0	Blaireau européen	Le champion cycliste français d'origine bretonne Bernard Hinault, notamment vainqueur à cinq reprises du Tour de France entre 1978 et 1985, a été surnommé « le Blaireau » , en raison semble-t-il de so
@@ -430,10 +430,10 @@ L-1knt83b#2	3.33	Catastrophe nucléaire de Tchernobyl	La catastrophe nucléaire 
 L-1knt83b#3	0.0		
 L-1knt83b#4	0.0		
 L-1l5qasw#0	4.0	Ali Baba et les Quarante Voleurs	* Dans le jeu vidéo en ligne MapleStory (2003), Ariant est une ville à l'architecture arabe qui rappelle Les Mille et une Nuits, The scorching desert, qui se trouve au milieu du désert, conduit au pas
-L-1l5qasw#1	0		
+L-1l5qasw#1	0.0		
 L-1l5qasw#2	3.5	Harry Potter (série télévisée)	À l'âge de onze ans, Harry Potter, élevé par son oncle et sa tante moldus, découvre son appartenance au monde des sorciers en intégrant l'école Poudlard.
 L-1l5qasw#3	3.33	Souhait	L'entité qui exauce le souhait peut être liée ou soumise au moyen d'un objet usuel (la lampe d'Aladin par exemple) ou un récipient fermé par un sceau de Salomon.
-L-1l5qasw#4	0		
+L-1l5qasw#4	0.0		
 L-1lr3rl3#0	4.0	Reine des abeilles	Malgré son surnom de « reine », une reine des abeilles ne « dirige » pas la ruche.
 L-1lr3rl3#1	0.0		
 L-1lr3rl3#2	4.0	Mouche	Une caractéristique des mouches est la veine médiane des ailes (M1+2 ou quatrième longue veine de l'aile) qui montre une courbure prononcée vers le haut ainsi qu'une trompe lui servant à aspirer sa no
@@ -534,21 +534,21 @@ L-1t72ac0#1	4.0	Les Aventures d'Alice au pays des merveilles	* L'épisode Une pa
 L-1t72ac0#2	0.0		
 L-1t72ac0#3	2.8	Feuilles sur les voies	thumb|Un train-laveur de [[Network Rail utilisant un jet d'eau à haute pression pour nettoyer les feuilles mortes tombées sur les voies, au Royaume-Uni.]]
 L-1t72ac0#4	0.0		
-L-1t7tw1p#0	0		
-L-1t7tw1p#1	0		
-L-1t7tw1p#2	0		
-L-1t7tw1p#3	0		
-L-1t7tw1p#4	0		
+L-1t7tw1p#0	0.0		
+L-1t7tw1p#1	0.0		
+L-1t7tw1p#2	0.0		
+L-1t7tw1p#3	0.0		
+L-1t7tw1p#4	0.0		
 L-1twx47p#0	4.0	L'Anniversaire d'Astérix et Obélix - Le Livre d'or	** Obélix, livreur de menhir,
 L-1twx47p#1	0.0		
 L-1twx47p#2	0.0		
 L-1twx47p#3	0.0		
 L-1twx47p#4	0.0		
-L-1un6qr3#0	0		
+L-1un6qr3#0	0.0		
 L-1un6qr3#1	3.33	Boussole solaire	La boussole solaire est un instrument de précision en laiton qui permet de déterminer la direction du vrai nord à l'aide du soleil et d'autres observations astronomiques, au lieu du pôle Nord magnétiq
-L-1un6qr3#2	0		
-L-1un6qr3#3	0		
-L-1un6qr3#4	0		
+L-1un6qr3#2	0.0		
+L-1un6qr3#3	0.0		
+L-1un6qr3#4	0.0		
 L-1uoaxed#0	0.0		
 L-1uoaxed#1	2.57	Jellystone!	** Astro (avec des effets vocaux de Ron Funches) - Le chien de compagnie des Jetson.
 L-1uoaxed#2	2.0	2001, l'Odyssée de l'espace	Les deux astronautes sont assistés par HAL 9000 (« CARL 500 » en {{VF}}, pour « Cerveau Analytique de Recherche et de Liaison »), un ordinateur de bord doté d'une intelligence artificielle.
@@ -564,21 +564,21 @@ L-1upani1#1	3.33	13 (nombre)	Ils étaient donc treize à table et le nombre 13 f
 L-1upani1#2	0.0		
 L-1upani1#3	3.33	Nombres en français	* 70 = septante
 L-1upani1#4	4.0	Zinédine Zidane	thumb|left|upright=0.8|alt=Capture d'un maillot bleu dans une vitrine portant l'inscription « Zidane » etle numéro 10|Maillot {{numéro|10}} porté par Zinédine Zidane lors de l'[[Championnat d'Europe d
-L-1uqb18g#0	0		
-L-1uqb18g#1	0		
-L-1uqb18g#2	0		
+L-1uqb18g#0	0.0		
+L-1uqb18g#1	0.0		
+L-1uqb18g#2	0.0		
 L-1uqb18g#3	3.33	Énergie éolienne en France	L'État mise beaucoup sur la R&D pour stimuler le développement de la filière éolienne ; il lance en {{date-|août 2011}} un appel à projets ciblé sur les machines de grande capacité : le projet « Grand
-L-1uqb18g#4	0		
+L-1uqb18g#4	0.0		
 L-1uxox4q#0	3.43	Nu (genre artistique)	Un des initiateurs du mouvement fut Édouard Manet qui provoqua un scandale au Salon des Refusés en 1863 en présentant le Déjeuner sur l'herbe, où une femme entièrement nue participe à un simple pique-
 L-1uxox4q#1	3.0	Gustave Courbet	Quant au jeune peintre américain, il donne comme nom à une de ses toiles contemporaines Courbet sur le rivage ou My Courbet (1865) ; les deux hommes sont devenus intimes et resteront amis jusqu'au bou
 L-1uxox4q#2	3.0	Agde	Le long du littoral, trois centres d'habitat se sont implantés : le Grau-d'Agde, qui s'est développé sur la rive gauche de l'Hérault, et son annexe de la Tamarissière sur la rive droite dont l'urbanis
-L-1uxox4q#3	0		
-L-1uxox4q#4	0		
+L-1uxox4q#3	0.0		
+L-1uxox4q#4	0.0		
 L-1vix2vg#0	2.8	Affaire Dreyfus	vignette|gauche|Mathieu Dreyfus, vers 1898.
 L-1vix2vg#1	4.0	Lycée Émile-Zola de Rennes	C'est en 1971 que le lycée prend le nom d'Émile Zola, en mémoire du « J'accuse...! » écrit pour défendre Alfred Dreyfus.
-L-1vix2vg#2	0		
-L-1vix2vg#3	0		
-L-1vix2vg#4	0		
+L-1vix2vg#2	0.0		
+L-1vix2vg#3	0.0		
+L-1vix2vg#4	0.0		
 L-1vk7kvf#0	3.6	Pierre Richard	Le Grand Blond avec une chaussure noire démontre à la profession que le personnage de Pierre Richard peut être utilisé avec brio par un autre réalisateur que lui-même.
 L-1vk7kvf#1	0.0		
 L-1vk7kvf#2	0.0		
@@ -590,15 +590,15 @@ L-1vk811z#2	2.8	Michelle (chanson)	Paul lui demande de lui trouver un prénom f�
 L-1vk811z#3	0.0		
 L-1vk811z#4	2.8	Johnny Hallyday	Cette annonce intervient trois jours après le piratage du compte Facebook de sa fille Laura Smet faisant état d'un cancer incurable{{,}}.
 L-1w0f618#0	3.33	Effets du tabac sur la santé	L'ammoniac est utilisé afin que la nicotine atteigne plus rapidement le cerveau, ce qui renforce l'addiction{{,}}.
-L-1w0f618#1	0		
+L-1w0f618#1	0.0		
 L-1w0f618#2	3.0	Sevrage tabagique	Ceux-ci sont encouragés à ne pas fumer pendant le mois de novembre.
-L-1w0f618#3	0		
-L-1w0f618#4	0		
-L-1w6uoqm#0	0		
+L-1w0f618#3	0.0		
+L-1w0f618#4	0.0		
+L-1w6uoqm#0	0.0		
 L-1w6uoqm#1	3.33	Punch (boisson)	Catégorie:Cocktail à base de rhum
 L-1w6uoqm#2	3.33	Saké	| Pays = {{Japon}}
-L-1w6uoqm#3	0		
-L-1w6uoqm#4	0		
+L-1w6uoqm#3	0.0		
+L-1w6uoqm#4	0.0		
 L-1wmif8o#0	4.0	La Feuille d'érable	| pays = {{Canada}}<br />{{France}}<br />{{Suisse}}<br />{{Belgique}}
 L-1wmif8o#1	3.2	Kyokujitsuki	Ainsi, en 2013 à la suite d'une pétition recueillant plus de 40000 signatures, le jeu World of Warships remplace le Kyokujitsuki par le drapeau national du Japon, le disque rouge sur fond blanc dit {{
 L-1wmif8o#2	3.33	Drapeau et armoiries de la Suisse	Après la fin de l'Acte de médiation, la Commission chargée d'établir une nouvelle constitution édicta que le sceau de la Confédération sera l'insigne des anciens Suisses : une croix blanche alézée, su
@@ -659,11 +659,11 @@ L-2y8n9x#1	3.6	Festival de Cannes	* La Palme Dog est un trophée humoristique r�
 L-2y8n9x#2	3.0	Marion Cotillard	En {{date|février 2024}}, lors de la {{49e|cérémonie}} des César, Marion Cotillard remet à Christopher Nolan un César d'honneur saluant un génie avec son cinéma jubilatoire, puissant et exigeant , qui
 L-2y8n9x#3	0.0		
 L-2y8n9x#4	0.0		
-L-33h44k#0	0		
-L-33h44k#1	0		
+L-33h44k#0	0.0		
+L-33h44k#1	0.0		
 L-33h44k#2	3.33	Référendums de 2022 en Ukraine occupée	Les particuliers ne sont pas autorisés à voter, car il n'y a qu'un seul vote autorisé par ménage{{,}}{{,}}{{,}} Les électeurs n'ont besoin d'aucune pièce d'identité pour voter.
-L-33h44k#3	0		
-L-33h44k#4	0		
+L-33h44k#3	0.0		
+L-33h44k#4	0.0		
 L-36v3a#0	3.14	Peggy Whitson	Le {{date|17 novembre 2016}}, Peggy Whitson s'envole à bord de Soyouz MS-03 avec le Russe Oleg Novitski, commandant de bord, et le Français Thomas Pesquet pour un séjour d'une durée de six mois à bord
 L-36v3a#1	3.5	Youri Gagarine	Gagarine devient le premier homme à voyager dans l'espace et le premier homme à effectuer une orbite autour de la Terre, accomplissant la prédiction de Constantin Tsiolkovski, père de l'astronautique 
 L-36v3a#2	0.0		
@@ -814,11 +814,11 @@ L-asb3vj#1	0.0
 L-asb3vj#2	0.0		
 L-asb3vj#3	0.0		
 L-asb3vj#4	0.0		
-L-azz0b7#0	0		
+L-azz0b7#0	0.0		
 L-azz0b7#1	2.8	Cimetière du Père-Lachaise	Le cimetière du Père-Lachaise est le plus grand cimetière parisien intra muros et l'un des plus célèbres dans le monde.
-L-azz0b7#2	0		
-L-azz0b7#3	0		
-L-azz0b7#4	0		
+L-azz0b7#2	0.0		
+L-azz0b7#3	0.0		
+L-azz0b7#4	0.0		
 L-b1kh3n#0	3.0	Michael Jordan	Jordan croque le cuir et prend la série à son compte ; 44 points lors du match 3 mais 43 tirs tentés au terme d'une historique triple prolongation qui tourne à l'avantage des Suns, Chicago rectifie le
 L-b1kh3n#1	3.0	Nike Air Jordan	Nike Air Jordan est une filiale de la marque Nike, frappées du nom de Michael Jordan, ancien joueur des Bulls de Chicago en NBA.
 L-b1kh3n#2	3.14	Spurs de San Antonio	Emanuel Ginóbili et Tony Parker comptent ensuite quatre titres et Bruce Bowen trois titres.
@@ -971,8 +971,8 @@ L-i6zm6g#3	3.33	Les Trois Mousquetaires	Charles de Batz ayant emprunté à la fa
 L-i6zm6g#4	0.0		
 L-j7ieui#0	3.5	Pierre Choderlos de Laclos	Par exemple, dans son Histoire de France, Rocques de Montgaillard écrit en 1827 que […] la compagnie d'artillerie destinée à agir contre l'Assemblée nationale, est commandée par Chauderlos-Laclos (si 
 L-j7ieui#1	3.33	Pornographie	Les œuvres du marquis de Sade constituent l'aboutissement extrême de la littérature pornographique, dont il donne une version particulièrement noire et cruelle : le « sadisme » de l'auteur va jusqu'à 
-L-j7ieui#2	0		
-L-j7ieui#3	0		
+L-j7ieui#2	0.0		
+L-j7ieui#3	0.0		
 L-j7ieui#4	3.33	Cinquante Nuances	! width="15%" align="center" |Cinquante Nuances de Grey
 L-j9seb8#0	4.0	Enterprise (Star Trek)	{{Titre mis en forme|Enterprise (Star Trek)}}Le nom Enterprise a été donné à plusieurs vaisseaux spatiaux fictifs des séries Star Trek, Star Trek : La Nouvelle Génération et Star Trek: Enterprise ; il
 L-j9seb8#1	4.0	Oreilles pointues	Dans la science-fiction, elles peuvent être une marque distinctive de certaines races extra‑terrestres fictives, à l’instar des Vulcains et Romuliens (partage d’une ascendance commune éloignée) dans l
@@ -1199,11 +1199,11 @@ L-tqxcg3#1	0.0
 L-tqxcg3#2	0.0		
 L-tqxcg3#3	0.0		
 L-tqxcg3#4	0.0		
-L-trxxdh#0	0		
-L-trxxdh#1	0		
-L-trxxdh#2	0		
-L-trxxdh#3	0		
-L-trxxdh#4	0		
+L-trxxdh#0	0.0		
+L-trxxdh#1	0.0		
+L-trxxdh#2	0.0		
+L-trxxdh#3	0.0		
+L-trxxdh#4	0.0		
 L-ttg81a#0	0.0		
 L-ttg81a#1	0.0		
 L-ttg81a#2	4.0	Première Guerre mondiale	Ainsi les pays baltes voient-ils la situation écologique de la mer Baltique s’effondrer des années 1990 à 2006, tout en redécouvrant des dizaines de milliers de tonnes de munitions immergées de 1914 à
@@ -1711,59 +1711,187 @@ N-zgtb0l	2.86	Pharaon	La richesse de leur trousseau funéraire n'est plus ignor�
 N-zhcwzd	4.0	Trappeur	Au mois de novembre, quand les animaux à fourrure prennent leur plus beau poil, les trappeurs tendaient leurs pièges, équipés de traîneaux et de raquettes pour se déplacer dans la neige.
 N-zk1v23	0.0		
 N-zqm8cl	4.0	Panda géant	Les scientifiques pensent que les pandas ont commencé à manger du bambou à une époque lointaine où les autres sources de nourriture sont devenues rares, et auraient vécu sur cette niche alimentaire de
-S-10suuby	0		
-S-117t3f3	0		
-S-156tz80	0		
-S-170x727	0		
-S-19s2i47	0		
-S-1bg5urs	0		
-S-1bshace	0		
-S-1c8sool	0		
-S-1c9na4v	0		
-S-1dd7a9v	0		
-S-1e97kb8	0		
-S-1f0k3c0	0		
-S-1hfaplb	0		
-S-1ieeehc	0		
+S-104y6d3	0		
+S-106x6ul	0		
+S-10mh1oe	0		
+S-10suuby	0.0		
+S-10xosc6	2.83	Armoiries du Canada	Ils se différencient des armoiries du Royaume-Uni par le fait qu'ils ne sont pas couronnés et tiennent chacun une lance : un Union Flag flotte à la lance du lion, et la bannière royale de France (d'az
+S-113zv1d	0		
+S-117t3f3	0.0		
+S-11a0dco	0		
+S-120n4ba	0		
+S-12n8qnu	0		
+S-132yuqi	0		
+S-13jga3s	0		
+S-14rkqfb	0		
+S-14xka5z	4.0	Napoléon Ier	Napoléon Bonaparte{{prononciation|LL-Q150 (fra)-Fabricio Cardenas (BiblioCanet66)-Napoléon Bonaparte.wav}}, né le {{date de naissance|15 août 1769}} à Ajaccio en Corse et mort le {{date de décès|5 mai
+S-156tz80	0.0		
+S-170x727	0.0		
+S-17q43y7	0		
+S-18g0uiz	0		
+S-193bd93	0		
+S-194frpa	2.67	Girafe	Cet animal présente un crâne fortement ossifié en son sommet et des vertèbres cervicales denses en leur centre, avec les jointures les plus complexes de tous les mammifères connus (typiquement une ada
+S-19ag1m	0		
+S-19c3081	3.5	Anakin Skywalker	Dans la série produite à l'occasion de la Noël 2022, une figurine de Dark Vador en bonhomme de neige , c'est-à-dire avec une armure blanche et quelques autres éléments caractéristiques d'un bonhomme d
+S-19s2i47	0.0		
+S-19shrjv	0		
+S-1a20ma4	0		
+S-1annba9	0		
+S-1bcvcnd	0		
+S-1bg5urs	0.0		
+S-1bp80q9	0		
+S-1bppkm8	0		
+S-1bshace	0.0		
+S-1c8sool	0.0		
+S-1c9na4v	0.0		
+S-1cqpktj	0		
+S-1dd7a9v	0.0		
+S-1ds77bl	0		
+S-1dzdfmd	0		
+S-1e97kb8	0.0		
+S-1ebzf0v	0		
+S-1ef2uni	0		
+S-1elwihj	0		
+S-1f0k3c0	0.0		
+S-1f1a9gb	2.67	Mystère de l'Île aux Chênes	Une autre théorie sur des pirates implique Edward Teach (Barbe Noire), qui a déclaré qu'il avait enterré son trésor « là où seuls Satan et moi-même pouvons le trouver. »
+S-1fgs000	0		
+S-1g4qkox	0		
+S-1gkn1v3	0		
+S-1gleyne	0		
+S-1grzgw5	0		
+S-1gu9kbs	0		
+S-1haqvw1	0		
+S-1hfaplb	0.0		
+S-1hikw3y	0		
+S-1hlwczo	3.5	L'Âge de glace 4 : La Dérive des continents	* Comme dans les précédents films, Manny réplique « je ne suis pas gros », ce qui peut faire référence à la célèbre citation d'Obélix dans la série de bande dessinée Astérix : « je ne suis pas gros, j
+S-1hmgzl9	0		
+S-1ieeehc	0.0		
+S-1ildu5x	0		
+S-1iuzw1b	0		
+S-1js7y17	2.83	Tour Eiffel	Stephen Sauvestre, architecte en chef des entreprises Eiffel, est sollicité et redessine complètement le projet pour lui donner une autre envergure : il rajoute de lourds pieds en maçonnerie et consol
+S-1jxf6kd	0		
+S-1k5b93u	3.5	Paris-Gare-de-Lyon	* Le {{Date|27 septembre 1981}}, première circulation commerciale des TGV entre Paris et Lyon-Perrache.
+S-1kj68l8	3.2	La moutarde me monte au nez	Jackie tout bas, non, c'est l'autre.
+S-1l0k3ed	0		
+S-1l2q2ap	0		
+S-1lbkeku	0		
+S-1lcw011	0		
+S-1lhx4pu	0		
+S-1m9487b	0		
+S-1mtz5fy	0		
 S-1n0n0ak	4.0	1911 en France	* {{date+|22 août}} : La Joconde est volée au Louvre ; le chef-d'œuvre de Léonard de Vinci est retrouvé deux ans plus tard, en Italie.
-S-1n8a5b3	0		
-S-1rc376h	0		
-S-1ssr32x	0		
-S-1u3en6g	0		
-S-1ws5ewu	0		
-S-1x1nnqe	0		
-S-1xj7uhn	0		
-S-2u3h14	0		
-S-3ccn9p	0		
-S-3eqmcl	0		
-S-47kr4c	0		
-S-713ktd	0		
-S-8wq8pm	0		
-S-9a1ryg	0		
-S-9hpu06	0		
-S-9xm9wc	0		
-S-aaswsm	0		
-S-b70crr	0		
-S-bizz1d	0		
-S-cz849d	0		
-S-dhon6d	0		
-S-eneks9	0		
-S-fo76fq	0		
-S-gqyfkp	0		
-S-hn3ca0	0		
-S-ibwt9b	0		
+S-1n8a5b3	0.0		
+S-1ogitfp	0		
+S-1oro9gn	0		
+S-1qexb2c	0		
+S-1quowcn	0		
+S-1rc376h	0.0		
+S-1rsbycw	0		
+S-1rufn2f	0		
+S-1s62lvn	0		
+S-1ssr32x	0.0		
+S-1tls6n5	0		
+S-1tlzbos	0		
+S-1u3en6g	0.0		
+S-1uv07je	0		
+S-1v8t2r3	0		
+S-1vs0o13	0		
+S-1wkkieq	0		
+S-1ws5ewu	0.0		
+S-1wsae8d	0		
+S-1x1nnqe	0.0		
+S-1x1oigx	4.0	Parc zoologique de Paris	Zoo de Vincennes, Paris, France April 2014 (11).jpg|Troupeau de girafes.
+S-1xj7uhn	0.0		
+S-1xqf0q	0		
+S-1y4i8mh	0		
+S-2u3h14	0.0		
+S-2vejic	0		
+S-3ccn9p	0.0		
+S-3eqmcl	0.0		
+S-3fxmyy	0		
+S-3t7hrc	0		
+S-4592hl	0		
+S-47kr4c	0.0		
+S-4eqgzr	4.0	Exposition universelle de 1889	La tour Eiffel est inaugurée le {{date-|31 mars 1889}}, après deux ans, deux mois et cinq jours de travaux, lors d'une cérémonie en présence du président du Conseil Pierre Tirard.
+S-5twwnu	0		
+S-60gzc4	0		
+S-6472p1	0		
+S-6cu2qk	0		
+S-6o3rfx	0		
+S-713ktd	0.0		
+S-7by8jh	0		
+S-7jvjj4	0		
+S-8wq8pm	0.0		
+S-9a1ryg	0.0		
+S-9hpu06	0.0		
+S-9o7yx	0		
+S-9viete	0		
+S-9xm9wc	0.0		
+S-aaswsm	0.0		
+S-aqgwue	0		
+S-b70crr	0.0		
+S-b92t5n	0		
+S-bizz1d	0.0		
+S-brpsxp	0		
+S-cz849d	0.0		
+S-d1lwi2	0		
+S-dhon6d	0.0		
+S-dsv68d	0		
+S-eneks9	0.0		
+S-eqgd1	0		
+S-evffh1	0		
+S-f2bpxu	0		
+S-fbo8i2	0		
+S-fik66u	0		
+S-fo76fq	0.0		
+S-fz2r7n	0		
+S-g1wlmn	0		
+S-ggzxo2	0		
+S-gqyfkp	0.0		
+S-h1fzh	0		
+S-hn3ca0	0.0		
+S-hnx1il	0		
+S-ibwt9b	0.0		
+S-iu4qhu	0		
 S-j93qaf	4.0	Baguette (pain)	Les savoir-faire artisanaux et la culture de la baguette de pain sont inscrits à l'inventaire du patrimoine culturel immatériel en France le {{date|23 novembre 2018}} et au patrimoine culturel immatér
-S-l8vh6s	0		
-S-oz4gie	0		
-S-pxn5g4	0		
-S-r2cipj	0		
-S-romaio	0		
-S-rsmf4	0		
-S-t4abgs	0		
-S-tixr0p	0		
-S-ui309h	0		
-S-uvutc6	0		
-S-vg0f07	0		
-S-vjz2m9	0		
-S-z2btuu	0		
-S-z842jh	0		
+S-jmhch9	0		
+S-jrk9rv	0		
+S-k2uex9	0		
+S-keyasj	0		
+S-kko2z	0		
+S-l8vh6s	0.0		
+S-mr6xhx	0		
+S-n2vljr	0		
+S-n5j8hp	0		
+S-na7je4	0		
+S-nv71wu	0		
+S-oz4gie	0.0		
+S-pfnquy	0		
+S-pn9qhd	0		
+S-pt7tc8	0		
+S-pxn5g4	0.0		
+S-qcrizn	0		
+S-qd7xam	0		
+S-qjab6	0		
+S-r2cipj	0.0		
+S-r9aauh	2.6	Mille-feuille	Variante des strudel et apfelstrudel, ce nom semble être apparu en Russie pour désigner le dessert français qui s'est répandu en Europe centrale et Europe de l'Est lors des guerres napoléoniennes.
+S-romaio	0.0		
+S-rsmf4	0.0		
+S-solftd	0		
+S-su8qyi	0		
+S-t4abgs	0.0		
+S-tixr0p	0.0		
+S-uazzjn	0		
+S-ui309h	0.0		
+S-ulewe6	0		
+S-uvutc6	0.0		
+S-vg0f07	0.0		
+S-vjz2m9	0.0		
+S-we93w2	0		
+S-wqkmw2	0		
+S-wuoofu	0		
+S-x6fism	0		
+S-xqq1f4	0		
+S-yf6pgy	0		
+S-z2btuu	0.0		
+S-z842jh	0.0		
