@@ -1,0 +1,28 @@
+# Cherche une source pour chaque nouvelle réponse de la banque. Peut durer plusieurs heures : une page à la fois, sans presser Wikipédia.
+name: Sources des réponses
+on:
+  push:
+    branches: [main]
+    paths: [data/banque.json, scripts/chercher-sources.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sources
+jobs:
+  chercher:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+      - name: Chercher et enregistrer toutes les vingt minutes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for tour in $(seq 16); do
+            MINUTES=20 python3 scripts/chercher-sources.py | tee /tmp/journal
+            git add banque/sources.tsv data/sources.json
+            git diff --cached --quiet || git commit -qm "Sources des réponses, suite"
+            git pull -q --rebase && git push -q
+            grep -q '^0 à chercher' /tmp/journal && break
+          done
