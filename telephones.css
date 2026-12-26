@@ -130,3 +130,8 @@
 #tel-panel.lobby.sans-tel .cols section:last-child, #tel-panel.lobby.sans-tel #tel-players { display: none; }
 #tel-suite { color: #EDD400; font: 18px 'AV', sans-serif; margin: 0; }
 #tel-suite:empty { display: none; }
+#tel-equipes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 1200px; }
+#tel-equipes:empty { display: none; }
+#tel-equipes span { padding: 6px 14px; border-radius: 12px; font: 15px/1.3 Arial, sans-serif; max-width: 280px; }
+#tel-equipes b { display: block; }
+#tel-equipes i { font-style: normal; font-size: 13px; }

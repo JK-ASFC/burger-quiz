@@ -104,7 +104,8 @@
   function onHello(p) {
     const old = players.get(p.id);
     // Une équipe absente de la partie (ou « auto ») : on rejoint la moins nombreuse
-    let team = active().includes(p.team) ? p.team : old && active().includes(old.team) ? old.team : smallest(p.id);
+    const placed = !old && !opts.solo ? BQ_SUITE.teamOf(listId, p.name) : '';   // équipes préparées dans l'administration
+    let team = active().includes(placed) ? placed : active().includes(p.team) ? p.team : old && active().includes(old.team) ? old.team : smallest(p.id);
     // Un téléphone par équipe : une sauce déjà prise renvoie vers une sauce libre
     if (opts.solo && present().some(x => x.id !== p.id && x.team === team)) team = smallest(p.id);
     const name = String(p.name || 'Sans nom').slice(0, 20), wasHere = !!old && here(old);
@@ -833,6 +834,8 @@
     const before = BQ_SUITE.before(listId), again = before && BQ_TEAMS.clean(Object.keys(before.scores));
     const planned = again?.length || party.teams || 0;
     const teams = again || BQ_TEAMS.grow(['mayo', 'ketchup'], Math.min(BQ_TEAMS.MAX, planned || 2));
+    const squads = BQ_SUITE.squads(listId);
+    $('tel-equipes').replaceChildren(...teams.filter(t => squads?.[t]).map(t => { const q = squads[t], s = el('span', 'sauce-bg ' + t); s.append(el('b', '', BQ_TEAMS.name(t) + (q.name ? ' : ' + q.name : '')), q.kids.length ? el('i', '', q.kids.join(', ')) : ''); return s; }));
     $('tel-suite').textContent = before ? 'Avant ce soir : ' + [...teams].sort((a, b) => (before.scores[b] || 0) - (before.scores[a] || 0)).map(t => `${BQ_TEAMS.name(t)} ${before.scores[t] || 0}`).join(', ') + '. Ces miams s\'ajoutent au classement final.' : '';
     lobby = {
       teams, auto: !planned, goal: goalOf(teams.length), goalSet: false,

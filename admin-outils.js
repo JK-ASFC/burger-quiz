@@ -369,7 +369,7 @@ function preview(blob) {
 
 /* ─── Effacer les données des candidats ─────────────────────────────── */
 async function forgetCandidates() {
-  if (!confirm('Effacer prénoms, âges, métiers et photos des candidats dans toutes les parties de ce navigateur ?\nLes téléphones connectés à une partie ouverte sont effacés aussi. Les parties déjà enregistrées en ligne gardent leur copie jusqu\'au prochain enregistrement.')) return;
+  if (!confirm('Effacer prénoms, âges, métiers et photos des candidats, ainsi que les enfants de vos groupes, dans toutes les parties de ce navigateur ?\nLes téléphones connectés à une partie ouverte sont effacés aussi. Les parties déjà enregistrées en ligne gardent leur copie jusqu\'au prochain enregistrement.')) return;
   const all = await BQ_DB.getSlides(), photos = new Set();
   for (const s of all) {
     if (![1, 2].some(n => s[`cand${n}Name`] || s[`cand${n}Photo`] || s[`cand${n}Job`])) continue;
@@ -378,7 +378,8 @@ async function forgetCandidates() {
   }
   const still = new Set((await BQ_DB.getSlides()).map(s => s.mediaName));
   for (const p of photos) if (!still.has(p)) await BQ_DB.delMedia(p).catch(() => {});
-  delete localStorage.bq_buzzer; delete localStorage.bq_invites;
+  delete localStorage.bq_buzzer; delete localStorage.bq_invites; delete localStorage.bq_equipes; delete localStorage.bq_macolo;
+  BQ_BANK.saveGroups(BQ_BANK.groups().map(({ kids, ...g }) => g));
   let s = null; try { s = JSON.parse(localStorage.bq_session || 'null'); } catch (_) {}
   if (s?.secret && BQ_LIVE.enabled) {
     let link; const ok = await withTimeout(new Promise(r => { link = BQ_LIVE.join(BQ_LIVE.host(s.secret), {}, x => x && r(true)); }), 5000, false);

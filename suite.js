@@ -19,5 +19,14 @@ const BQ_SUITE = (() => {
     }
     return count && Object.keys(scores).length ? { scores, count } : null;
   }
-  return { keep, before, score: id => read('bq_totaux', {})[id]?.scores || null };
+  // Enfants placés d'avance dans les équipes : { idPartie: { mayo: { name, kids: [prénoms] } } }. Reste sur cet ordinateur.
+  const squads = id => read('bq_equipes', {})[id] || null;
+  function saveSquads(id, s) { const all = read('bq_equipes', {}); if (s) all[id] = s; else delete all[id]; localStorage.bq_equipes = JSON.stringify(all); }
+  const plain = n => String(n || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  // L'équipe d'un prénom, sauf si deux enfants le portent dans des équipes différentes
+  function teamOf(id, name) {
+    const found = Object.entries(squads(id) || {}).filter(([, q]) => q.kids.some(k => plain(k) === plain(name)));
+    return plain(name) && found.length === 1 ? found[0][0] : '';
+  }
+  return { squads, saveSquads, teamOf, keep, before, score: id => read('bq_totaux', {})[id]?.scores || null };
 })();
