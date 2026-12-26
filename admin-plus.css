@@ -1,3 +1,4 @@
+@font-face{font-family:'BQ';src:url('horse.woff2')}
 /* Outils de création : composer, banque, parties en ligne */
 .bqp-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:300;padding:20px}
 .bqp-modal.open{display:flex}

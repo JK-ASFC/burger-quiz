@@ -5,8 +5,9 @@
 #epreuve.anime::before { top: 0; background: #EDD400; }
 #epreuve.anime::after { bottom: 0; background: #CC0000; animation-name: ep-bas; }
 #epreuve-nom { position: relative; z-index: 1; font-family: 'BQ'; font-size: 110px; text-align: center; color: #fff; background: #000; padding: 20px 50px; border-radius: 24px; animation: ep-nom 1.7s both; }
-#epreuve.video { display: block; background: #000; pointer-events: auto; }
-#epreuve.video #epreuve-nom, #epreuve.anime #epreuve-video { display: none; }
+#epreuve.video, #epreuve.dessin { display: block; background: #000; pointer-events: auto; }
+#epreuve.video #epreuve-nom, #epreuve.dessin #epreuve-nom, #epreuve:not(.video) #epreuve-video, #epreuve:not(.dessin) #epreuve-dessin { display: none; }
+#epreuve-dessin { width: 100%; height: 100%; }
 #epreuve-video { width: 100%; height: 100%; object-fit: contain; }
 @keyframes ep-haut { 0%, 100% { transform: translateY(-102%); } 25%, 72% { transform: none; } }
 @keyframes ep-bas  { 0%, 100% { transform: translateY(102%); }  25%, 72% { transform: none; } }

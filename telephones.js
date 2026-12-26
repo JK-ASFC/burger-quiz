@@ -857,6 +857,7 @@
         BQ_ECRAN.fullSoon();
         if (!resume) await BQ_ECRAN.opening();
         done(resume ? inside : false);
+        if (!resume) BQ_ECRAN.first();
       },
     };
     // Aucune touche du jeu ne doit agir derrière l'accueil ; Entrée lance la partie

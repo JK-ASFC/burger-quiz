@@ -65,5 +65,5 @@ const BQ_SONS = (() => {
     try { const c = audio(), o = out(c, vol); (BUZZERS[i] || BUZZERS[0])[1].forEach(([t, a, b, d, w]) => tone(c, o, t, a, b, d, w, w === 'sine' ? 0.4 : 0.2)); }
     catch (_) { /* pas de son disponible */ }
   }
-  return { JINGLES, BUZZERS: BUZZERS.map(b => b[0]), jingle, buzz, audio, state: () => ctx?.state || 'suspended' };
+  return { JINGLES, parts: { tone, noise }, BUZZERS: BUZZERS.map(b => b[0]), jingle, buzz, audio, state: () => ctx?.state || 'suspended' };
 })();

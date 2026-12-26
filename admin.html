@@ -329,7 +329,8 @@ main{display:flex;flex:1;overflow:hidden}
 
     <div style="margin-top:28px">
       <div class="section-title" style="margin-bottom:12px">📺 Vidéos des épreuves</div>
-      <p style="color:#aaa;font-size:13px;margin-bottom:12px">Ajoutez ici vos vidéos : chacune se lance quand son épreuve commence. Sans vidéo, une courte animation annonce l'épreuve. L'addition et le Burger de la mort ont déjà la leur dans les parties composées.</p>
+      <p style="color:#aaa;font-size:13px;margin-bottom:12px">Ajoutez ici vos vidéos : chacune se lance quand son épreuve commence. Sinon, un lancement dessiné pour le site annonce l'épreuve. L'addition et le Burger de la mort ont déjà leur vidéo dans les parties composées.</p>
+      <label style="display:flex;gap:10px;align-items:center;cursor:pointer;color:#ddd;font-size:14px;margin-bottom:12px"><input type="checkbox" id="set-lancements" onchange="localStorage.bq_lancements = this.checked ? '1' : '0'"> Jouer les lancements dessinés (4 secondes, « Suivant » les passe)</label>
       <div id="set-jingles"></div>
     </div>
     <div style="margin-top:28px">
@@ -467,6 +468,7 @@ main{display:flex;flex:1;overflow:hidden}
 
 <script src="equipes.js"></script>
 <script src="sons.js"></script>
+<script src="lancements.js"></script>
 <script src="airs.js"></script>
 <script src="extras.js"></script>
 <script src="suite.js"></script>

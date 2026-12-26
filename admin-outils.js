@@ -344,16 +344,23 @@ async function autosave() {
 const JINGLE_SLOTS = [['debut', 'Générique du début'], ['T', 'Toss'], ['N', 'Nuggets'], ['S', 'Sel ou Poivre'], ['L', 'Menus'], ['I', 'Images'], ['A', 'Addition'], ['B', 'Burger de la mort'], ['G', 'Cadeau']];
 async function loadCustomMedia() {
   byId('set-lisible').checked = localStorage.bq_lisible === '1';
-  const row = async (key, label, accept, test) => {
+  byId('set-lancements').checked = localStorage.bq_lancements !== '0';
+  const row = async (key, label, accept, test, own) => {
     const rec = await BQ_DB.getMedia(key), file = mk('input', { type: 'file', accept, hidden: true });
     file.onchange = async () => { const f = file.files[0]; if (!f) return; await BQ_DB.putMedia(key, f); autosaveSoon(); await loadCustomMedia(); toast('Fichier ajouté', GREEN); };
     const b = (text, onclick) => mk('button', { className: 'btn btn-gray btn-small', textContent: text, onclick });
-    return mk('div', { className: 'row' }, mk('div', { className: 'txt' }, mk('div', { className: 'main', textContent: label }), mk('div', { className: 'sub', textContent: rec?.blob ? rec.blob.name || 'Votre fichier' : test ? 'Son du site' : 'Animation' })),
+    return mk('div', { className: 'row' }, mk('div', { className: 'txt' }, mk('div', { className: 'main', textContent: label }), mk('div', { className: 'sub', textContent: rec?.blob ? rec.blob.name || 'Votre fichier' : own || (test ? 'Son du site' : 'Animation') })),
       test || rec?.blob ? b('▶', () => { if (rec?.blob) preview(rec.blob); else test(); }) : null, b(rec?.blob ? 'Changer' : 'Ajouter', () => file.click()),
       rec?.blob ? b('✕', async () => { await BQ_DB.delMedia(key); autosaveSoon(); loadCustomMedia(); }) : null, file);
   };
-  byId('set-jingles').replaceChildren(...await Promise.all(JINGLE_SLOTS.map(([k, l]) => row(`__jingle_${k}__`, l, 'video/*'))));
+  byId('set-jingles').replaceChildren(...await Promise.all(JINGLE_SLOTS.map(([k, l]) => row(`__jingle_${k}__`, l, 'video/*', BQ_LANCEMENTS.has(k) && (() => previewLaunch(k, l)), BQ_LANCEMENTS.has(k) && 'Lancement du site'))));
   byId('set-sounds').replaceChildren(...await Promise.all(Object.entries(BQ_SONS.JINGLES).map(([k, j]) => row(`__son_${k}__`, j.label, 'audio/*', () => BQ_SONS.jingle(k)))));
+}
+function previewLaunch(k, label) {
+  const canvas = mk('canvas', { style: 'width:100%;aspect-ratio:16/9;background:#000;border-radius:8px' });
+  openTool('Lancement : ' + label, [canvas]);
+  const stop = BQ_LANCEMENTS.play(canvas, k, 1, () => watch.disconnect()), watch = new MutationObserver(() => { if (!byId('tool-modal').classList.contains('open')) stop(); });
+  watch.observe(byId('tool-modal'), { attributes: true });
 }
 function preview(blob) {
   const url = URL.createObjectURL(blob), m = mk(blob.type.startsWith('video') ? 'video' : 'audio', { src: url, controls: true, autoplay: true, style: 'width:100%' });

@@ -36,6 +36,7 @@ const BQ_ECRAN = (() => {
   function endJingle() {
     if (!jingle) return;
     const j = jingle; jingle = null;
+    if (j.stop) { j.stop(); $('epreuve').className = ''; j.done(); return; }
     const v = $('epreuve-video'); v.pause(); v.removeAttribute('src'); v.load();
     URL.revokeObjectURL(j.url);
     $('epreuve').className = '';
@@ -52,6 +53,13 @@ const BQ_ECRAN = (() => {
       v.play().catch(endJingle);
     });
   }
+  // Sans vidéo personnelle, le lancement dessiné pour le site
+  function playLaunch(t, name) {
+    endJingle();
+    $('epreuve').className = 'dessin';
+    jingle = { name, done: courage, stop: () => {} };
+    const mine = jingle; mine.stop = BQ_LANCEMENTS.play($('epreuve-dessin'), t, vol, () => { if (jingle === mine) endJingle(); });
+  }
   async function enter(from, to) {
     const t = family(to);
     if (!NAMES[t] || t === family(from)) return;
@@ -61,6 +69,7 @@ const BQ_ECRAN = (() => {
       pending = null;
       if (slides[state.idx] !== to) return;
       if (rec?.blob) { playJingle(rec, NAMES[t]); return; }
+      if (BQ_LANCEMENTS.has(t) && BQ_LANCEMENTS.on()) { playLaunch(t, NAMES[t]); return; }
     }
     if (from?.type === 'V') return;
     const box = $('epreuve');
@@ -68,6 +77,8 @@ const BQ_ECRAN = (() => {
     box.className = ''; void box.offsetWidth; box.className = 'anime';
     clearTimeout(enter.t); enter.t = setTimeout(() => { if (!jingle) box.className = ''; courage(); }, 1700);
   }
+  // La toute première épreuve a aussi son lancement
+  function first() { const t = family(slides[0]); if (NAMES[t] && !jingle && BQ_LANCEMENTS.has(t) && BQ_LANCEMENTS.on()) playLaunch(t, NAMES[t]); }
   async function opening() {
     const rec = await BQ_DB.getMedia('__jingle_debut__').catch(() => null);
     if (rec?.blob) await playJingle(rec, 'GÉNÉRIQUE');
@@ -228,5 +239,5 @@ const BQ_ECRAN = (() => {
   if (localStorage.bq_gros === '1') document.documentElement.classList.add('gros');
 
   return { volume: () => vol, setVolume, sound, enter, opening, podium, pub, played, shown, savais, courage, preload, fullSoon, setVeil,
-           get veil() { return veil; }, get jingle() { return jingle?.name || ''; }, get busy() { return !!pending || $('epreuve').className === 'anime'; }, get podiumOn() { return podiumOn; }, endJingle };
+           get veil() { return veil; }, get jingle() { return jingle?.name || ''; }, get busy() { return !!pending || $('epreuve').className === 'anime'; }, get podiumOn() { return podiumOn; }, endJingle, first };
 })();
