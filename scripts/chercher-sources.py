@@ -79,7 +79,7 @@ def choisies():
     fait=json.load(open(LU,encoding='utf8')) if os.path.exists(LU) else {}
     J={id:(q,a) for id,q,a in jobs()}
     faire={id:t for id,t in choix.items() if id in J and fait.get(id)!=t}
-    titres=list(dict.fromkeys(t for ts in faire.values() if ts!='-' for t in ts.split(';'))); lus={}
+    titres=list(dict.fromkeys(t.split('#')[0] for ts in faire.values() if ts!='-' for t in ts.split(';'))); lus={}
     print(len(faire),'choix,',len(titres),'articles à lire',flush=True)
     for i in range(0,len(titres),20):
         lot=titres[i:i+20]
@@ -99,14 +99,24 @@ def choisies():
     for id,ts in faire.items():
         q,a=J[id]; r=None
         for t in ts.split(';'):
-            p=lus.get(t)
+            t,_,mots=t.partition('#'); p=lus.get(t)
             if not p: continue
             p={'title':p['title'],'revisions':[{'slots':{'main':{'*':p['revisions'][0]['slots']['main']['content']}}}]}
-            r=passage(q,a,p,liste=id[0]=='M' and q.startswith('Citez'))
+            r=repere(q,p,mots) if mots else passage(q,a,p,liste=id[0]=='M' and q.startswith('Citez'))
             if r: break
         out[id]=[r[0],r[1],re.sub(r'\s+',' ',r[2])[:240]] if r else [0,'','']; fait[id]=ts
     json.dump(dict(sorted(fait.items())),open(LU,'w',encoding='utf8'),ensure_ascii=False,indent=0)
     save()
+def repere(q,p,mots):
+    """« Titre#mot+mot » : ces mots, choisis à la main, doivent être ensemble dans un paragraphe de l'article."""
+    t=clean(p['revisions'][0]['slots']['main']['*']); Q={stem(w) for w in words(q)}; M=[norm(m).strip() for m in mots.split('+')]; top=None
+    for para in re.split(r'\n+|(?<=[.!?]) (?=[A-ZÉÀ])',t):
+        n=' '.join(re.sub(r'[\u00a0\u202f’]',lambda m:"'" if m[0]=='’' else ' ',norm(para)).split())
+        if not all(re.search(r'(?<![a-z0-9])'+re.escape(m),n) for m in M): continue
+        s=2+.3*len(Q&{stem(w) for w in re.findall(r'[a-z0-9]+',n)})
+        if not top or s>top[0]:
+            i=max(0,para.lower().find(mots.split('+')[0][:4])-120); top=(round(s,2),p['title'],para.strip()[i:i+260])
+    return top
 def passage(q,a,p,liste=False):
     """L'article est déjà le bon : la réponse (avant la virgule ou le point) doit s'y trouver, au plus près des mots de la question."""
     court=re.split(r'[.(,]| ou ',a)[0] if not liste else a
