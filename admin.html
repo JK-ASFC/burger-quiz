@@ -112,29 +112,11 @@ main{display:flex;flex:1;overflow:hidden}
 /* Scrollbar */
 ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#111}::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
 
-/* ── Overlay mobile ── */
-#mobile-wall{display:none;position:fixed;inset:0;background:#000;z-index:9999;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px}
-#mobile-wall .mw-icon{font-size:64px;margin-bottom:20px}
-#mobile-wall .mw-title{font-size:26px;font-weight:bold;color:#EDD400;letter-spacing:3px;margin-bottom:12px}
-#mobile-wall .mw-sub{font-size:15px;color:#888;line-height:1.7}
-@media(max-width:900px){#mobile-wall{display:flex}}
-
 </style>
 <link rel="stylesheet" href="admin-plus.css">
 <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
-
-<!-- Overlay mobile -->
-<div id="mobile-wall">
-  <div class="mw-icon">💻</div>
-  <div class="mw-title">ORDINATEUR UNIQUEMENT</div>
-  <div class="mw-sub">
-    Burger Quiz est conçu pour être animé<br>
-    sur un <strong style="color:#eee">ordinateur</strong> ou une <strong style="color:#eee">télévision</strong>.<br><br>
-    Connectez-vous depuis un écran plus grand.
-  </div>
-</div>
 
 <header>
   <img src="img/logo.png" onerror="this.style.display='none'">
@@ -156,6 +138,13 @@ main{display:flex;flex:1;overflow:hidden}
     <button class="btn btn-gray" id="more-btn" aria-haspopup="true">Plus ▾</button>
     <input type="file" id="blind-files" accept="audio/*,.mp3,.wav,.ogg,.m4a" multiple hidden>
     <div class="more-menu" id="more-menu">
+      <button class="phone-only" onclick="openBank()">📚 Banque de questions</button>
+      <button class="phone-only" onclick="addSlide()">＋ Ajouter une slide</button>
+      <button class="phone-only" onclick="undoChange()">↶ Annuler la dernière modification</button>
+      <button class="phone-only" onclick="openCloud()">☁ Parties en ligne</button>
+      <button onclick="openLibrary()">🎁 Parties prêtes à jouer</button>
+      <button onclick="openShare()">📤 Partager cette partie</button>
+      <button onclick="openReceive()">📥 Recevoir une partie</button>
       <button onclick="$('blind-files').click()">🎵 Blind test avec vos sons</button>
       <button onclick="openPublic()">👨‍👩‍👧 Colo, tous publics ou adultes</button>
       <button onclick="openCheck()">✅ Vérifier avant la soirée</button>
@@ -198,9 +187,11 @@ main{display:flex;flex:1;overflow:hidden}
     <div class="empty-state" id="empty-state">
       <div class="welcome">
         <h3>Préparez votre partie</h3>
-        <p>Choisissez un modèle : les questions sont tirées dans la banque, puis vous changez ce que vous voulez. Pour modifier un slide, cliquez dessus à gauche.</p>
+        <p>Choisissez un modèle : les questions sont tirées dans la banque, puis vous changez ce que vous voulez. Pour modifier un slide, cliquez dessus dans la liste.</p>
         <div class="acts">
           <button class="btn btn-yellow" onclick="openComposer()">🪄 Composer une partie</button>
+          <button class="btn btn-gray" onclick="openLibrary()">🎁 Parties prêtes à jouer</button>
+          <button class="btn btn-gray" onclick="openReceive()">📥 Recevoir une partie</button>
           <button class="btn btn-gray" onclick="openBank()">📚 Parcourir la banque</button>
           <button class="btn btn-gray" onclick="openCloud()">☁ Ouvrir une partie en ligne</button>
           <button class="btn btn-gray" onclick="document.getElementById('importJSON').click()">⬆ Importer une sauvegarde</button>
@@ -479,6 +470,7 @@ main{display:flex;flex:1;overflow:hidden}
 <script src="airs.js"></script>
 <script src="extras.js"></script>
 <script src="suite.js"></script>
+<script src="partage.js"></script>
 <script src="controle.js"></script>
 <script src="pubs.js"></script>
 <script src="config.js"></script>
@@ -1277,6 +1269,9 @@ async function handleImportJSON(input) {
     return;
   }
 
+  // ── Une seule partie, partagée par quelqu'un ───────────────────────
+  if (data?.partage) { input.value = ''; offer(data); return; }
+
   // ── Nouveau format complet (version 2) ─────────────────────────────
   if (!confirm('Restaurer la sauvegarde complète ?\nToutes les données actuelles seront remplacées.')) {
     input.value = ''; return;
@@ -1371,7 +1366,7 @@ async function libDelete(name) {
 function toast(msg, color = '#059669') {
   const t = Object.assign(document.createElement('div'), { textContent: msg });
   Object.assign(t.style, {
-    position:'fixed', top:'70px', right:'24px', background: color,
+    position:'fixed', ...(innerWidth > 900 ? { top:'70px', right:'24px' } : { bottom:'90px', left:'16px', right:'16px', textAlign:'center' }), background: color,
     color:'#fff', padding:'10px 20px', borderRadius:'8px',
     fontWeight:'bold', zIndex:'9999', fontSize:'14px'
   });
@@ -1736,5 +1731,6 @@ loadAll();
 })();
 </script>
 <script src="admin-plus.js"></script>
+<script src="admin-partage.js"></script>
 </body>
 </html>

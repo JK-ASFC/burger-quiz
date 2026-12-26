@@ -89,3 +89,46 @@ header .btn{white-space:nowrap}
 
 /* Public de la partie */
 .cmp-publics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+
+/* Bibliothèque et partage */
+.lib-icon{font-size:28px;width:40px;text-align:center;flex-shrink:0}
+.lib .btn{flex-shrink:0}
+
+/* Préparer depuis un téléphone : la liste, puis l'éditeur en plein écran */
+.phone-only,#phone-bar{display:none!important}
+@media(max-width:900px){
+  .phone-only{display:block!important}
+  body{height:100dvh}
+  header{flex-wrap:wrap;gap:8px;padding:8px 10px}
+  header>img,header>.spacer,header>.btn[onclick="openBank()"],header>.btn[onclick="addSlide()"],header>#undo-btn,header>.btn[onclick="openBDMPanel()"],header>#cloud-btn{display:none}
+  header>#list-widget{flex:1 1 100%;max-width:none!important;min-height:44px}
+  header>.btn,header>.more{flex:1}.more>.btn{width:100%}
+  header .btn{min-height:44px;font-size:14px}
+  .more-menu{position:fixed;left:10px;right:10px;top:112px;max-height:calc(100dvh - 124px);overflow-y:auto}
+  .more-menu button{padding:13px 12px;font-size:16px}
+  main{position:relative}
+  #slide-list{width:100%;border:0}
+  .slide-item{padding:12px 10px}.slide-info .spreview{font-size:14px}.slide-del{min-width:44px;min-height:44px;font-size:17px;color:#aaa}
+  .drag-handle{display:none}
+  #editor{display:none;position:absolute;inset:0;background:#111;padding:0 14px 20px;z-index:5}
+  body.edition #editor,body:has(#slides-container:empty) #editor{display:block}
+  body.edition #phone-bar{display:flex!important;gap:8px;position:sticky;top:0;background:#111;padding:10px 0;z-index:3}
+  #phone-bar .btn{min-height:44px;min-width:48px}#phone-bar .btn:first-child{flex:1}
+  .form-row,.cand-form-grid{grid-template-columns:1fr}
+  .form-group input[type=text],.form-group textarea,.bqp-box input,.bqp-box select{font-size:16px!important}
+  .save-bar{gap:6px;padding:8px 0}.save-bar .btn{flex:1;min-height:46px;padding:4px;font-size:12px;line-height:1.2}
+  .welcome{margin:24px auto}
+  .bqp-modal{padding:0}.bqp-box,.bqp-box.small{height:100dvh;max-height:none;border:0;border-radius:0}
+  .bqp-head{padding:10px 14px}.bqp-body{padding:14px}.bqp-foot{padding:10px 14px}.bqp-foot .btn{min-height:44px}.bqp-foot .grow{flex:1 1 100%}
+  .bqp-close{min-width:44px;min-height:44px}
+  .cmp{display:block;overflow-y:auto}.cmp-left,.cmp-right{overflow:visible;border:0;padding:14px}
+  .cmp-publics,.cmp-tpls{grid-template-columns:1fr}
+  .cmp-count button{width:44px;height:44px}.chip{min-height:40px}
+  .icon-btn{min-height:40px}
+  .bank-tabs{flex-wrap:nowrap;overflow-x:auto;padding:10px 14px}.bank-tab{flex-shrink:0}
+  .bank-filters{flex-wrap:wrap;padding:10px 14px}.bank-filters input{flex:1 1 100%}.bank-filters select{flex:1;min-width:0}
+  .row .theme{display:none}
+  #bdm-modal,#settings-modal,#media-modal,#qlists-modal{padding:8px!important}
+  #bdm-modal .modal-box{padding:14px}#bdm-modal .modal-box>div{flex-direction:column}#bdm-modal .modal-box>div>div:first-child{width:100%!important;max-height:150px}
+  .bdm-q-row{flex-wrap:wrap}.bdm-q-row input{min-width:0}
+}
