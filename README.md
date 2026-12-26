@@ -7,6 +7,10 @@ Animation de quiz sur ordinateur ou télévision, inspirée de l'émission Burge
 - `buzzer.html` : buzzer des candidats, `regie.html` : télécommande du meneur, `telephones.js` + `direct.js` : liaison avec l'écran (Supabase Realtime, rien n'est stocké)
 - `equipes.js` : équipes (deux à seize, noms de sauces), `sons.js` : sons fabriqués par le navigateur, `ecran.js` : habillage de l'écran, `pubs.js` : fausses publicités
 - `scores.html` : classement sur un second écran. `nuggets.js` : images mystères et blind tests, `airs.js` : airs du domaine public joués par le navigateur, `extras.js` : titres secrets et filtre de la discussion
+- `suite.js` : scores gardés d'une veillée à l'autre et équipes formées d'avance, `gages.js` : gages et encouragements, `lancements.js` : lancements d'épreuve dessinés, sans extrait de l'émission
+- `partage.js` + `admin-partage.js` : partage d'une copie (lien, fichier, envoi direct), parties prêtes, administration sur téléphone
+- `admin-colo.js` : groupes, équipes et reprise des groupes de « Ma colo » (AniGame), `sejour.js` : questions sur le séjour, `controle.js` : fautes, doublons et sujets adultes
+- `autrement.html` : matériel, olympiade, feu de camp et car, à imprimer. `lisibilite.html` : test de lecture depuis le fond de la salle
 - `admin-outils.js` et `invites.js` : annulation, corbeille, vérifications, sauvegarde automatique, questions sur les invités
 - `carnet.html` : répétition et idées de questions sur le téléphone du meneur, reliées à l'administration ouverte
 - `imprimer.html` : cartes et décorations
@@ -20,6 +24,12 @@ Animation de quiz sur ordinateur ou télévision, inspirée de l'émission Burge
 Une ligne de `banque/*.txt` commence par `(grands) ` quand elle ne convient pas en colo. `banque/colo/` n'apparaît qu'en mode Colo, `banque/adultes/` qu'en mode Adultes.
 
 Éditez les fichiers de `banque/`, puis lancez `node scripts/build-banque.mjs`. Le script refuse les lignes mal formées, les doublons et les catégories de moins de 200 exemples. Pour refaire les images : `npm i flag-icons @twemoji/svg world-atlas topojson-client d3-geo`, puis `node scripts/build-images.mjs`.
+
+Relancez ensuite `node scripts/build-parties.mjs`, qui compose les parties prêtes à jouer. L'action « Sources des réponses » cherche un article de Wikipédia pour chaque nouvelle réponse et l'écrit dans `banque/sources.tsv`. Le contrôle est automatique : la réponse et les mots de la question se trouvent dans le même passage. Les passages cités viennent de Wikipédia, CC BY-SA.
+
+## Version sans internet
+
+`local/` contient un programme en Go qui embarque le site et relie l'écran aux téléphones du même Wi-Fi. Une action GitHub le fabrique pour Windows, Mac et Linux à chaque changement, dans la version publiée `sans-internet`. Pour l'essayer : `local/construire.sh`, puis le fichier de `local/dist`.
 
 ## Liaison avec les téléphones
 

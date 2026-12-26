@@ -283,9 +283,18 @@ const bank = { type: 'N', mode: 'add', sel: new Set(), onPick: null };
 const BANK_TYPES = ['N', 'NI', 'NP', 'NT', 'NB', 'S', 'I', 'M', 'L', 'A', 'AD', 'B', 'T', 'C', 'G', 'P'];
 const BANK_NAMES = { L: 'Menus à 5 questions', M: 'Menus express', B: 'Burger de la mort', I: 'Images' };
 
+// Articles de Wikipédia où les réponses ont été retrouvées, trouvés par scripts/chercher-sources.py
+let sources = null;
+async function loadSources() { try { sources ||= await fetch('data/sources.json').then(r => r.ok ? r.json() : {}); } catch (_) { sources ||= {}; } }
+function sourceHtml(q) {
+  if (q.mine || !sources) return '';
+  const found = [...new Set(q.type === 'L' ? (q.data.questions || []).map((_, i) => sources[q.id + '#' + i]) : [sources[q.id]])].filter(Boolean);
+  return found.length ? `<div class="sub">Source : ${found.map(t => `<a href="https://fr.wikipedia.org/wiki/${esc(encodeURIComponent(t.replace(/ /g, '_')))}" target="_blank" rel="noopener">${esc(t)}</a>`).join(', ')}</div>` : '';
+}
 async function openBank(type = 'N', onPick = null) {
   usePublic(currentListId);
   if (!await bankReady()) return;
+  await loadSources();
   BQ_BANK.age = getQLists().find(l => l.id === currentListId)?.age || 0;
   Object.assign(bank, { type, onPick, sel: new Set() });
   $('bank-title').textContent = onPick ? 'Choisir un exemple' : 'Banque de questions';
@@ -320,7 +329,7 @@ function renderBank(resetTheme) {
     return `<label class="row ${bank.sel.has(q.id) ? 'sel' : ''}">
       <input type="${bank.onPick ? 'radio' : 'checkbox'}" name="bank-q" value="${esc(q.id)}" ${bank.sel.has(q.id) ? 'checked' : ''}>
       ${l.image ? `<img src="img/${esc(l.image)}" alt="" loading="lazy">` : ''}
-      <div class="txt"><div class="main">${q.mine ? '<span class="mine">PERSO</span>' : ''}${esc(l.main)}</div><div class="sub">${esc(l.sub)}</div></div>
+      <div class="txt"><div class="main">${q.mine ? '<span class="mine">PERSO</span>' : ''}${esc(l.main)}</div><div class="sub">${esc(l.sub)}</div>${sourceHtml(q)}</div>
       <span class="theme">${esc(q.theme)}</span>
       <button class="icon-btn" data-hide="${esc(q.id)}" title="Retirer de la banque" aria-label="Retirer de la banque">✕</button></label>`;
   }).join('') || '<p class="bqp-note">Aucun exemple ne correspond à cette recherche.</p>';

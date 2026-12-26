@@ -133,3 +133,4 @@ header .btn{white-space:nowrap}
   #bdm-modal .modal-box{padding:14px}#bdm-modal .modal-box>div{flex-direction:column}#bdm-modal .modal-box>div>div:first-child{width:100%!important;max-height:150px}
   .bdm-q-row{flex-wrap:wrap}.bdm-q-row input{min-width:0}
 }
+.row .sub a{color:#EDD400}
