@@ -210,7 +210,7 @@ Que lance-t-on traditionnellement sur les mariés à la sortie ?|Du riz|Un regar
 ## Bureau et modernité
 Que veut dire « ASAP » ?|Dès que possible|Avec saucisse et purée|Après seize heures|Sans aucune pression
 Que veut dire « CC » dans un mail ?|Copie carbone|Coucou collègue|Courrier confidentiel|Copie cachée
-Quel animal a donné son nom à un langage informatique ?|Le python|Le caniche++|Le lynx|Le boa
+À qui le langage informatique Python doit-il son nom ?|Aux comiques Monty Python|À un serpent de zoo|À une fusée|Au chat de l'inventeur++
 Que signifie « GPS » ?|Global Positioning System|Gauche, puis surprise|Guide pour le secteur|General Path System
 Qu'est-ce qu'un « burn-out » ?|Un épuisement professionnel|Un steak trop cuit|Un licenciement|Une pause-café
 Qu'est-ce qu'un spam, à l'origine ?|Du jambon en boîte|Un prince très riche qui a besoin de votre RIB|Un journal gratuit|Un télégramme

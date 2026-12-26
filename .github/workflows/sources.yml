@@ -3,7 +3,7 @@ name: Sources des réponses
 on:
   push:
     branches: [main]
-    paths: [data/banque.json, scripts/chercher-sources.py]
+    paths: [data/banque.json, scripts/chercher-sources.py, banque/sources-choisies.tsv]
   workflow_dispatch:
 permissions:
   contents: write
@@ -21,7 +21,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for tour in $(seq 16); do
             MINUTES=20 python3 scripts/chercher-sources.py | tee /tmp/journal
-            git add banque/sources.tsv data/sources.json
+            git add banque/sources.tsv banque/sources-lues.json data/sources.json
             git diff --cached --quiet || git commit -qm "Sources des réponses, suite"
             git pull -q --rebase && git push -q
             grep -q '^0 à chercher' /tmp/journal && break

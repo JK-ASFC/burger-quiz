@@ -13,7 +13,7 @@ Le Rhin|La Loire|La Seine|La Garonne|Le Rhin prend sa source en Suisse et finit 
 La trompette|Le violon|La guitare|La harpe|Elle n'a pas de cordes
 Le tambour|La flûte|Le hautbois|La clarinette|On ne souffle pas dedans
 Donatello|Porthos|Athos|Aramis|C'est une Tortue ninja, pas un mousquetaire
-Grincheux|Joyeux|Prof|Rêveur|Rêveur n'est pas un des sept nains
+Rêveur|Joyeux|Prof|Grincheux|Rêveur n'est pas un des sept nains
 Garfield|Idéfix|Rantanplan|Milou|Garfield est un chat
 Le ballon ovale|Le panier|Le dunk|Le lancer franc|C'est du rugby, les autres sont au basket
 Le judo|Le tennis|Le badminton|Le squash|Pas de raquette au judo

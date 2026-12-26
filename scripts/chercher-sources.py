@@ -2,6 +2,7 @@
 
 Une source est gardée quand la réponse et les mots de la question se trouvent dans un même passage de l'article.
 Ce contrôle est automatique : il aide à vérifier, il ne remplace pas une relecture.
+Les articles notés à la main dans banque/sources-choisies.tsv passent avant la recherche.
 Lancé par .github/workflows/sources.yml. Reprend là où il s'est arrêté.
 """
 import html,json,os,re,time,unicodedata,urllib.error,urllib.parse,urllib.request
@@ -70,6 +71,57 @@ def save():
         for id,r in sorted(out.items()): f.write('\t'.join([id,*map(str,r)])+'\n')
     json.dump({id:r[1] for id,r in sorted(out.items()) if r[1]},open(JSONF,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
 
+CHOIX=ROOT+'/banque/sources-choisies.tsv'; LU=ROOT+'/banque/sources-lues.json'
+def choisies():
+    """Lit les articles choisis à la main et garde le passage où se trouve la réponse. Sans passage : pas de source."""
+    if not os.path.exists(CHOIX): return
+    choix=dict(l.rstrip('\n').split('\t') for l in open(CHOIX,encoding='utf8') if '\t' in l and l[0]!='#')
+    fait=json.load(open(LU,encoding='utf8')) if os.path.exists(LU) else {}
+    J={id:(q,a) for id,q,a in jobs()}
+    faire={id:t for id,t in choix.items() if id in J and fait.get(id)!=t}
+    titres=list(dict.fromkeys(t for ts in faire.values() if ts!='-' for t in ts.split(';'))); lus={}
+    print(len(faire),'choix,',len(titres),'articles à lire',flush=True)
+    for i in range(0,len(titres),20):
+        lot=titres[i:i+20]
+        while lot:
+            u='https://fr.wikipedia.org/w/api.php?'+urllib.parse.urlencode(dict(action='query',prop='revisions',rvprop='content',rvslots='main',format='json',formatversion=2,redirects=1,titles='|'.join(lot)))
+            try: r=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'BurgerQuizSourceCheck/1.0'}),timeout=60))['query']
+            except urllib.error.HTTPError as e: time.sleep(int(e.headers.get('Retry-After') or 5)+1); continue
+            except Exception: time.sleep(8); continue
+            vers={x['from']:x['to'] for k in ('normalized','redirects') for x in r.get(k,[])}; P={p['title']:p for p in r['pages']}
+            for t in list(lot):
+                x=t
+                for _ in range(3): x=vers.get(x,x)
+                p=P.get(x)
+                if p and ('revisions' in p or 'missing' in p or 'invalid' in p): lus[t]=p if 'revisions' in p else None; lot.remove(t)
+            time.sleep(1.2)
+        print(len(lus),'lus',flush=True)
+    for id,ts in faire.items():
+        q,a=J[id]; r=None
+        for t in ts.split(';'):
+            p=lus.get(t)
+            if not p: continue
+            p={'title':p['title'],'revisions':[{'slots':{'main':{'*':p['revisions'][0]['slots']['main']['content']}}}]}
+            r=passage(q,a,p,liste=id[0]=='M' and q.startswith('Citez'))
+            if r: break
+        out[id]=[r[0],r[1],re.sub(r'\s+',' ',r[2])[:240]] if r else [0,'','']; fait[id]=ts
+    json.dump(dict(sorted(fait.items())),open(LU,'w',encoding='utf8'),ensure_ascii=False,indent=0)
+    save()
+def passage(q,a,p,liste=False):
+    """L'article est déjà le bon : la réponse (avant la virgule ou le point) doit s'y trouver, au plus près des mots de la question."""
+    court=re.split(r'[.(,]| ou ',a)[0] if not liste else a
+    if not liste and words(court) and best(q,court,[p]): return best(q,court,[p])
+    t=clean(p['revisions'][0]['slots']['main']['*']); titre={stem(w) for w in words(p['title'])}
+    A=[stem(w) for w in words(court)] or [norm(court).strip()]; Q={stem(w) for w in words(q)}-set(A)|(titre-set(A)); alt={k:str(v) for k,v in NUM.items()}; top=None; tous=set()
+    for para in re.split(r'\n+|(?<=[.!?]) (?=[A-ZÉÀ])',t):
+        ws={stem(w) for w in re.findall(r'[a-z0-9]+',norm(para))}; tous|=ws
+        ha=sum(1 for w in A if w in ws or alt.get(w) in ws)/len(A); hq=len(Q&ws)
+        s=ha*2+hq*.3
+        if ha>=(.2 if liste else .6) and (hq or liste) and (not top or s>top[0]): top=(round(s,2),p['title'],para.strip()[:260])
+    if liste and sum(w in tous for w in A)/len(A)<.6: return None
+    return top
+
+choisies()
 todo=[(id,q,a) for id,q,a in jobs() if a and id not in out]
 alive={id for id,_,_ in jobs()}
 for id in [x for x in out if x not in alive]: del out[id]

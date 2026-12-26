@@ -190,7 +190,7 @@
 9 | Que lance-t-on traditionnellement | Le riz est un signe d'abondance : on souhaite de ne jamais manquer.
 15 | Que veut dire « ASAP » | « As soon as possible », en anglais.
 12 | Que veut dire « CC » dans un mail | Avant les ordinateurs, on glissait un papier carbone entre deux feuilles.
-12 | Quel animal a donné son nom à un langage | En vrai, le nom vient des Monty Python, une troupe comique anglaise.
+12 | À qui le langage informatique Python | En vrai, le nom vient des Monty Python, une troupe comique anglaise.
 12 | Que signifie « GPS » | Il faut capter au moins quatre satellites pour trouver sa place.
 15 | Qu'est-ce qu'un « burn-out » | En anglais, le mot veut dire « se consumer jusqu'au bout ».
 12 | Qu'est-ce qu'un spam | Dans un sketch des Monty Python, le mot revient tout le temps, comme les messages dont on ne veut pas.
