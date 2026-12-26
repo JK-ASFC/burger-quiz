@@ -10,7 +10,7 @@ B-1443jbv	-
 B-14xp5w9	Adolf Hitler
 B-15q2jte	Horloge
 B-15syiz9	Gourde (récipient);Gourde
-B-16hxcrn	Tennis#trois sets;Tennis#cinq sets
+B-16hxcrn	Internationaux de France de tennis#cinq sets;Tennis#cinq manches;Tennis#trois manches;Tennis#meilleur des cinq;Tennis#5 sets
 B-17abroh	Allumer le feu
 B-17qzvsg	-
 B-18nd0fj	The Beatles#quatuor;The Beatles#quatre+liverpool
@@ -102,7 +102,7 @@ B-sovrpn	La Princesse au petit pois
 B-t7x1v3	Christophe Colomb
 B-uu2kw8	Les Schtroumpfs
 B-vcc85i	Harry Potter (personnage)
-B-veagen	Avertisseur sonore#pin-pon;Sirène (appareil)#pompiers;Véhicule d'incendie#pin-pon;Avertisseur deux tons#pompiers
+B-veagen	Véhicule d'incendie#sirene;Avertisseur sonore#pompier
 B-x5bvmy	Pinocchio
 B-xbhrjx	-
 B-xydibr	Les Dalton
@@ -139,7 +139,7 @@ L-12g9o95#0	Allumeur de réverbères#allum;Allumeur de réverbère#allum;Réverb
 L-12g9o95#1	Rémouleur;Repasseur
 L-12g9o95#2	Dame pipi#toilette;Dame-pipi#toilette
 L-12g9o95#3	Cher (département)
-L-12g9o95#4	Porteur d'eau#paris;Porteur d'eau (métier)#paris
+L-12g9o95#4	Porteur d'eau#domicile;Porteur d'eau#etage;Porteur d'eau#metier
 L-12qgcy4#0	Taj Mahal
 L-12qgcy4#3	Tour Eiffel
 L-12t2430#0	Capitaine Haddock
@@ -167,7 +167,7 @@ L-13wbvwb#1	Jean Gabin
 L-13wbvwb#2	Zinédine Zidane
 L-13x1rcj#1	Barbapapa
 L-13x1rcj#2	Barbapapa
-L-13x1rcj#3	Barbapapa#barbatruc
+L-13x1rcj#3	Barbapapa#hulahup;Barbapapa#hup
 L-13x1rcj#4	Barbe à papa
 L-143ribk#0	Football#onze joueurs
 L-143ribk#1	Carton rouge;Carton (sport)
@@ -196,7 +196,7 @@ L-15m94i0#4	Trombone
 L-15y5mpp#0	Princesse Peach
 L-15y5mpp#1	Link;Link (The Legend of Zelda)
 L-15y5mpp#3	Mario;Mario (personnage)
-L-15y5mpp#4	Mario Kart#carapace+bleue;Carapace bleue#mario
+L-15y5mpp#4	-
 L-16aleoj#0	Romulus et Rémus
 L-16aleoj#1	Colisée
 L-16aleoj#2	Rubicon
@@ -234,12 +234,12 @@ L-194f26v#3	Livre Guinness des records;Guinness World Records
 L-194f26v#4	Guépard
 L-199i02h#1	Alouette (chanson);Alouette, gentille alouette
 L-199i02h#2	Promenons-nous dans les bois#loup;Promenons-nous dans les bois (chanson)#loup
-L-199i02h#3	À la pêche aux moules#panier;La Pêche aux moules#panier
+L-199i02h#3	-
 L-199i02h#4	Meunier, tu dors#moulin;Meunier tu dors#moulin
 L-19lzm8k#0	Onze (Stranger Things);Stranger Things
 L-19lzm8k#1	Eggo;Onze (Stranger Things)
 L-19lzm8k#2	Stranger Things#a l'envers
-L-19lzm8k#3	Stranger Things#guirlande;Saison 1 de Stranger Things#guirlande;Saison 1 de Stranger Things#lumi
+L-19lzm8k#3	Stranger Things#lumieres;Joyce Byers#lumi;Personnages de Stranger Things#lumi
 L-1agamey#1	Volkswagen Coccinelle
 L-1agamey#2	Ferrari;Scuderia Ferrari
 L-1agamey#3	Peugeot
@@ -301,7 +301,7 @@ L-1foj99i#4	Montée de l'Alpe d'Huez;L'Alpe d'Huez
 L-1g0rv4l#3	Seine
 L-1g1gfpy#0	Roméo et Juliette
 L-1g1gfpy#1	La Belle et la Bête
-L-1g1gfpy#2	Quasimodo (Notre-Dame de Paris)#esmeralda;Quasimodo#esmeralda
+L-1g1gfpy#2	Quasimodo (personnage)#esmeralda;Notre-Dame de Paris (roman)#quasimodo+esmeralda
 L-1g1gfpy#3	Marc Antoine;Cléopâtre VII
 L-1g1gfpy#4	Ken (Mattel);Ken (poupée);Barbie
 L-1g24r42#3	Ève lève-toi;Julie Pietri
@@ -346,7 +346,7 @@ L-1ipinry#0	Rubis
 L-1ipinry#1	Émeraude
 L-1ipinry#2	Diamant
 L-1ipinry#3	Obélix
-L-1ipinry#4	Proverbe#pierre qui roule
+L-1ipinry#4	-
 L-1ixdr3u#0	Zeus
 L-1ixdr3u#1	Cheval de Troie
 L-1ixdr3u#2	Achille
@@ -358,7 +358,7 @@ L-1j59q8z#4	-
 L-1j6tqbz#0	Amanite tue-mouches
 L-1j6tqbz#2	Les Schtroumpfs
 L-1j6tqbz#3	Super Mario Bros.
-L-1j6tqbz#4	Cueillette de champignons#pharmac;Champignon comestible#pharmac
+L-1j6tqbz#4	Cueillette de champignons#pharmacien;Champignon comestible#pharmacien;Champignon vénéneux#pharmacien;Intoxication par les champignons#pharmacien
 L-1jejau9#0	The Rolling Stones
 L-1jejau9#1	AC/DC#angus;Angus Young#groupe
 L-1jejau9#3	We Will Rock You
@@ -373,8 +373,8 @@ L-1knt83b#0	Titanic
 L-1knt83b#1	LZ 129 Hindenburg
 L-1knt83b#3	Pompéi
 L-1knt83b#4	Tour de Pise#inclin;Tour de Pise#pench
-L-1l5qasw#0	Ali Baba et les Quarante Voleurs#sesame
-L-1l5qasw#1	Illusionnisme#lapin;Prestidigitation#lapin
+L-1l5qasw#0	Ali Baba et les Quarante Voleurs#sesame, ouvre;Ali Baba et les Quarante Voleurs#« sesame
+L-1l5qasw#1	Haut-de-forme#lapin;Magie (illusion)#lapin;Chapeau haut de forme#lapin
 L-1l5qasw#2	Poudlard
 L-1l5qasw#3	Aladin ou la Lampe merveilleuse
 L-1lr3rl3#1	Lampyridae;Luciole;Ver luisant
@@ -386,8 +386,8 @@ L-1ngj2fm#2	Alphabet latin;Alphabet français
 L-1ngj2fm#3	M (James Bond)
 L-1no746u#0	-
 L-1no746u#3	Jambe de bois;Pilon (prothèse)
-L-1no746u#4	Guerre de Cent Ans#116;Guerre de Cent Ans#1337+1453
-L-1npbpuf#1	Luge#neige
+L-1no746u#4	Guerre de Cent Ans#cent seize ans;Guerre de Cent Ans#1337+1453
+L-1npbpuf#1	Luge (loisir)#neige;Luge de loisir#neige;Traîneau#luge+neige
 L-1npbpuf#2	Bobsleigh
 L-1oe0k4m#0	Kangourou
 L-1oe0k4m#2	Dingo (chien sauvage);Dingo
@@ -412,8 +412,8 @@ L-1qp0y3z#2	Rémouleur;Rémoulage;Repasseur
 L-1qp0y3z#3	Sexage;Sexeur de poussins;Sexage des poussins
 L-1qp0y3z#4	Parfumeur#nez;Parfum#nez;Nez (parfumerie)#parfum
 L-1r4imf4#0	Maison Lannister;Familles du Trône de fer
-L-1r4imf4#2	Le Trône de fer#epees;Game of Thrones#epees;Trône de fer#epee
-L-1r4imf4#3	Jon Snow#sais rien;Ygrid#sais rien;Ygritte#sais rien
+L-1r4imf4#2	Le Trône de fer#trone+epees;Westeros#trone+epees;Game of Thrones#trone+epees;Port-Réal#trone+epees
+L-1r4imf4#3	-
 L-1rgwq5g#2	Toque (couvre-chef);Toque
 L-1rgwq5g#4	Chapelier fou;Les Aventures d'Alice au pays des merveilles
 L-1rxne2h#1	Godzilla;Godzilla (film, 1954)
@@ -444,9 +444,9 @@ L-1uofxmd#2	Sicile
 L-1uofxmd#4	Ristretto
 L-1upani1#2	Nombre de la Bête
 L-1upani1#3	Septante;70 (nombre)
-L-1uqb18g#0	Tri des déchets#verre+vert;Tri sélectif#verre+vert
+L-1uqb18g#0	-
 L-1uqb18g#1	Compost;Compostage
-L-1uqb18g#2	Pollution par le plastique#centaines d'annees;Pollution par le plastique#siecles;Bouteille en plastique#ans;Déchet plastique#ans
+L-1uqb18g#2	Pollution par le plastique#ans+degrad;Bouteille en plastique#degrad;Déchet plastique#degrad
 L-1uqb18g#3	Énergie éolienne
 L-1uxox4q#0	Le Déjeuner sur l'herbe
 L-1uxox4q#1	L'Origine du monde
@@ -510,7 +510,7 @@ L-36v3a#2	Curiosity (rover);Curiosity
 L-36v3a#4	Houston, we have a problem;Houston, on a un problème;Apollo 13
 L-3e6se6#0	Drapeau à damier;Drapeaux de course automobile;Drapeau (sport automobile)
 L-3e6se6#1	Scuderia Ferrari
-L-3e6se6#4	Arrêt aux stands#quatre;Formule 1#quatre+pneu
+L-3e6se6#4	Arrêt au stand#roues;Arrêt aux stands#roues;Arrêt aux stands#pneu;Formule 1#roues+seconde
 L-3l3b0#0	Francisco Franco
 L-3l3b0#1	Augusto Pinochet
 L-3l3b0#2	Mouammar Kadhafi
@@ -551,13 +551,13 @@ L-5za1vt#3	Tic et Tac
 L-60w5g3#0	Bienvenue chez les Ch'tis
 L-60w5g3#1	Bienvenue chez les Ch'tis
 L-60w5g3#2	Maroilles (fromage);Maroilles
-L-60w5g3#3	Drache#pluie;Belgicisme#drache;Français de Belgique#drache
+L-60w5g3#3	Averse#drache;Belgicisme#drache;Lexique du français de Belgique#drache
 L-60w5g3#4	Baraque à frites;Friterie
 L-66dzut#0	Cogito ergo sum
 L-66dzut#1	Yes We Can;Barack Obama
 L-66dzut#2	I Have a Dream
 L-66dzut#3	Neil Armstrong
-L-66dzut#4	Mère Denis#bien vrai;Jeanne Marie Le Calvé#bien vrai;La Mère Denis#bien vrai
+L-66dzut#4	Vedette (entreprise)#denis;Vedette (électroménager)#denis;Mère Denis#vedette
 L-797kul#0	Nori
 L-797kul#1	Wasabi
 L-797kul#2	Ramen
@@ -599,7 +599,7 @@ L-acd50u#1	Marée
 L-acd50u#3	Triangle des Bermudes#dispar
 L-acd50u#4	Jacques-Yves Cousteau
 L-asb3vj#0	Kermit la grenouille
-L-asb3vj#1	Le Muppet Show#peggy;Miss Piggy#cochon;Piggy la cochonne#cochon;Les Muppets#peggy
+L-asb3vj#1	Le Muppet Show#peggy+cochonne;Le Muppet Show#cochonne
 L-asb3vj#2	Le Muppet Show#fozzie;Fozzie#ours;Les Muppets#fozzie
 L-asb3vj#3	Le Muppet Show#batteur;Le Muppet Show#batterie;Les Muppets#batt
 L-asb3vj#4	Le Muppet Show#statler;Les Muppets#statler;Statler et Waldorf#balcon
@@ -610,7 +610,7 @@ L-azz0b7#4	Six Feet Under;Six Feet Under (série télévisée)
 L-b1kh3n#0	Basket-ball#trois points
 L-b1kh3n#2	Tony Parker
 L-b1kh3n#3	Space Jam
-L-b1kh3n#4	Victor Wembanyama#pointure;Victor Wembanyama#chaussure
+L-b1kh3n#4	-
 L-b7639w#1	Dame (échecs)
 L-b7639w#2	Échec et mat
 L-b7639w#3	Pion (échecs)
@@ -710,7 +710,7 @@ L-j9seb8#0	USS Enterprise (NCC-1701);Star Trek (série télévisée, 1966)
 L-j9seb8#1	Spock#oreille;Vulcain (Star Trek)#oreille;Vulcains#oreille
 L-j9seb8#2	Téléportation#star trek;Téléportation dans l'art et la culture#star trek;Star Trek#teleport
 L-j9seb8#3	Salut vulcain#main;Spock#salut
-L-j9seb8#4	Redshirt#rouge;Red shirt#rouge;Star Trek#rouge
+L-j9seb8#4	Star Trek#uniforme+rouge;Redshirt#star trek;Personnages de Star Trek#rouge
 L-jthqjr#1	Poltergeist
 L-jthqjr#3	Brigadier (théâtre)#trois coups;Trois coups#theatre
 L-k1iob2#0	Lexique du français québécois#magasin;Français québécois#magasin
@@ -795,7 +795,7 @@ L-pp2sby#3	Conchita Wurst
 L-pp2sby#4	-
 L-q9s6xw#0	Phidippidès;Marathon (sport)
 L-q9s6xw#1	Marathon de New York
-L-q9s6xw#3	Marathon (sport)#mur;Marathon#mur+kilometre;Mur du marathon#kilometre
+L-q9s6xw#3	Marathon (sport)#le mur;Marathon (sport)#mur du
 L-qs4pec#3	Effeuiller la marguerite;Marguerite commune;Leucanthemum vulgare
 L-qs4pec#4	Chrysanthème
 L-qznceo#0	Pays-Bas
@@ -821,7 +821,7 @@ L-sxwefe#4	Sens de circulation (route)#gauche+royaume-uni;Sens de circulation (r
 L-ta8432#0	Poutre (gymnastique);Poutre
 L-ta8432#2	Magnésie;Carbonate de magnésium
 L-ta8432#4	Nadia Comăneci
-L-tacfp9#1	Dé#21;Dé à six faces#21;Dé#somme+sept
+L-tacfp9#1	Dé#opposees;Dé#faces+sept;Dé à jouer#faces;Dé à six faces#opposees
 L-tdh1cn#0	Lundi
 L-tdh1cn#2	Vendredi
 L-tdh1cn#4	Vendredi (Robinson Crusoé);Robinson Crusoé
@@ -846,7 +846,7 @@ L-u04gs#3	Liste de cris d'animaux
 L-u3bewz#2	Madagascar
 L-u3bewz#3	Kilimandjaro
 L-u3bewz#4	Ouagadougou
-L-u9xs2n#0	Chat#sept vies;Chat#neuf vies;Chat domestique#vies
+L-u9xs2n#0	Chat#neuf vies;Chat#sept vies
 L-u9xs2n#3	C'est la mère Michel
 L-uiiiql#2	L'Inquisition espagnole (Monty Python);Inquisition espagnole (Monty Python);Monty Python's Flying Circus
 L-uutslp#1	Minions (personnages);Moi, moche et méchant;Les Minions
@@ -865,7 +865,7 @@ L-vai1g6#1	Acrophobie
 L-vb59e#1	Théière
 L-vb59e#4	Vin chaud
 L-vedy1v#3	Le père Noël est une ordure (film);Le Père Noël est une ordure
-L-vedy1v#4	Les Bronzés font du ski#malentendu;Les bronzés font du ski#malentendu
+L-vedy1v#4	Jean-Claude Dusse#malentendu;Les Bronzés font du ski#dusse+conclure
 L-vfw2of#0	Ratatouille (film)
 L-vfw2of#2	Vice-versa (film, 2015)#tristesse;Vice-versa (film)#tristesse;Vice-versa (film, 2015)#bleu
 L-vir6qz#0	-
@@ -906,7 +906,7 @@ L-ygrf55#1	Uno
 L-ygrf55#2	Les Loups-garous de Thiercelieux
 L-ygrf55#4	Cluedo
 L-ylkx78#2	Astérix et Obélix : Mission Cléopâtre
-L-yvdsfc#1	Blanche-Neige#pomme empoisonnee;Blanche-Neige#pomme+poison
+L-yvdsfc#1	Blanche-Neige#empoisonn;Blanche-Neige#pomme
 L-ywnymw#0	Timbre-poste;Timbre postal
 L-ywnymw#2	Facteur (métier);Facteur (courrier)
 L-ywnymw#3	Boîte aux lettres
@@ -930,7 +930,7 @@ M-10k6e1x	Continent
 M-12puyve	Liste des présidents de la République française;Président de la République française
 M-12za92m	Tour Eiffel
 M-13yok01	État des États-Unis;États des États-Unis
-M-14av2yf	Cocktail#margarita;Cocktail#mojito;Liste de cocktails#mojito
+M-14av2yf	Cocktail#daiquiri;Cocktail officiel de l'IBA#margarita;Liste des cocktails officiels de l'International Bartenders Association#margarita;Cocktail#spritz
 M-14m4w6w	Dictateur;Dictature
 M-14m8i5	Cagnard#soleil;Parler marseillais#cagnard;Français de Marseille#cagnard
 M-15oz1kh	Liste des monuments historiques de Paris;Paris
@@ -939,7 +939,7 @@ M-162fycr	-
 M-16894ru	Zodiaque
 M-17eo118	Viticulture en France;Vignoble français
 M-180r2v3	-
-M-1a9t4ai	Proverbe#eau qui dort
+M-1a9t4ai	-
 M-1adftad	Liste des Pokémon;Pokémon;Pikachu
 M-1bcowqi	Procrastination#remettre;Procrastination#lendemain
 M-1bm1wfs	Liste de proverbes français;Liste d'idiotismes animaliers en français
@@ -952,7 +952,7 @@ M-1fu9l85	Natation sportive;Natation
 M-1g36xoe	Harry Potter (personnage)
 M-1hsolg8	-
 M-1hxz8db	Forêt#cerf;Forêt en France#sanglier
-M-1ii4sew	Cinq à sept#relation;Cinq à sept#travail
+M-1ii4sew	-
 M-1jouj9w	Pizza
 M-1kr5dap	-
 M-1l06r3u	Décimation (histoire romaine)#dix;Décimation#dix
@@ -968,7 +968,7 @@ M-1su0sry	-
 M-1t0aqx2	Paradis fiscal
 M-1t0i240	Zèbre#rayures
 M-1u8c0te	-
-M-1uc72lk	Proverbe#qui dort
+M-1uc72lk	-
 M-1uefcgj	Vincent van Gogh
 M-1uojzbs	Champignon comestible;Liste des champignons comestibles
 M-1vh522i	Éthylotest
@@ -978,14 +978,14 @@ M-1yni25r	-
 M-1ypp0ee	Pac-Man
 M-1yzcerf	Vodka
 M-3tjkjb	-
-M-40hky1	Parler lyonnais#gone;Francoprovençal lyonnais#gone;Lyon#gones
+M-40hky1	Parler lyonnais#gone+enfant;Guignol#gone;Gone (Lyon)#enfant;Lyon#gones
 M-4a1m5f	Verlan
 M-4ir5qq	Victor Hugo
 M-6md6of	-
 M-93fh2b	-
 M-anov57	Barbie
 M-apoxsn	James Bond
-M-cqe1xy	Drache#pluie;Belgicisme#drache;Français de Belgique#drache
+M-cqe1xy	Averse#drache;Belgicisme#drache;Lexique du français de Belgique#drache
 M-dg8j0q	Louis XIV
 M-egldco	Barbe à papa
 M-j04e14	-
@@ -1059,7 +1059,7 @@ N-1gg9tty	Bois (cervidés);Cerf élaphe;Cerf
 N-1gy9eaw	Bonobo
 N-1hbwwu7	Ghost (film, 1990);Ghost (film)
 N-1hzjm69	Gin#genievre;Gin (alcool)#genievre;Gin (boisson)#genievre
-N-1i46xmh	Carte au trésor#croix;Chasse au trésor#croix;Piraterie#croix
+N-1i46xmh	L'Île au trésor#croix
 N-1iuz7s4	Marshmallow;Guimauve;Chamallow
 N-1j4q4gs	Ippon;Judo
 N-1jg8t7d	Saparmourat Niazov;Saparmyrat Nyýazow;Saparmyrat Nyýazov
@@ -1081,7 +1081,7 @@ N-1pfsg7v	Liste d'idiotismes animaliers en français#peigner la girafe;Girafe#pe
 N-1pjeu0b	Goûter (repas);Goûter
 N-1psswcw	Imelda Marcos
 N-1pwmx1n	Neige#fonte;Fonte des neiges#neige
-N-1q02tbr	Quidam#personne
+N-1q02tbr	-
 N-1q2dtrq	Cheval de Troie#soldats;Cheval de Troie#guerriers;Cheval de Troie (mythologie)#grecs
 N-1q9da20	Dendrochronologie;Cerne (botanique)
 N-1rl1o8k	Le Dîner de cons#eiffel;Le Dîner de cons (film)#eiffel
@@ -1132,10 +1132,10 @@ N-eh0xy3	Si j'avais un marteau
 N-elqw36	Amour platonique
 N-f0nlh9	Commis de cuisine#cuisin;Brigade de cuisine#commis;Cuisinier#commis
 N-f5dfio	Joseph Staline;Nikolaï Iejov
-N-g29pvb	Forrest Gump#chocolat;Forrest Gump (film)#chocolat
+N-g29pvb	Forrest Gump#boite
 N-g39x21	Tri des déchets;Tri sélectif;Collecte sélective;Gestion des déchets en France
 N-g8dhgk	Alcoolémie#0,5 g;Alcool au volant#0,5;Alcoolémie#0,5
-N-gvxjd6	Estomac;Ruminant;Rumen;Ruminantia
+N-gvxjd6	Ruminantia#compartiments;Ruminantia#rumen;Rumination#rumen;Ruminant#rumen;Estomac#rumen
 N-h2pw6n	Pas de Calais
 N-hpk8gj	Mario Kart#banane
 N-i7q5x5	Têtard
@@ -1167,7 +1167,7 @@ N-rr7pbc	Ceinture de chasteté
 N-rtp9vb	Hélium
 N-s1sw6	Chouette hulotte
 N-skbg5t	Vatican
-N-t3itdj	Préservatif masculin#boyau;Préservatif#boyau;Préservatif#intestin;Préservatif masculin#intestin
+N-t3itdj	Préservatif#vessie;Préservatif#mouton;Préservatif#boyaux d'animaux;Préservatif#boyaux de
 N-tkcsan	Football#onze joueurs
 N-tnisq4	Tequila
 N-trdxpr	Vache;Bos taurus
@@ -1182,9 +1182,9 @@ N-xap1ii	Creuse (département)
 N-xtru51	La Bande à Basile;La Chenille;Chenille (danse)
 N-xw65hx	Albert Hofmann
 N-xzrpem	Or
-N-y01rz7	Glossaire du golf#fore;Lexique du golf#fore
+N-y01rz7	-
 N-ygd6qh	Araignée
-N-yjf154	Blanchiment d'argent#origine;Blanchiment de capitaux#origine
+N-yjf154	Blanchiment d'argent#dissimul;Blanchiment d'argent#illegal
 N-yky1co	Géomètre;Géomètre-topographe;Géomètre-expert
 N-ypuaex	Absinthe (spiritueux);Absinthe (boisson);Absinthe
 N-z0obpf	Eurêka;Archimède
@@ -1207,7 +1207,7 @@ S-193bd93	Dracula
 S-194frpa	Girafe
 S-19s2i47	La Joconde#vitre;La Joconde#blinde
 S-1annba9	Opossum;Didelphidae
-S-1bp80q9	Kangourou#boxe;Boxing Kangaroo#boxe;Kangourou boxeur#boxe
+S-1bp80q9	-
 S-1c8sool	Harry Potter (personnage)
 S-1c9na4v	Volcan;Volcanologie
 S-1ds77bl	Tortue;Testudines
@@ -1289,4 +1289,4 @@ S-we93w2	Kangourou#poche
 S-wqkmw2	Dark Vador
 S-z842jh	Harry Potter (personnage)
 
-N-1ik1olx	Ruminant#quatre;Rumination#quatre;Ruminantia#quatre;Rumen#quatre
+N-1ik1olx	Hakuna matata#souci;Hakuna Matata#souci;Hakuna matata#probleme
