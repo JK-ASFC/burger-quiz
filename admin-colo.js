@@ -81,6 +81,8 @@ function readMaColo() {
   let d = null; try { d = JSON.parse(localStorage.bq_macolo || 'null'); } catch (_) {}
   delete localStorage.bq_macolo;
   if (location.hash === '#macolo') history.replaceState(null, '', location.pathname);
+  // AniGame donne 24 heures pour les reprendre
+  if (!(Date.now() - d?.at < 864e5)) return;
   const groups = (d?.v === 1 && Array.isArray(d.groupes) ? d.groupes : []).slice(0, 40).map(g => ({ from: String(g?.id || g?.nom || '').slice(0, 80), name: String(g?.nom || '').trim().slice(0, 40), age: +g?.age > 0 ? BRACKET(+g.age) : 0, kids: kidList(Array.isArray(g?.enfants) ? g.enfants.map(String).join('\n') : '') })).filter(g => g.name);
   if (!groups.length) return;
   openTool('Groupes de « Ma colo »', [mk('p', { className: 'bqp-note', style: 'margin-bottom:10px', textContent: 'Ils deviennent vos groupes ici. Un groupe déjà repris est mis à jour et garde sa mémoire des questions.' }),
