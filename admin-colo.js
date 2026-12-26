@@ -38,7 +38,7 @@ function okToKeep(datas, type) {
 /* ─── Prénoms du groupe, et équipes formées d'avance ────────────────── */
 const kidList = text => [...new Set(text.split(/[\n,;]+/).map(x => x.trim().slice(0, 20)).filter(Boolean))].slice(0, 60);
 function openKids(id, back) {
-  const g = BQ_BANK.groups().find(x => x.id === id), area = mk('textarea', { rows: 10, value: (g.kids || []).join('\n'), style: 'width:100%;background:#111;border:1px solid #444;border-radius:6px;color:#eee;padding:10px;font:16px Arial' });
+  const g = BQ_BANK.groups().find(x => x.id === id), area = mk('textarea', { rows: 10, value: (g.kids || []).join('\n'), style: 'width:100%;' });
   area.setAttribute('aria-label', 'Prénoms, un par ligne');
   openTool('Enfants de « ' + g.name + ' »', [mk('p', { className: 'bqp-note', style: 'margin-bottom:10px', textContent: 'Un prénom par ligne, sans nom de famille. La liste reste sur cet appareil : elle n\'est ni publiée ni partagée.' }), area],
     [mk('span', { className: 'grow' }), mk('button', { className: 'btn btn-yellow', textContent: 'Garder', onclick: () => { patchGroup(id, { kids: kidList(area.value) }); back(); } })]);

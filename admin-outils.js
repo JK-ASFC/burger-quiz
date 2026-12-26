@@ -254,7 +254,7 @@ async function partyProblems() {
   }
   return out;
 }
-const problemRows = list => list.map(p => mk('button', { className: 'row', style: 'width:100%;border:0;color:#eee;text-align:left;font:inherit;cursor:pointer', onclick: () => { byId('tool-modal').classList.remove('open'); selectSlide(p.id); document.querySelector(`.slide-item[data-id="${p.id}"]`)?.scrollIntoView({ block: 'center' }); } }, '⚠️ ' + p.text));
+const problemRows = list => list.map(p => mk('button', { className: 'row', style: 'width:100%;border:0;text-align:left;font:inherit;cursor:pointer', onclick: () => { byId('tool-modal').classList.remove('open'); selectSlide(p.id); document.querySelector(`.slide-item[data-id="${p.id}"]`)?.scrollIntoView({ block: 'center' }); } }, '⚠️ ' + p.text));
 
 async function readyToPlay() {
   if (!slides.length) { toast('Cette partie est vide.', RED); return false; }
@@ -437,7 +437,7 @@ function openNotebook() {
   if (!BQ_LIVE.enabled) { toast('La base en ligne n\'est pas configurée.', RED); return; }
   startBook();
   const url = BQ_LIVE.pageUrl('carnet.html') + '#' + bookSecret(), q = qrcode(0, 'M'); q.addData(url); q.make();
-  book.box = mk('p', { style: 'text-align:center;font-weight:bold;color:#EDD400;margin-top:14px' }); bookStatus();
+  book.box = mk('p', { style: 'text-align:center;font-weight:bold;margin-top:14px' }); bookStatus();
   openTool('Votre carnet sur téléphone', [
     mk('p', { className: 'bqp-note', textContent: `Scannez ce code pour répéter « ${getListName(currentListId) || 'cette partie'} » : lire les questions, noter vos vannes, remplacer ce qui ne vous plaît pas. Vous pourrez aussi y noter des idées de questions à tout moment, même loin de l'ordinateur.` }),
     mk('img', { src: q.createDataURL(8, 16), alt: 'QR code du carnet', style: 'display:block;margin:16px auto;width:260px;border-radius:10px;image-rendering:pixelated' }),

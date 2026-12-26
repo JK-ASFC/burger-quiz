@@ -40,7 +40,7 @@ new MutationObserver(() => { if (!byId('tool-modal').classList.contains('open'))
 async function offer(raw) {
   let u; try { u = await BQ_PARTAGE.unpack(raw); } catch (e) { toast('Impossible d\'ouvrir : ' + e.message, RED); return; }
   const kinds = [...new Set(u.slides.map(s => TYPES[BQ_BANK.codeOf(s)]?.label).filter(Boolean))].join(', ');
-  openTool('Une partie pour vous', [mk('h3', { style: 'color:#EDD400;font-size:20px;margin-bottom:6px', textContent: u.name }),
+  openTool('Une partie pour vous', [mk('h3', { style: 'font:24px/1.2 var(--av);margin-bottom:6px', textContent: u.name }),
     note(`${u.slides.length} slides, ${duration(u.slides.map(s => s.type))}. ${u.public ? 'Mode ' + BQ_BANK.PUBLICS[u.public].name + '.' : ''}`), note(kinds),
     u.changed ? note(`${u.changed} question${u.changed > 1 ? 's ont' : ' a'} changé dans la banque et ${u.changed > 1 ? 'sont remplacées' : 'est remplacée'} par une autre du même genre.`) : null,
     note('Vous aurez votre propre copie, l\'original ne change pas.')].filter(Boolean),
