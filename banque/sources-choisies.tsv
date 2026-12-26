@@ -1,4 +1,4 @@
-# question | articles de Wikipédia à lire, du meilleur au moins bon, séparés par « ; », ou « - » quand la réponse est une blague ou un avis. Après un titre, « #mot+mot » impose des mots que le passage doit contenir. Lu par scripts/chercher-sources.py
+# question | articles de Wikipédia à lire, du meilleur au moins bon, séparés par « ; », ou « - » quand la réponse est une blague, un avis, ou introuvable dans Wikipédia. Après un titre, « #mot+mot » impose des mots que le passage doit contenir. Lu par scripts/chercher-sources.py
 B-10rg5pb	Ali Baba et les Quarante Voleurs
 B-1183zci	-
 B-11x6iqa	Vatican
@@ -446,7 +446,7 @@ L-1upani1#2	Nombre de la Bête
 L-1upani1#3	Septante;70 (nombre)
 L-1uqb18g#0	-
 L-1uqb18g#1	Compost;Compostage
-L-1uqb18g#2	Pollution par le plastique#ans+degrad;Bouteille en plastique#degrad;Déchet plastique#degrad
+L-1uqb18g#2	-
 L-1uqb18g#3	Énergie éolienne
 L-1uxox4q#0	Le Déjeuner sur l'herbe
 L-1uxox4q#1	L'Origine du monde
@@ -510,7 +510,7 @@ L-36v3a#2	Curiosity (rover);Curiosity
 L-36v3a#4	Houston, we have a problem;Houston, on a un problème;Apollo 13
 L-3e6se6#0	Drapeau à damier;Drapeaux de course automobile;Drapeau (sport automobile)
 L-3e6se6#1	Scuderia Ferrari
-L-3e6se6#4	Arrêt au stand#roues;Arrêt aux stands#roues;Arrêt aux stands#pneu;Formule 1#roues+seconde
+L-3e6se6#4	-
 L-3l3b0#0	Francisco Franco
 L-3l3b0#1	Augusto Pinochet
 L-3l3b0#2	Mouammar Kadhafi
@@ -710,7 +710,7 @@ L-j9seb8#0	USS Enterprise (NCC-1701);Star Trek (série télévisée, 1966)
 L-j9seb8#1	Spock#oreille;Vulcain (Star Trek)#oreille;Vulcains#oreille
 L-j9seb8#2	Téléportation#star trek;Téléportation dans l'art et la culture#star trek;Star Trek#teleport
 L-j9seb8#3	Salut vulcain#main;Spock#salut
-L-j9seb8#4	Star Trek#uniforme+rouge;Redshirt#star trek;Personnages de Star Trek#rouge
+L-j9seb8#4	-
 L-jthqjr#1	Poltergeist
 L-jthqjr#3	Brigadier (théâtre)#trois coups;Trois coups#theatre
 L-k1iob2#0	Lexique du français québécois#magasin;Français québécois#magasin
@@ -1132,7 +1132,7 @@ N-eh0xy3	Si j'avais un marteau
 N-elqw36	Amour platonique
 N-f0nlh9	Commis de cuisine#cuisin;Brigade de cuisine#commis;Cuisinier#commis
 N-f5dfio	Joseph Staline;Nikolaï Iejov
-N-g29pvb	Forrest Gump#boite
+N-g29pvb	-
 N-g39x21	Tri des déchets;Tri sélectif;Collecte sélective;Gestion des déchets en France
 N-g8dhgk	Alcoolémie#0,5 g;Alcool au volant#0,5;Alcoolémie#0,5
 N-gvxjd6	Ruminantia#compartiments;Ruminantia#rumen;Rumination#rumen;Ruminant#rumen;Estomac#rumen
