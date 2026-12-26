@@ -25,7 +25,7 @@ Une ligne de `banque/*.txt` commence par `(grands) ` quand elle ne convient pas 
 
 Éditez les fichiers de `banque/`, puis lancez `node scripts/build-banque.mjs`. Le script refuse les lignes mal formées, les doublons et les catégories de moins de 200 exemples. Pour refaire les images : `npm i flag-icons @twemoji/svg world-atlas topojson-client d3-geo`, puis `node scripts/build-images.mjs`.
 
-Relancez ensuite `node scripts/build-parties.mjs`, qui compose les parties prêtes à jouer. L'action « Sources des réponses » cherche un article de Wikipédia pour chaque nouvelle réponse et l'écrit dans `banque/sources.tsv`. Le contrôle est automatique : la réponse et les mots de la question se trouvent dans le même passage. Les passages cités viennent de Wikipédia, CC BY-SA.
+Relancez ensuite `node scripts/build-parties.mjs`, qui compose les parties prêtes à jouer. L'action « Sources des réponses » cherche un article de Wikipédia pour chaque nouvelle réponse et l'écrit dans `banque/sources.tsv`. Le contrôle est automatique : la réponse et les mots de la question se trouvent dans le même passage. Pour corriger une source, changez sa ligne dans `banque/sources-choisies.tsv` (un titre d'article, « Titre#mot » pour imposer un mot du passage, ou « - » pour ne rien afficher) : l'action relit les lignes modifiées. Les passages cités viennent de Wikipédia, CC BY-SA.
 
 ## Version sans internet
 
