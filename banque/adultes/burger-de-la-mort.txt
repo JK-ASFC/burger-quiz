@@ -31,3 +31,47 @@ Qui a payé l'addition ?|Personne ne sait
 Quel liquide regrettez-vous de ne pas avoir bu ?|L'eau
 Quel mot dit-on en premier ?|« Moins fort »
 Quand recommence-t-on ?|Samedi prochain
+## Le Burger de l'apéro qui dure
+On reste combien de temps ?|« Juste un verre »
++ Combien de verres, finalement ?|« Juste un », mais un grand
+Quel petit gâteau salé a la forme d'un nœud ?|Le bretzel
+Quel alcool anisé se boit avec de l'eau, à Marseille ?|Le pastis
+Quel fruit met-on au fond du martini ?|L'olive
+Que mange-t-on dans le bol où tout le monde a mis la main ?|Des cacahuètes
+Qui refait le monde vers vingt-trois heures ?|Tout le monde
+Il est quelle heure ?|« Déjà ? »
+Qui conduit au retour ?|Celui qui n'a pas bu
++ Et on dîne quand ?|Demain
+## Le Burger du premier rendez-vous
+Quel est votre vrai âge ?|Le sien, sans arrondir
++ Et celui de votre profil ?|Cinq ans de moins
++ De quand date votre photo ?|D'avant
+Que commande-t-on pour avoir l'air raffiné ?|Une salade
++ Que reste-t-il coincé entre les dents ?|La salade
+De qui ne faut-il surtout pas parler ?|De son ex
++ De qui avez-vous parlé pendant une heure ?|De votre ex
+Qui vous appelle avec une fausse urgence ?|Un ami
+On monte prendre un dernier verre ?|« Il n'y a pas d'ascenseur »
+Vous me rappelez ?|« Oui », et c'est non
+## Le Burger de la boîte de nuit
+Que dit le videur ?|« Pas ce soir »
++ Et pourquoi ?|« Les baskets »
+Combien coûte le vestiaire ?|Plus cher que la veste
+Quelle boule brille au plafond ?|La boule à facettes
+Que répond-on à quelqu'un qu'on n'entend pas ?|« Oui, oui »
++ Et qu'avait-il demandé ?|« Vous me prêtez cent euros ? »
+Quel pas de danse maîtrisez-vous ?|Celui de gauche à droite
+Quelle chanson vous fait hurler « j'adore » ?|Au choix, à redire
+Où sont passées vos chaussures à quatre heures ?|Dans vos mains
+Quel gras vous attend à la sortie ?|Le kebab
+## Le Burger des impôts et des fins de mois
+Quel jour est-on à découvert ?|Le 3
+Quel service vous écrit et n'est jamais amoureux ?|Les impôts
+Qui a mangé l'argent du mois ?|Le loyer
+Quel cochon garde votre fortune ?|La tirelire
++ Combien contient-elle ?|Deux euros et un bouton
+Quel jeu vous rendra riche vendredi ?|Le loto, ou l'EuroMillions
+Que ferez-vous quand vous serez riche ?|« Rien », avec un accent snob
+Combien ça coûte, un ami qui rembourse ?|On ne sait pas, on n'en a pas
+Quel pays range l'argent des autres à la montagne ?|La Suisse
+Vous me prêtez dix euros ?|« J'ai pas de monnaie »

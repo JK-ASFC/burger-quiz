@@ -164,14 +164,20 @@
     <button class="modal-close" onclick="document.getElementById('bdm-modal').style.display='none'">✕</button>
     <h2 >💀 Burger de la Mort — Listes de questions</h2>
     <p style="color:#444;font-size:13px;margin:6px 0 16px">
-      Préparez plusieurs listes de 10 questions. Activez celle à utiliser lors de la partie.
+      Prenez une liste prête, changez ce que vous voulez, puis activez-la pour la partie.
     </p>
     <div style="display:flex;gap:16px;flex:1;overflow:hidden">
 
       <!-- Liste des listes -->
       <div style="width:240px;flex-shrink:0;display:flex;flex-direction:column;gap:8px">
         <button class="btn btn-red" style="width:100%" onclick="newBDMList()">＋ Nouvelle liste</button>
-        <div id="bdm-lists-ul" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px"></div>
+        <div class="bdm-cols">
+          <div class="bdm-head">Mes listes</div>
+          <div id="bdm-lists-ul"></div>
+          <div class="bdm-head" id="bdm-ready-head">Listes prêtes</div>
+          <select id="bdm-ready-pub" aria-label="Public des listes prêtes" onchange="renderBDMReady()"></select>
+          <div id="bdm-ready-ul"></div>
+        </div>
       </div>
 
       <!-- Éditeur -->
@@ -1320,10 +1326,57 @@ function setActiveBDMId(id){
 async function openBDMPanel() {
   await bankReady();
   bdmLists = loadBDMData();
-  currentBDMId = null;
+  currentBDMId = null; readyTheme = '';
+  document.getElementById('bdm-ready-pub').innerHTML = Object.entries(BQ_BANK.PUBLICS).map(([k, p]) => `<option value="${k}" ${k === BQ_BANK.public ? 'selected' : ''}>${p.icon} ${p.name}</option>`).join('');
   renderBDMListPanel();
   showBDMEmptyState();
   document.getElementById('bdm-modal').style.display = 'block';
+}
+
+/* ─── Listes prêtes : on les relit, puis on en prend une copie à modifier ─ */
+let readyTheme = '';
+const readyLists = () => [...BQ_BANK.bdmThemes(document.getElementById('bdm-ready-pub').value)].filter(([, q]) => q.length >= 10);
+
+function renderBDMReady() {
+  const lists = readyLists(), mine = new Set(bdmLists.map(l => l.name));
+  document.getElementById('bdm-ready-head').textContent = `Listes prêtes (${lists.length})`;
+  const ul = document.getElementById('bdm-ready-ul');
+  ul.innerHTML = '';
+  lists.forEach(([name]) => {
+    const b = document.createElement('button');
+    b.className = 'bdm-list-item' + (name === readyTheme ? ' active' : '');
+    b.innerHTML = `<span class="bdm-li-name">${escHtml(name)}</span>${mine.has(name) ? '<span class="bdm-li-count">prise</span>' : ''}`;
+    b.onclick = () => showBDMReady(name);
+    ul.appendChild(b);
+  });
+}
+
+function showBDMReady(name) {
+  const qs = readyLists().find(([n]) => n === name)?.[1].slice(0, 10);
+  if (!qs) return;
+  if (currentBDMId && document.getElementById('bdm-name-field')) { collectBDMFormData(); saveBDMData(bdmLists); }
+  readyTheme = name; currentBDMId = null;
+  renderBDMListPanel();
+  const editor = document.getElementById('bdm-editor');
+  editor.innerHTML = `
+    <div class="section-title" style="margin-bottom:14px">${escHtml(name)}</div>
+    <div class="bdm-take">
+      <button class="btn btn-yellow" onclick="takeBDMReady()">✏️ Prendre et modifier</button>
+      <button class="btn btn-redlight" onclick="takeBDMReady(true)">⭐ Prendre pour la partie</button>
+    </div>
+    <ol class="bdm-read">${qs.map(q => `<li><b>${escHtml(q.data.question)}</b><span>${escHtml(q.data.hostNote || '')}</span></li>`).join('')}</ol>`;
+  bdmToEditor();
+}
+
+function takeBDMReady(activate) {
+  const qs = readyLists().find(([n]) => n === readyTheme)?.[1];
+  if (!qs) return;
+  const list = { id: BQ_DB.uuid(), name: readyTheme, questions: BQ_BANK.toBdmQuestions(qs.slice(0, 10)) };
+  bdmLists.push(list);
+  saveBDMData(bdmLists);
+  if (activate) setActiveBDMId(list.id);
+  selectBDMList(list.id);
+  toast(activate ? 'Liste prise et activée pour la partie ✓' : 'Liste ajoutée à vos listes ✓', '#059669');
 }
 
 function renderBDMListPanel() {
@@ -1342,13 +1395,15 @@ function renderBDMListPanel() {
     div.onclick = () => selectBDMList(l.id);
     ul.appendChild(div);
   });
+  if (!bdmLists.length) ul.innerHTML = '<p class="bdm-none">Aucune pour l\'instant.</p>';
+  renderBDMReady();
 }
 
 function showBDMEmptyState() {
   document.getElementById('bdm-editor').innerHTML = `
     <div class="empty-state">
       <div class="icon">💀</div>
-      <p>Selectionnez une liste ou creez-en une nouvelle</p>
+      <p>Choisissez une liste prête pour la lire, ou créez la vôtre</p>
     </div>`;
 }
 
@@ -1361,10 +1416,17 @@ function newBDMList() {
 }
 
 function selectBDMList(id) {
-  currentBDMId = id;
+  if (currentBDMId && currentBDMId !== id && document.getElementById('bdm-name-field')) { collectBDMFormData(); saveBDMData(bdmLists); }
+  currentBDMId = id; readyTheme = '';
   renderBDMListPanel();
   const list = bdmLists.find(l => l.id === id);
-  if (list) renderBDMEditor(list);
+  if (list) { renderBDMEditor(list); bdmToEditor(); }
+}
+// Sur téléphone, la liste choisie est sous les autres : on y descend
+function bdmToEditor() {
+  const e = document.getElementById('bdm-editor');
+  e.scrollTop = 0;
+  if (innerWidth < 800) e.scrollIntoView({ block: 'start' });
 }
 
 function renderBDMEditor(list) {
@@ -1415,7 +1477,7 @@ function collectBDMFormData() {
   list.questions = list.questions.map((q, i) => ({
     text:   (document.getElementById('bdm-q-' + i)?.value || '').trim(),
     answer: (document.getElementById('bdm-a-' + i)?.value || '').trim(),
-    ...(q.qid && { qid: q.qid })
+    ...(q.qid && { qid: q.qid }), ...(q.public && { public: q.public })
   }));
   return list;
 }
@@ -1437,7 +1499,7 @@ function bdmReplace(i) {
   const list = collectBDMFormData();
   if (!list) return;
   openBank('B', q => {
-    list.questions[i] = { text: q.data.question, answer: q.data.hostNote || '', qid: q.id };
+    list.questions[i] = { text: q.data.question, answer: q.data.hostNote || '', qid: q.id, ...(BQ_BANK.tag(q) && { public: BQ_BANK.tag(q) }) };
     saveBDMData(bdmLists);
     renderBDMListPanel();
     renderBDMEditor(list);

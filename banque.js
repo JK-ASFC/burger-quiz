@@ -114,7 +114,7 @@ const BQ_BANK = (() => {
   // Tire n exemples d'un type, d'abord dans les univers choisis, sans reprendre ceux déjà utilisés.
   const pick = (type, n, wanted = [], used = new Set()) => { const qs = widen(n, () => draw(type, n, wanted, used)); qs.forEach(q => used.add(q.id)); return qs; };
   function draw(type, n, wanted, used) {
-    const pool = mixed(nearAge(shuffle(all(type).filter(q => !used.has(q.id)))));
+    const pool = mixed(nearAge(shuffle(all(type).filter(q => !used.has(q.id) && !q.data.suite))));
     const inside = wanted.length ? pool.filter(q => wanted.includes(q.univers)) : pool;
     return freshFirst([...inside, ...(wanted.length ? pool.filter(q => !wanted.includes(q.univers)) : [])]).slice(0, n);
   }
@@ -166,9 +166,10 @@ const BQ_BANK = (() => {
   const perSlide = type => type === 'L' ? 3 : type === 'C' ? 2 : 1;
 
   // Dix questions : une liste thématique complète, ou un mélange.
-  function bdmThemes() {
-    const m = new Map();
-    all('B').forEach(q => { if (!m.has(q.theme)) m.set(q.theme, []); m.get(q.theme).push(q); });
+  // Avec un public en argument, l'âge et le public du moment ne comptent pas. Une question modifiée garde sa place.
+  function bdmThemes(mode) {
+    const m = new Map(), at = new Map(builtin.map((q, i) => [q.id, i])), rank = q => at.get(q.id) ?? 1e9;
+    (mode ? all('B', true).filter(q => suits(tag(q), mode)) : all('B')).sort((a, b) => rank(a) - rank(b)).forEach(q => { if (!m.has(q.theme)) m.set(q.theme, []); m.get(q.theme).push(q); });
     return m;
   }
   const toBdmQuestions = qs => Array.from({ length: 10 }, (_, i) =>

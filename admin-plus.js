@@ -100,7 +100,7 @@ function swapSerie(theme) {
 }
 function drawBdm() {
   const themes = BQ_BANK.bdmThemes();
-  if (comp.bdmTheme && themes.has(comp.bdmTheme)) comp.bdm = BQ_BANK.shuffle(themes.get(comp.bdmTheme)).slice(0, 10);
+  if (comp.bdmTheme && themes.has(comp.bdmTheme)) comp.bdm = themes.get(comp.bdmTheme).slice(0, 10);
   else comp.bdm = BQ_BANK.pick('B', 10, comp.univers);
 }
 function applyTemplate(t) {
@@ -378,7 +378,7 @@ function bankRandom() {
     renderBank();
     return;
   }
-  BQ_BANK.shuffle(pool).slice(0, bank.type === 'B' ? 10 : 5).forEach(q => bank.sel.add(q.id));
+  BQ_BANK.shuffle(pool.filter(q => !q.data.suite)).slice(0, bank.type === 'B' ? 10 : 5).forEach(q => bank.sel.add(q.id));
   renderBank();
 }
 

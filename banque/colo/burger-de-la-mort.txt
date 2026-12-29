@@ -20,3 +20,25 @@ Quel conte parle d'une princesse et d'un petit pois ?|La Princesse au petit pois
 Quelle bête vit sous le lit ?|Un monstre, ou la poussière
 Qui a les yeux qui piquent ?|Celui qui a dit « je ne suis pas fatigué »
 Quel mot dit-on en éteignant ?|« Bonne nuit »
+## Le Burger de la randonnée @ Colo
+C'est encore loin, le refuge ?|« Juste après la montée »
++ Et après la montée ?|Une autre montée
+Que gratte-t-on au talon ?|Une ampoule
++ Quelle ampoule n'éclaire rien du tout ?|Celle du pied
+Qu'y a-t-il dans le sac le plus lourd ?|Des cailloux, ou une console
+Quel gâteau sec distribue-t-on pour que tout le monde avance ?|Un biscuit
+De quelles couleurs sont les traits qui balisent un sentier de grande randonnée ?|Blanc et rouge
+Quel animal siffle dans la montagne sans être arbitre ?|La marmotte
+Que dit l'écho ?|La même chose, et encore la même chose
+Qui a la carte ?|« Je croyais que c'était toi »
+## Le Burger de la cantine @ Colo
+Qu'est-ce qu'on mange ?|Des coquillettes
++ Et demain ?|Le reste des coquillettes
+Quel âge as-tu dans ton verre ?|Le nombre au fond du verre
+Quel légume finit dans l'assiette du voisin ?|Le brocoli, ou l'épinard
+Que faut-il faire pour avoir du rab ?|Lever la main très vite
+Quel jour a-t-on des frites ?|Jamais assez souvent
+Qui débarrasse ?|La table qui parle le plus fort
+Quel poisson n'a ni tête ni queue, et quatre coins ?|Le poisson pané
+Quel dessert tremble quand on tape sur la table ?|Le flan, ou la gelée
+Vous en revoulez ?|« Oui », la bouche pleine

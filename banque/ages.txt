@@ -25,8 +25,8 @@ A | 9 | *
 A | 6 | Défis avec trois fois rien ; Grands jeux en modèle réduit ; Adresse et équilibre ; Mimes et imitations qui dépensent ; L'animateur fait le bruit ; L'animateur mime très mal ; L'animateur en pleine forme ; Contes en version courte ; Animaux au téléphone
 A | 12 | Expressions traduites par un robot ; Avis une étoile ; Petites annonces louches ; Chansons lues par un huissier ; Proverbes en panne ; Vrais métiers mal expliqués ; L'histoire de France en sursis ; Le dessert du chef ; Films racontés par quelqu'un qui n'a rien suivi
 B | 9 | *
-B | 6 | Petit zoo de nuit ; Le Burger de la colo ; Le Burger des pyjamas ; Contes du matin
-B | 12 | Spécial mauvaise foi ; Au bureau, en forme ; Cinéma du dimanche soir ; Musique et casseroles ; Le Burger du voisin ; Sport en pantoufles ; Le Burger qui se mord la queue ; Télé, zapette et plateau-repas ; Histoire très ancienne ; Le Burger de l'amour
+B | 6 | Petit zoo de nuit ; Le Burger de la ferme ; Le Burger des chaussettes ; Le Burger des monstres gentils ; Le Burger de la cantine ; Le Burger de la cour de récré ; Le Burger du chien et du chat ; Le Burger de la colo ; Le Burger des pyjamas ; Contes du matin
+B | 12 | Spécial mauvaise foi ; Le Burger du vide-grenier ; Le Burger du restaurant chic ; Le Burger des super-héros au chômage ; Le Burger du bricolage ; Au bureau, en forme ; Cinéma du dimanche soir ; Musique et casseroles ; Le Burger du voisin ; Sport en pantoufles ; Le Burger qui se mord la queue ; Télé, zapette et plateau-repas ; Histoire très ancienne ; Le Burger de l'amour
 C | 6 | *
 G | 6 | *
 T | 9 | *

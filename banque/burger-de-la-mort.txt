@@ -1,5 +1,346 @@
 # Une section = une liste prête de 10 questions, simples ou loufoques. Le candidat écoute tout, puis répond à tout dans l'ordre.
-# Format : question | réponse (fiche animateur)
+# Format : question | réponse (fiche animateur). « + » en tête : la question n'a de sens que dans sa liste, elle ne sort jamais dans un mélange.
+## Le Burger du lundi matin @ Humour et divers
+Quel objet avez-vous frappé en premier ce matin ?|Le réveil
+Que dit le réveil ?|« Bip bip »
+Quel jour est-ce qu'on déteste ?|Le lundi
+Combien de minutes, « encore cinq minutes » ?|Quarante
+Dans quoi trempe-t-on sa tartine ?|Dans le chocolat, ou le café
+De quel côté tombe la tartine ?|Du côté du beurre
+Quelle chaussette manque ?|La gauche, ou l'autre
+Qu'est-ce qui passe sous votre nez quand vous arrivez à l'arrêt ?|Le bus
+Quelle excuse donnez-vous ?|« J'ai raté mon réveil »
++ C'est quand, le week-end ?|Dans cinq jours
+## Le Burger de la salle de bains @ Humour et divers
+Quel canard ne vole pas et flotte très bien ?|Le canard en plastique
+Qui a fini le dentifrice ?|« Il en restait »
+Combien de temps faut-il se brosser les dents ?|Deux minutes
+Quel objet vous dit la vérité sur votre poids ?|La balance
++ Et elle dit quoi ?|Des mensonges
+Que chante-t-on sous la douche ?|Une chanson, à refredonner à la fin
+Quel animal vit à moitié dans le siphon ?|Un cheveu, ou une araignée
+Que reste-t-il au bout du rouleau ?|Le carton
+Quel tapis n'aime pas voler ?|Le tapis de bain
+Qui frappe à la porte ?|Quelqu'un de très pressé
+## Le Burger du supermarché @ Humour et divers
+Quelle roue du chariot ne marche pas ?|Celle de devant, à gauche
+Que veniez-vous acheter ?|Du lait
++ Et avec quoi êtes-vous reparti ?|Tout, sauf du lait
+Quelle caisse avance le plus vite ?|L'autre
+Combien d'articles à la caisse « moins de dix articles » ?|Onze
+Quel fruit faut-il peser et porter à deux mains ?|La pastèque
+Où avez-vous laissé la liste de courses ?|Sur le frigo
+Que faut-il glisser dans le chariot pour le détacher ?|Un jeton, ou une pièce
+Que demande la dame à la caisse ?|« Vous avez la carte du magasin ? »
++ Et vous l'avez ?|« Non », ou « dans l'autre manteau »
+## Le Burger de la maîtresse @ Humour et divers
+Qui a mangé votre devoir ?|Le chien
+Quel est le premier jour des vacances ?|Le meilleur
+Combien font sept fois huit ?|56
+Quel objet efface les erreurs, sauf les grosses ?|La gomme
+Quel est le meilleur moment de la journée d'école ?|La récréation
+Avec quoi trace-t-on un rond ?|Un compas
+Qui parle quand la maîtresse a le dos tourné ?|« C'est pas moi, c'est lui »
+Quel livre explique tous les mots, sauf les gros ?|Le dictionnaire
+Qui n'a pas de doigt levé ?|Celui qu'on va interroger
+Vous avez compris ?|« Oui », et c'est faux
+## Le Burger de l'autoroute @ Humour et divers
+C'est encore loin ?|« Dix minutes »
+Quel conducteur roule trop lentement ?|Celui de devant
++ Et quel conducteur roule trop vite ?|Celui de derrière
+Qui est assis au milieu, à l'arrière ?|Le plus petit, ou celui qui a perdu
+Que cherche-t-on dès qu'on a quitté l'aire d'autoroute ?|Des toilettes
+Quel objet dit « faites demi-tour » ?|Le GPS
+Quelle couleur ont les panneaux de l'autoroute en France ?|Bleu
+Que mange-t-on à onze heures parce que « c'est pour la route » ?|Un sandwich
+Qu'a-t-on oublié à la maison ?|De fermer le gaz, ou un enfant
+Combien de fois a-t-on écouté la même chanson ?|Trente
+## Le Burger des pièges à souris @ Langue et contes
+Qu'est-ce qui pèse le plus lourd, un kilo de plumes ou un kilo de plomb ?|Pareil
+Combien de mois ont 28 jours ?|Tous. Les douze
+Que boit la vache ?|De l'eau
+Un coq pond un œuf sur un toit. De quel côté tombe-t-il ?|D'aucun. Un coq ne pond pas
+Vous doublez le deuxième de la course. Vous êtes combien ?|Deuxième
+Que trouve-t-on une fois dans une minute, deux fois dans un moment et jamais dans un an ?|La lettre M
+Avant l'Everest, quel mont était le plus haut du monde ?|L'Everest. Il était déjà là
+Dans quelle main tient-on la tasse pour remuer son café ?|On remue avec une cuillère
+Le train électrique va vers le nord. Où va la fumée ?|Nulle part. Il est électrique
+Vous vous êtes fait avoir combien de fois ?|Son nombre, à redire
+## Le Burger de la ferme @ Animaux et nature
+Qui se lève avant tout le monde et le fait savoir ?|Le coq
+Quel animal donne la laine, sans qu'on lui demande son avis ?|Le mouton
+Que dit l'âne quand il est d'accord ?|« Hi-han »
++ Et quand il n'est pas d'accord ?|« Hi-han »
+Quelle est la femme du cochon ?|La truie
+Où dort la poule ?|Au poulailler
+Dans quoi ne faut-il pas chercher une aiguille ?|Une botte de foin
+Quel petit de la vache est aussi un plat du dimanche ?|Le veau
+Dans quoi avez-vous marché ?|Il le sait très bien
+Qui garde les moutons en courant autour ?|Le chien de berger
+## Le Burger du téléphone @ Télé et pop culture
+Que dit-on en décrochant ?|« Allô »
+Quel mot dit-on dans un tunnel ?|« Allô ? Allô ? »
+Combien de pour cent de batterie vous reste-t-il ?|3
+Qui vous a écrit « Ok. » avec un point ?|Quelqu'un de fâché
+Quel est votre mot de passe ?|« Je ne le dirai pas »
+Où est votre téléphone quand vous le cherchez ?|Dans votre main
+Quel petit bonhomme jaune pleure de rire ?|Un emoji
+Quelle touche fait plus de bruit que les autres la nuit ?|Toutes
+Qui appelle pour vous parler d'isolation ?|Quelqu'un à qui l'on raccroche au nez
+Qui raccroche en premier ?|« Non, toi »
+## Le Burger de l'espace @ Sciences
+Quelle planète a des anneaux et pas de mari ?|Saturne
+Quel animal a voyagé dans Spoutnik 2 ?|Une chienne, Laïka
+Que dit-on juste après « 3, 2, 1 » ?|« Décollage », ou « zéro »
+Quelle planète est surnommée la planète rouge ?|Mars
+Quel fromage la Lune n'est-elle pas ?|Du gruyère
+Comment dit-on bonjour à un extraterrestre ?|Un geste, à refaire à la fin
+De quelle couleur sont les petits hommes verts ?|Verts
+Combien d'étoiles y a-t-il dans le ciel ?|Beaucoup, ou qu'il compte
+Dans quel film E.T. veut-il téléphoner maison ?|E.T.
+Où est passée Pluton ?|Elle y est toujours, mais on l'a rétrogradée
+## Le Burger de Noël en avance @ Humour et divers
+Quel renne a le nez rouge ?|Rudolphe
+Par où passe le père Noël ?|La cheminée
++ Et quand il n'y a pas de cheminée ?|Par la porte, comme tout le monde
+Quel dessert de Noël a la forme d'un morceau de bois ?|La bûche
+Que dit-on en ouvrant un cadeau raté ?|« Oh, il ne fallait pas »
++ Quel est ce cadeau raté ?|Un pull, ou autre, à retenir
+Quel arbre perd ses aiguilles dans le tapis ?|Le sapin
+Qu'est-ce qu'on ne dit pas au père Noël ?|Qu'on n'a pas été sage
+Combien de fois rit le père Noël ?|Trois : « Ho, ho, ho »
+Vous avez été sage, vous ?|« Oui », sans rougir
+## Le Burger des pirates @ Langue et contes
+Quel oiseau répète tout sur l'épaule du pirate ?|Le perroquet
++ Quel oiseau répète tout sur l'épaule du pirate ? Bis.|Le perroquet. Oui, encore
+Que cache un pirate sous son bandeau ?|Un œil, en pleine forme
+Que marque la croix sur la carte ?|Le trésor
+Quel animal a avalé un réveil et suit le capitaine Crochet ?|Le crocodile
+Avec quoi le capitaine Crochet ne peut-il pas applaudir ?|Son crochet
+Quel tissu noir accroche-t-on au mât ?|Le drapeau pirate
+Que crie le marin tout en haut du mât ?|« Terre ! »
+Que dit un pirate quand il est content ?|« Arrr »
++ Et quand il n'est pas content ?|« Arrr », mais plus fort
+## Le Burger des super-héros au chômage @ Télé et pop culture
+Où Superman se change-t-il ?|Dans une cabine téléphonique
++ Que porte-t-il par-dessus son collant ?|Son slip
+Quel est le vrai métier de Batman ?|Riche
+Qui conduit pendant que Batman fait la tête ?|Robin, ou Alfred
+De quelle couleur devient Hulk quand on lui prend sa place de parking ?|Vert
+Avec quoi Thor plante-t-il un clou ?|Son marteau
+Quel héros n'a jamais peur des toiles dans les coins ?|Spider-Man
+Quel est votre super-pouvoir ?|Au choix, à redire sans rire
++ Et votre point faible ?|Le fromage, ou autre, à retenir
+Qui va sauver le monde ce soir ?|« Moi », les poings sur les hanches
+## Le Burger du coiffeur @ Humour et divers
++ Qu'avez-vous demandé ?|« Juste les pointes »
++ Et qu'a coupé le coiffeur ?|Tout
++ Que dites-vous devant le miroir ?|« C'est très bien »
++ Que faites-vous en rentrant ?|Pleurer, ou mettre un bonnet
+Quel outil a des dents et ne mord pas ?|Le peigne
+Quel personnage de conte laisse pendre ses cheveux par la fenêtre ?|Raiponce
+De quel sujet parle-t-on toujours avec le coiffeur ?|Des vacances, ou de la météo
+Quel sèche-linge utilise-t-on sur la tête ?|Aucun. C'est un sèche-cheveux
+Quel poil pousse sous le nez ?|La moustache
++ Ça repousse ?|« J'espère »
+## Le Burger du pique-nique @ Cuisine
+Quel insecte arrive avant les invités ?|La fourmi
+Qu'est-ce qui sort en dernier du panier, tout écrasé ?|Les chips, ou la banane
+Qui a oublié le tire-bouchon, l'ouvre-boîte et le pain ?|Un nom, avec le doigt
+Quel est le dessin de la nappe ?|Des carreaux rouges et blancs
+Quel œuf emporte-t-on en pique-nique ?|L'œuf dur
+Quel insecte tourne autour de la confiture ?|La guêpe
+Que fait-on quand il ne faut surtout pas bouger ?|On bouge
+Où est le soleil quand on a trouvé de l'ombre ?|Il a tourné
+Qu'est-ce qui tombe à midi pile ?|La pluie
++ On remet ça dimanche ?|« Avec plaisir », en courant vers la voiture
+## Le Burger des monstres gentils @ Langue et contes
+Où habite le monstre ?|Sous le lit
++ Et où range-t-il ses chaussons ?|Sous le lit aussi
+Quel monstre compte ses moutons en bandelettes ?|La momie
+Quelle est la boisson préférée du vampire ?|Le jus de tomate, officiellement
+Que dit un fantôme pour se présenter ?|« Bouh »
+Quel tissu porte un fantôme ?|Un drap
+De quoi a peur un fantôme ?|De la machine à laver
+Combien d'yeux a un cyclope ?|1
+Quel moyen de transport passe partout et sert aussi à balayer ?|Le balai
+Qui a crié ?|« Pas moi »
+## Le Burger de la météo @ Sciences
+Quel temps fait-il derrière vous ?|Son avis, à redire
+Quel objet se retourne au premier coup de vent ?|Le parapluie
+Que voit-on quand il pleut et qu'il fait soleil ?|L'arc-en-ciel
++ Combien de couleurs lui donne-t-on ?|7
+Quelle île a toujours sa carte à part, à la météo ?|La Corse
+Quel animal montait à l'échelle pour annoncer le beau temps ?|La grenouille
+Que faut-il compter entre l'éclair et le tonnerre ?|Les secondes
+Quel bonhomme n'aime pas le printemps ?|Le bonhomme de neige
+Il fera beau demain ?|« Oui », avec assurance
++ Et si vous vous trompez ?|« C'est la faute du vent »
+## Le Burger du restaurant chic @ Cuisine
+Que dit le serveur avec un torchon sur le bras ?|« Vous avez choisi ? »
++ Vous avez choisi ?|« Pas encore »
+Qu'y a-t-il au milieu de la très grande assiette ?|Un petit pois
+De quel côté se place la fourchette ?|À gauche
+Que lit-on pour comprendre le nom des plats ?|Rien. On montre avec le doigt
+Que trouve-t-on dans la soupe, en plus de la soupe ?|Une mouche, ou un cheveu
++ Et qu'y fait-elle, cette mouche ?|De la brasse
+Que demande-t-on quand on a peur du prix ?|Une carafe d'eau
+Que met-on dans un « doggy bag » ?|Les restes
+Qui paie ?|Celui qui a les bras les plus longs
+## Le Burger de la cour de récré @ Humour et divers
+C'est qui le chat ?|« C'est toi »
+Que crie-t-on quand on est perché ?|« Perché ! »
+Pierre, feuille… et quoi d'autre ?|Ciseaux
+Qui gagne, la pierre ou la feuille ?|La feuille
+Combien compte-t-on, à cache-cache ?|Jusqu'à 100, en trichant
+Où vous cachez-vous ?|« Je ne le dirai pas »
+Que saute-t-on à cloche-pied, du sol jusqu'au ciel ?|La marelle
+Quelle bille vaut plus cher que toutes les autres ?|La grosse, le calot
+Que dit-on à celui qui répète tout ?|« Rapporteur »
+Qui a commencé ?|« C'est lui »
+## Le Burger qui sent le fromage @ Cuisine
+Quel fromage a des trous en France ?|L'emmental
++ Et quel fromage suisse n'en a presque pas ?|Le gruyère
++ Qui a mangé les trous ?|Personne
+Quel fromage coule quand il est heureux ?|Le camembert
+Quel animal est venu pour le fromage ?|La souris, ou le rat
+Que dit-on sur une photo en Angleterre ?|« Cheese »
++ Et en France ?|« Ouistiti »
+Quel oiseau de fable a lâché son fromage ?|Le corbeau
++ Et qui l'a ramassé ?|Le renard
+Qu'est-ce qui sent comme ça ?|« Le fromage », en regardant ses pieds
+## Le Burger du bricolage @ Humour et divers
+Avec quoi enfonce-t-on un clou ?|Un marteau
++ Et qu'est-ce qu'on enfonce à la place ?|Son doigt
++ Que crie-t-on alors ?|« Aïe », ou presque
+Combien de vis reste-t-il quand le meuble est fini ?|Quatre
+Quelle clé n'ouvre aucune porte ?|La clé à molette, ou la clé de 12
+Dans quel sens ouvre-t-on un pot de peinture ?|Par le dessus, avec un tournevis
+Qu'est-ce qui est écrit sur le banc du parc ?|« Peinture fraîche »
++ Avez-vous touché ?|« Oui »
+Quel outil a des dents, coupe du bois et chante faux ?|La scie
+Elle est droite, l'étagère ?|« C'est le mur qui penche »
+## Le Burger du vide-grenier @ Humour et divers
++ Combien, ce vase ?|Un prix, à redire
++ Et si j'en prends deux ?|Le double
+Combien de pièces manque-t-il au puzzle de mille pièces ?|Une
+Quel appareil à raclette n'a servi qu'une fois ?|Le vôtre
+À quelle heure faut-il venir pour les bonnes affaires ?|À six heures du matin
+Quel objet acheté l'an dernier revendez-vous ?|Au choix, à retenir
+Il marche, ce grille-pain ?|« Il marchait »
+Qui a gardé tous ses cours de sixième ?|Maman, dans un carton
+Quel jeu de société a perdu son dé ?|Tous
++ Qu'avez-vous gagné en tout ?|Trois euros et un coup de soleil
+## Le Burger des dinosaures @ Animaux et nature
+Quel dinosaure a de tout petits bras ?|Le tyrannosaure
++ Que ne peut-il donc pas faire ?|Ses lacets
+Combien de cornes sur le nez et le front du tricératops ?|3
+Quel dinosaure à long cou s'appelle « Diplo » pour les intimes ?|Le diplodocus
+Quel gros caillou a gâché l'ambiance ?|La météorite, ou l'astéroïde
+Où dort un dinosaure de trente tonnes ?|Où il veut
+Quel petit descendant du dinosaure mange-t-on avec des frites ?|Le poulet
+Quel bruit fait un dinosaure ?|Un cri, à refaire à l'identique
+Où peut-on encore voir des dinosaures ?|Au musée
+Et le brontosaure, il va mieux ?|« Non plus »
+## Le Burger de la piscine municipale @ Sport
+Quel vêtement est interdit à la piscine et long jusqu'aux genoux ?|Le short de bain
+Que porte-t-on sur la tête pour ne ressembler à rien ?|Un bonnet de bain
+Que traverse-t-on en grimaçant avant le bassin ?|Le pédiluve
+Quelle nage porte le nom d'un insecte ?|Le papillon
+Que fait une planche à la piscine ?|Elle flotte
+Quel plongeon fait mal au ventre ?|Le plat
+Qui siffle quand on court ?|Le maître-nageur
+Quel est le numéro de votre casier ?|Un nombre, à redire
+Qu'y a-t-il au fond du grand bain ?|Un pansement
+L'eau est bonne ?|« Elle est mouillée »
+## Le Burger des chaussettes @ Humour et divers
+Combien de chaussettes entrent dans la machine ?|2
++ Et combien en sortent ?|1
++ Où est partie l'autre ?|Mystère
+Quel jour est écrit sur votre chaussette ?|Pas le bon
+Combien d'orteils avez-vous, en tout ?|10
+Quel doigt de pied dépasse du trou ?|Le gros
+Avec quelles chaussures ne met-on pas de chaussettes, et vous si ?|Les sandales
+Que fait-on d'une chaussette trouée ?|On la remet dans le tiroir
+Quelle peluche fabrique-t-on avec une chaussette et deux boutons ?|Une marionnette
++ Elles sont propres ?|« Presque »
+## Le Burger de l'avion @ Géographie
+Hublot ou couloir ?|Son choix, à redire
+Où se trouve le gilet de sauvetage ?|Sous votre siège
+Comment s'appelle celui qui conduit et qu'on préfère réveillé ?|Le pilote
+Qu'est-ce qui se bouche au décollage ?|Les oreilles
+De quoi est fait le nuage vu d'en haut ?|D'eau, mais on dirait du coton
+Que fait votre voisin ?|Il dort sur votre épaule
+Quel aéroport de Paris porte le nom d'un général ?|Charles-de-Gaulle
+Que fait-on quand l'avion se pose ?|On applaudit, ou on se lève trop tôt
+Où est votre valise ?|À Francfort
++ Et vous, vous êtes où ?|Devant le tapis roulant
+## Le Burger des oui et des non @ Humour et divers
+Êtes-vous prêt ?|« Oui »
+Êtes-vous sûr ?|« Non »
+Un poisson peut-il se noyer dans un verre d'eau ?|« Non », ou « ça dépend du verre »
+Peut-on éternuer en gardant les yeux ouverts, d'habitude ?|« Non »
++ Avez-vous essayé, là, tout de suite ?|« Oui »
+La Suisse a-t-elle une plage sur la mer ?|« Non »
+Une tomate est-elle un fruit ?|« Oui »
++ Et on la met dans la salade de fruits ?|« Non »
++ Avez-vous dit plus de « oui » que de « non » ?|« Non »
+Vous regrettez d'être venu ?|« Oui »
+## Le Burger haut en couleurs @ Humour et divers
+De quelle couleur est l'orange ?|Orange
+De quelle couleur est le citron vert ?|Vert
+De quelle couleur est la boîte noire d'un avion ?|Orange
+De quelle couleur est la mer Rouge ?|Bleue
+De quelle couleur est un Petit-Beurre ?|Beige, ou doré
+De quelle couleur est un cheval blanc qui a roulé dans la boue ?|Marron, mais il reste blanc
+De quelle couleur est un caméléon devant un miroir ?|Il hésite
+De quelle couleur étaient vos chaussettes hier ?|Une couleur, à redire
+Quelle couleur obtient-on avec du bleu et du jaune ?|Vert
++ Et avec toute la boîte de peinture ?|Marron
+## Le Burger qui n'écoute pas @ Langue et contes
+Vous pouvez répéter la question ?|« La question ? »
+Pardon ?|« Non, rien »
+Quoi ?|« Feur », ou « coiffeur »
+Il a dit quoi, là ?|« J'écoutais pas »
+Quel mot commence cette question ?|« Quel »
+Combien de mots compte cette question ?|6
++ Qu'est-ce que je viens de vous demander ?|Le nombre de mots
+Quel est le contraire d'écouter ?|Parler
+Vous rêviez ?|« Hein ? »
+Alors, votre réponse ?|« La même que tout à l'heure »
+## Le Burger du chien et du chat @ Animaux et nature
+Qui vient quand on l'appelle, le chien ou le chat ?|Le chien
++ Et qui vous regarde vous fatiguer ?|Le chat
+Quel mot fait courir le chien vers la porte ?|« Promenade »
++ Quel mot le fait filer sous la table ?|« Vétérinaire »
+Où dort le chat quand il a un panier neuf ?|Dans le carton du panier
+Que rapporte le chien quand on lance la balle ?|Autre chose
+Que chasse le chien en tournant en rond ?|Sa queue
+Quel meuble le chat a-t-il choisi pour ses griffes ?|Le canapé
+Qui commande à la maison ?|Le chat
+Quel est le nom du poisson rouge ?|Un nom, à redire. Lui l'a oublié
+## Le Burger des cousins éloignés @ Humour et divers
++ Comment s'appelle ce cousin, déjà ?|Un prénom, à retenir
+Que vous dit toujours mamie ?|« Qu'est-ce que tu as grandi »
++ Combien de bises fait-on, dans sa région ?|Un nombre, à redire
+Qui raconte toujours la même blague ?|Tonton
++ Et c'est quoi, la chute ?|On l'a oubliée
+Où mangent les enfants ?|À la petite table
++ À quel âge a-t-on enfin droit à la grande ?|À 35 ans
+Quel sujet ne faut-il pas lancer à table ?|La politique
+Quelle photo ressort-on à chaque fois ?|Celle du bain
+On part à quelle heure ?|« On y va », puis une heure de plus
+## Le Burger du voyage dans le temps @ Histoire
+En quelle année sommes-nous ?|L'année du jeu
+Qu'est-ce que vous faisiez il y a cinq minutes ?|« Je répondais », ou « je tremblais »
+Qui dessinait des mammouths sur les murs sans se faire gronder ?|Les hommes préhistoriques
+Dans quoi écrivaient les Romains, avec des V et des X ?|En chiffres romains
+Quel chevalier voulait-on être, à part le dragon ?|Lancelot, ou un autre, à retenir
+Quelle voiture voyage dans le temps avec Doc et Marty ?|La DeLorean
+Que mangeait-on avant l'invention du micro-ondes ?|Froid, ou plus tard
+Quel objet a de grandes et de petites aiguilles, mais ne coud pas ?|La montre
+Quelle heure est-il au Japon quand il est midi à Tokyo ?|Midi
+Et demain, on sera quel jour ?|Le lendemain du jeu
 ## Le tout premier Burger
 Vous êtes bien assis ?|Oui, ou non, mais il faut le redire à sa place
 Quelle est la couleur du ketchup ?|Rouge
@@ -10,7 +351,7 @@ Quel animal fait « meuh » ?|La vache
 Aimez-vous les épinards ?|Sa réponse, sans changer d'avis
 Quelle est la capitale de la France ?|Paris (ou F)
 Qui est le plus drôle de votre équipe ?|Un nom, et il faut assumer
-C'était quoi, la première question ?|« Vous êtes bien assis ? »
++ C'était quoi, la première question ?|« Vous êtes bien assis ? »
 ## Spécial mauvaise foi
 C'est vous qui avez fini le fromage ?|Non. Jamais
 Quelle heure était-il quand vous êtes rentré ?|Pas si tard
@@ -54,7 +395,7 @@ Combien de mariages et un enterrement ?|4
 Combien de saisons dans l'année ?|4
 Combien de roues sur un tricycle ?|3
 Quel est le numéro des pompiers ?|18
-Et tout ça, ça fait combien, à peu près ?|« Beaucoup »
++ Et tout ça, ça fait combien, à peu près ?|« Beaucoup »
 ## Au bureau, en forme
 Comment allez-vous ?|« Ça va », comme d'habitude
 Quel animal dirige le curseur ?|La souris
@@ -87,7 +428,7 @@ Combien de voleurs avec Ali Baba ?|40
 Quel est le métier du père Noël, onze mois sur douze ?|Vacancier, ou chef d'atelier
 Que dit-on pour ouvrir la caverne ?|« Sésame, ouvre-toi »
 Quel conte commence par « Il était une fois » ?|Presque tous
-Et ils vécurent comment ?|Heureux
++ Et ils vécurent comment ?|Heureux
 ## Géographie en chaussettes
 Où est Charlie ?|« Là », avec le doigt
 Quelle est la capitale de l'Italie ?|Rome
@@ -124,7 +465,7 @@ Fredonnez un silence ?|Il doit se taire deux secondes
 ## Le Burger du voisin
 Comment s'appelle votre voisin de gauche ?|Le bon prénom
 Qui perce le dimanche ?|Le voisin
-Que lui avez-vous emprunté ?|Une perceuse, ou un œuf, à retenir
++ Que lui avez-vous emprunté ?|Une perceuse, ou un œuf, à retenir
 Quel animal aboie à travers la cloison ?|Un chien
 À quel étage est le rez-de-chaussée ?|Zéro
 Que dit-on dans l'ascenseur ?|« Bonjour », puis plus rien
@@ -142,7 +483,7 @@ Combien de dents de sagesse a-t-on, au maximum d'habitude ?|4
 Toussez, pour voir ?|Il doit tousser au bon moment
 Que mange-t-on chaque jour pour éloigner le médecin ?|Une pomme
 Avec quoi écoute-t-on le cœur ?|Un stéthoscope
-C'est grave, docteur ?|« Oui »
++ C'est grave, docteur ?|« Oui »
 ## Sport en pantoufles
 Quelle est la forme d'un ballon de rugby ?|Ovale
 Combien de sets faut-il pour gagner Roland-Garros chez les hommes ?|3
@@ -168,14 +509,14 @@ Elle est bonne ?|« Une fois qu'on est dedans »
 ## Le Burger qui se mord la queue
 Quelle est la réponse à cette question ?|Une réponse, à redire
 Quel est le contraire de « non » ?|Oui
-Est-ce que la réponse précédente était juste ?|Oui
++ Est-ce que la réponse précédente était juste ?|Oui
 Quel mot commence par un E, finit par un E et ne contient souvent qu'une lettre ?|Enveloppe
-Quel numéro porte cette question ?|5
++ Quel numéro porte cette question ?|5
 Que répondriez-vous si vous saviez ?|« Je sais »
 Qu'est-ce qui est à vous, mais que les autres utilisent plus que vous ?|Votre prénom
 Dites un mot. N'importe lequel.|N'importe lequel, mais le même à la fin
-Quel était ce mot ?|Le même
-Cette question est-elle la dernière ?|Oui
++ Quel était ce mot ?|Le même
++ Cette question est-elle la dernière ?|Oui
 ## Télé, zapette et plateau-repas
 Qui habite dans un ananas ?|Bob l'éponge
 Quel est le métier d'Homer Simpson quand il ne dort pas ?|Il travaille à la centrale nucléaire

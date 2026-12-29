@@ -133,7 +133,7 @@ const banks = {
     ...read('additions.txt', 3, c => ({ title: c[0], answer: c[1], hostNote: c[2] }), c => c[0] + c[1]),
     ...read('defis.txt', 6, c => ({ variant: 'defi', title: c[0], answer: c[1], hostNote: c[2], material: c[3], calm: c[4], small: c[5] }), c => 'defi' + c[0]),
   ],
-  B: read('burger-de-la-mort.txt', 2, c => ({ question: c[0], hostNote: c[1] })),
+  B: read('burger-de-la-mort.txt', 2, c => ({ question: c[0].replace(/^\+ /, ''), hostNote: c[1], ...(c[0].startsWith('+ ') && { suite: 1 }) }), c => c[0].replace(/^\+ /, '')),
   C: read('candidats.txt', 3, c => ({ name: c[0], age: c[1], job: c[2] })),
   G: read('cadeaux.txt', 2, c => ({ title: c[0], description: c[1], enabled: true })),
   T: read('toss.txt', 2, c => ({ gameName: c[0], gameType: 'personnalise', instructions: c[1] })),
